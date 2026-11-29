@@ -2,14 +2,16 @@
 (()=>{"use strict";
 const isImageURL=(value)=>{try{const u=new URL(value,location.href);return /\.(?:avif|bmp|gif|jpe?g|png|svg|webp)$/i.test(u.pathname)&&!u.pathname.endsWith("/")}catch(_){return false}};
 const viewerURL=(src)=>{const u=new URL("image-viewer.html",location.href);u.searchParams.set("src",src);u.searchParams.set("return",location.href);return u.href};
+const isRajuPhoto=(img,link)=>/raju\\s*kamat/i.test([img?.alt,img?.src,img?.currentSrc,link?.href].filter(Boolean).join(" "));
 document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll("a[href]").forEach(a=>{
-  if(isImageURL(a.href)){a.href=viewerURL(a.href);a.target="_blank";a.rel="noopener noreferrer"}
+  const linkedImage=a.querySelector("img");
+  if(isImageURL(a.href)&&!isRajuPhoto(linkedImage,a)){a.href=viewerURL(a.href);a.target="_blank";a.rel="noopener noreferrer"}
  });
  document.querySelectorAll("img").forEach(img=>{
-  // Leadership/team portraits are display-only thumbnails, never open a full-size viewer.
-  if(img.closest("a, .core-team-avatar, .portrait, .about-photo-figure")||!isImageURL(img.currentSrc||img.src))return;
-  img.style.cursor="zoom-in";
+  // Raju Kamat profile/award photographs are fixed display thumbnails, never zoomable.
+  if(isRajuPhoto(img,img.closest("a"))||img.closest("a, .core-team-avatar, .portrait, .about-photo-figure")||!isImageURL(img.currentSrc||img.src))return;
+  img.style.cursor="default";
   img.setAttribute("title","Click to view full image");
   img.addEventListener("click",()=>window.open(viewerURL(img.currentSrc||img.src),"_blank","noopener"));
  });
