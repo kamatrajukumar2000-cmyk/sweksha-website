@@ -554,11 +554,12 @@
     @media(max-width:620px){.core-legal-department{padding:20px 15px;margin-top:35px}.core-legal-stage{min-height:260px}.core-legal-emblem{width:135px;height:155px}.core-legal-float{font-size:8px;padding:8px}.core-legal-float.float-a{left:0}.core-legal-float.float-b{right:0}.core-legal-float.float-c{left:0}.core-legal-float.float-d{right:0}.core-legal-grid,.core-legal-workflow{grid-template-columns:1fr}.core-legal-contact{align-items:flex-start;flex-direction:column}.core-legal-vacancy{align-items:flex-start}}
     @media(prefers-reduced-motion:reduce){.core-legal-orbit,.core-legal-emblem,.core-legal-float{animation:none!important}.core-legal-card{transition:none!important}}
 
-    /* Compact header: keep Request & Support in the upper strip and reduce overall header height. */
-    .header-intro{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:5px 0 4px}
-    .header-info{min-width:0;flex:1}
-    .header-quick-actions{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,20px);margin-left:auto;white-space:nowrap}
-    nav{min-height:34px;padding-top:0;padding-bottom:5px}
+    /* Compact two-line header: brand information above, all five navigation items together below. */
+    .header-intro{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:5px 0 5px}
+    .header-info{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:5px 16px;width:100%;min-width:0}
+    .header-support-info{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;width:auto;flex:0 1 auto;text-align:left;white-space:normal}
+    .header-quick-actions{display:flex;align-items:center;justify-content:flex-start;gap:clamp(12px,1.8vw,22px);width:100%;margin:0;white-space:normal;flex-wrap:wrap}
+    nav{display:none;min-height:0;padding:0}
     .header-quick-actions>a{color:#d8e2ec;font-size:13px;font-weight:700;padding:7px 0;border:0;border-top:0}
     .header-quick-actions>a:hover{color:var(--accent)}
     .header-quick-actions .nav-action-menu>summary{border:0;border-top:0;box-shadow:none}
@@ -569,9 +570,9 @@
     .header-quick-actions .nav-action-dropdown a:hover,.header-quick-actions .nav-action-dropdown a:focus-visible{background:#e9faf7;color:#087f73!important}
     .header-quick-actions .nav-action-menu[open]>summary{background:#63d9cd;color:#041116}
 
-    @media(min-width:1101px){.header-intro{flex-direction:row;align-items:center;justify-content:space-between}.header-info{width:auto;flex:1}.header-quick-actions{flex:0 0 auto}}
-    @media(max-width:1100px){.header-intro{flex-wrap:wrap;padding:5px 0 3px}.header-quick-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}nav{min-height:32px;padding-bottom:4px}}
-    @media(max-width:760px){.header-intro{gap:6px}.header-quick-actions{justify-content:flex-start;gap:14px}.header-quick-actions>a,.header-quick-actions .nav-action-menu>summary{font-size:12px;padding:6px 9px}.header-quick-actions .nav-action-menu>summary{background:#23c7b7;color:#061521;border:1px solid #23c7b7;border-radius:7px}.header-quick-actions .nav-action-dropdown{left:0;right:auto;min-width:210px}nav{min-height:30px;padding-bottom:3px}}
+    @media(min-width:1101px){.header-intro{flex-direction:column;align-items:stretch;justify-content:flex-start}.header-info{width:100%;flex:0 0 auto}.header-quick-actions{width:100%;flex:0 0 auto}}
+    @media(max-width:1100px){.header-intro{flex-direction:column;align-items:stretch;gap:6px;padding:5px 0 3px}.header-info{width:100%}.header-quick-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}nav{display:none}}
+    @media(max-width:760px){.header-intro{gap:6px}.header-info{gap:4px 10px}.header-quick-actions{justify-content:flex-start;gap:10px 14px}.header-quick-actions>a,.header-quick-actions .nav-action-menu>summary{font-size:12px;padding:6px 9px}.header-quick-actions .nav-action-menu>summary{background:#23c7b7;color:#061521;border:1px solid #23c7b7;border-radius:7px}.header-quick-actions .nav-action-dropdown{left:0;right:auto;min-width:210px}nav{display:none}}
   </style>
   <script id="sweksha-image-protection-script">
   (function(){
