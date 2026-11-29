@@ -1826,7 +1826,7 @@
     <div class="container small">&#169; <span id="year"></span> Sweksha CVD Diamond Machine Service & Consulting. All rights reserved. &#8226; Service outcomes can vary by machine, material and process conditions.<br><a href="ai-business-manager.html" style="display:inline-block;margin-top:10px;color:#23c7b7;text-decoration:underline;text-underline-offset:3px;font-weight:700">Owner Tools: AI Business Manager</a></div>
   </footer>
 
-  <a class="float-wa" onclick="trackEvent('whatsapp_click', {method: 'whatsapp'});" href="https://wa.me/917827474249?text=Hello%20Sweksha%20CVD%20Diamond%20Machine%20Service%20%26%20Consulting,%20I%20need%20lab%20grown%20diamond%20machine%20service%20consulting." target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+  <a class="float-wa sweksha-quick-action" style="bottom:18px;width:46px;height:46px" onclick="trackEvent('whatsapp_click', {method: 'whatsapp'});" href="https://wa.me/917827474249?text=Hello%20Sweksha%20CVD%20Diamond%20Machine%20Service%20%26%20Consulting,%20I%20need%20lab%20grown%20diamond%20machine%20service%20consulting." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">WA</a>
 
   <script id="initialReviews" type="application/json">[]</script>
   <script>
@@ -2154,15 +2154,17 @@ function renderReviews(reviews){
 
   <!-- Sweksha quick service assistant -->
   <style>
-    #sweksha-assist-toggle{position:fixed;right:20px;bottom:88px;z-index:50;border:0;border-radius:999px;background:#23c7b7;color:#07111f;padding:14px 18px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer}
-    #sweksha-x-link:hover,#sweksha-instagram-link:hover{filter:brightness(1.06)}
-    #sweksha-x-link{position:fixed;right:20px;bottom:205px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#111;color:#fff;padding:12px 18px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-    #sweksha-instagram-link{position:fixed;right:20px;bottom:145px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#c13584;color:#fff;padding:12px 18px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-    #sweksha-voice-call-link,#sweksha-video-call-link{position:fixed;right:20px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer}
-    #sweksha-voice-call-link{bottom:260px;background:#23c7b7;color:#07111f}
-    #sweksha-video-call-link{bottom:315px;background:#0d1b2d;color:#fff;border:1px solid #23c7b7}
-    @media(max-width:480px){#sweksha-voice-call-link,#sweksha-video-call-link{right:14px}}
-    @media(max-width:480px){#sweksha-x-link{right:14px;bottom:200px}#sweksha-instagram-link{right:14px;bottom:140px}}
+    /* Compact circular quick actions, matching the WhatsApp floating button */
+    .sweksha-quick-action{position:fixed;right:20px;z-index:50;width:46px;height:46px;min-width:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:900;text-decoration:none;box-shadow:0 7px 20px rgba(0,0,0,.24);cursor:pointer;transition:transform .18s ease,filter .18s ease}
+    .sweksha-quick-action:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    #sweksha-assist-toggle{bottom:72px;background:#23c7b7;color:#07111f}
+    #sweksha-instagram-link{bottom:126px;background:#c13584;color:#fff}
+    #sweksha-voice-call-link{bottom:180px;background:#23c7b7;color:#07111f}
+    #sweksha-video-call-link{bottom:234px;background:#0d1b2d;color:#fff;border:1px solid #23c7b7}
+    #sweksha-tutor-link{bottom:288px;background:#f0c96b;color:#172033}
+    #sweksha-x-link{bottom:342px;background:#111;color:#fff}
+    #sweksha-assist-panel{right:20px}
+    @media(max-width:480px){.sweksha-quick-action{right:12px;width:44px;height:44px;min-width:44px}#sweksha-assist-toggle{bottom:70px}#sweksha-instagram-link{bottom:122px}#sweksha-voice-call-link{bottom:174px}#sweksha-video-call-link{bottom:226px}#sweksha-tutor-link{bottom:278px}#sweksha-x-link{bottom:330px}#sweksha-assist-panel{right:12px}}
     #sweksha-assist-panel{position:fixed;right:20px;bottom:150px;width:min(360px,calc(100vw - 32px));z-index:50;background:#fff;border:1px solid #dfe7ef;border-radius:16px;box-shadow:0 18px 50px rgba(7,17,31,.25);overflow:hidden;color:#182333}
     #sweksha-assist-panel[hidden]{display:none}
     .sweksha-assist-head{background:#07111f;color:#fff;padding:15px 18px;font-weight:800}
@@ -2200,11 +2202,12 @@ function renderReviews(reviews){
     @media(prefers-reduced-motion:reduce){.about-photo-frame,.about-photo-stage img{transition:none}}
 
 </style>
-    <a id="sweksha-voice-call-link" href="tel:+917827474249" onclick="trackEvent('voice_call_click',{method:'phone'});" aria-label="Call Sweksha by phone">Voice Call</a>
-  <a id="sweksha-video-call-link" href="https://wa.me/917827474249?text=Hello%20Sweksha%2C%20I%20would%20like%20to%20start%20a%20video%20call." target="_blank" rel="noopener noreferrer" onclick="trackEvent('video_call_click',{method:'whatsapp'});" aria-label="Request a video call on WhatsApp">Video Call</a>
-  <a id="sweksha-x-link" href="https://x.com/Rajukamat03zm" target="_blank" rel="noopener noreferrer" aria-label="Open Sweksha on X">X / Twitter</a>
-  <a id="sweksha-instagram-link" href="https://www.instagram.com/kumar_raju3060/" target="_blank" rel="noopener noreferrer" aria-label="Open Sweksha on Instagram">Instagram</a>
-  <button id="sweksha-assist-toggle" type="button" aria-expanded="false" aria-controls="sweksha-assist-panel">Service Help</button>
+    <a id="sweksha-voice-call-link" class="sweksha-quick-action" href="tel:+917827474249" onclick="trackEvent('voice_call_click',{method:'phone'});" aria-label="Call Sweksha by phone" title="Voice Call">☎</a>
+  <a id="sweksha-video-call-link" class="sweksha-quick-action" href="https://wa.me/917827474249?text=Hello%20Sweksha%2C%20I%20would%20like%20to%20start%20a%20video%20call." target="_blank" rel="noopener noreferrer" onclick="trackEvent('video_call_click',{method:'whatsapp'});" aria-label="Request a video call on WhatsApp" title="Video Call">▶</a>
+  <a id="sweksha-x-link" class="sweksha-quick-action" href="https://x.com/Rajukamat03zm" target="_blank" rel="noopener noreferrer" aria-label="Open Sweksha on X" title="X / Twitter">X</a>
+  <a id="sweksha-instagram-link" class="sweksha-quick-action" href="https://www.instagram.com/kumar_raju3060/" target="_blank" rel="noopener noreferrer" aria-label="Open Sweksha on Instagram" title="Instagram">◎</a>
+  <a id="sweksha-tutor-link" class="sweksha-quick-action" href="/teacher/" aria-label="Open Sweksha Teacher Connect" title="Tutor / Teacher Connect">T</a>
+  <button id="sweksha-assist-toggle" class="sweksha-quick-action" type="button" aria-expanded="false" aria-controls="sweksha-assist-panel" aria-label="Open Service Help" title="Service Help">?</button>
   <section id="sweksha-assist-panel" hidden aria-label="Sweksha service help">
     <div class="sweksha-assist-head">Sweksha Service Help</div>
     <div class="sweksha-assist-body">
