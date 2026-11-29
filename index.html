@@ -403,6 +403,20 @@
     /* ===== SWEKSHA CORE TEAM: premium interactive 3D cards ===== */
 
 
+
+    /* SWEKSHA Our Services: cinematic MPCVD 3D background */
+    #services{position:relative;isolation:isolate;overflow:hidden;background:#06172a;color:#fff}
+    #services::before{content:"";position:absolute;inset:-2%;z-index:-2;background-image:url("./assets/our-services-mpcvd-bg.webp");background-size:cover;background-position:center 48%;background-repeat:no-repeat;transform:scale(1.045);filter:saturate(1.12) contrast(1.04);animation:swekshaServicesDrift 24s ease-in-out infinite alternate;will-change:transform}
+    #services::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(3,12,28,.82),rgba(4,22,43,.60) 52%,rgba(3,12,28,.77)),radial-gradient(ellipse at 50% 45%,rgba(0,150,255,.16),transparent 68%);pointer-events:none}
+    #services>.container{position:relative;z-index:1}
+    #services .section-head h2{color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.42)}
+    #services .section-head p{color:#e1edf8;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+    #services .section-head .eyebrow{color:#8be7ff;text-shadow:0 0 16px rgba(55,190,255,.45)}
+    #services .card{background:rgba(255,255,255,.96);border-color:rgba(130,210,255,.38);box-shadow:0 18px 42px rgba(0,8,24,.24)}
+    @keyframes swekshaServicesDrift{from{transform:scale(1.045) translate3d(-.4%,0,0)}to{transform:scale(1.105) translate3d(.4%,-.5%,0)}}
+    @media(max-width:760px){#services::before{background-position:center;background-attachment:scroll;animation-duration:32s}#services::after{background:linear-gradient(180deg,rgba(3,12,28,.78),rgba(3,12,28,.68))}}
+    @media(prefers-reduced-motion:reduce){#services::before{animation:none;transform:scale(1.02)}}
+
 </style>
 
   <script type="application/ld+json">
