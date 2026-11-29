@@ -1687,6 +1687,7 @@
     // ===== Homepage hero slider =====
     (function(){
       const carousel = document.querySelector('.hero-carousel');
+      if(!carousel) return;
       const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
       const dots = Array.from(carousel.querySelectorAll('.hero-dot'));
       const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
