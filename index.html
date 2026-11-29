@@ -1745,10 +1745,10 @@
 
       const buttons = Array.from(root.querySelectorAll('.defect-filter'));
       const cards = Array.from(grid.querySelectorAll('.defect-card'));
-      const guides = Array.from(root.querySelectorAll('details.faq-item'));
+      const guides = Array.from(document.querySelectorAll('details.faq-item[data-category]'));
       let active = 'all';
 
-      // Attach each full guide to the same technical category as its summary card.
+      // Full troubleshooting guides are rendered after the #defects section in this page, so query them from the document, not from root.
       const guideCategories = {
         'vacuum-leak-detail': 'vacuum',
         'vacuum-pump-detail': 'vacuum',
