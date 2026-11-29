@@ -2398,10 +2398,7 @@ function renderReviews(reviews){
     var summary = menu.querySelector('summary');
     if(summary){
       summary.addEventListener('click',function(){
-        var willOpen = !menu.hasAttribute('open');
         closeMenus(menu);
-        if(willOpen) menu.setAttribute('open','');
-        else menu.removeAttribute('open');
       });
     }
     menu.querySelectorAll('.nav-action-dropdown a').forEach(function(link){
