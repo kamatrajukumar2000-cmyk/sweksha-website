@@ -1745,7 +1745,7 @@
 
       const buttons = Array.from(root.querySelectorAll('.defect-filter'));
       const cards = Array.from(grid.querySelectorAll('.defect-card'));
-      const guides = Array.from(document.querySelectorAll('details.faq-item[data-category]'));
+      const guides = Array.from(document.querySelectorAll('details#vacuum-leak-detail, details#vacuum-pump-detail, details#mfc-flow-detail, details#gas-line-purity-detail, details#quartz-window-detail, details#microwave-rf-power-detail'));
       let active = 'all';
 
       // Full troubleshooting guides are rendered after the #defects section in this page, so query them from the document, not from root.
