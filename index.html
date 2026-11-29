@@ -684,12 +684,12 @@
             <p>Low vacuum, slow pump-down, pressure fluctuations, overheating, unusual noise or unexpected shutdown. Review pump, oil, filters, valves and electrical condition.</p><span class="defect-tag">Vacuum</span>
             <p style="margin-top:14px"><a class="btn btn-primary" href="#vacuum-pump-detail">View Troubleshooting Guide &#8595;</a></p>
           </article>
-          <article class="defect-card" data-category="gas" data-text="mfc mass flow controller gas flow incorrect calibration valve">
+          <article class="defect-card" data-category="gas" data-text="mfc mass flow controller gas flow incorrect calibration valve hydrogen h2 methane ch4 oxygen o2 nitrogen n2 argon gas supply">
             <div class="defect-icon">&#128168;</div><h3>MFC Flow Error</h3>
             <p>Displayed and actual gas flow may differ because of calibration drift, valve faults, contamination or control/communication problems.</p><span class="defect-tag">Gas</span>
             <p style="margin-top:14px"><a class="btn btn-primary" href="#mfc-flow-detail">View Troubleshooting Guide &#8595;</a></p>
           </article>
-          <article class="defect-card" data-category="gas" data-text="gas leak blockage regulator purifier contamination moisture purity gas line">
+          <article class="defect-card" data-category="gas" data-text="gas leak blockage regulator purifier contamination moisture purity gas line hydrogen h2 methane ch4 oxygen o2 nitrogen n2 argon gas supply">
             <div class="defect-icon">&#129514;</div><h3>Gas Line / Purity Problem</h3>
             <p>Leakage, blockage, moisture or contamination can change plasma chemistry and diamond growth. Check regulators, fittings, purging and purification.</p><span class="defect-tag">Gas</span>
             <p style="margin-top:14px"><a class="btn btn-primary" href="#gas-line-purity-detail">View Troubleshooting Guide &#8595;</a></p>
@@ -737,7 +737,7 @@
           
         </div>
 
-        <details id="quartz-window-detail" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
+        <details id="quartz-window-detail" data-category="microwave" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
           <summary style="color:#23c7b7">Quartz Window Problem — Causes, Working Principle, Troubleshooting &amp; Repair</summary>
           <div style="padding-top:16px;color:#d7e6f2">
             <h3>CVD Diamond Machine — Quartz Window Problem</h3>
@@ -780,7 +780,7 @@
           </div>
         </details>
 
-        <details id="mfc-flow-detail" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
+        <details id="mfc-flow-detail" data-category="gas" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
           <summary style="color:#23c7b7">MFC Flow Error — Causes, Working Principle, Troubleshooting &amp; Solutions</summary>
           <div style="padding-top:16px;color:#d7e6f2">
             <h3>MFC Flow Error in CVD Diamond Machine</h3>
@@ -859,7 +859,7 @@
             <p style="margin-top:18px">For service support, share the machine model, exact alarm, affected gas, setpoint/actual-flow readings, recent changes and relevant photos or screenshots through the service request or WhatsApp contact on this website.</p>
           </div>
         </details>
-        <details id="gas-line-purity-detail" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
+        <details id="gas-line-purity-detail" data-category="gas" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
           <summary style="color:#23c7b7">Gas Line / Gas Purity Problem — Causes, Working Principle, Fault Locations, Troubleshooting &amp; Solutions</summary>
           <div style="padding-top:16px;color:#d7e6f2">
             <h3>Gas Line / Gas Purity Problem in CVD Diamond Machines</h3>
@@ -938,7 +938,7 @@
             <p style="margin-top:18px">For service support, share the machine model, exact alarm, gas identity, setpoint/actual-flow readings, recent maintenance changes and relevant photos or screenshots using the service contact details on this website.</p>
           </div>
         </details>
-        <details id="vacuum-leak-detail" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
+        <details id="vacuum-leak-detail" data-category="vacuum" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
           <summary style="color:#23c7b7">Vacuum Leak Troubleshooting — Causes, Detection, Repair &amp; Prevention</summary>
           <div style="padding-top:16px;color:#d7e6f2">
             <h3>What Is a Vacuum Leak?</h3>
@@ -1001,7 +1001,7 @@
             <div class="defect-note danger"><strong>Important Safety Precautions:</strong> Shut down the process according to machine procedure, isolate relevant gas supplies, safely manage hydrogen, methane and other process gases, and allow high-voltage power supplies and microwave systems to reach a safe condition. Confirm the chamber is at atmospheric pressure before opening it. Never loosen a vacuum fitting or chamber connection while the system is under vacuum. Helium testing requires suitable equipment, controlled gas supply and an approved procedure. Safely isolate and purge process gases before testing; do not introduce helium into an operating process without approval. Follow the manufacturer's maintenance instructions and applicable site safety procedures.</div>
           </div>
         </details>
-      <details id="microwave-rf-power-detail" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
+      <details id="microwave-rf-power-detail" data-category="microwave" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
 <summary style="color:#23c7b7">Microwave / RF Power Fault — Causes, Working Principle, Fault Locations, Troubleshooting &amp; Solutions</summary>
 <div style="padding-top:16px;color:#d7e6f2">
 <h3>Microwave / RF Power Fault in CVD Diamond Machines</h3>
@@ -1081,7 +1081,7 @@
 <p><strong>Q5. Should the generator be replaced whenever plasma stops?</strong> No. Gas flow, pressure control, cooling, interlocks, matching, or generator faults can stop plasma. Identify the cause before replacing expensive power components.</p>
 </div></details>
 
-        <details id="vacuum-pump-detail" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
+        <details id="vacuum-pump-detail" data-category="vacuum" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
         <summary style="color:#23c7b7">Vacuum Pump Problems — Causes, Troubleshooting &amp; Solutions</summary>
         <div style="padding-top:16px;color:#d7e6f2">
           <figure class="vacuum-pump-visual" style="margin:0 0 22px;padding:16px;border:1px solid #24415f;border-radius:14px;background:#071522">
@@ -1736,31 +1736,64 @@
       resume();
     })();
 
-    // ===== CVD defect search & category filters =====
+    // ===== CVD defect search & category filters (cards + full troubleshooting guides) =====
     (function(){
+      const root = document.getElementById('defects');
       const search = document.getElementById('defectSearch');
-      const cards = Array.from(document.querySelectorAll('#defectGrid .defect-card'));
-      const buttons = Array.from(document.querySelectorAll('.defect-filter'));
+      const grid = document.getElementById('defectGrid');
+      if(!root || !search || !grid) return;
+
+      const buttons = Array.from(root.querySelectorAll('.defect-filter'));
+      const cards = Array.from(grid.querySelectorAll('.defect-card'));
+      const guides = Array.from(root.querySelectorAll('details.faq-item'));
       let active = 'all';
 
-      function updateDefects(){
+      // Attach each full guide to the same technical category as its summary card.
+      const guideCategories = {
+        'vacuum-leak-detail': 'vacuum',
+        'vacuum-pump-detail': 'vacuum',
+        'mfc-flow-detail': 'gas',
+        'gas-line-purity-detail': 'gas',
+        'quartz-window-detail': 'microwave',
+        'microwave-rf-power-detail': 'microwave'
+      };
+      guides.forEach(guide => {
+        if(guideCategories[guide.id]) guide.dataset.category = guideCategories[guide.id];
+        guide.dataset.searchText = (guide.textContent || '').toLowerCase();
+      });
+
+      function updateDefects(openSelectedGuides){
         const q = (search.value || '').toLowerCase().trim();
         cards.forEach(card => {
           const categoryOK = active === 'all' || card.dataset.category === active;
-          const textOK = !q || (card.dataset.text || '').toLowerCase().includes(q);
+          const searchable = ((card.dataset.text || '') + ' ' + (card.textContent || '')).toLowerCase();
+          const textOK = !q || searchable.includes(q);
           card.classList.toggle('defect-hidden', !(categoryOK && textOK));
+        });
+        guides.forEach(guide => {
+          const categoryOK = active === 'all' || guide.dataset.category === active;
+          const textOK = !q || guide.dataset.searchText.includes(q);
+          const visible = categoryOK && textOK;
+          guide.classList.toggle('defect-hidden', !visible);
+          if(!visible) guide.open = false;
+          else if(openSelectedGuides && active !== 'all') guide.open = true;
         });
       }
 
       buttons.forEach(btn => btn.addEventListener('click', function(){
-        buttons.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        active = this.dataset.filter;
-        updateDefects();
+        buttons.forEach(b => {
+          const selected = b === this;
+          b.classList.toggle('active', selected);
+          b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+        active = this.dataset.filter || 'all';
+        updateDefects(true);
         trackEvent('defect_filter_used', {category: active});
       }));
 
-      search.addEventListener('input', updateDefects);
+      search.addEventListener('input', () => updateDefects(false));
+      buttons.forEach(btn => btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false'));
+      updateDefects(false);
     })();
 
     document.querySelectorAll('#primary-navigation a').forEach(link => {
