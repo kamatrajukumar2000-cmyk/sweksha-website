@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="sweksha-aura.css?v=1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172536;font:15px/1.55 Arial,sans-serif}.wrap{max-width:1120px;margin:auto;padding:22px 16px}header{background:#07111f;color:#fff;padding:18px}.card{background:#fff;border:1px solid #dce5ed;border-radius:13px;padding:18px;margin:14px 0}.hidden{display:none}input,select,button{font:inherit;padding:10px;border:1px solid #cbd6e0;border-radius:8px}input{display:block;width:100%;margin:6px 0 12px}button{cursor:pointer;background:#07111f;color:#fff;border:0}.muted{color:#657184;font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#e7edf4;color:#172536}.tabs button.active{background:#07111f;color:#fff}.entry{border-top:1px solid #e3e9ef;padding:16px 0}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.entry select{margin:6px 6px 0 0}.status{font-weight:700}.links a{display:inline-block;margin:4px 12px 4px 0;color:#1257a6}.admin-launch{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(110deg,#eef6ff,#f7fbff);border:1px solid #bfd6ed;border-radius:12px;padding:18px;margin:14px 0}.admin-launch h2{margin:0 0 5px;font-size:20px}.admin-launch p{margin:0;color:#526477;font-size:13px}.admin-launch a{display:inline-block;background:#0b3153;color:#fff!important;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:700;white-space:nowrap}.admin-launch a:hover{background:#164d7c}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.stat{background:#f3f6fa;border:1px solid #dce5ed;border-radius:10px;padding:12px}.stat strong{display:block;font-size:23px}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:10px;align-items:center;margin:14px 0}.toolbar input{margin:0}.record-actions{display:flex;gap:8px;flex-wrap:wrap}.record-actions a{display:inline-block;padding:8px 11px;border-radius:7px;background:#eaf1f8;color:#123d68;text-decoration:none;font-size:14px}.entry select{min-width:145px}.entry .meta{color:#657184;font-size:13px;overflow-wrap:anywhere}.entry h3{margin:8px 0}.entry p{margin:6px 0}.status-new{color:#a15b00}.status-resolved{color:#167345}.status-spam{color:#9b2635}@media(max-width:650px){.row>*{max-width:100%}}
+
+#mediaOutreach .tabs{margin:12px 0}#mediaOutreach .tabs button{padding:9px 12px}#mediaOutreach .outreach-row{border-top:1px solid #e3e9ef;padding:14px 0}#mediaOutreach .outreach-row h3{margin:3px 0}#mediaOutreach .outreach-meta{font-size:13px;color:#657184;overflow-wrap:anywhere}#mediaOutreach .outreach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#mediaOutreach .outreach-actions button{padding:7px 10px;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -29,6 +32,39 @@
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
 <div class="card links"><strong>Other admin areas</strong><br><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a></div>
+
+<section class="card" id="mediaOutreach" aria-labelledby="mediaOutreachTitle">
+<h2 id="mediaOutreachTitle">Media Outreach · Private Email CRM</h2>
+<p class="muted">Private administrator-only tracking. Add new media contacts to the radar. Once an email is marked sent, that outlet is automatically hidden from the fresh radar for 15 days.</p>
+<div class="stats" id="outreachStats">
+<div class="stat"><span class="muted">Total outlets</span><strong id="outreachTotal">—</strong></div>
+<div class="stat"><span class="muted">Fresh radar</span><strong id="outreachProspects">—</strong></div>
+<div class="stat"><span class="muted">15-day cooldown</span><strong id="outreachCooling">—</strong></div>
+<div class="stat"><span class="muted">Follow-up due</span><strong id="outreachDue">—</strong></div>
+<div class="stat"><span class="muted">Published / replied</span><strong id="outreachSuccess">—</strong></div>
+</div>
+<div class="card" style="background:#f8fbff">
+<h3 style="margin-top:0">Add a new media contact to the radar</h3>
+<div class="row">
+<div style="flex:1;min-width:190px"><label for="outletName">News channel / publication</label><input id="outletName" maxlength="160" placeholder="Publication name"></div>
+<div style="flex:1;min-width:220px"><label for="outletEmail">Editorial email</label><input id="outletEmail" type="email" maxlength="254" placeholder="editor@example.com"></div>
+</div>
+<label for="outletSubject">Story topic / planned subject (optional)</label>
+<input id="outletSubject" maxlength="240" placeholder="CVD/LGD machine service support story">
+<button id="addOutreachContact" type="button">Add to Fresh Radar</button>
+<p id="outreachMsg" class="muted" role="status" aria-live="polite">Contacts already emailed are checked against the 15-day cooldown.</p>
+</div>
+<div class="tabs" id="outreachTabs">
+<button class="active" data-outreach-view="radar" type="button">Fresh Radar</button>
+<button data-outreach-view="cooldown" type="button">Hidden · 15-day cooldown</button>
+<button data-outreach-view="due" type="button">Follow-up due</button>
+<button data-outreach-view="history" type="button">All history</button>
+</div>
+<div class="toolbar"><input id="outreachSearch" type="search" placeholder="Search publication or email…"><button id="refreshOutreach" type="button">Refresh list</button></div>
+<div id="outreachList" aria-live="polite"><p class="muted">Sign in to load private outreach records.</p></div>
+<p class="muted">Cooldown calculation is automatic in the database: 15 days from the last sent timestamp. The dashboard tracks messages sent from Gmail; emails sent outside this panel must be logged here. It does not lock Gmail's own Send button.</p>
+</section>
+
 <section class="card" id="privateAnalytics" aria-labelledby="analyticsTitle">
 <h2 id="analyticsTitle">Private Website Analytics</h2>
 <p class="muted">This section is visible only after the authorised administrator signs in. Analytics reports require access to the connected Google Analytics account.</p>
@@ -130,6 +166,7 @@ async function signIn(){
   if(!googleSheetConfigured){configureGoogleSheet();googleSheetConfigured=true;}
   await load();
   await loadCoreProfiles();
+  await loadOutreach();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -203,6 +240,69 @@ async function update(id){
  }
 }
 
+
+let outreachRows=[],outreachView='radar';
+function outreachSay(v){$('outreachMsg').textContent=v}
+function outreachBucket(r){
+ const now=Date.now(),next=r.next_eligible_at?new Date(r.next_eligible_at).getTime():0;
+ if(r.status==='prospect')return 'radar';
+ if(r.status==='sent'&&next>now)return 'cooldown';
+ if(r.status==='sent'&&next<=now)return 'due';
+ return 'history';
+}
+function outreachDate(v){return v?new Date(v).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—'}
+async function loadOutreach(){
+ if(!db)return;
+ $('outreachList').innerHTML='<p class="muted">Loading outreach records…</p>';
+ const {data,error}=await db.from('media_outreach').select('id,outlet_name,recipient_email,subject,last_sent_at,next_eligible_at,status,gmail_message_id,notes,created_at').order('created_at',{ascending:false}).limit(1000);
+ if(error){$('outreachList').innerHTML='<p class="muted">Could not load media outreach: '+esc(error.message)+'</p>';return}
+ outreachRows=data||[];
+ const counts={radar:0,cooldown:0,due:0,history:0};
+ outreachRows.forEach(r=>counts[outreachBucket(r)]++);
+ $('outreachTotal').textContent=outreachRows.length;
+ $('outreachProspects').textContent=counts.radar;
+ $('outreachCooling').textContent=counts.cooldown;
+ $('outreachDue').textContent=counts.due;
+ $('outreachSuccess').textContent=outreachRows.filter(r=>['replied','published'].includes(r.status)).length;
+ renderOutreach();
+}
+function renderOutreach(){
+ const term=$('outreachSearch').value.trim().toLowerCase();
+ const filtered=outreachRows.filter(r=>{
+  const bucket=outreachBucket(r);
+  const inView=outreachView==='history'||bucket===outreachView;
+  const matches=!term||[r.outlet_name,r.recipient_email,r.subject,r.status].some(v=>String(v||'').toLowerCase().includes(term));
+  return inView&&matches;
+ });
+ if(!filtered.length){$('outreachList').innerHTML='<p class="muted">'+(outreachView==='radar'?'No fresh contacts in the radar. Add new publications above.':outreachView==='cooldown'?'No publications are currently in the 15-day cooldown.':outreachView==='due'?'No follow-ups are due right now.':'No outreach history found.')+'</p>';return}
+ $('outreachList').innerHTML=filtered.map(r=>{
+  const bucket=outreachBucket(r);
+  const action=bucket==='radar'?'<button type="button" data-outreach-sent="'+r.id+'">Mark email sent · start 15-day cooldown</button>':
+   bucket==='due'?'<button type="button" data-outreach-sent="'+r.id+'">Log follow-up sent · restart 15 days</button>':
+   bucket==='cooldown'?'<span class="muted">Hidden from Fresh Radar until '+esc(outreachDate(r.next_eligible_at))+'</span>':'';
+  return '<article class="outreach-row"><div class="row"><span class="status">'+esc(r.status.toUpperCase())+'</span><span class="outreach-meta">'+(r.last_sent_at?'Last sent: '+esc(outreachDate(r.last_sent_at)):'Not emailed yet')+'</span></div><h3>'+esc(r.outlet_name)+'</h3><div class="outreach-meta">'+esc(r.recipient_email)+'</div><p>'+esc(r.subject||'No story topic saved')+'</p><div class="outreach-meta">'+(r.next_eligible_at?'Next eligible: '+esc(outreachDate(r.next_eligible_at)):'No cooldown')+'</div><div class="outreach-actions">'+action+'</div></article>';
+ }).join('');
+}
+async function addOutreachContact(){
+ const outlet=$('outletName').value.trim(),email=$('outletEmail').value.trim().toLowerCase(),subject=$('outletSubject').value.trim();
+ if(!outlet||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){outreachSay('Enter a publication name and a valid editorial email.');return}
+ const duplicate=outreachRows.find(r=>r.recipient_email.toLowerCase()===email);
+ if(duplicate){outreachSay('This email is already tracked as '+duplicate.outlet_name+'. It will not be added again.');return}
+ const {error}=await db.from('media_outreach').insert({outlet_name:outlet,recipient_email:email,subject:subject||null,status:'prospect'});
+ if(error){outreachSay('Could not add contact: '+error.message);return}
+ $('outletName').value='';$('outletEmail').value='';$('outletSubject').value='';
+ outreachSay('Added to Fresh Radar. This publication has not been emailed yet.');
+ await loadOutreach();
+}
+async function markOutreachSent(id){
+ const r=outreachRows.find(x=>String(x.id)===String(id));if(!r)return;
+ const now=new Date().toISOString();
+ const {error}=await db.from('media_outreach').update({status:'sent',last_sent_at:now,notes:r.notes||'Email marked sent from SWEKSHA admin dashboard.'}).eq('id',id);
+ if(error){outreachSay('Could not record sent email: '+error.message);return}
+ outreachSay(r.outlet_name+' moved out of Fresh Radar for 15 days. Next eligible: '+outreachDate(new Date(Date.now()+15*86400000).toISOString()));
+ await loadOutreach();
+}
+
 function configureGoogleSheet(){
  const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
  const defaultSheetUrl='https://docs.google.com/spreadsheets/d/10epMYr4PhyFt81Ql2oPtwlXeFLAikqohfMOivsi2jSQ/edit?gid=422368918#gid=422368918';
@@ -229,10 +329,15 @@ function configureGoogleSheet(){
 
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles()});
+$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach()});
 $('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
+$('addOutreachContact').addEventListener('click',addOutreachContact);
+$('outreachSearch').addEventListener('input',renderOutreach);
+$('refreshOutreach').addEventListener('click',loadOutreach);
+$('outreachTabs').addEventListener('click',e=>{const b=e.target.closest('[data-outreach-view]');if(!b)return;outreachView=b.dataset.outreachView;$('outreachTabs').querySelectorAll('[data-outreach-view]').forEach(x=>x.classList.toggle('active',x===b));renderOutreach()});
+$('outreachList').addEventListener('click',e=>{const b=e.target.closest('[data-outreach-sent]');if(b)markOutreachSent(b.dataset.outreachSent)});
 $('searchRecords').addEventListener('input',render);
 $('exportCsv').addEventListener('click',exportCsv);
 $('statusFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;statusFilter=b.dataset.filter;$('statusFilters').querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
