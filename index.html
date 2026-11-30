@@ -2364,5 +2364,21 @@ section a:not(.btn):not(.nav-cta):not(.nav-login):hover{color:#c4f5ff}
 @media(prefers-reduced-motion:reduce){a{transition:none!important}}
 </style>
 
+<!-- SWEKSHA conversion event tracking: sent to the existing GA4 property only. -->
+<script>
+(()=>{'use strict';
+ if(typeof window.gtag!=='function')return;
+ const send=(name,params)=>{try{window.gtag('event',name,{...params,source_page:location.pathname})}catch(_){}};
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('a,button,input[type="submit"]');if(!el)return;
+  const href=el.getAttribute('href')||'';
+  if(/^tel:/i.test(href))send('phone_click',{link_url:href});
+  else if(/wa\.me|whatsapp/i.test(href))send('whatsapp_click',{link_url:href});
+  else if(/mailto:/i.test(href))send('email_click',{link_url:href});
+  else if(el.matches('button[type="submit"],input[type="submit"]'))send('form_submit_click',{form_id:el.closest('form')?.id||'unknown'});
+ },true);
+ document.addEventListener('submit',e=>{const f=e.target;if(f instanceof HTMLFormElement)send('generate_lead',{form_id:f.id||'unnamed_form',form_action:f.getAttribute('action')||'inline'})},true);
+})();
+</script>
 </body>
 </html>
