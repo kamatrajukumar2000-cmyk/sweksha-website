@@ -2377,7 +2377,7 @@ section a:not(.btn):not(.nav-cta):not(.nav-login):hover{color:#c4f5ff}
   else if(/mailto:/i.test(href))send('email_click',{link_url:href});
   else if(el.matches('button[type="submit"],input[type="submit"]'))send('form_submit_click',{form_id:el.closest('form')?.id||'unknown'});
  },true);
- document.addEventListener('submit',e=>{const f=e.target;if(f instanceof HTMLFormElement)send('generate_lead',{form_id:f.id||'unnamed_form',form_action:f.getAttribute('action')||'inline'})},true);
+ document.addEventListener('submit',e=>{const f=e.target;if(f instanceof HTMLFormElement)send('form_submit_attempt',{form_id:f.id||'unnamed_form',form_action:f.getAttribute('action')||'inline'})},true);
 })();
 </script>
 </body>
