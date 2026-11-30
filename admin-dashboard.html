@@ -114,6 +114,7 @@ const $=id=>document.getElementById(id);
 let db=null,kind='reviews',rows=[],statusFilter='all';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
+let googleSheetConfigured=false;
 async function signIn(){
  const key=$('key').value.trim(),email=$('email').value.trim().toLowerCase(),password=$('password').value;
  if(!key||!email||!password){$('loginMsg').textContent='Enter the publishable key, admin email and password.';return}
@@ -126,6 +127,7 @@ async function signIn(){
   if(error)throw error;
   if((data.user?.email||'').toLowerCase()!==ADMIN){await db.auth.signOut();throw new Error('Access denied for this account.')}
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent='Signed in as '+data.user.email;
+  if(!googleSheetConfigured){configureGoogleSheet();googleSheetConfigured=true;}
   await load();
   await loadCoreProfiles();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
