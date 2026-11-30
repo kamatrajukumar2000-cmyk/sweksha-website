@@ -203,8 +203,9 @@ async function update(id){
 
 function configureGoogleSheet(){
  const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
- const saved=localStorage.getItem('sweksha_admin_google_sheet_url')||'';
- if(saved)input.value=saved;
+ const defaultSheetUrl='https://docs.google.com/spreadsheets/d/10epMYr4PhyFt81Ql2oPtwlXeFLAikqohfMOivsi2jSQ/edit?gid=422368918#gid=422368918';
+ const saved=localStorage.getItem('sweksha_admin_google_sheet_url')||defaultSheetUrl;
+ input.value=saved;
  function apply(){
   const raw=input.value.trim();
   let u;
@@ -221,7 +222,7 @@ function configureGoogleSheet(){
   msg.textContent='Sheet loaded below. If Google asks you to sign in or access is denied, sign in to the Google account that has permission to this sheet.';
  }
  $('loadGoogleSheet').addEventListener('click',apply);
- if(saved)apply();
+ apply();
 }
 
 $('signin').addEventListener('click',signIn);
