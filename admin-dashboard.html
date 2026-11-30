@@ -78,6 +78,19 @@
 </div>
 <p class="muted">Privacy: no visitor-level personal information is displayed here. The Google reports open in a separate tab and are protected by your Google account permissions.</p>
 </section>
+
+<section class="card" id="privateGoogleSheet" aria-labelledby="sheetTitle">
+<h2 id="sheetTitle">Daily Website Analytics · Google Sheet</h2>
+<p class="muted">Private admin area. Paste your Google Sheets URL once; it is saved only in this browser on this device. The sheet itself remains protected by Google sharing permissions.</p>
+<label for="googleSheetUrl">Google Sheet link</label>
+<input id="googleSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…/edit">
+<div class="row"><button id="loadGoogleSheet" type="button">Open Sheet in Dashboard</button><a id="openGoogleSheet" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Open in Google Sheets ↗</a></div>
+<p id="googleSheetMsg" class="muted" role="status" aria-live="polite">Add your sheet link to display it here.</p>
+<div id="googleSheetFrameWrap" class="hidden" style="margin-top:14px">
+<iframe id="googleSheetFrame" title="Private SWEKSHA Daily Analytics Google Sheet" style="width:100%;height:720px;border:1px solid #dce5ed;border-radius:10px;background:#fff" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</section>
+
 <div class="card" id="privateCoreProfiles">
 <h2>Confidential Core Profiles</h2>
 <p class="muted">Restricted database records. Only the authorised administrator can read these profiles.</p>
@@ -187,6 +200,30 @@ async function update(id){
   message('Update failed: '+(e.message||'Please try again.'));
  }
 }
+
+function configureGoogleSheet(){
+ const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
+ const saved=localStorage.getItem('sweksha_admin_google_sheet_url')||'';
+ if(saved)input.value=saved;
+ function apply(){
+  const raw=input.value.trim();
+  let u;
+  try{u=new URL(raw)}catch(e){msg.textContent='Please paste a valid Google Sheets link.';wrap.classList.add('hidden');open.style.display='none';return}
+  if(u.hostname!=='docs.google.com'||!u.pathname.startsWith('/spreadsheets/d/')){
+   msg.textContent='This does not look like a Google Sheets URL. Use the link from docs.google.com/spreadsheets.';wrap.classList.add('hidden');open.style.display='none';return;
+  }
+  const id=u.pathname.split('/')[3];
+  if(!id){msg.textContent='Could not read the spreadsheet ID from that link.';return}
+  const gid=u.searchParams.get('gid')||'0';
+  const embed='https://docs.google.com/spreadsheets/d/'+encodeURIComponent(id)+'/htmlembed?gid='+encodeURIComponent(gid)+'&single=true&widget=true&headers=false';
+  localStorage.setItem('sweksha_admin_google_sheet_url',raw);
+  frame.src=embed;open.href=raw;open.style.display='inline-block';wrap.classList.remove('hidden');
+  msg.textContent='Sheet loaded below. If Google asks you to sign in or access is denied, sign in to the Google account that has permission to this sheet.';
+ }
+ $('loadGoogleSheet').addEventListener('click',apply);
+ if(saved)apply();
+}
+
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
 $('refresh').addEventListener('click',()=>{load();loadCoreProfiles()});
