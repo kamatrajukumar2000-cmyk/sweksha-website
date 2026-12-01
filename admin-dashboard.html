@@ -199,6 +199,7 @@ async function signIn(){
   await load();
   await loadCoreProfiles();
   await loadOutreach();
+  await loadRnd();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -385,7 +386,7 @@ async function deleteRnd(id){
  if(error){rndSay('Could not delete record: '+error.message);return}
  rndSay('Research record deleted.');await loadRnd();
 }
-\nfunction configureGoogleSheet(){
+function configureGoogleSheet(){
  const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
  const defaultSheetUrl='https://docs.google.com/spreadsheets/d/10epMYr4PhyFt81Ql2oPtwlXeFLAikqohfMOivsi2jSQ/edit?gid=422368918#gid=422368918';
  const saved=localStorage.getItem('sweksha_admin_google_sheet_url')||defaultSheetUrl;
@@ -415,7 +416,12 @@ $('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreac
 $('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
-$('addOutreachContact').addEventListener('click',addOutreachContact);\n$('rndAdd').addEventListener('click',addRnd);\n$('rndSearch').addEventListener('input',renderRnd);\n$('rndFilter').addEventListener('change',renderRnd);\n$('rndStatusTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rnd-status]');if(!b)return;rndStatus=b.dataset.rndStatus;$('rndStatusTabs').querySelectorAll('[data-rnd-status]').forEach(x=>x.classList.toggle('active',x===b));renderRnd()});\n$('rndList').addEventListener('click',e=>{const save=e.target.closest('[data-rnd-save]');const del=e.target.closest('[data-rnd-delete]');if(save)saveRndStatus(save.dataset.rndSave);if(del)deleteRnd(del.dataset.rndDelete)});
+$('addOutreachContact').addEventListener('click',addOutreachContact);
+$('rndAdd').addEventListener('click',addRnd);
+$('rndSearch').addEventListener('input',renderRnd);
+$('rndFilter').addEventListener('change',renderRnd);
+$('rndStatusTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rnd-status]');if(!b)return;rndStatus=b.dataset.rndStatus;$('rndStatusTabs').querySelectorAll('[data-rnd-status]').forEach(x=>x.classList.toggle('active',x===b));renderRnd()});
+$('rndList').addEventListener('click',e=>{const save=e.target.closest('[data-rnd-save]');const del=e.target.closest('[data-rnd-delete]');if(save)saveRndStatus(save.dataset.rndSave);if(del)deleteRnd(del.dataset.rndDelete)});
 $('outreachSearch').addEventListener('input',renderOutreach);
 $('refreshOutreach').addEventListener('click',loadOutreach);
 $('outreachTabs').addEventListener('click',e=>{const b=e.target.closest('[data-outreach-view]');if(!b)return;outreachView=b.dataset.outreachView;$('outreachTabs').querySelectorAll('[data-outreach-view]').forEach(x=>x.classList.toggle('active',x===b));renderOutreach()});
