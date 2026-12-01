@@ -49,7 +49,7 @@
 <div><label for="brief">Message Type</label><select id="brief"><option value="intro">SWEKSHA Introduction & Services</option><option value="service">CVD Machine Service / Troubleshooting</option><option value="parts">Machine Parts / Supplier Enquiry</option><option value="machine">CVD Machine Buying / Selling</option><option value="job">Job / Candidate Enquiry</option><option value="hiring">Company Hiring Requirement</option><option value="custom">Custom Message</option></select></div>
 <div><label for="language">Message Language</label><select id="language"><option value="en">English</option></select></div>
 </div>
-<label for="custom">अतिरिक्त निर्देश / Custom Message</label><textarea id="custom" placeholder="Example: Ask whether they need a CVD machine technician in Surat."></textarea>
+<label for="custom">Additional Instructions / Custom Message</label><textarea id="custom" placeholder="Example: Ask whether they need a CVD machine technician in Surat."></textarea>
 <div class="row"><button id="make">Generate Message</button><button id="copy" class="secondary" type="button">Copy Message</button></div>
 <label for="message">Review the Message Before Sending</label><textarea id="message"></textarea>
 <p class="muted">Clearly identify yourself. Do not make false claims, pressure recipients, send bulk promotions, or follow up without permission.</p>
@@ -69,16 +69,16 @@
 
 <section class="card" id="socialStudio">
 <h2>3. Social Media Reel &amp; Video Studio</h2>
-<p class="muted">Facebook Reels · Instagram Reels · YouTube Shorts — छोटे प्रचार वीडियो बनाएं। यह शुरुआती browser-based editor है; आपकी फाइलें इसी डिवाइस पर प्रोसेस होंगी।</p>
+<p class="muted">Facebook Reels · Instagram Reels · YouTube Shorts — create short promotional videos. This starter browser-based editor processes your files on this device.</p>
 <div class="grid">
-<div><label for="studioTopic">Video Topic / Instructions</label><input id="studioTopic" maxlength="180" placeholder="CVD मशीन सर्विसिंग की जानकारी"></div>
-<div><label for="studioPlatform">किस प्लेटफॉर्म के लिए?</label><select id="studioPlatform"><option>All · Facebook + Instagram + YouTube Shorts</option><option>Instagram Reels</option><option>Facebook Reels</option><option>YouTube Shorts</option></select></div>
-<div><label for="studioDuration">वीडियो अवधि</label><select id="studioDuration"><option value="15">15 सेकंड</option><option value="30" selected>30 सेकंड</option><option value="45">45 सेकंड</option><option value="60">60 सेकंड</option></select></div>
+<div><label for="studioTopic">Video Topic / Instructions</label><input id="studioTopic" maxlength="180" placeholder="CVD machine servicing overview"></div>
+<div><label for="studioPlatform">Target Platform</label><select id="studioPlatform"><option>All · Facebook + Instagram + YouTube Shorts</option><option>Instagram Reels</option><option>Facebook Reels</option><option>YouTube Shorts</option></select></div>
+<div><label for="studioDuration">Video Duration</label><select id="studioDuration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
 </div>
 <label for="studioScript">English Script and On-screen Text</label>
 <textarea id="studioScript" maxlength="2500" placeholder="Start with a strong hook in the first 3 seconds, explain the service, and finish with a clear call to action."></textarea>
 <div class="grid">
-<div><label for="studioVideo">अपना Video Clip (MP4 / WebM)</label><input id="studioVideo" type="file" accept="video/mp4,video/webm,video/quicktime"></div>
+<div><label for="studioVideo">Your Video Clip (MP4 / WebM)</label><input id="studioVideo" type="file" accept="video/mp4,video/webm,video/quicktime"></div>
 <div><label for="studioAudio">Recorded Voice-over (MP3 / WAV / WebM)</label><input id="studioAudio" type="file" accept="audio/*"></div>
 </div>
 <p class="muted">Select at least a video clip or a voice-over. You can record your voice on your phone and add the audio file here.</p>
@@ -88,7 +88,7 @@
 <audio id="studioVoice" controls style="display:none;width:100%;margin-top:10px"></audio>
 <canvas id="studioCanvas" width="720" height="1280" style="display:block;width:min(100%,270px);height:auto;margin:14px auto;background:#111;border-radius:12px"></canvas>
 <video id="studioOutput" controls playsinline style="display:none;width:min(100%,270px);margin:12px auto"></video>
-<a id="studioDownload" hidden download="sweksha-social-reel.webm">वीडियो डाउनलोड करें</a>
+<a id="studioDownload" hidden download="sweksha-social-reel.webm">Download Video</a>
 <p class="muted">Note: This starter version does not generate videos with AI, remove backgrounds, or create a synthetic voice. It combines your clip/audio into a vertical Reel and overlays your script text. Output is WebM; MP4 conversion and advanced AI editing may be added later. Use only media and music you own or are authorised to use.</p>
 </section>
 </main>
@@ -102,7 +102,7 @@ let daily={date:today(),ids:[]};try{daily=JSON.parse(localStorage.getItem(DAY)||
 const saveAll=()=>localStorage.setItem(KEY,JSON.stringify(records));
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){ $('count').textContent=daily.ids.length+' / 5';$('contactSelect').innerHTML='<option value="">Select a Contact</option>'+records.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(r.phone)+'</option>').join('');$('list').innerHTML=records.length?records.slice().reverse().map(r=>'<div class="entry"><h3>'+esc(r.name)+' · '+esc(r.typeLabel)+'</h3><div class="muted">'+esc(r.phone)+' · '+esc(r.source)+'</div><p>'+esc(r.notes)+'</p><div class="actions"><button type="button" data-use="'+esc(r.id)+'" class="secondary">इस संपर्क को चुनें</button></div></div>').join(''):'<p class="muted">No records yet.</p>'}
-const labels={customer:'Potential Customer / CVD Service',supplier:'Machine / Parts Supplier',buyer:'Machine Buying / Selling',jobseeker:'Job Seeker',hiring:'कर्मचारी भर्ती कंपनी',industry:'इंडस्ट्री / B2B'};
+const labels={customer:'Potential Customer / CVD Service',supplier:'Machine / Parts Supplier',buyer:'Machine Buying / Selling',jobseeker:'Job Seeker',hiring:'Hiring Company',industry:'Industry / B2B'};
 $('save').onclick=()=>{const name=$('name').value.trim(),phone=$('phone').value.replace(/\D/g,'');if(!name||phone.length<10||phone.length>15){$('saveMsg').textContent='Enter a name and a valid phone number including the country code.';return}const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,phone,type:$('type').value,typeLabel:labels[$('type').value],source:$('source').value.trim(),notes:$('notes').value.trim(),created:new Date().toISOString()};records.push(r);saveAll();$('name').value='';$('phone').value='';$('source').value='';$('notes').value='';$('saveMsg').textContent='Record saved in this browser.';render();$('contactSelect').value=r.id};
 const templates={
 hi:{intro:'नमस्ते {name}, मैं SWEKSHA CVD Diamond Machine Service & Consulting से संपर्क कर रहा हूँ। हम CVD/LGD मशीन सर्विस, troubleshooting और technical support में काम करते हैं। क्या इस विषय में आपसे संक्षिप्त जानकारी साझा करने की अनुमति है?',service:'नमस्ते {name}, मैं SWEKSHA से संपर्क कर रहा हूँ। क्या आपकी CVD/MPCVD मशीन में कोई servicing, troubleshooting या plant support की आवश्यकता है? यदि आप चाहें तो अपनी जरूरत बता सकते हैं।',parts:'नमस्ते {name}, मैं SWEKSHA से हूँ। हम CVD/MPCVD मशीनों के पार्ट्स और technical support के लिए सप्लायर नेटवर्क बना रहे हैं। क्या आप अपने उपलब्ध पार्ट्स/कैटलॉग और business contact की जानकारी साझा करना चाहेंगे?',machine:'नमस्ते {name}, मैं SWEKSHA से हूँ। CVD/MPCVD मशीनों की खरीद-बिक्री से संबंधित व्यावसायिक जानकारी साझा करने के लिए संपर्क कर रहा हूँ। क्या आप इस विषय पर बात करने में रुचि रखते हैं?',job:'नमस्ते {name}, मैं SWEKSHA से हूँ। क्या आप इंडस्ट्री में नौकरी की तलाश कर रहे हैं? यदि हाँ, तो कृपया अपना अनुभव, कौशल, पसंदीदा लोकेशन और CV साझा करें।',hiring:'नमस्ते {name}, मैं SWEKSHA से हूँ। क्या आपकी कंपनी में technician, engineer या अन्य industrial staff की hiring requirement है? यदि आप चाहें तो requirement और location साझा कर सकते हैं।'},
@@ -111,7 +111,7 @@ gu:{intro:'નમસ્તે {name}, હું SWEKSHA CVD Diamond Machine Serv
 };
 $('make').onclick=()=>{const id=$('contactSelect').value,r=records.find(x=>x.id===id),name=r?.name||'જી';const lang='en',type=$('brief').value;let msg;if(type==='custom')msg=$('custom').value.trim();else msg=(templates[lang][type]||templates.en.intro).replaceAll('{name}',name);const extra=$('custom').value.trim();if(type!=='custom'&&extra)msg+='\n\n'+extra;$('message').value=msg};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('waMsg').textContent='Message copied.'}catch(e){$('message').select();$('waMsg').textContent='Text selected; press Ctrl+C.'}};
-$('openWA').onclick=()=>{const r=records.find(x=>x.id===$('contactSelect').value),msg=$('message').value.trim();if(!r||!msg){$('waMsg').textContent='पहले Select a Contact और Generate Message।';return}if(daily.ids.includes(r.id)){$('waMsg').textContent='The WhatsApp link for this contact has already been opened today.';return}if(daily.ids.length>=5){$('waMsg').textContent='Your personal target of 5 contacts for today has been reached.';return}if(!confirm('Is this contact relevant, and do you have an appropriate basis or permission to contact them? WhatsApp will open; you will review and send the message yourself.'))return;daily.ids.push(r.id);localStorage.setItem(DAY,JSON.stringify(daily));render();window.open('https://wa.me/'+r.phone+'?text='+encodeURIComponent(msg),'_blank','noopener');$('waMsg').textContent='WhatsApp should now open. Review the message and press Send yourself.'};
+$('openWA').onclick=()=>{const r=records.find(x=>x.id===$('contactSelect').value),msg=$('message').value.trim();if(!r||!msg){$('waMsg').textContent='Select a contact and generate a message first.';return}if(daily.ids.includes(r.id)){$('waMsg').textContent='The WhatsApp link for this contact has already been opened today.';return}if(daily.ids.length>=5){$('waMsg').textContent='Your personal target of 5 contacts for today has been reached.';return}if(!confirm('Is this contact relevant, and do you have an appropriate basis or permission to contact them? WhatsApp will open; you will review and send the message yourself.'))return;daily.ids.push(r.id);localStorage.setItem(DAY,JSON.stringify(daily));render();window.open('https://wa.me/'+r.phone+'?text='+encodeURIComponent(msg),'_blank','noopener');$('waMsg').textContent='WhatsApp should now open. Review the message and press Send yourself.'};
 $('contactSelect').onchange=()=>{const r=records.find(x=>x.id===$('contactSelect').value);if(r){$('brief').value=r.type==='supplier'?'parts':r.type==='jobseeker'?'job':r.type==='hiring'?'hiring':r.type==='buyer'?'machine':'intro';$('make').click()}};
 $('list').onclick=e=>{const b=e.target.closest('[data-use]');if(b){$('contactSelect').value=b.dataset.use;$('contactSelect').dispatchEvent(new Event('change'))}};
 $('export').onclick=()=>{const rows=[['Name','Phone','Type','Source','Notes','Created'],...records.map(r=>[r.name,r.phone,r.typeLabel,r.source,r.notes,r.created])];const csv=rows.map(row=>row.map(v=>'"'+String(v||'').replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sweksha-rnd-contacts.csv';a.click();URL.revokeObjectURL(a.href)};
@@ -133,7 +133,7 @@ function show(user){
 async function restore(){
  if(!client){$('rndLoginMsg').textContent='The sign-in service did not load. Please refresh the page.';return}
  try{const {data,error}=await client.auth.getSession();if(error)throw error;show(data.session?.user||null)}
- catch(e){$('rndLoginMsg').textContent='Could not verify the session: '+(e.message||'फिर कोशिश करें।')}
+ catch(e){$('rndLoginMsg').textContent='Could not verify the session: '+(e.message||'Please try again.')}
 }
 $('rndLoginBtn').addEventListener('click',async()=>{
  const email=$('rndEmail').value.trim().toLowerCase(),password=$('rndPassword').value;
@@ -167,9 +167,9 @@ function draw(){
  ctx.font='bold 25px Arial';ctx.fillStyle='#ffd166';ctx.fillText('SWEKSHA · CVD / LGD SERVICE',W/2,H-42);
  if(recorder?.state==='recording')raf=requestAnimationFrame(draw);
 }
-$('studioVideo').addEventListener('change',()=>{const f=$('studioVideo').files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);source.src=videoUrl;source.style.display='block';source.load();status.textContent='वीडियो क्लिप लोड हो गई।'});
-$('studioAudio').addEventListener('change',()=>{const f=$('studioAudio').files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);voice.src=audioUrl;voice.style.display='block';voice.load();status.textContent='Voice-over audio लोड हो गया।'});
-$('studioPreview').onclick=()=>{draw();if(source.src)source.play().catch(()=>{});status.textContent='Preview तैयार है। वीडियो और टेक्स्ट जाँच लें।'};
+$('studioVideo').addEventListener('change',()=>{const f=$('studioVideo').files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);source.src=videoUrl;source.style.display='block';source.load();status.textContent='Video clip loaded.'});
+$('studioAudio').addEventListener('change',()=>{const f=$('studioAudio').files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);voice.src=audioUrl;voice.style.display='block';voice.load();status.textContent='Voice-over audio loaded.'});
+$('studioPreview').onclick=()=>{draw();if(source.src)source.play().catch(()=>{});status.textContent='Preview ready. Review the video and text.'};
 $('studioRecord').onclick=async()=>{
  if(!window.MediaRecorder||!canvas.captureStream){status.textContent='Video export is not supported in this browser. Please use an up-to-date version of Chrome.';return}
  if(!source.src&&!voice.src){status.textContent='Select a video clip or voice-over file first.';return}
