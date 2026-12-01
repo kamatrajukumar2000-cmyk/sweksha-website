@@ -66,6 +66,31 @@
 <p class="muted">रिकॉर्ड इस browser/device के local storage में सेव हैं; दूसरे कंप्यूटर या browser में अपने-आप नहीं आएँगे। निजी/संवेदनशील जानकारी न रखें।</p>
 <div id="list"><p class="muted">अभी कोई रिकॉर्ड नहीं।</p></div>
 </section>
+
+<section class="card" id="socialStudio">
+<h2>3. Social Media Reel &amp; Video Studio</h2>
+<p class="muted">Facebook Reels · Instagram Reels · YouTube Shorts — छोटे प्रचार वीडियो बनाएं। यह शुरुआती browser-based editor है; आपकी फाइलें इसी डिवाइस पर प्रोसेस होंगी।</p>
+<div class="grid">
+<div><label for="studioTopic">वीडियो का विषय / निर्देश</label><input id="studioTopic" maxlength="180" placeholder="CVD मशीन सर्विसिंग की जानकारी"></div>
+<div><label for="studioPlatform">किस प्लेटफॉर्म के लिए?</label><select id="studioPlatform"><option>All · Facebook + Instagram + YouTube Shorts</option><option>Instagram Reels</option><option>Facebook Reels</option><option>YouTube Shorts</option></select></div>
+<div><label for="studioDuration">वीडियो अवधि</label><select id="studioDuration"><option value="15">15 सेकंड</option><option value="30" selected>30 सेकंड</option><option value="45">45 सेकंड</option><option value="60">60 सेकंड</option></select></div>
+</div>
+<label for="studioScript">हिंदी / गुजराती / English स्क्रिप्ट और स्क्रीन टेक्स्ट</label>
+<textarea id="studioScript" maxlength="2500" placeholder="पहले 3 सेकंड में ध्यान खींचने वाली लाइन… फिर सेवा की जानकारी… अंत में संपर्क करने का संदेश।"></textarea>
+<div class="grid">
+<div><label for="studioVideo">अपना वीडियो क्लिप (MP4 / WebM)</label><input id="studioVideo" type="file" accept="video/mp4,video/webm,video/quicktime"></div>
+<div><label for="studioAudio">अपना रिकॉर्ड किया हुआ Voice-over (MP3 / WAV / WebM)</label><input id="studioAudio" type="file" accept="audio/*"></div>
+</div>
+<p class="muted">वीडियो क्लिप या voice-over में से कम-से-कम एक चुनें। आप पहले मोबाइल पर अपनी आवाज रिकॉर्ड करके audio file जोड़ सकते हैं।</p>
+<div class="row"><button id="studioPreview" type="button">Preview वीडियो</button><button id="studioRecord" type="button">वीडियो बनाना शुरू करें</button><button id="studioStop" class="secondary" type="button" disabled>रोकें और Export करें</button></div>
+<p id="studioStatus" class="muted" role="status" aria-live="polite">Export 9:16 vertical WebM में होगा।</p>
+<video id="studioSource" controls playsinline style="display:none;width:100%;max-height:280px;margin-top:10px;background:#111"></video>
+<audio id="studioVoice" controls style="display:none;width:100%;margin-top:10px"></audio>
+<canvas id="studioCanvas" width="720" height="1280" style="display:block;width:min(100%,270px);height:auto;margin:14px auto;background:#111;border-radius:12px"></canvas>
+<video id="studioOutput" controls playsinline style="display:none;width:min(100%,270px);margin:12px auto"></video>
+<a id="studioDownload" hidden download="sweksha-social-reel.webm">वीडियो डाउनलोड करें</a>
+<p class="muted">नोट: इस शुरुआती संस्करण में AI अपने-आप वीडियो generate नहीं करता, background remove नहीं करता और अलग synthetic voice नहीं बनाता। यह आपके clip/audio को vertical Reel में जोड़कर स्क्रिप्ट टेक्स्ट लगाता है। वीडियो WebM होगा; MP4 conversion और advanced AI editing बाद के चरण में। अपनी आवाज और उपयोग की अनुमति वाले फोटो/वीडियो/संगीत ही इस्तेमाल करें।</p>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -122,6 +147,50 @@ $('rndLoginBtn').addEventListener('click',async()=>{
 $('rndPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('rndLoginBtn').click()});
 $('rndSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();show(null)});
 restore();
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('studioCanvas'),ctx=canvas.getContext('2d');
+const source=$('studioSource'),voice=$('studioVoice'),output=$('studioOutput'),status=$('studioStatus');
+let videoUrl='',audioUrl='',recorder=null,chunks=[],raf=0,started=0,voiceStream=null;
+function wrap(text,max){const words=text.split(/\\s+/),lines=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
+function draw(){
+ const W=canvas.width,H=canvas.height;ctx.fillStyle='#071827';ctx.fillRect(0,0,W,H);
+ if(source.readyState>=2&&source.videoWidth){const scale=Math.max(W/source.videoWidth,H/source.videoHeight),w=source.videoWidth*scale,h=source.videoHeight*scale;ctx.drawImage(source,(W-w)/2,(H-h)/2,w,h)}
+ else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b3153');g.addColorStop(1,'#071827');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,H*.61,W,H*.39);
+ const title=$('studioTopic').value.trim()||'SWEKSHA';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 46px Arial';wrap(title,620).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,H*.69+i*58));
+ const lines=wrap($('studioScript').value.trim()||'SWEKSHA · CVD / LGD DIAMOND MACHINE SERVICE',620).slice(0,7);
+ ctx.font='30px Arial';ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,W/2,H*.80+i*42));
+ ctx.font='bold 25px Arial';ctx.fillStyle='#ffd166';ctx.fillText('SWEKSHA · CVD / LGD SERVICE',W/2,H-42);
+ if(recorder?.state==='recording')raf=requestAnimationFrame(draw);
+}
+$('studioVideo').addEventListener('change',()=>{const f=$('studioVideo').files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);source.src=videoUrl;source.style.display='block';source.load();status.textContent='वीडियो क्लिप लोड हो गई।'});
+$('studioAudio').addEventListener('change',()=>{const f=$('studioAudio').files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);voice.src=audioUrl;voice.style.display='block';voice.load();status.textContent='Voice-over audio लोड हो गया।'});
+$('studioPreview').onclick=()=>{draw();if(source.src)source.play().catch(()=>{});status.textContent='Preview तैयार है। वीडियो और टेक्स्ट जाँच लें।'};
+$('studioRecord').onclick=async()=>{
+ if(!window.MediaRecorder||!canvas.captureStream){status.textContent='इस browser में video export supported नहीं है। Chrome का नया version इस्तेमाल करें।';return}
+ if(!source.src&&!voice.src){status.textContent='पहले वीडियो clip या voice-over file चुनें।';return}
+ try{
+  if(source.src){await source.play();if(source.paused)throw new Error('वीडियो play नहीं हुआ। Play दबाकर फिर कोशिश करें।')}
+  const stream=canvas.captureStream(25);
+  if(voice.src){
+   voice.currentTime=0;voiceStream=voice.captureStream?voice.captureStream():voice.mozCaptureStream?.();
+   if(!voiceStream)throw new Error('Audio track capture इस browser में उपलब्ध नहीं है।');
+   voiceStream.getAudioTracks().forEach(t=>stream.addTrack(t));await voice.play();
+  }
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm';
+  chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{cancelAnimationFrame(raf);if(voice.src)voice.pause();if(source.src)source.pause();const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);output.src=url;output.style.display='block';$('studioDownload').href=url;$('studioDownload').hidden=false;status.textContent='वीडियो तैयार है। नीचे डाउनलोड करके देखें।';$('studioRecord').disabled=false;$('studioStop').disabled=true;stream.getTracks().forEach(t=>t.stop())};
+  recorder.start(250);$('studioRecord').disabled=true;$('studioStop').disabled=false;started=Date.now();draw();
+  const max=Number($('studioDuration').value)*1000;const tick=()=>{if(recorder?.state==='recording'&&Date.now()-started>=max)recorder.stop();else if(recorder?.state==='recording')setTimeout(tick,250)};tick();
+  status.textContent='वीडियो रिकॉर्ड हो रहा है… चुनी हुई अवधि पूरी होने पर अपने-आप रुकेगा।';
+ }catch(e){status.textContent=e.message||'Export शुरू नहीं हो सका।'}
+};
+$('studioStop').onclick=()=>{if(recorder?.state==='recording')recorder.stop()};
+draw();
 })();
 </script>
 </body></html>
