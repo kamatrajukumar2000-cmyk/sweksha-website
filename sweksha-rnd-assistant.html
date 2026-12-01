@@ -10,8 +10,18 @@
 </style>
 </head>
 <body>
-<header><strong>✦ SWEKSHA · Private R&D & WhatsApp Desk</strong><a href="admin-dashboard.html">← Admin Dashboard</a></header>
-<main class="wrap">
+<header><strong>✦ SWEKSHA · Private R&D & WhatsApp Desk</strong><span><a href="admin-dashboard.html">← Admin Dashboard</a> <button id="rndSignOut" type="button" hidden>Sign out</button></span></header>
+<section id="rndLogin" class="wrap">
+<section class="card">
+<h1>Private Admin Sign in</h1>
+<p class="muted">यह R&D workspace केवल अधिकृत SWEKSHA admin के लिए है। अपने मौजूदा admin account से sign in करें।</p>
+<label for="rndEmail">Admin email</label><input id="rndEmail" type="email" autocomplete="username" value="kamatrajukumar2000@gmail.com">
+<label for="rndPassword">Password</label><input id="rndPassword" type="password" autocomplete="current-password">
+<button id="rndLoginBtn" type="button">Sign in</button>
+<p id="rndLoginMsg" class="muted" role="status" aria-live="polite"></p>
+</section>
+</section>
+<main class="wrap" id="rndApp" hidden>
 <section class="card">
 <h1 style="margin:0 0 5px">Research & Customer Outreach</h1>
 <p class="muted">यह बिना paid API वाला शुरुआती workspace है। यह अपने-आप इंटरनेट रिसर्च या WhatsApp संदेश नहीं भेजता। आप रिसर्च/कॉन्टैक्ट जोड़ेंगे, संदेश तैयार होगा और Send आप WhatsApp में खुद करेंगे।</p>
@@ -57,6 +67,7 @@
 <div id="list"><p class="muted">अभी कोई रिकॉर्ड नहीं।</p></div>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=>{'use strict';
 const KEY='sweksha_rnd_outreach_v1',DAY='sweksha_rnd_daily_open_v1', $=id=>document.getElementById(id);
@@ -81,6 +92,36 @@ $('list').onclick=e=>{const b=e.target.closest('[data-use]');if(b){$('contactSel
 $('export').onclick=()=>{const rows=[['Name','Phone','Type','Source','Notes','Created'],...records.map(r=>[r.name,r.phone,r.typeLabel,r.source,r.notes,r.created])];const csv=rows.map(row=>row.map(v=>'"'+String(v||'').replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sweksha-rnd-contacts.csv';a.click();URL.revokeObjectURL(a.href)};
 $('clear').onclick=()=>{if(confirm('इस browser के सभी R&D contact records मिटाएँ?')){records=[];saveAll();render()}};
 render();
+})();
+</script>
+<script>
+(()=>{'use strict';
+const URL='https://xotqafgkubodqpirfpfb.supabase.co';
+const KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
+const ADMIN='kamatrajukumar2000@gmail.com';
+const $=id=>document.getElementById(id);
+const client=window.supabase?.createClient(URL,KEY);
+function show(user){
+ if(!user||String(user.email||'').toLowerCase()!==ADMIN){$('rndLogin').hidden=false;$('rndApp').hidden=true;$('rndSignOut').hidden=true;return false}
+ $('rndLogin').hidden=true;$('rndApp').hidden=false;$('rndSignOut').hidden=false;return true;
+}
+async function restore(){
+ if(!client){$('rndLoginMsg').textContent='Login service load नहीं हुई। पेज refresh करें।';return}
+ try{const {data,error}=await client.auth.getSession();if(error)throw error;show(data.session?.user||null)}
+ catch(e){$('rndLoginMsg').textContent='Session जाँच नहीं हो सकी: '+(e.message||'फिर कोशिश करें।')}
+}
+$('rndLoginBtn').addEventListener('click',async()=>{
+ const email=$('rndEmail').value.trim().toLowerCase(),password=$('rndPassword').value;
+ if(!email||!password){$('rndLoginMsg').textContent='Email और password भरें।';return}
+ if(!client){$('rndLoginMsg').textContent='Login service load नहीं हुई।';return}
+ $('rndLoginBtn').disabled=true;$('rndLoginMsg').textContent='Signing in…';
+ try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!show(data.user)){await client.auth.signOut();throw new Error('इस account को R&D workspace की अनुमति नहीं है।')}$('rndPassword').value=''}
+ catch(e){$('rndLoginMsg').textContent=e.message||'Sign in नहीं हुआ।'}
+ finally{$('rndLoginBtn').disabled=false}
+});
+$('rndPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('rndLoginBtn').click()});
+$('rndSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();show(null)});
+restore();
 })();
 </script>
 </body></html>
