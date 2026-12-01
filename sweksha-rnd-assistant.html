@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SWEKSHA R&D · Research & WhatsApp Desk</title>
@@ -14,7 +14,7 @@
 <section id="rndLogin" class="wrap">
 <section class="card">
 <h1>Private Admin Sign in</h1>
-<p class="muted">यह R&D workspace केवल अधिकृत SWEKSHA admin के लिए है। अपने मौजूदा admin account से sign in करें।</p>
+<p class="muted">This R&D workspace is restricted to the authorised SWEKSHA administrator. Sign in with your existing admin account.</p>
 <label for="rndEmail">Admin email</label><input id="rndEmail" type="email" autocomplete="username" value="kamatrajukumar2000@gmail.com">
 <label for="rndPassword">Password</label><input id="rndPassword" type="password" autocomplete="current-password">
 <button id="rndLoginBtn" type="button">Sign in</button>
@@ -24,47 +24,72 @@
 <main class="wrap" id="rndApp" hidden>
 <section class="card">
 <h1 style="margin:0 0 5px">Research & Customer Outreach</h1>
-<p class="muted">यह बिना paid API वाला शुरुआती workspace है। यह अपने-आप इंटरनेट रिसर्च या WhatsApp संदेश नहीं भेजता। आप रिसर्च/कॉन्टैक्ट जोड़ेंगे, संदेश तैयार होगा और Send आप WhatsApp में खुद करेंगे।</p>
-<div class="row"><span class="pill">No subscription / no API</span><span class="pill">Manual WhatsApp send</span><span class="pill">इस browser में local save</span></div>
+<p class="muted">This starter workspace uses no paid APIs. It does not automatically research the web or send WhatsApp messages. Add research contacts, prepare a message, then review and send it yourself in WhatsApp.</p>
+<div class="row"><span class="pill">No subscription / no API</span><span class="pill">Manual WhatsApp send</span><span class="pill">Saved locally in this browser</span></div>
 </section>
 <section class="card">
-<h2>आज का संपर्क लक्ष्य</h2>
-<div class="row"><strong id="count">0 / 5</strong><span class="muted">आज manually खोले गए WhatsApp contacts</span></div>
-<p class="muted">सिस्टम एक दिन में अधिकतम 5 नए संपर्कों के लिए WhatsApp लिंक खोलेगा। यह WhatsApp की official safe limit या restriction से सुरक्षा की गारंटी नहीं है। केवल प्रासंगिक व्यावसायिक संपर्कों को, उचित अनुमति/कानूनी आधार और WhatsApp नियमों के अनुसार संदेश भेजें। जवाब न मिले तो बार-बार संदेश न भेजें।</p>
+<h2>Daily Contact Target</h2>
+<div class="row"><strong id="count">0 / 5</strong><span class="muted">WhatsApp contacts opened manually today</span></div>
+<p class="muted">The system opens WhatsApp links for up to 5 new contacts per day. This is your personal target, not an official WhatsApp safe limit or a guarantee against restrictions. Contact only relevant businesses with an appropriate lawful basis or permission, follow WhatsApp policies, and do not repeatedly message people who do not respond.</p>
 </section>
 <section class="card">
-<h2>1. R&D / Prospect रिकॉर्ड जोड़ें</h2>
+<h2>1. Add an R&D / Prospect Record</h2>
 <div class="grid">
-<div><label for="name">व्यक्ति / कंपनी का नाम</label><input id="name" maxlength="140" placeholder="कंपनी या संपर्क का नाम"></div>
-<div><label for="phone">WhatsApp नंबर (देश कोड सहित)</label><input id="phone" inputmode="tel" maxlength="20" placeholder="91XXXXXXXXXX"></div>
-<div><label for="type">किस प्रकार का संपर्क?</label><select id="type"><option value="customer">नया ग्राहक / CVD सेवा</option><option value="supplier">मशीन / पार्ट्स सप्लायर</option><option value="buyer">मशीन खरीद-बिक्री</option><option value="jobseeker">नौकरी खोजने वाला</option><option value="hiring">कर्मचारी भर्ती करने वाली कंपनी</option><option value="industry">अन्य इंडस्ट्री / B2B</option></select></div>
-<div><label for="source">संपर्क / रिसर्च का स्रोत</label><input id="source" maxlength="300" placeholder="वेबसाइट, रेफरल, अनुमति आदि"></div>
+<div><label for="name">Person / Company Name</label><input id="name" maxlength="140" placeholder="Company or contact name"></div>
+<div><label for="phone">WhatsApp Number (with country code)</label><input id="phone" inputmode="tel" maxlength="20" placeholder="91XXXXXXXXXX"></div>
+<div><label for="type">Contact Type</label><select id="type"><option value="customer">Potential Customer / CVD Service</option><option value="supplier">Machine / Parts Supplier</option><option value="buyer">Machine Buying / Selling</option><option value="jobseeker">Job Seeker</option><option value="hiring">Hiring Company</option><option value="industry">Other Industry / B2B</option></select></div>
+<div><label for="source">Contact / Research Source</label><input id="source" maxlength="300" placeholder="Website, referral, permission, etc."></div>
 </div>
-<label for="notes">ज़रूरत / रिसर्च नोट</label><textarea id="notes" maxlength="2500" placeholder="किस सेवा, पार्ट, नौकरी या सहयोग की जरूरत है?"></textarea>
-<div class="row"><button id="save">रिकॉर्ड सेव करें</button><span id="saveMsg" class="muted" role="status"></span></div>
+<label for="notes">Requirement / Research Notes</label><textarea id="notes" maxlength="2500" placeholder="What service, part, job, or collaboration is needed?"></textarea>
+<div class="row"><button id="save">Save Record</button><span id="saveMsg" class="muted" role="status"></span></div>
 </section>
 <section class="card">
-<h2>2. WhatsApp संदेश तैयार करें</h2>
+<h2>2. Prepare a WhatsApp Message</h2>
 <div class="grid">
-<div><label for="brief">आप क्या कहना चाहते हैं?</label><select id="brief"><option value="intro">SWEKSHA परिचय और सेवा</option><option value="service">CVD मशीन सर्विस / समस्या</option><option value="parts">मशीन पार्ट्स / सप्लायर पूछताछ</option><option value="machine">CVD मशीन खरीद-बिक्री</option><option value="job">नौकरी / उम्मीदवार जानकारी</option><option value="hiring">कंपनी की hiring requirement</option><option value="custom">अपना संदेश</option></select></div>
-<div><label for="language">भाषा</label><select id="language"><option value="hi">हिंदी</option><option value="en">English</option><option value="gu">ગુજરાતી</option></select></div>
+<div><label for="brief">Message Type</label><select id="brief"><option value="intro">SWEKSHA Introduction & Services</option><option value="service">CVD Machine Service / Troubleshooting</option><option value="parts">Machine Parts / Supplier Enquiry</option><option value="machine">CVD Machine Buying / Selling</option><option value="job">Job / Candidate Enquiry</option><option value="hiring">Company Hiring Requirement</option><option value="custom">Custom Message</option></select></div>
+<div><label for="language">Message Language</label><select id="language"><option value="en">English</option></select></div>
 </div>
-<label for="custom">अतिरिक्त निर्देश / अपना संदेश</label><textarea id="custom" placeholder="जैसे: Surat में CVD machine technician की requirement पूछनी है।"></textarea>
-<div class="row"><button id="make">संदेश तैयार करें</button><button id="copy" class="secondary" type="button">कॉपी करें</button></div>
-<label for="message">भेजने से पहले संदेश जाँचें</label><textarea id="message"></textarea>
-<p class="muted">संदेश में अपनी पहचान स्पष्ट रखें। गलत दावा, दबाव, bulk प्रचार या बिना अनुमति follow-up न करें।</p>
+<label for="custom">Additional Instructions / Custom Message</label><textarea id="custom" placeholder="Example: Ask whether they need a CVD machine technician in Surat."></textarea>
+<div class="row"><button id="make">Generate Message</button><button id="copy" class="secondary" type="button">Copy Message</button></div>
+<label for="message">Review the Message Before Sending</label><textarea id="message"></textarea>
+<p class="muted">Clearly identify yourself. Do not make false claims, pressure recipients, send bulk promotions, or follow up without permission.</p>
 </section>
 <section class="card">
-<h2>3. WhatsApp खुद खोलकर भेजें</h2>
-<p class="muted">पहले सेव किए गए संपर्क को चुनें। लिंक WhatsApp चैट खोलेगा; संदेश भेजने के लिए आपको WhatsApp में Send दबाना होगा।</p>
-<label for="contactSelect">संपर्क चुनें</label><select id="contactSelect"><option value="">पहले संपर्क रिकॉर्ड जोड़ें</option></select>
-<div class="row"><button id="openWA">WhatsApp खोलें</button><button id="export" class="secondary">रिकॉर्ड CSV डाउनलोड</button></div>
+<h2>3. Open WhatsApp and Send Manually</h2>
+<p class="muted">Select a saved contact. The link opens a WhatsApp chat; you must review the message and press Send in WhatsApp.</p>
+<label for="contactSelect">Select a Contact</label><select id="contactSelect"><option value="">Add a contact record first</option></select>
+<div class="row"><button id="openWA">Open WhatsApp</button><button id="export" class="secondary">Download Records as CSV</button></div>
 <p id="waMsg" class="muted" role="status"></p>
 </section>
 <section class="card">
-<div class="row" style="justify-content:space-between"><h2 style="margin:0">Private R&D Contact Library</h2><button id="clear" class="secondary">इस browser के रिकॉर्ड मिटाएँ</button></div>
-<p class="muted">रिकॉर्ड इस browser/device के local storage में सेव हैं; दूसरे कंप्यूटर या browser में अपने-आप नहीं आएँगे। निजी/संवेदनशील जानकारी न रखें।</p>
-<div id="list"><p class="muted">अभी कोई रिकॉर्ड नहीं।</p></div>
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">Private R&D Contact Library</h2><button id="clear" class="secondary">Clear Browser Records</button></div>
+<p class="muted">Records are stored in this browser/device local storage and will not automatically appear on another computer or browser. Do not store sensitive personal information.</p>
+<div id="list"><p class="muted">No records yet.</p></div>
+</section>
+
+<section class="card" id="socialStudio">
+<h2>3. Social Media Reel &amp; Video Studio</h2>
+<p class="muted">Facebook Reels · Instagram Reels · YouTube Shorts — create short promotional videos. This starter browser-based editor processes your files on this device.</p>
+<div class="grid">
+<div><label for="studioTopic">Video Topic / Instructions</label><input id="studioTopic" maxlength="180" placeholder="CVD machine servicing overview"></div>
+<div><label for="studioPlatform">Target Platform</label><select id="studioPlatform"><option>All · Facebook + Instagram + YouTube Shorts</option><option>Instagram Reels</option><option>Facebook Reels</option><option>YouTube Shorts</option></select></div>
+<div><label for="studioDuration">Video Duration</label><select id="studioDuration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+</div>
+<label for="studioScript">English Script and On-screen Text</label>
+<textarea id="studioScript" maxlength="2500" placeholder="Start with a strong hook in the first 3 seconds, explain the service, and finish with a clear call to action."></textarea>
+<div class="grid">
+<div><label for="studioVideo">Your Video Clip (MP4 / WebM)</label><input id="studioVideo" type="file" accept="video/mp4,video/webm,video/quicktime"></div>
+<div><label for="studioAudio">Recorded Voice-over (MP3 / WAV / WebM)</label><input id="studioAudio" type="file" accept="audio/*"></div>
+</div>
+<p class="muted">Select at least a video clip or a voice-over. You can record your voice on your phone and add the audio file here.</p>
+<div class="row"><button id="studioPreview" type="button">Preview Video</button><button id="studioRecord" type="button">Start Video Export</button><button id="studioStop" class="secondary" type="button" disabled>Stop & Export</button></div>
+<p id="studioStatus" class="muted" role="status" aria-live="polite">Export format: 9:16 vertical WebM.</p>
+<video id="studioSource" controls playsinline style="display:none;width:100%;max-height:280px;margin-top:10px;background:#111"></video>
+<audio id="studioVoice" controls style="display:none;width:100%;margin-top:10px"></audio>
+<canvas id="studioCanvas" width="720" height="1280" style="display:block;width:min(100%,270px);height:auto;margin:14px auto;background:#111;border-radius:12px"></canvas>
+<video id="studioOutput" controls playsinline style="display:none;width:min(100%,270px);margin:12px auto"></video>
+<a id="studioDownload" hidden download="sweksha-social-reel.webm">Download Video</a>
+<p class="muted">Note: This starter version does not generate videos with AI, remove backgrounds, or create a synthetic voice. It combines your clip/audio into a vertical Reel and overlays your script text. Output is WebM; MP4 conversion and advanced AI editing may be added later. Use only media and music you own or are authorised to use.</p>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -76,21 +101,26 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 let daily={date:today(),ids:[]};try{daily=JSON.parse(localStorage.getItem(DAY)||'{}')}catch(e){}if(daily.date!==today())daily={date:today(),ids:[]};if(!Array.isArray(daily.ids))daily.ids=[];
 const saveAll=()=>localStorage.setItem(KEY,JSON.stringify(records));
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){ $('count').textContent=daily.ids.length+' / 5';$('contactSelect').innerHTML='<option value="">संपर्क चुनें</option>'+records.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(r.phone)+'</option>').join('');$('list').innerHTML=records.length?records.slice().reverse().map(r=>'<div class="entry"><h3>'+esc(r.name)+' · '+esc(r.typeLabel)+'</h3><div class="muted">'+esc(r.phone)+' · '+esc(r.source)+'</div><p>'+esc(r.notes)+'</p><div class="actions"><button type="button" data-use="'+esc(r.id)+'" class="secondary">इस संपर्क को चुनें</button></div></div>').join(''):'<p class="muted">अभी कोई रिकॉर्ड नहीं।</p>'}
-const labels={customer:'नया ग्राहक / CVD सेवा',supplier:'मशीन / पार्ट्स सप्लायर',buyer:'मशीन खरीद-बिक्री',jobseeker:'नौकरी खोजने वाला',hiring:'कर्मचारी भर्ती कंपनी',industry:'इंडस्ट्री / B2B'};
-$('save').onclick=()=>{const name=$('name').value.trim(),phone=$('phone').value.replace(/\D/g,'');if(!name||phone.length<10||phone.length>15){$('saveMsg').textContent='नाम और सही country-code सहित नंबर भरें।';return}const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,phone,type:$('type').value,typeLabel:labels[$('type').value],source:$('source').value.trim(),notes:$('notes').value.trim(),created:new Date().toISOString()};records.push(r);saveAll();$('name').value='';$('phone').value='';$('source').value='';$('notes').value='';$('saveMsg').textContent='रिकॉर्ड इस browser में सेव हुआ।';render();$('contactSelect').value=r.id};
+function render(){ $('count').textContent=daily.ids.length+' / 5';$('contactSelect').innerHTML='<option value="">Select a Contact</option>'+records.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(r.phone)+'</option>').join('');$('list').innerHTML=records.length?records.slice().reverse().map(r=>'<div class="entry"><h3>'+esc(r.name)+' · '+esc(r.typeLabel)+'</h3><div class="muted">'+esc(r.phone)+' · '+esc(r.source)+'</div><p>'+esc(r.notes)+'</p><div class="actions"><button type="button" data-use="'+esc(r.id)+'" class="secondary">Select this contact</button></div></div>').join(''):'<p class="muted">No records yet.</p>'}
+const labels={customer:'Potential Customer / CVD Service',supplier:'Machine / Parts Supplier',buyer:'Machine Buying / Selling',jobseeker:'Job Seeker',hiring:'Hiring Company',industry:'Industry / B2B'};
+$('save').onclick=()=>{const name=$('name').value.trim(),phone=$('phone').value.replace(/\D/g,'');if(!name||phone.length<10||phone.length>15){$('saveMsg').textContent='Enter a name and a valid phone number including the country code.';return}const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,phone,type:$('type').value,typeLabel:labels[$('type').value],source:$('source').value.trim(),notes:$('notes').value.trim(),created:new Date().toISOString()};records.push(r);saveAll();$('name').value='';$('phone').value='';$('source').value='';$('notes').value='';$('saveMsg').textContent='Record saved in this browser.';render();$('contactSelect').value=r.id};
 const templates={
-hi:{intro:'नमस्ते {name}, मैं SWEKSHA CVD Diamond Machine Service & Consulting से संपर्क कर रहा हूँ। हम CVD/LGD मशीन सर्विस, troubleshooting और technical support में काम करते हैं। क्या इस विषय में आपसे संक्षिप्त जानकारी साझा करने की अनुमति है?',service:'नमस्ते {name}, मैं SWEKSHA से संपर्क कर रहा हूँ। क्या आपकी CVD/MPCVD मशीन में कोई servicing, troubleshooting या plant support की आवश्यकता है? यदि आप चाहें तो अपनी जरूरत बता सकते हैं।',parts:'नमस्ते {name}, मैं SWEKSHA से हूँ। हम CVD/MPCVD मशीनों के पार्ट्स और technical support के लिए सप्लायर नेटवर्क बना रहे हैं। क्या आप अपने उपलब्ध पार्ट्स/कैटलॉग और business contact की जानकारी साझा करना चाहेंगे?',machine:'नमस्ते {name}, मैं SWEKSHA से हूँ। CVD/MPCVD मशीनों की खरीद-बिक्री से संबंधित व्यावसायिक जानकारी साझा करने के लिए संपर्क कर रहा हूँ। क्या आप इस विषय पर बात करने में रुचि रखते हैं?',job:'नमस्ते {name}, मैं SWEKSHA से हूँ। क्या आप इंडस्ट्री में नौकरी की तलाश कर रहे हैं? यदि हाँ, तो कृपया अपना अनुभव, कौशल, पसंदीदा लोकेशन और CV साझा करें।',hiring:'नमस्ते {name}, मैं SWEKSHA से हूँ। क्या आपकी कंपनी में technician, engineer या अन्य industrial staff की hiring requirement है? यदि आप चाहें तो requirement और location साझा कर सकते हैं।'},
-en:{intro:'Hello {name}, I am contacting you from SWEKSHA CVD Diamond Machine Service & Consulting. We work in CVD/LGD machine servicing, troubleshooting and technical support. May I share a brief introduction?',service:'Hello {name}, I am reaching out from SWEKSHA. Do you currently need any CVD/MPCVD machine servicing, troubleshooting or plant support? Please let me know if this is relevant.',parts:'Hello {name}, I am from SWEKSHA. We are building a supplier network for CVD/MPCVD machine parts and technical support. Would you be open to sharing your available parts or catalogue?',machine:'Hello {name}, I am contacting you from SWEKSHA regarding CVD/MPCVD machine buying and selling opportunities. Would you be interested in exchanging business information?',job:'Hello {name}, are you currently looking for an industrial job? If yes, please share your experience, skills, preferred location and CV.',hiring:'Hello {name}, I am contacting you from SWEKSHA. Does your company have any hiring requirements for technicians, engineers or other industrial staff?'},
-gu:{intro:'નમસ્તે {name}, હું SWEKSHA CVD Diamond Machine Service & Consulting તરફથી સંપર્ક કરું છું. અમે CVD/LGD મશીન સર્વિસ, ટ્રબલશૂટિંગ અને ટેક્નિકલ સપોર્ટ કરીએ છીએ. શું હું ટૂંકી માહિતી શેર કરી શકું?',service:'નમસ્તે {name}, શું તમારી CVD/MPCVD મશીન માટે સર્વિસ, ટ્રબલશૂટિંગ અથવા પ્લાન્ટ સપોર્ટની જરૂર છે? હોય તો જણાવશો.',parts:'નમસ્તે {name}, અમે CVD/MPCVD મશીનના પાર્ટ્સ માટે સપ્લાયર નેટવર્ક બનાવી રહ્યા છીએ. શું તમે ઉપલબ્ધ પાર્ટ્સ અથવા કેટલોગની માહિતી શેર કરી શકશો?',machine:'નમસ્તે {name}, CVD/MPCVD મશીનની ખરીદી-વેચાણ અંગે વ્યવસાયિક માહિતી શેર કરવા સંપર્ક કરું છું. શું તમને રસ છે?',job:'નમસ્તે {name}, શું તમે ઇન્ડસ્ટ્રીમાં નોકરી શોધી રહ્યા છો? તો તમારો અનુભવ, કૌશલ્ય, પસંદગીનું સ્થળ અને CV મોકલશો.',hiring:'નમસ્તે {name}, શું તમારી કંપનીમાં ટેક્નિશિયન, એન્જિનિયર અથવા અન્ય સ્ટાફની ભરતીની જરૂર છે?'}
+en:{
+intro:'Hello {name}, I am contacting you from SWEKSHA CVD Diamond Machine Service & Consulting. We provide CVD/LGD machine servicing, troubleshooting, and technical support. May I share a brief introduction?',
+service:'Hello {name}, I am contacting you from SWEKSHA. Do you need CVD/MPCVD machine servicing, troubleshooting, or plant support? Please let me know if this is relevant.',
+parts:'Hello {name}, I am from SWEKSHA. We are building a supplier network for CVD/MPCVD machine parts and technical support. Would you be open to sharing your available parts catalogue and business contact details?',
+machine:'Hello {name}, I am contacting you from SWEKSHA to exchange business information about CVD/MPCVD machine buying and selling. Would you be interested in discussing this?',
+job:'Hello {name}, are you currently looking for an industrial job? If so, please share your experience, skills, preferred location, and CV.',
+hiring:'Hello {name}, I am contacting you from SWEKSHA. Does your company have hiring requirements for technicians, engineers, or other industrial staff? If so, please share the role and location.'
+}
 };
-$('make').onclick=()=>{const id=$('contactSelect').value,r=records.find(x=>x.id===id),name=r?.name||'જી';const lang=$('language').value,type=$('brief').value;let msg;if(type==='custom')msg=$('custom').value.trim();else msg=(templates[lang][type]||templates.hi.intro).replaceAll('{name}',name);const extra=$('custom').value.trim();if(type!=='custom'&&extra)msg+='\n\n'+extra;$('message').value=msg};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('waMsg').textContent='संदेश कॉपी हुआ।'}catch(e){$('message').select();$('waMsg').textContent='टेक्स्ट select है; Ctrl+C दबाएँ।'}};
-$('openWA').onclick=()=>{const r=records.find(x=>x.id===$('contactSelect').value),msg=$('message').value.trim();if(!r||!msg){$('waMsg').textContent='पहले संपर्क चुनें और संदेश तैयार करें।';return}if(daily.ids.includes(r.id)){$('waMsg').textContent='आज इस संपर्क का WhatsApp लिंक पहले ही खोला जा चुका है।';return}if(daily.ids.length>=5){$('waMsg').textContent='आज का 5 संपर्कों का आपका तय लक्ष्य पूरा हुआ।';return}if(!confirm('क्या यह संपर्क प्रासंगिक है और संदेश भेजने का उचित आधार/अनुमति है? WhatsApp खुलेगा; संदेश आप खुद जाँचकर Send करेंगे।'))return;daily.ids.push(r.id);localStorage.setItem(DAY,JSON.stringify(daily));render();window.open('https://wa.me/'+r.phone+'?text='+encodeURIComponent(msg),'_blank','noopener');$('waMsg').textContent='WhatsApp खुलना चाहिए। संदेश जाँचकर आप खुद Send करें।'};
+$('make').onclick=()=>{const id=$('contactSelect').value,r=records.find(x=>x.id===id),name=r?.name||'જી';const lang='en',type=$('brief').value;let msg;if(type==='custom')msg=$('custom').value.trim();else msg=(templates[lang][type]||templates.en.intro).replaceAll('{name}',name);const extra=$('custom').value.trim();if(type!=='custom'&&extra)msg+='\n\n'+extra;$('message').value=msg};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('waMsg').textContent='Message copied.'}catch(e){$('message').select();$('waMsg').textContent='Text selected; press Ctrl+C.'}};
+$('openWA').onclick=()=>{const r=records.find(x=>x.id===$('contactSelect').value),msg=$('message').value.trim();if(!r||!msg){$('waMsg').textContent='Select a contact and generate a message first.';return}if(daily.ids.includes(r.id)){$('waMsg').textContent='The WhatsApp link for this contact has already been opened today.';return}if(daily.ids.length>=5){$('waMsg').textContent='Your personal target of 5 contacts for today has been reached.';return}if(!confirm('Is this contact relevant, and do you have an appropriate basis or permission to contact them? WhatsApp will open; you will review and send the message yourself.'))return;daily.ids.push(r.id);localStorage.setItem(DAY,JSON.stringify(daily));render();window.open('https://wa.me/'+r.phone+'?text='+encodeURIComponent(msg),'_blank','noopener');$('waMsg').textContent='WhatsApp should now open. Review the message and press Send yourself.'};
 $('contactSelect').onchange=()=>{const r=records.find(x=>x.id===$('contactSelect').value);if(r){$('brief').value=r.type==='supplier'?'parts':r.type==='jobseeker'?'job':r.type==='hiring'?'hiring':r.type==='buyer'?'machine':'intro';$('make').click()}};
 $('list').onclick=e=>{const b=e.target.closest('[data-use]');if(b){$('contactSelect').value=b.dataset.use;$('contactSelect').dispatchEvent(new Event('change'))}};
 $('export').onclick=()=>{const rows=[['Name','Phone','Type','Source','Notes','Created'],...records.map(r=>[r.name,r.phone,r.typeLabel,r.source,r.notes,r.created])];const csv=rows.map(row=>row.map(v=>'"'+String(v||'').replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sweksha-rnd-contacts.csv';a.click();URL.revokeObjectURL(a.href)};
-$('clear').onclick=()=>{if(confirm('इस browser के सभी R&D contact records मिटाएँ?')){records=[];saveAll();render()}};
+$('clear').onclick=()=>{if(confirm('Delete all R&D contact records from this browser?')){records=[];saveAll();render()}};
 render();
 })();
 </script>
@@ -106,22 +136,66 @@ function show(user){
  $('rndLogin').hidden=true;$('rndApp').hidden=false;$('rndSignOut').hidden=false;return true;
 }
 async function restore(){
- if(!client){$('rndLoginMsg').textContent='Login service load नहीं हुई। पेज refresh करें।';return}
+ if(!client){$('rndLoginMsg').textContent='The sign-in service did not load. Please refresh the page.';return}
  try{const {data,error}=await client.auth.getSession();if(error)throw error;show(data.session?.user||null)}
- catch(e){$('rndLoginMsg').textContent='Session जाँच नहीं हो सकी: '+(e.message||'फिर कोशिश करें।')}
+ catch(e){$('rndLoginMsg').textContent='Could not verify the session: '+(e.message||'Please try again.')}
 }
 $('rndLoginBtn').addEventListener('click',async()=>{
  const email=$('rndEmail').value.trim().toLowerCase(),password=$('rndPassword').value;
- if(!email||!password){$('rndLoginMsg').textContent='Email और password भरें।';return}
- if(!client){$('rndLoginMsg').textContent='Login service load नहीं हुई।';return}
+ if(!email||!password){$('rndLoginMsg').textContent='Enter your email and password.';return}
+ if(!client){$('rndLoginMsg').textContent='The sign-in service did not load.';return}
  $('rndLoginBtn').disabled=true;$('rndLoginMsg').textContent='Signing in…';
- try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!show(data.user)){await client.auth.signOut();throw new Error('इस account को R&D workspace की अनुमति नहीं है।')}$('rndPassword').value=''}
- catch(e){$('rndLoginMsg').textContent=e.message||'Sign in नहीं हुआ।'}
+ try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!show(data.user)){await client.auth.signOut();throw new Error('This account is not authorised to access the R&D workspace.')}$('rndPassword').value=''}
+ catch(e){$('rndLoginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('rndLoginBtn').disabled=false}
 });
 $('rndPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('rndLoginBtn').click()});
 $('rndSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();show(null)});
 restore();
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('studioCanvas'),ctx=canvas.getContext('2d');
+const source=$('studioSource'),voice=$('studioVoice'),output=$('studioOutput'),status=$('studioStatus');
+let videoUrl='',audioUrl='',recorder=null,chunks=[],raf=0,started=0,voiceStream=null;
+function wrap(text,max){const words=text.split(/\\s+/),lines=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
+function draw(){
+ const W=canvas.width,H=canvas.height;ctx.fillStyle='#071827';ctx.fillRect(0,0,W,H);
+ if(source.readyState>=2&&source.videoWidth){const scale=Math.max(W/source.videoWidth,H/source.videoHeight),w=source.videoWidth*scale,h=source.videoHeight*scale;ctx.drawImage(source,(W-w)/2,(H-h)/2,w,h)}
+ else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b3153');g.addColorStop(1,'#071827');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,H*.61,W,H*.39);
+ const title=$('studioTopic').value.trim()||'SWEKSHA';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 46px Arial';wrap(title,620).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,H*.69+i*58));
+ const lines=wrap($('studioScript').value.trim()||'SWEKSHA · CVD / LGD DIAMOND MACHINE SERVICE',620).slice(0,7);
+ ctx.font='30px Arial';ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,W/2,H*.80+i*42));
+ ctx.font='bold 25px Arial';ctx.fillStyle='#ffd166';ctx.fillText('SWEKSHA · CVD / LGD SERVICE',W/2,H-42);
+ if(recorder?.state==='recording')raf=requestAnimationFrame(draw);
+}
+$('studioVideo').addEventListener('change',()=>{const f=$('studioVideo').files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);source.src=videoUrl;source.style.display='block';source.load();status.textContent='Video clip loaded.'});
+$('studioAudio').addEventListener('change',()=>{const f=$('studioAudio').files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);voice.src=audioUrl;voice.style.display='block';voice.load();status.textContent='Voice-over audio loaded.'});
+$('studioPreview').onclick=()=>{draw();if(source.src)source.play().catch(()=>{});status.textContent='Preview ready. Review the video and text.'};
+$('studioRecord').onclick=async()=>{
+ if(!window.MediaRecorder||!canvas.captureStream){status.textContent='Video export is not supported in this browser. Please use an up-to-date version of Chrome.';return}
+ if(!source.src&&!voice.src){status.textContent='Select a video clip or voice-over file first.';return}
+ try{
+  if(source.src){await source.play();if(source.paused)throw new Error('The video did not start. Press Play and try again.')}
+  const stream=canvas.captureStream(25);
+  if(voice.src){
+   voice.currentTime=0;voiceStream=voice.captureStream?voice.captureStream():voice.mozCaptureStream?.();
+   if(!voiceStream)throw new Error('Audio track capture is not available in this browser.');
+   voiceStream.getAudioTracks().forEach(t=>stream.addTrack(t));await voice.play();
+  }
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm';
+  chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{cancelAnimationFrame(raf);if(voice.src)voice.pause();if(source.src)source.pause();const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);output.src=url;output.style.display='block';$('studioDownload').href=url;$('studioDownload').hidden=false;status.textContent='Video ready. Download and review it below.';$('studioRecord').disabled=false;$('studioStop').disabled=true;stream.getTracks().forEach(t=>t.stop())};
+  recorder.start(250);$('studioRecord').disabled=true;$('studioStop').disabled=false;started=Date.now();draw();
+  const max=Number($('studioDuration').value)*1000;const tick=()=>{if(recorder?.state==='recording'&&Date.now()-started>=max)recorder.stop();else if(recorder?.state==='recording')setTimeout(tick,250)};tick();
+  status.textContent='Recording video… It will stop automatically when the selected duration is reached.';
+ }catch(e){status.textContent=e.message||'Could not start export.'}
+};
+$('studioStop').onclick=()=>{if(recorder?.state==='recording')recorder.stop()};
+draw();
 })();
 </script>
 </body></html>
