@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Legacy GitHub Pages host: send visitors and crawlers to the primary custom domain. -->
+  <script>
+    (function () {
+      var legacyHost = "kamatrajukumar2000-cmyk.github.io";
+      if (window.location.hostname.toLowerCase() !== legacyHost) return;
+
+      var targetPath = window.location.pathname.replace(/^\/sweksha-website(?=\/|$)/i, "");
+      if (!targetPath) targetPath = "/";
+
+      window.location.replace(
+        "https://swekshacvd.com" + targetPath +
+        window.location.search + window.location.hash
+      );
+    })();
+  </script>
   <meta name="msvalidate.01" content="EC79D68F47AE5281E00723B3D0049261">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
