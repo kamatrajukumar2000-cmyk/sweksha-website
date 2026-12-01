@@ -23,7 +23,7 @@
 </section>
 <main class="wrap" id="rndApp" hidden>
 <section class="card">
-<h1 style="margin:0 0 5px">Research & Customer Outreach</h1>
+<div class="row" style="justify-content:space-between"><h1 style="margin:0 0 5px">Research & Customer Outreach</h1><div style="min-width:150px"><label for="uiLanguage">Interface Language</label><select id="uiLanguage"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></div></div>
 <p class="muted">This starter workspace uses no paid APIs. It does not automatically research the web or send WhatsApp messages. Add research contacts, prepare a message, then review and send it yourself in WhatsApp.</p>
 <div class="row"><span class="pill">No subscription / no API</span><span class="pill">Manual WhatsApp send</span><span class="pill">Saved locally in this browser</span></div>
 </section>
@@ -47,7 +47,7 @@
 <h2>2. Prepare a WhatsApp Message</h2>
 <div class="grid">
 <div><label for="brief">Message Type</label><select id="brief"><option value="intro">SWEKSHA Introduction & Services</option><option value="service">CVD Machine Service / Troubleshooting</option><option value="parts">Machine Parts / Supplier Enquiry</option><option value="machine">CVD Machine Buying / Selling</option><option value="job">Job / Candidate Enquiry</option><option value="hiring">Company Hiring Requirement</option><option value="custom">Custom Message</option></select></div>
-<div><label for="language">Message Language</label><select id="language"><option value="en">English</option></select></div>
+<div><label for="language">Message Language</label><select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></div>
 </div>
 <label for="custom">Additional Instructions / Custom Message</label><textarea id="custom" placeholder="Example: Ask whether they need a CVD machine technician in Surat."></textarea>
 <div class="row"><button id="make">Generate Message</button><button id="copy" class="secondary" type="button">Copy Message</button></div>
@@ -112,9 +112,25 @@ parts:'Hello {name}, I am from SWEKSHA. We are building a supplier network for C
 machine:'Hello {name}, I am contacting you from SWEKSHA to exchange business information about CVD/MPCVD machine buying and selling. Would you be interested in discussing this?',
 job:'Hello {name}, are you currently looking for an industrial job? If so, please share your experience, skills, preferred location, and CV.',
 hiring:'Hello {name}, I am contacting you from SWEKSHA. Does your company have hiring requirements for technicians, engineers, or other industrial staff? If so, please share the role and location.'
+},
+hi:{
+intro:'नमस्ते {name}, मैं SWEKSHA CVD Diamond Machine Service & Consulting से संपर्क कर रहा हूँ। हम CVD/LGD मशीन सर्विसिंग, ट्रबलशूटिंग और तकनीकी सहायता प्रदान करते हैं। क्या मैं आपको अपनी सेवाओं की जानकारी भेज सकता हूँ?',
+service:'नमस्ते {name}, क्या आपको CVD/MPCVD मशीन सर्विसिंग, ट्रबलशूटिंग या प्लांट सपोर्ट की आवश्यकता है? कृपया बताएं, यदि यह आपके लिए उपयोगी हो।',
+parts:'नमस्ते {name}, मैं SWEKSHA से हूँ। हम CVD/MPCVD मशीन पार्ट्स और तकनीकी सहायता के लिए सप्लायर नेटवर्क बना रहे हैं। क्या आप उपलब्ध पार्ट्स कैटलॉग और व्यावसायिक जानकारी साझा कर सकते हैं?',
+machine:'नमस्ते {name}, मैं SWEKSHA से CVD/MPCVD मशीन खरीदने और बेचने के संबंध में व्यावसायिक जानकारी साझा करना चाहता हूँ। क्या आप इस बारे में चर्चा करना चाहेंगे?',
+job:'नमस्ते {name}, क्या आप अभी इंडस्ट्रियल नौकरी की तलाश में हैं? कृपया अपना अनुभव, कौशल, पसंदीदा स्थान और CV साझा करें।',
+hiring:'नमस्ते {name}, क्या आपकी कंपनी में टेक्नीशियन, इंजीनियर या अन्य इंडस्ट्रियल स्टाफ की भर्ती की आवश्यकता है? कृपया पद और स्थान बताएं।'
+},
+gu:{
+intro:'નમસ્તે {name}, હું SWEKSHA CVD Diamond Machine Service & Consulting તરફથી સંપર્ક કરું છું. અમે CVD/LGD મશીન સર્વિસિંગ, ટ્રબલશૂટિંગ અને ટેક્નિકલ સપોર્ટ આપીએ છીએ. શું હું અમારી સેવાઓની ટૂંકી માહિતી મોકલી શકું?',
+service:'નમસ્તે {name}, શું તમને CVD/MPCVD મશીન સર્વિસિંગ, ટ્રબલશૂટિંગ અથવા પ્લાન્ટ સપોર્ટની જરૂર છે? કૃપા કરીને જણાવશો કે આ તમારા માટે ઉપયોગી છે કે નહીં.',
+parts:'નમસ્તે {name}, હું SWEKSHA તરફથી સંપર્ક કરું છું. અમે CVD/MPCVD મશીનના પાર્ટ્સ અને ટેક્નિકલ સપોર્ટ માટે સપ્લાયર નેટવર્ક બનાવી રહ્યા છીએ. શું તમે ઉપલબ્ધ પાર્ટ્સ કેટલોગ અને વ્યવસાયિક માહિતી શેર કરી શકશો?',
+machine:'નમસ્તે {name}, હું SWEKSHA તરફથી CVD/MPCVD મશીનની ખરીદી અને વેચાણ અંગે વ્યવસાયિક માહિતીની આપ-લે કરવા સંપર્ક કરું છું. શું તમે ચર્ચા કરવા ઇચ્છશો?',
+job:'નમસ્તે {name}, શું તમે હાલમાં ઇન્ડસ્ટ્રિયલ નોકરી શોધી રહ્યા છો? કૃપા કરીને તમારો અનુભવ, કૌશલ્ય, પસંદગીનું સ્થળ અને CV મોકલો.',
+hiring:'નમસ્તે {name}, શું તમારી કંપનીમાં ટેક્નિશિયન, એન્જિનિયર અથવા અન્ય ઇન્ડસ્ટ્રિયલ સ્ટાફની ભરતીની જરૂર છે? કૃપા કરીને પદ અને સ્થળ જણાવશો.'
 }
 };
-$('make').onclick=()=>{const id=$('contactSelect').value,r=records.find(x=>x.id===id),name=r?.name||'જી';const lang='en',type=$('brief').value;let msg;if(type==='custom')msg=$('custom').value.trim();else msg=(templates[lang][type]||templates.en.intro).replaceAll('{name}',name);const extra=$('custom').value.trim();if(type!=='custom'&&extra)msg+='\n\n'+extra;$('message').value=msg};
+$('make').onclick=()=>{const id=$('contactSelect').value,r=records.find(x=>x.id===id),name=r?.name||'જી';const lang=$('language').value||'en',type=$('brief').value;let msg;if(type==='custom')msg=$('custom').value.trim();else msg=(templates[lang][type]||templates.en.intro).replaceAll('{name}',name);const extra=$('custom').value.trim();if(type!=='custom'&&extra)msg+='\n\n'+extra;$('message').value=msg};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('waMsg').textContent='Message copied.'}catch(e){$('message').select();$('waMsg').textContent='Text selected; press Ctrl+C.'}};
 $('openWA').onclick=()=>{const r=records.find(x=>x.id===$('contactSelect').value),msg=$('message').value.trim();if(!r||!msg){$('waMsg').textContent='Select a contact and generate a message first.';return}if(daily.ids.includes(r.id)){$('waMsg').textContent='The WhatsApp link for this contact has already been opened today.';return}if(daily.ids.length>=5){$('waMsg').textContent='Your personal target of 5 contacts for today has been reached.';return}if(!confirm('Is this contact relevant, and do you have an appropriate basis or permission to contact them? WhatsApp will open; you will review and send the message yourself.'))return;daily.ids.push(r.id);localStorage.setItem(DAY,JSON.stringify(daily));render();window.open('https://wa.me/'+r.phone+'?text='+encodeURIComponent(msg),'_blank','noopener');$('waMsg').textContent='WhatsApp should now open. Review the message and press Send yourself.'};
 $('contactSelect').onchange=()=>{const r=records.find(x=>x.id===$('contactSelect').value);if(r){$('brief').value=r.type==='supplier'?'parts':r.type==='jobseeker'?'job':r.type==='hiring'?'hiring':r.type==='buyer'?'machine':'intro';$('make').click()}};
@@ -196,6 +212,29 @@ $('studioRecord').onclick=async()=>{
 };
 $('studioStop').onclick=()=>{if(recorder?.state==='recording')recorder.stop()};
 draw();
+})();
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), key='sweksha_rnd_language_v1';
+const dictionaries={
+hi:{
+'Research & Customer Outreach':'रिसर्च और ग्राहक संपर्क','This starter workspace uses no paid APIs. It does not automatically research the web or send WhatsApp messages. Add research contacts, prepare a message, then review and send it yourself in WhatsApp.':'इस वर्कस्पेस में कोई पेड API नहीं है। यह अपने आप वेब रिसर्च या WhatsApp संदेश नहीं भेजता। संपर्क जोड़ें, संदेश तैयार करें और WhatsApp में खुद जाँचकर भेजें।',
+'Daily Contact Target':'दैनिक संपर्क लक्ष्य','WhatsApp contacts opened manually today':'आज मैन्युअल रूप से खोले गए WhatsApp संपर्क','1. Add an R&D / Prospect Record':'1. R&D / संभावित ग्राहक रिकॉर्ड जोड़ें','Person / Company Name':'व्यक्ति / कंपनी का नाम','WhatsApp Number (with country code)':'WhatsApp नंबर (देश कोड सहित)','Contact Type':'संपर्क का प्रकार','Contact / Research Source':'संपर्क / रिसर्च का स्रोत','Requirement / Research Notes':'ज़रूरत / रिसर्च नोट्स','Save Record':'रिकॉर्ड सेव करें','2. Prepare a WhatsApp Message':'2. WhatsApp संदेश तैयार करें','Message Type':'संदेश का प्रकार','Message Language':'संदेश की भाषा','Additional Instructions / Custom Message':'अतिरिक्त निर्देश / कस्टम संदेश','Generate Message':'संदेश बनाएँ','Copy Message':'संदेश कॉपी करें','Review the Message Before Sending':'भेजने से पहले संदेश जाँचें','3. Open WhatsApp and Send Manually':'3. WhatsApp खोलें और खुद भेजें','Select a Contact':'संपर्क चुनें','Open WhatsApp':'WhatsApp खोलें','Download Records as CSV':'रिकॉर्ड CSV में डाउनलोड करें','Private R&D Contact Library':'निजी R&D संपर्क सूची','Clear Browser Records':'ब्राउज़र रिकॉर्ड हटाएँ','3. Social Media Reel & Video Studio':'3. सोशल मीडिया रील और वीडियो स्टूडियो','Video Topic / Instructions':'वीडियो विषय / निर्देश','Target Platform':'लक्षित प्लेटफ़ॉर्म','Video Duration':'वीडियो की अवधि','English Script and On-screen Text':'वीडियो स्क्रिप्ट और स्क्रीन टेक्स्ट','Your Video Clip (MP4 / WebM)':'अपनी वीडियो क्लिप (MP4 / WebM)','Recorded Voice-over (MP3 / WAV / WebM)':'रिकॉर्ड की गई आवाज़ (MP3 / WAV / WebM)','Preview Video':'वीडियो प्रीव्यू','Start Video Export':'वीडियो एक्सपोर्ट शुरू करें','Stop & Export':'रोकें और एक्सपोर्ट करें'
+},
+gu:{
+'Research & Customer Outreach':'રિસર્ચ અને ગ્રાહક સંપર્ક','This starter workspace uses no paid APIs. It does not automatically research the web or send WhatsApp messages. Add research contacts, prepare a message, then review and send it yourself in WhatsApp.':'આ વર્કસ્પેસમાં કોઈ પેઇડ API નથી. તે આપમેળે વેબ રિસર્ચ કે WhatsApp સંદેશ મોકલતું નથી. સંપર્ક ઉમેરો, સંદેશ તૈયાર કરો અને WhatsAppમાં તપાસીને જાતે મોકલો.',
+'Daily Contact Target':'દૈનિક સંપર્ક લક્ષ્ય','WhatsApp contacts opened manually today':'આજે મેન્યુઅલી ખોલેલા WhatsApp સંપર્કો','1. Add an R&D / Prospect Record':'1. R&D / સંભવિત ગ્રાહકનો રેકોર્ડ ઉમેરો','Person / Company Name':'વ્યક્તિ / કંપનીનું નામ','WhatsApp Number (with country code)':'WhatsApp નંબર (દેશના કોડ સાથે)','Contact Type':'સંપર્કનો પ્રકાર','Contact / Research Source':'સંપર્ક / રિસર્ચનો સ્ત્રોત','Requirement / Research Notes':'જરૂરિયાત / રિસર્ચ નોંધો','Save Record':'રેકોર્ડ સાચવો','2. Prepare a WhatsApp Message':'2. WhatsApp સંદેશ તૈયાર કરો','Message Type':'સંદેશનો પ્રકાર','Message Language':'સંદેશની ભાષા','Additional Instructions / Custom Message':'વધારાની સૂચના / કસ્ટમ સંદેશ','Generate Message':'સંદેશ બનાવો','Copy Message':'સંદેશ કૉપી કરો','Review the Message Before Sending':'મોકલતા પહેલાં સંદેશ તપાસો','3. Open WhatsApp and Send Manually':'3. WhatsApp ખોલો અને જાતે મોકલો','Select a Contact':'સંપર્ક પસંદ કરો','Open WhatsApp':'WhatsApp ખોલો','Download Records as CSV':'રેકોર્ડ CSVમાં ડાઉનલોડ કરો','Private R&D Contact Library':'ખાનગી R&D સંપર્ક યાદી','Clear Browser Records':'બ્રાઉઝરના રેકોર્ડ સાફ કરો','3. Social Media Reel & Video Studio':'3. સોશિયલ મીડિયા રીલ અને વીડિયો સ્ટુડિયો','Video Topic / Instructions':'વીડિયો વિષય / સૂચનાઓ','Target Platform':'લક્ષ્ય પ્લેટફોર્મ','Video Duration':'વીડિયોની અવધિ','English Script and On-screen Text':'વીડિયો સ્ક્રિપ્ટ અને સ્ક્રીન પરનો ટેક્સ્ટ','Your Video Clip (MP4 / WebM)':'તમારી વીડિયો ક્લિપ (MP4 / WebM)','Recorded Voice-over (MP3 / WAV / WebM)':'રેકોર્ડ કરેલો વૉઇસ-ઓવર (MP3 / WAV / WebM)','Preview Video':'વીડિયો પ્રિવ્યૂ','Start Video Export':'વીડિયો એક્સપોર્ટ શરૂ કરો','Stop & Export':'રોકો અને એક્સપોર્ટ કરો'
+}};
+function apply(lang){
+const dict=dictionaries[lang]||{};
+document.querySelectorAll('h1,h2,h3,p,button,label').forEach(el=>{if(el.children.length===0){const v=el.textContent.trim();if(dict[v])el.textContent=dict[v]}});
+document.querySelectorAll('label').forEach(el=>{const v=el.textContent.trim();if(dict[v])el.textContent=dict[v]});
+$('uiLanguage').value=lang;$('language').value=lang;
+}
+let lang=localStorage.getItem(key)||'en';$('uiLanguage').value=lang;$('language').value=lang;apply(lang);
+$('uiLanguage').addEventListener('change',()=>{lang=$('uiLanguage').value;localStorage.setItem(key,lang);apply(lang)});
+$('language').addEventListener('change',()=>{lang=$('language').value;localStorage.setItem(key,lang);$('uiLanguage').value=lang});
 })();
 </script>
 </body></html>
