@@ -12,7 +12,7 @@
 
 #mediaOutreach .tabs{margin:12px 0}#mediaOutreach .tabs button{padding:9px 12px}#mediaOutreach .outreach-row{border-top:1px solid #e3e9ef;padding:14px 0}#mediaOutreach .outreach-row h3{margin:3px 0}#mediaOutreach .outreach-meta{font-size:13px;color:#657184;overflow-wrap:anywhere}#mediaOutreach .outreach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#mediaOutreach .outreach-actions button{padding:7px 10px;font-size:13px}
 
-</style>
+#marketRnd .rnd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}#marketRnd textarea{display:block;width:100%;min-height:90px;margin:6px 0 12px;padding:10px;border:1px solid #cbd6e0;border-radius:8px;font:inherit}#marketRnd .rnd-item{border-top:1px solid #e3e9ef;padding:15px 0}#marketRnd .rnd-meta{font-size:13px;color:#657184}#marketRnd .rnd-sources a{display:inline-block;margin:5px 10px 4px 0;color:#1257a6;overflow-wrap:anywhere}#marketRnd .rnd-item h3{margin:5px 0}#marketRnd .rnd-item p{white-space:pre-wrap;overflow-wrap:anywhere}#marketRnd .rnd-filters{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,220px);gap:10px;margin:12px 0}#marketRnd input,#marketRnd select{max-width:100%}@media(max-width:600px){#marketRnd .rnd-filters{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><strong>Sweksha Foundation Club · Admin Dashboard</strong></header>
@@ -63,6 +63,38 @@
 <div class="toolbar"><input id="outreachSearch" type="search" placeholder="Search publication or email…"><button id="refreshOutreach" type="button">Refresh list</button></div>
 <div id="outreachList" aria-live="polite"><p class="muted">Sign in to load private outreach records.</p></div>
 <p class="muted">Cooldown calculation is automatic in the database: 15 days from the last sent timestamp. The dashboard tracks messages sent from Gmail; emails sent outside this panel must be logged here. It does not lock Gmail's own Send button.</p>
+</section>
+
+<section class="card" id="marketRnd" aria-labelledby="marketRndTitle">
+<h2 id="marketRndTitle">Private Market R&amp;D · Research Department</h2>
+<p class="muted">Confidential SWEKSHA workspace. Research is stored in the private database and is visible only to the authorised administrator. This panel does not publish to the public website.</p>
+<div class="stats" id="rndStats">
+<div class="stat"><span class="muted">Total research</span><strong id="rndTotal">—</strong></div>
+<div class="stat"><span class="muted">Actionable</span><strong id="rndActionable">—</strong></div>
+<div class="stat"><span class="muted">High priority</span><strong id="rndHigh">—</strong></div>
+<div class="stat"><span class="muted">New / unreviewed</span><strong id="rndNew">—</strong></div>
+</div>
+<div class="card" style="background:#f8fbff">
+<h3 style="margin-top:0">Add R&amp;D research / field note</h3>
+<div class="rnd-grid">
+<div><label for="rndTitle">Research title</label><input id="rndTitle" maxlength="240" placeholder="e.g. MPCVD plasma instability patterns"></div>
+<div><label for="rndCategory">Department category</label><select id="rndCategory"><option value="market">Market / Industry</option><option value="technology">Technology</option><option value="machine_maintenance">Machine maintenance</option><option value="factory_pain_point">Factory pain point</option><option value="competitor">Competitor watch</option><option value="customer_lead">Potential factory / customer</option><option value="jobs">Jobs / workforce</option><option value="regulation">Regulation / export</option><option value="keyword">Search keywords</option><option value="strategy">Strategy / action</option></select></div>
+<div><label for="rndRegion">Region / market</label><input id="rndRegion" maxlength="160" value="Surat, Gujarat, India"></div>
+<div><label for="rndPriority">Priority</label><select id="rndPriority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></div>
+<div><label for="rndConfidence">Evidence confidence</label><select id="rndConfidence"><option value="high">High · verified</option><option value="medium" selected>Medium · credible signal</option><option value="low">Low · hypothesis</option><option value="unverified">Unverified</option></select></div>
+<div><label for="rndStatus">Research status</label><select id="rndStatus"><option value="new" selected>New</option><option value="reviewed">Reviewed</option><option value="actionable">Actionable</option><option value="watchlist">Watchlist</option><option value="archived">Archived</option></select></div>
+</div>
+<label for="rndSummary">Short summary</label><textarea id="rndSummary" maxlength="5000" placeholder="What is happening in the market or technology?"></textarea>
+<label for="rndFindings">Findings / implications for SWEKSHA</label><textarea id="rndFindings" maxlength="10000" placeholder="Evidence, technical detail, risks, opportunity, what still needs verification…"></textarea>
+<label for="rndSources">Source links (one URL per line)</label><textarea id="rndSources" maxlength="5000" placeholder="https://official-source.example/article"></textarea>
+<label for="rndNextAction">Next action / what to investigate</label><input id="rndNextAction" maxlength="2000" placeholder="Verify with Surat factories / compare reactor models…">
+<label for="rndTags">Tags (comma separated)</label><input id="rndTags" maxlength="500" placeholder="MPCVD, vacuum, Surat, service">
+<button id="rndAdd" type="button">Save to Private R&amp;D Library</button>
+<p id="rndMsg" class="muted" role="status" aria-live="polite">Only save information with a source or clearly label it as a hypothesis.</p>
+</div>
+<div class="rnd-filters"><input id="rndSearch" type="search" placeholder="Search research, region, tags…"><select id="rndFilter"><option value="all">All categories</option><option value="market">Market / Industry</option><option value="technology">Technology</option><option value="machine_maintenance">Machine maintenance</option><option value="factory_pain_point">Factory pain point</option><option value="competitor">Competitor watch</option><option value="customer_lead">Potential factory / customer</option><option value="jobs">Jobs / workforce</option><option value="regulation">Regulation / export</option><option value="keyword">Search keywords</option><option value="strategy">Strategy / action</option></select></div>
+<div class="tabs" id="rndStatusTabs"><button class="active" data-rnd-status="all" type="button">All</button><button data-rnd-status="new" type="button">New</button><button data-rnd-status="reviewed" type="button">Reviewed</button><button data-rnd-status="actionable" type="button">Actionable</button><button data-rnd-status="watchlist" type="button">Watchlist</button><button data-rnd-status="archived" type="button">Archived</button></div>
+<div id="rndList" aria-live="polite"><p class="muted">Sign in to load private R&amp;D records.</p></div>
 </section>
 
 <section class="card" id="privateAnalytics" aria-labelledby="analyticsTitle">
@@ -303,7 +335,57 @@ async function markOutreachSent(id){
  await loadOutreach();
 }
 
-function configureGoogleSheet(){
+
+let rndRows=[],rndStatus='all';
+const rndLabels={market:'Market / Industry',technology:'Technology',machine_maintenance:'Machine maintenance',factory_pain_point:'Factory pain point',competitor:'Competitor watch',customer_lead:'Potential factory / customer',jobs:'Jobs / workforce',regulation:'Regulation / export',keyword:'Search keywords',strategy:'Strategy / action'};
+function rndSay(v){$('rndMsg').textContent=v}
+async function loadRnd(){
+ if(!db)return;
+ $('rndList').innerHTML='<p class="muted">Loading private R&D records…</p>';
+ const {data,error}=await db.from('market_rnd_research').select('id,title,category,region,summary,findings,sources,confidence,status,priority,next_action,tags,research_date,created_at,updated_at').order('research_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
+ if(error){$('rndList').innerHTML='<p class="muted">R&D library could not load: '+esc(error.message)+'</p>';return}
+ rndRows=data||[];
+ $('rndTotal').textContent=rndRows.length;
+ $('rndActionable').textContent=rndRows.filter(r=>r.status==='actionable').length;
+ $('rndHigh').textContent=rndRows.filter(r=>r.priority==='high').length;
+ $('rndNew').textContent=rndRows.filter(r=>r.status==='new').length;
+ renderRnd();
+}
+function renderRnd(){
+ const term=$('rndSearch').value.trim().toLowerCase(),cat=$('rndFilter').value;
+ const rows=rndRows.filter(r=>(rndStatus==='all'||r.status===rndStatus)&&(cat==='all'||r.category===cat)&&(!term||[r.title,r.region,r.summary,r.findings,r.next_action,(r.tags||[]).join(' ')].some(v=>String(v||'').toLowerCase().includes(term))));
+ if(!rows.length){$('rndList').innerHTML='<p class="muted">No matching research records. Add a new record above.</p>';return}
+ $('rndList').innerHTML=rows.map(r=>{
+  const sources=Array.isArray(r.sources)?r.sources:[];
+  const links=sources.map(s=>{const u=typeof s==='string'?s:s.url;const label=typeof s==='string'?s:(s.title||s.url);try{const x=new URL(u);if(!['https:','http:'].includes(x.protocol))return '';return '<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'}catch(e){return ''}}).join('');
+  const tags=(r.tags||[]).map(t=>'<span class="badge">'+esc(t)+'</span>').join(' ');
+  return '<article class="rnd-item"><div class="row"><strong>'+esc(r.priority.toUpperCase())+' PRIORITY</strong><span class="rnd-meta">'+esc(r.research_date||'')+'</span><span class="rnd-meta">'+esc((r.status||'new').toUpperCase())+'</span></div><h3>'+esc(r.title)+'</h3><div class="rnd-meta">'+esc(rndLabels[r.category]||r.category)+' · '+esc(r.region)+' · Evidence: '+esc(r.confidence)+'</div><p>'+esc(r.summary)+'</p><p>'+esc(r.findings)+'</p>'+(r.next_action?'<p><strong>Next action:</strong> '+esc(r.next_action)+'</p>':'')+(links?'<div class="rnd-sources"><strong>Sources:</strong> '+links+'</div>':'')+(tags?'<p class="rnd-meta">'+tags+'</p>':'')+'<div class="row"><label for="rnd-state-'+esc(r.id)+'">Update status</label><select id="rnd-state-'+esc(r.id)+'" data-rnd-id="'+esc(r.id)+'">'+['new','reviewed','actionable','watchlist','archived'].map(v=>'<option value="'+v+'" '+(r.status===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" data-rnd-save="'+esc(r.id)+'">Save</button><button type="button" data-rnd-delete="'+esc(r.id)+'" style="background:#8d2633">Delete</button></div></article>';
+ }).join('');
+}
+async function addRnd(){
+ const title=$('rndTitle').value.trim(),summary=$('rndSummary').value.trim();
+ if(title.length<3||!summary){rndSay('Please enter a title and a short summary.');return}
+ const sources=$('rndSources').value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean).map(url=>({url,title:url}));
+ for(const s of sources){try{const u=new URL(s.url);if(!['https:','http:'].includes(u.protocol))throw 0}catch(e){rndSay('One source link is invalid. Use full http/https URLs, one per line.');return}}
+ const payload={title,category:$('rndCategory').value,region:$('rndRegion').value.trim()||'India',priority:$('rndPriority').value,confidence:$('rndConfidence').value,status:$('rndStatus').value,summary,findings:$('rndFindings').value.trim(),sources,next_action:$('rndNextAction').value.trim(),tags:$('rndTags').value.split(',').map(x=>x.trim()).filter(Boolean),created_by:'SWEKSHA R&D'};
+ const {error}=await db.from('market_rnd_research').insert(payload);
+ if(error){rndSay('Could not save research: '+error.message);return}
+ ['rndTitle','rndSummary','rndFindings','rndSources','rndNextAction','rndTags'].forEach(id=>$(id).value='');
+ $('rndRegion').value='Surat, Gujarat, India';rndSay('Saved in the private R&D library.');await loadRnd();
+}
+async function saveRndStatus(id){
+ const select=$('rndList').querySelector('select[data-rnd-id="'+CSS.escape(id)+'"]');if(!select)return;
+ const {error}=await db.from('market_rnd_research').update({status:select.value,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){rndSay('Could not update status: '+error.message);return}
+ rndSay('Research status updated.');await loadRnd();
+}
+async function deleteRnd(id){
+ if(!confirm('Delete this private R&D research record?'))return;
+ const {error}=await db.from('market_rnd_research').delete().eq('id',id);
+ if(error){rndSay('Could not delete record: '+error.message);return}
+ rndSay('Research record deleted.');await loadRnd();
+}
+\nfunction configureGoogleSheet(){
  const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
  const defaultSheetUrl='https://docs.google.com/spreadsheets/d/10epMYr4PhyFt81Ql2oPtwlXeFLAikqohfMOivsi2jSQ/edit?gid=422368918#gid=422368918';
  const saved=localStorage.getItem('sweksha_admin_google_sheet_url')||defaultSheetUrl;
@@ -329,11 +411,11 @@ function configureGoogleSheet(){
 
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach()});
+$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd()});
 $('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
-$('addOutreachContact').addEventListener('click',addOutreachContact);
+$('addOutreachContact').addEventListener('click',addOutreachContact);\n$('rndAdd').addEventListener('click',addRnd);\n$('rndSearch').addEventListener('input',renderRnd);\n$('rndFilter').addEventListener('change',renderRnd);\n$('rndStatusTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rnd-status]');if(!b)return;rndStatus=b.dataset.rndStatus;$('rndStatusTabs').querySelectorAll('[data-rnd-status]').forEach(x=>x.classList.toggle('active',x===b));renderRnd()});\n$('rndList').addEventListener('click',e=>{const save=e.target.closest('[data-rnd-save]');const del=e.target.closest('[data-rnd-delete]');if(save)saveRndStatus(save.dataset.rndSave);if(del)deleteRnd(del.dataset.rndDelete)});
 $('outreachSearch').addEventListener('input',renderOutreach);
 $('refreshOutreach').addEventListener('click',loadOutreach);
 $('outreachTabs').addEventListener('click',e=>{const b=e.target.closest('[data-outreach-view]');if(!b)return;outreachView=b.dataset.outreachView;$('outreachTabs').querySelectorAll('[data-outreach-view]').forEach(x=>x.classList.toggle('active',x===b));renderOutreach()});
