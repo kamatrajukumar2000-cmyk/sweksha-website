@@ -120,9 +120,9 @@
 <div class="stat"><span class="muted">Report schedule</span><strong style="font-size:16px">Daily · 7 PM</strong></div>
 </div>
 <div class="card" id="ga4Dec1Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
-<h3 style="margin-top:0">2 December 2026 · GA4 Report Snapshot</h3>
-<p class="muted">GA4 property: SWEKSHA · Property time zone: Asia/Calcutta (IST). Report data returned from the connected GA4 property. Important: the connector returned cached data and this account does not support on-demand refresh, so treat these figures as the latest available snapshot, not a guaranteed final live total.</p>
-<h4>Latest available daily summary · 2 December</h4>
+<h3 style="margin-top:0">2 December 2026 · Full Website + WhatsApp Activity Snapshot</h3>
+<p class="muted">GA4 property: SWEKSHA · Time zone: Asia/Calcutta (IST). GA4 connector returned cached data; current plan does not support on-demand refresh. Figures are the latest available snapshot, not guaranteed final live totals.</p>
+<h4>Website traffic · 2 December</h4>
 <div class="stats">
 <div class="stat"><span class="muted">Active Users</span><strong>23</strong></div>
 <div class="stat"><span class="muted">Sessions</span><strong>38</strong></div>
@@ -133,7 +133,23 @@
 <div class="stat"><span class="muted">Avg. Engagement / Active User</span><strong>33 sec</strong></div>
 <div class="stat"><span class="muted">Key Events</span><strong>0</strong></div>
 </div>
-<h4>Hourly traffic · latest returned hour</h4>
+<h4>WhatsApp activity · tracked website button clicks</h4>
+<div class="stats">
+<div class="stat"><span class="muted">whatsapp_click events</span><strong>2</strong></div>
+<div class="stat"><span class="muted">Distinct WhatsApp link targets</span><strong>2</strong></div>
+<div class="stat"><span class="muted">Generic click events on WhatsApp links</span><strong>2</strong></div>
+</div>
+<p><strong>Interpretation:</strong> GA4 recorded 2 dedicated whatsapp_click events across 2 WhatsApp link targets. It also recorded 2 generic click events for the same type of links; these may represent the same button interactions and must not be added to the dedicated WhatsApp count. These are website click-outs, not proof that a WhatsApp message was sent or a conversation started.</p>
+<h4>Website contact enquiries · Supabase</h4>
+<div class="stats">
+<div class="stat"><span class="muted">Form enquiries submitted</span><strong>0</strong></div>
+<div class="stat"><span class="muted">New enquiries</span><strong>0</strong></div>
+<div class="stat"><span class="muted">Processed enquiries</span><strong>0</strong></div>
+</div>
+<p class="muted">Database count checked for 2 December, 00:00–23:59 IST. This covers enquiries submitted through the website form only; it does not include WhatsApp conversations or phone calls.</p>
+<h4>WhatsApp messages, contacts and replies</h4>
+<p><strong>Not available from the connected data:</strong> actual incoming WhatsApp messages, unique people who messaged, outgoing replies, unread chats, new contacts, and phone-call conversations. GA4 can count website button clicks, but cannot read a personal WhatsApp/WhatsApp Business inbox. These metrics are marked unavailable rather than guessed or shown as zero.</p>
+<h4>Hourly traffic · latest returned row</h4>
 <div class="stats">
 <div class="stat"><span class="muted">Hour returned</span><strong>17:00–17:59</strong></div>
 <div class="stat"><span class="muted">Active Users</span><strong>1</strong></div>
@@ -141,8 +157,8 @@
 <div class="stat"><span class="muted">Page Views</span><strong>2</strong></div>
 <div class="stat"><span class="muted">Events</span><strong>8</strong></div>
 </div>
-<p><strong>7 PM status:</strong> The hourly report did not return a 19:00–19:59 row for 2 December. Therefore, a verified 7 PM figure is not available yet; the 17:00 row above is shown only as the latest returned hourly row and must not be labelled as 7 PM.</p>
-<p class="muted">Data freshness warning: the analytics connector explicitly reported that these results came from cache and that on-demand refresh is not included in the current plan. Daily totals and hourly rows are separate reports; do not add hourly active-user counts to calculate daily unique users. Key Events = 0 means no configured key event was recorded in this report; it does not prove there were no WhatsApp clicks, calls or enquiries.</p>
+<p><strong>7 PM status:</strong> The hourly report did not return a 19:00–19:59 row. The 17:00 row above is not a 7 PM figure.</p>
+<p class="muted">Data freshness warning: connector reports are cached and on-demand refresh is not included in the current plan. Daily totals and hourly rows are separate reports. Key Events = 0 means no configured key event was recorded; it does not prove there were no enquiries, WhatsApp conversations or calls.</p>
 </div>
 <div class="card" id="ga4Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
 <h3 style="margin-top:0">Previous Saved Snapshot · 30 November 2026</h3>
