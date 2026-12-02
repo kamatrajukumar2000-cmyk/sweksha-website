@@ -37,11 +37,14 @@
 <h2 id="mediaOutreachTitle">Media Outreach · Private Email CRM</h2>
 <p class="muted">Private administrator-only tracking. Add new media contacts to the radar. Once an email is marked sent, that outlet is automatically hidden from the fresh radar for 15 days.</p>
 <div class="stats" id="outreachStats">
-<div class="stat"><span class="muted">Total outlets</span><strong id="outreachTotal">—</strong></div>
+<div class="stat"><span class="muted">Total tracked</span><strong id="outreachTotal">—</strong></div>
 <div class="stat"><span class="muted">Fresh radar</span><strong id="outreachProspects">—</strong></div>
 <div class="stat"><span class="muted">15-day cooldown</span><strong id="outreachCooling">—</strong></div>
 <div class="stat"><span class="muted">Follow-up due</span><strong id="outreachDue">—</strong></div>
-<div class="stat"><span class="muted">Published / replied</span><strong id="outreachSuccess">—</strong></div>
+<div class="stat"><span class="muted">Replies received</span><strong id="outreachReplies">—</strong></div>
+<div class="stat"><span class="muted">Positive / interested</span><strong id="outreachPositive">—</strong></div>
+<div class="stat"><span class="muted">Paid proposals</span><strong id="outreachPaid">—</strong></div>
+<div class="stat"><span class="muted">Bounced / failed</span><strong id="outreachBounced">—</strong></div>
 </div>
 <div class="card" style="background:#f8fbff">
 <h3 style="margin-top:0">Add a new media contact to the radar</h3>
@@ -62,6 +65,17 @@
 </div>
 <div class="toolbar"><input id="outreachSearch" type="search" placeholder="Search publication or email…"><button id="refreshOutreach" type="button">Refresh list</button></div>
 <div id="outreachList" aria-live="polite"><p class="muted">Sign in to load private outreach records.</p></div>
+<h3>Reply &amp; Delivery Intelligence</h3>
+<p class="muted">Incoming Gmail replies, editorial decisions, paid collaboration proposals, bounces and temporary delivery delays in one private view. Reply summaries are manually synced from Gmail and can be refreshed.</p>
+<div class="tabs" id="outreachReplyTabs">
+<button class="active" data-reply-view="all" type="button">All replies &amp; delivery</button>
+<button data-reply-view="positive" type="button">Interested / positive</button>
+<button data-reply-view="paid_offer" type="button">Paid proposals</button>
+<button data-reply-view="needs_action" type="button">Action required</button>
+<button data-reply-view="bounced" type="button">Bounced / failed</button>
+<button data-reply-view="delayed" type="button">Delivery delayed</button>
+</div>
+<div id="outreachReplyList" aria-live="polite"><p class="muted">Reply tracking will appear after sign-in.</p></div>
 <p class="muted">Cooldown calculation is automatic in the database: 15 days from the last sent timestamp. The dashboard tracks messages sent from Gmail; emails sent outside this panel must be logged here. It does not lock Gmail's own Send button.</p>
 </section>
 
@@ -303,7 +317,7 @@ async function update(id){
 }
 
 
-let outreachRows=[],outreachView='radar';
+let outreachRows=[],outreachView='radar',outreachReplyView='all';
 function outreachSay(v){$('outreachMsg').textContent=v}
 function outreachBucket(r){
  const now=Date.now(),next=r.next_eligible_at?new Date(r.next_eligible_at).getTime():0;
@@ -316,8 +330,9 @@ function outreachDate(v){return v?new Date(v).toLocaleString('en-IN',{dateStyle:
 async function loadOutreach(){
  if(!db)return;
  $('outreachList').innerHTML='<p class="muted">Loading outreach records…</p>';
- const {data,error}=await db.from('media_outreach').select('id,outlet_name,recipient_email,subject,last_sent_at,next_eligible_at,status,gmail_message_id,notes,created_at').order('created_at',{ascending:false}).limit(1000);
- if(error){$('outreachList').innerHTML='<p class="muted">Could not load media outreach: '+esc(error.message)+'</p>';return}
+ $('outreachReplyList').innerHTML='<p class="muted">Loading reply and delivery activity…</p>';
+ const {data,error}=await db.from('media_outreach').select('id,outlet_name,recipient_email,subject,last_sent_at,next_eligible_at,status,gmail_message_id,notes,created_at,reply_status,reply_from,reply_received_at,reply_summary,reply_message_id,delivery_status').order('created_at',{ascending:false}).limit(1000);
+ if(error){$('outreachList').innerHTML='<p class="muted">Could not load media outreach: '+esc(error.message)+'</p>';$('outreachReplyList').innerHTML='<p class="muted">Could not load reply records.</p>';return}
  outreachRows=data||[];
  const counts={radar:0,cooldown:0,due:0,history:0};
  outreachRows.forEach(r=>counts[outreachBucket(r)]++);
@@ -325,8 +340,32 @@ async function loadOutreach(){
  $('outreachProspects').textContent=counts.radar;
  $('outreachCooling').textContent=counts.cooldown;
  $('outreachDue').textContent=counts.due;
- $('outreachSuccess').textContent=outreachRows.filter(r=>['replied','published'].includes(r.status)).length;
+ $('outreachReplies').textContent=outreachRows.filter(r=>r.reply_status&&r.reply_status!=='no_reply').length;
+ $('outreachPositive').textContent=outreachRows.filter(r=>['positive','interested'].includes(r.reply_status)).length;
+ $('outreachPaid').textContent=outreachRows.filter(r=>r.reply_status==='paid_offer').length;
+ $('outreachBounced').textContent=outreachRows.filter(r=>['bounced','failed'].includes(r.delivery_status)).length;
  renderOutreach();
+ renderOutreachReplies();
+}
+function renderOutreachReplies(){
+ const rows=outreachRows.filter(r=>{
+  const reply=r.reply_status&&r.reply_status!=='no_reply';
+  const delivery=['bounced','failed','delayed'].includes(r.delivery_status);
+  if(outreachReplyView==='positive')return ['positive','interested'].includes(r.reply_status);
+  if(outreachReplyView==='paid_offer')return r.reply_status==='paid_offer';
+  if(outreachReplyView==='needs_action')return r.reply_status==='needs_action';
+  if(outreachReplyView==='bounced')return ['bounced','failed'].includes(r.delivery_status);
+  if(outreachReplyView==='delayed')return r.delivery_status==='delayed';
+  return reply||delivery;
+ });
+ if(!rows.length){$('outreachReplyList').innerHTML='<p class="muted">No replies or delivery alerts in this view yet.</p>';return}
+ $('outreachReplyList').innerHTML=rows.map(r=>{
+  const replyLabel={positive:'Positive',interested:'Interested',paid_offer:'Paid proposal',declined:'Declined',needs_action:'Action required',other:'Other reply',no_reply:'No reply'}[r.reply_status]||'No reply';
+  const deliveryLabel={sent:'Sent · delivery not independently confirmed',delivered_unknown:'Sent · delivery not independently confirmed',delayed:'Delivery delayed · Gmail retrying',bounced:'Bounced · not delivered',failed:'Failed'}[r.delivery_status]||'Delivery status unknown';
+  const kind=r.reply_status&&r.reply_status!=='no_reply'?replyLabel:deliveryLabel;
+  const date=r.reply_received_at?outreachDate(r.reply_received_at):(r.last_sent_at?outreachDate(r.last_sent_at):'—');
+  return '<article class="outreach-row"><div class="row"><span class="status">'+esc(kind.toUpperCase())+'</span><span class="outreach-meta">'+esc(date)+'</span></div><h3>'+esc(r.outlet_name)+'</h3><div class="outreach-meta">'+esc(r.reply_from||r.recipient_email)+'</div><p>'+esc(r.reply_summary||r.subject||'No reply details recorded yet')+'</p><div class="outreach-meta">Email: '+esc(r.recipient_email)+' · Delivery: '+esc(deliveryLabel)+'</div><div class="outreach-actions">'+(r.reply_message_id?'<a href="https://mail.google.com/mail/u/0/#all/'+encodeURIComponent(r.reply_message_id)+'" target="_blank" rel="noopener">Open Gmail reply</a>':'')+'</div></article>';
+ }).join('');
 }
 function renderOutreach(){
  const term=$('outreachSearch').value.trim().toLowerCase();
@@ -455,6 +494,7 @@ $('outreachSearch').addEventListener('input',renderOutreach);
 $('refreshOutreach').addEventListener('click',loadOutreach);
 $('outreachTabs').addEventListener('click',e=>{const b=e.target.closest('[data-outreach-view]');if(!b)return;outreachView=b.dataset.outreachView;$('outreachTabs').querySelectorAll('[data-outreach-view]').forEach(x=>x.classList.toggle('active',x===b));renderOutreach()});
 $('outreachList').addEventListener('click',e=>{const b=e.target.closest('[data-outreach-sent]');if(b)markOutreachSent(b.dataset.outreachSent)});
+$('outreachReplyTabs').addEventListener('click',e=>{const b=e.target.closest('[data-reply-view]');if(!b)return;outreachReplyView=b.dataset.replyView;$('outreachReplyTabs').querySelectorAll('[data-reply-view]').forEach(x=>x.classList.toggle('active',x===b));renderOutreachReplies()});
 $('searchRecords').addEventListener('input',render);
 $('exportCsv').addEventListener('click',exportCsv);
 $('statusFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;statusFilter=b.dataset.filter;$('statusFilters').querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
