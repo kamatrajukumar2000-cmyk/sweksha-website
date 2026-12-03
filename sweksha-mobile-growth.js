@@ -196,6 +196,53 @@
       field.remove();
     }
   };
+  function copyWebsiteUrlForSharing() {
+    var url = 'https://swekshacvd.com/';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(url).catch(function(){ return false; });
+    }
+    try {
+      var field=document.createElement('textarea'); field.value=url;
+      field.setAttribute('readonly',''); field.style.position='fixed'; field.style.opacity='0';
+      document.body.appendChild(field); field.select(); var ok=document.execCommand('copy'); field.remove();
+      return Promise.resolve(ok);
+    } catch (_) { return Promise.resolve(false); }
+  }
+  window.swekshaShareForWhatsAppChat = async function () {
+    try {
+      var file = await buildSwekshaQrCardFile();
+      var text = 'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting\\nWebsite: https://swekshacvd.com/';
+      if (navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))) {
+        await navigator.share({files:[file], title:'SWEKSHA CVD Service', text:text});
+        track('qr_card_share', {method:'whatsapp_chat_native_share',outcome:'shared'});
+        return;
+      }
+      var objectUrl=URL.createObjectURL(file);
+      var link=document.createElement('a'); link.href=objectUrl; link.download=file.name;
+      document.body.appendChild(link); link.click(); link.remove();
+      window.setTimeout(function(){URL.revokeObjectURL(objectUrl);},5000);
+      window.open('https://wa.me/?text='+encodeURIComponent(text), '_blank', 'noopener');
+      toast('QR इमेज सेव हो गई है। WhatsApp चैट में इमेज अटैच करें; वेबसाइट लिंक मैसेज में क्लिकेबल रहेगा।');
+      track('qr_card_share', {method:'whatsapp_chat_fallback',outcome:'downloaded'});
+    } catch (error) {
+      if (error && error.name==='AbortError') return;
+      toast('WhatsApp शेयर नहीं हो पाया। दोबारा कोशिश करें।');
+    }
+  };
+  window.swekshaPrepareWhatsAppStatus = async function () {
+    try {
+      var file=await buildSwekshaQrCardFile();
+      var objectUrl=URL.createObjectURL(file);
+      var link=document.createElement('a'); link.href=objectUrl; link.download=file.name;
+      document.body.appendChild(link); link.click(); link.remove();
+      window.setTimeout(function(){URL.revokeObjectURL(objectUrl);},5000);
+      var copied=await copyWebsiteUrlForSharing();
+      toast(copied === false ? 'QR इमेज सेव है। Status में Link sticker जोड़कर https://swekshacvd.com पेस्ट करें।' : 'QR इमेज सेव और वेबसाइट लिंक कॉपी। Status में Link sticker चुनें और लिंक पेस्ट करें।');
+      track('qr_card_share', {method:'whatsapp_status_link_sticker',outcome:'image_downloaded'});
+    } catch (_) {
+      toast('Status QR इमेज तैयार नहीं हुई। पेज रिफ्रेश करके कोशिश करें।');
+    }
+  };
   window.swekshaShareQrCard = async function () {
     track('share_click', {method:'branded_qr_image',source:'qr_service_card'});
     try {
