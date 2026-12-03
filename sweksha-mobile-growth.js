@@ -125,6 +125,9 @@
   }
   function addActions() {
     if (!document.body || document.getElementById('sweksha-share-link')) return;
+    var install = makeButton('button', 'sweksha-install-quick-link', 'Install SWEKSHA App', 'Install App', '↓ Install');
+    install.classList.add('sx-install-quick-action');
+    install.addEventListener('click', function () { window.swekshaInstallApp(); });
     var share = makeButton('button', 'sweksha-share-link', 'Share this SWEKSHA page', 'Share', '↗');
     share.addEventListener('click', sharePage);
     var qr = makeButton('a', 'sweksha-qr-link', 'Open SWEKSHA QR service card', 'QR Service Card', '▦', '/sweksha-service-card.html');
@@ -136,14 +139,17 @@
     if (videoCall) {
       // Keep the existing WhatsApp, voice-call, Instagram and video-call controls untouched.
       // The new Share and QR circles sit directly above the existing video-call circle.
+      document.body.appendChild(install);
       document.body.appendChild(share);
       document.body.appendChild(qr);
+      install.classList.add('sx-home-quick-action');
       share.classList.add('sx-home-quick-action');
       qr.classList.add('sx-home-quick-action');
     } else {
       var stack = document.createElement('nav');
       stack.className = 'sx-page-quick-actions';
       stack.setAttribute('aria-label', 'SWEKSHA share tools');
+      stack.appendChild(install);
       stack.appendChild(share);
       stack.appendChild(qr);
       document.body.appendChild(stack);
