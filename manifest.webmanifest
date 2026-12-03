@@ -1,0 +1,18 @@
+{
+  "name": "SWEKSHA CVD Diamond Machine Service & Consulting",
+  "short_name": "SWEKSHA",
+  "description": "CVD and MPCVD machine service, repair and technical support across India.",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#061426",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "/assets/sweksha-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
