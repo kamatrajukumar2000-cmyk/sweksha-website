@@ -117,119 +117,118 @@
   }
   async function buildSwekshaQrCardFile() {
     var qrImage = document.querySelector('.qr img');
-    var qrUrl = qrImage && qrImage.src ? qrImage.src : 'https://api.qrserver.com/v1/create-qr-code/?size=640x640&data=' + encodeURIComponent('https://swekshacvd.com/qr/?source=shared-qr');
-    var response = await fetch(qrUrl, { mode: 'cors', cache: 'no-store' });
-    if (!response.ok) throw new Error('QR image could not be loaded');
-    var qrBlob = await response.blob();
-    if (!qrBlob.type || qrBlob.type.indexOf('image/') !== 0) throw new Error('QR response was not an image');
-    var objectUrl = URL.createObjectURL(qrBlob);
-    try {
-      var qr = new Image();
-      qr.crossOrigin = 'anonymous';
-      await new Promise(function (resolve, reject) {
-        qr.onload = resolve;
-        qr.onerror = reject;
-        qr.src = objectUrl;
-      });
-      var canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1350;
-      var ctx = canvas.getContext('2d');
-      var bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-      bg.addColorStop(0, '#07182b');
-      bg.addColorStop(1, '#123d59');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 1080, 1350);
-      ctx.strokeStyle = '#35cdbb';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(28, 28, 1024, 1294);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#8be7dc';
-      ctx.font = 'bold 36px Arial';
-      ctx.fillText('SWEKSHA', 540, 105);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 48px Arial';
-      ctx.fillText('CVD / MPCVD DIAMOND MACHINE', 540, 185);
-      ctx.fillText('SERVICE & CONSULTING', 540, 245);
-      ctx.fillStyle = '#c5d7e8';
-      ctx.font = '30px Arial';
-      ctx.fillText('Machine servicing • Troubleshooting • Plant setup', 540, 310);
-      ctx.fillText('Technical support across India', 540, 355);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(290, 405, 500, 500);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(qr, 315, 430, 450, 450);
-      ctx.imageSmoothingEnabled = true;
-      ctx.fillStyle = '#8be7dc';
-      ctx.font = 'bold 36px Arial';
-      ctx.fillText('SCAN TO VISIT SWEKSHA', 540, 975);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 38px Arial';
-      ctx.fillText('Call / WhatsApp: +91 78274 74249', 540, 1060);
-      ctx.fillStyle = '#8be7dc';
-      ctx.font = 'bold 24px Arial';
-      ctx.fillText('WEBSITE LINK', 540, 1100);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 34px Arial';
-      ctx.fillText('https://swekshacvd.com', 540, 1145);
-      ctx.font = '26px Arial';
-      ctx.fillText('Vacuum & Leak Testing  |  Power Supply & Magnetron', 540, 1190);
-      ctx.fillText('Surat, Gujarat  •  Online consulting across India', 540, 1240);
-      var cardBlob = await new Promise(function (resolve, reject) {
-        canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('Could not create QR card image')); }, 'image/png');
-      });
-      return new File([cardBlob], 'SWEKSHA-CVD-Service-QR-Card.png', { type: 'image/png' });
-    } finally {
-      URL.revokeObjectURL(objectUrl);
+    if (!qrImage) throw new Error('QR image is missing');
+    if (!qrImage.complete || !qrImage.naturalWidth) {
+      await new Promise(function(resolve,reject){ qrImage.onload=resolve; qrImage.onerror=reject; });
     }
+    var canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 1125;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas is not available');
+    var bg = ctx.createLinearGradient(0, 0, 900, 1125);
+    bg.addColorStop(0, '#07182b');
+    bg.addColorStop(1, '#123d59');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 900, 1125);
+    ctx.strokeStyle = '#35cdbb';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, 852, 1077);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8be7dc';
+    ctx.font = 'bold 30px Arial';
+    ctx.fillText('SWEKSHA', 450, 88);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 39px Arial';
+    ctx.fillText('CVD / MPCVD DIAMOND MACHINE', 450, 150);
+    ctx.fillText('SERVICE & CONSULTING', 450, 200);
+    ctx.fillStyle = '#c5d7e8';
+    ctx.font = '25px Arial';
+    ctx.fillText('Machine servicing • Troubleshooting • Plant setup', 450, 255);
+    ctx.fillText('Technical support across India', 450, 292);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(250, 325, 400, 400);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(qrImage, 270, 345, 360, 360);
+    ctx.imageSmoothingEnabled = true;
+    ctx.fillStyle = '#8be7dc';
+    ctx.font = 'bold 30px Arial';
+    ctx.fillText('SCAN TO VISIT SWEKSHA', 450, 780);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 31px Arial';
+    ctx.fillText('Call / WhatsApp: +91 78274 74249', 450, 850);
+    ctx.fillStyle = '#8be7dc';
+    ctx.font = 'bold 21px Arial';
+    ctx.fillText('WEBSITE LINK', 450, 890);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 29px Arial';
+    ctx.fillText('https://swekshacvd.com', 450, 930);
+    ctx.font = '21px Arial';
+    ctx.fillText('Vacuum & Leak Testing | Power Supply & Magnetron', 450, 985);
+    ctx.fillText('Surat, Gujarat • Online consulting across India', 450, 1025);
+    var cardBlob = await new Promise(function(resolve,reject){
+      canvas.toBlob(function(blob){ if(blob) resolve(blob); else reject(new Error('Image export failed')); }, 'image/jpeg', 0.84);
+    });
+    return new File([cardBlob], 'SWEKSHA-CVD-Service-QR-Card.jpg', {type:'image/jpeg'});
   }
-  window.swekshaCopyWebsiteLink = function () {\n    var websiteUrl = 'https://swekshacvd.com/';\n    function copied() { track('share', { method: 'copy_website_url', content_type: 'website', item_id: '/' }); toast('Website link copied. WhatsApp Status में Link sticker लगाकर यह URL paste करें: ' + websiteUrl); }\n    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(websiteUrl).then(copied).catch(function () { toast('Copy this website link: ' + websiteUrl); }); }\n    else {\n      var field = document.createElement('textarea'); field.value = websiteUrl; field.setAttribute('readonly', ''); field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field); field.select();\n      try { document.execCommand('copy'); copied(); } catch (_) { toast('Copy this website link: ' + websiteUrl); }\n      field.remove();\n    }\n  };\n  window.swekshaShareQrCard = async function () {
-    track('share_click', { method: 'branded_qr_image', source: 'qr_service_card' });
+  window.swekshaToggleShareOptions = function () {
+    var menu = document.getElementById('sweksha-share-options');
+    var trigger = document.querySelector('.share-main');
+    if (!menu || !trigger) return;
+    var opening = menu.hidden;
+    menu.hidden = !opening;
+    trigger.setAttribute('aria-expanded', String(opening));
+  };
+  window.swekshaCopyWebsiteLink = function () {
+    var websiteUrl = 'https://swekshacvd.com/';
+    function copied() {
+      track('share', {method:'copy_website_url',content_type:'website',item_id:'/'});
+      toast('Website link copied: ' + websiteUrl);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(websiteUrl).then(copied).catch(function(){ toast('Copy this link: ' + websiteUrl); });
+    } else {
+      var field=document.createElement('textarea');
+      field.value=websiteUrl; field.setAttribute('readonly','');
+      field.style.position='fixed'; field.style.opacity='0';
+      document.body.appendChild(field); field.select();
+      try { document.execCommand('copy'); copied(); } catch (_) { toast('Copy this link: ' + websiteUrl); }
+      field.remove();
+    }
+  };
+  window.swekshaShareQrCard = async function () {
+    track('share_click', {method:'branded_qr_image',source:'qr_service_card'});
     try {
       var cardFile = await buildSwekshaQrCardFile();
-      var shareData = {
-        files: [cardFile],
-        title: 'SWEKSHA CVD / MPCVD Service',
-        text: 'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting'
-      };
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [cardFile] })) {
+      var shareData = {files:[cardFile],title:'SWEKSHA CVD / MPCVD Service',text:'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting - https://swekshacvd.com/'};
+      if (navigator.share && (!navigator.canShare || navigator.canShare({files:[cardFile]}))) {
         await navigator.share(shareData);
-        track('qr_card_share', { method: 'branded_png_file', outcome: 'shared' });
+        track('qr_card_share', {method:'branded_jpeg_file',outcome:'shared'});
         return;
       }
-      var downloadUrl = URL.createObjectURL(cardFile);
-      var link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = cardFile.name;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 3000);
-      track('qr_card_share', { method: 'branded_png_download', outcome: 'downloaded' });
-      toast('SWEKSHA details वाला QR कार्ड PNG में सेव हो गया। अब इसे WhatsApp Status में फोटो की तरह लगाएँ।');
+      var downloadUrl=URL.createObjectURL(cardFile);
+      var link=document.createElement('a');
+      link.href=downloadUrl; link.download=cardFile.name;
+      document.body.appendChild(link); link.click(); link.remove();
+      window.setTimeout(function(){URL.revokeObjectURL(downloadUrl);},5000);
+      track('qr_card_share', {method:'branded_jpeg_download',outcome:'downloaded'});
+      toast('हल्की QR इमेज सेव हो गई। अब इसे WhatsApp Status में लगाएँ।');
     } catch (error) {
-      if (error && error.name === 'AbortError') return;
-      track('qr_card_share', { method: 'branded_qr_image_error', outcome: 'fallback' });
-      toast('QR कार्ड नहीं बन पाया। कृपया Save QR Image दबाकर दोबारा कोशिश करें।');
+      if (error && error.name==='AbortError') return;
+      track('qr_card_share', {method:'branded_qr_image_error',outcome:'fallback'});
+      toast('फोन में शेयर सुविधा उपलब्ध नहीं हुई। नीचे Visit Website खोलें या QR पेज को रिफ्रेश करें।');
     }
   };
   window.swekshaDownloadQrImage = async function () {
     try {
-      var cardFile = await buildSwekshaQrCardFile();
-      var objectUrl = URL.createObjectURL(cardFile);
-      var link = document.createElement('a');
-      link.href = objectUrl;
-      link.download = cardFile.name;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 3000);
-      toast('SWEKSHA की पूरी जानकारी वाला QR कार्ड PNG में सेव हो गया।');
-    } catch (_) {
-      var qrImage = document.querySelector('.qr img');
-      if (qrImage) window.open(qrImage.src, '_blank', 'noopener');
-      toast('QR कार्ड नहीं बन पाया। QR चित्र खोलकर सेव करें।');
-    }
+      var cardFile=await buildSwekshaQrCardFile();
+      var objectUrl=URL.createObjectURL(cardFile);
+      var link=document.createElement('a');
+      link.href=objectUrl; link.download=cardFile.name;
+      document.body.appendChild(link); link.click(); link.remove();
+      window.setTimeout(function(){URL.revokeObjectURL(objectUrl);},5000);
+      toast('हल्की SWEKSHA QR इमेज सेव हो गई।');
+    } catch (_) { toast('QR इमेज तैयार नहीं हो सकी। पेज रिफ्रेश करके दोबारा कोशिश करें।'); }
   };
   function addManifest() {
     if (!document.querySelector('link[rel="manifest"]')) {
