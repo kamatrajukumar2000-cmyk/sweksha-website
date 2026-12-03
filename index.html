@@ -532,18 +532,9 @@
 #sweksha-app-promo{padding:58px 0;background:radial-gradient(circle at 85% 20%,rgba(35,199,183,.20),transparent 34%),linear-gradient(125deg,#061426 0%,#0b2941 58%,#075b60 100%);color:#fff;overflow:hidden}#sweksha-app-promo .app-promo-shell{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:30px;align-items:center}#sweksha-app-promo .app-kicker{display:inline-flex;gap:8px;color:#8be7dc;font-size:12px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}#sweksha-app-promo h2{font-size:clamp(29px,4vw,43px);line-height:1.12;margin:12px 0;color:#fff}#sweksha-app-promo p{color:#d4e4ee;max-width:650px;font-size:16px}#sweksha-app-promo .app-features{display:flex;gap:9px;flex-wrap:wrap;margin:19px 0 23px}#sweksha-app-promo .app-features span{border:1px solid rgba(139,231,220,.3);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 11px;color:#e8f7f7;font-size:12px;font-weight:700}#sweksha-app-promo .app-actions{display:flex;gap:11px;flex-wrap:wrap}#sweksha-app-promo .app-install-btn{border:0;border-radius:10px;background:#23c7b7;color:#041820;padding:13px 20px;font-weight:850;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.2)}#sweksha-app-promo .app-install-btn:hover{background:#72e5d9;transform:translateY(-2px)}#sweksha-app-promo .app-qr-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:12px 18px;color:#fff;font-weight:750}#sweksha-app-promo .app-install-note{font-size:12px!important;color:#a9c6d7!important;margin-top:13px}#sweksha-app-promo .app-visual{min-height:240px;display:grid;place-items:center;position:relative}#sweksha-app-promo .app-device{width:min(250px,80%);padding:12px;border-radius:28px;background:linear-gradient(145deg,#f7ffff,#b8d5dc);box-shadow:0 25px 65px rgba(0,0,0,.4);transform:rotate(5deg)}#sweksha-app-promo .app-screen{min-height:205px;border-radius:19px;padding:20px 16px;background:linear-gradient(155deg,#071827,#0d4052);border:1px solid #8be7dc;display:flex;flex-direction:column;justify-content:space-between}#sweksha-app-promo .app-logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#23c7b7,#d4fff8);color:#06202a;font-size:25px;font-weight:950;box-shadow:0 8px 24px #23c7b755}#sweksha-app-promo .app-screen strong{font-size:22px;line-height:1.15;color:#fff}#sweksha-app-promo .app-screen small{color:#9debe2;font-size:11px;letter-spacing:1px;font-weight:800}@media(max-width:760px){#sweksha-app-promo{padding:44px 0}#sweksha-app-promo .app-promo-shell{grid-template-columns:1fr;gap:12px}#sweksha-app-promo .app-visual{min-height:190px}#sweksha-app-promo .app-device{width:210px}#sweksha-app-promo .app-screen{min-height:170px}}@media(prefers-reduced-motion:reduce){#sweksha-app-promo .app-install-btn{transition:none}}
 </style>
 
-<style id="sweksha-cvd-plant-visual-motion">
-.cvd-plant-visual-band{position:relative;isolation:isolate;width:100%;height:clamp(260px,38vw,520px);overflow:hidden;background:#061426 url("./cvd-plant-banner.jpg.png") center 46%/cover no-repeat;border-top:1px solid rgba(103,211,255,.2);border-bottom:1px solid rgba(103,211,255,.18);box-shadow:inset 0 24px 55px rgba(1,10,24,.35),inset 0 -28px 65px rgba(1,10,24,.5);perspective:1400px}
-.cvd-plant-visual-band:before{content:"";position:absolute;inset:-4%;z-index:-1;background:linear-gradient(90deg,rgba(2,12,28,.12),rgba(2,12,28,.02) 48%,rgba(2,12,28,.2)),radial-gradient(ellipse at 50% 82%,rgba(24,177,255,.2),transparent 56%);animation:cvdPlantAtmosphere 14s ease-in-out infinite alternate}
-.cvd-plant-visual-depth{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform-style:preserve-3d}
-.cvd-plant-orbit{position:absolute;left:50%;top:57%;width:min(62vw,780px);height:min(17vw,190px);border:1px solid rgba(94,218,255,.28);border-radius:50%;box-shadow:0 0 28px rgba(25,168,255,.12),inset 0 0 22px rgba(25,168,255,.08);transform:translate(-50%,-50%) rotateX(68deg);animation:cvdPlantOrbit 18s linear infinite}
-.cvd-plant-orbit-two{width:min(46vw,570px);height:min(13vw,145px);border-color:rgba(44,231,220,.24);animation-duration:24s;animation-direction:reverse}
-.cvd-plant-light-sweep{position:absolute;inset:-30% auto -30% -35%;width:26%;background:linear-gradient(90deg,transparent,rgba(137,229,255,.10),transparent);filter:blur(12px);transform:skewX(-18deg);animation:cvdPlantSweep 11s ease-in-out infinite}
-@keyframes cvdPlantAtmosphere{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.025)}}
-@keyframes cvdPlantOrbit{from{rotate:0deg}to{rotate:360deg}}
-@keyframes cvdPlantSweep{0%,18%{left:-35%;opacity:0}35%{opacity:.8}72%,100%{left:115%;opacity:0}}
-@media(max-width:760px){.cvd-plant-visual-band{height:clamp(220px,62vw,340px);background-position:48% center;background-size:cover}.cvd-plant-orbit{width:88vw;height:24vw;top:62%}.cvd-plant-orbit-two{width:68vw;height:19vw}}
-@media(prefers-reduced-motion:reduce){.cvd-plant-visual-band:before,.cvd-plant-orbit,.cvd-plant-light-sweep{animation:none!important}}
+<style id="sweksha-cvd-plant-visual-static">
+.cvd-plant-visual-band{display:block;width:100%;height:clamp(260px,42vw,560px);min-height:220px;overflow:hidden;background:#f4f7fa url("./cvd-plant-banner.jpg.png") center center/cover no-repeat;margin:0;padding:0}
+@media(max-width:760px){.cvd-plant-visual-band{height:clamp(220px,62vw,360px);background-position:center center;background-size:cover}}
 </style>
 </head>
   
@@ -612,14 +603,8 @@
 
 
 
-    <!-- Immersive CVD plant visual band: background-only, no promotional text -->
-    <section class="cvd-plant-visual-band" aria-label="CVD diamond plant visual" role="img">
-      <div class="cvd-plant-visual-depth" aria-hidden="true">
-        <span class="cvd-plant-orbit cvd-plant-orbit-one"></span>
-        <span class="cvd-plant-orbit cvd-plant-orbit-two"></span>
-        <span class="cvd-plant-light-sweep"></span>
-      </div>
-    </section>
+    <!-- Static plant photograph directly below the existing homepage hero -->
+    <section class="cvd-plant-visual-band" aria-label="CVD machine plant photograph" role="img"></section>
 
 <dialog id="demoBookingDialog" aria-labelledby="demoBookingTitle" style="width:min(680px,94vw);max-width:none;max-height:92vh;padding:0;border:1px solid #cbd8e5;border-radius:18px;box-shadow:0 24px 80px #0008;color:#182333">
   <div style="background:#07111f;color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><p style="color:#8be7dc;font-size:12px;font-weight:800;letter-spacing:1px">SWEKSHA · DEMO REQUEST</p><h2 id="demoBookingTitle" style="font-size:25px;margin:4px 0 0">Book a CVD / MPCVD Demo</h2></div><button type="button" id="closeDemoBooking" aria-label="Close form" style="background:#ffffff20;color:#fff;border:1px solid #ffffff55;border-radius:50%;width:40px;height:40px;font-size:22px">×</button></div>
