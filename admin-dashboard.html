@@ -119,8 +119,16 @@
 <div class="stat"><span class="muted">Measurement ID</span><strong style="font-size:16px">G-BS07RECY42</strong></div>
 <div class="stat"><span class="muted">Report schedule</span><strong style="font-size:16px">Daily · 7 PM</strong></div>
 </div>
+<section class="card" id="dailyAnalyticsLive" aria-labelledby="dailyAnalyticsTitle">
+<h2 id="dailyAnalyticsTitle">Daily Website Analytics · Private Report Archive</h2>
+<p class="muted">Latest saved daily report from GA4. This is the most recent archived report, not a second live visitor counter. Data freshness and missing metrics are shown explicitly.</p>
+<div class="row"><button id="refreshDailyAnalytics" type="button">Refresh analytics report</button><span id="analyticsArchiveStatus" class="muted" role="status" aria-live="polite">Sign in to load saved reports.</span></div>
+<div id="analyticsLatest" aria-live="polite"><p class="muted">No report loaded.</p></div>
+<h3>Previous daily reports</h3>
+<div id="analyticsHistory"><p class="muted">Historical reports will appear here after sign-in.</p></div>
+</section>
 <div class="card" id="ga4Dec1Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
-<h3 style="margin-top:0">2 December 2026 · Full Website + WhatsApp Activity Snapshot</h3>
+<h3 style="margin-top:0">Historical Snapshot · 2 December 2026 (Static, Not Live)</h3>
 <p class="muted">GA4 property: SWEKSHA · Time zone: Asia/Calcutta (IST). GA4 connector returned cached data; current plan does not support on-demand refresh. Figures are the latest available snapshot, not guaranteed final live totals.</p>
 <h4>Website traffic · 2 December</h4>
 <div class="stats">
@@ -162,7 +170,7 @@
 </div>
 <div class="card" id="ga4Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
 <h3 style="margin-top:0">Previous Saved Snapshot · 30 November 2026</h3>
-<p class="muted">Historical GA4 snapshot · 30 November 2026 · Retained for day-to-day comparison. The newer 1 December snapshot is displayed above.</p>
+<p class="muted">Historical GA4 snapshot · 30 November 2026 · Static historical reference only. Check the Daily Website Analytics archive above for the latest saved report.</p>
 <div class="stats">
 <div class="stat"><span class="muted">Active Users</span><strong>59</strong><span class="muted">Distinct users</span></div>
 <div class="stat"><span class="muted">Sessions</span><strong>118</strong><span class="muted">Visits started</span></div>
@@ -237,6 +245,33 @@ const $=id=>document.getElementById(id);
 let db=null,kind='reviews',rows=[],statusFilter='all';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
+function metricValue(v,suffix=''){
+ if(v===null||v===undefined||v==='')return 'Not available';
+ if(typeof v==='number')return v.toLocaleString('en-IN')+suffix;
+ return esc(v)+suffix;
+}
+async function loadDailyAnalytics(){
+ const status=$('analyticsArchiveStatus'),latestBox=$('analyticsLatest'),historyBox=$('analyticsHistory');
+ if(!db){status.textContent='Sign in to view private analytics reports.';return}
+ status.textContent='Loading saved daily reports…';
+ latestBox.innerHTML='<p class="muted">Loading…</p>';
+ const {data,error}=await db.from('daily_analytics_reports')
+  .select('report_date,report_type,generated_at,source_status,summary,report_data')
+  .order('report_date',{ascending:false}).order('generated_at',{ascending:false}).limit(30);
+ if(error){status.textContent='Analytics archive could not load: '+error.message;latestBox.innerHTML='<p class="muted">Check administrator access and table permissions.</p>';historyBox.innerHTML='';return}
+ const reports=data||[];
+ if(!reports.length){status.textContent='No daily report has been saved yet. The scheduled 7 PM report will populate this archive after its next successful run.';latestBox.innerHTML='<p class="muted">No archived analytics report yet.</p>';historyBox.innerHTML='';return}
+ const r=reports[0],d=r.report_data||{};
+ const freshness=r.source_status==='verified'?'Freshly verified':r.source_status==='cached'?'Cached connector data':r.source_status==='partial'?'Partial data':r.source_status==='unavailable'?'GA4 unavailable':'Unverified data';
+ status.textContent='Latest report: '+r.report_date+' · '+freshness+' · Saved '+(r.generated_at?new Date(r.generated_at).toLocaleString('en-IN'):'time unavailable');
+ const cards=[['Active users',d.active_users],['Sessions',d.sessions],['Page views',d.page_views],['Engagement rate',d.engagement_rate],['Total events',d.total_events],['Key events',d.key_events]];
+ const metrics=cards.map(([label,value])=>'<div class="stat"><span class="muted">'+label+'</span><strong>'+metricValue(value)+'</strong></div>').join('');
+ const leads=d.lead_events&&typeof d.lead_events==='object'?Object.entries(d.lead_events).map(([name,count])=>'<div class="stat"><span class="muted">'+esc(name)+'</span><strong>'+metricValue(count)+'</strong></div>').join(''):'';
+ const sources=Array.isArray(d.traffic_sources)?d.traffic_sources.map(x=>'<div class="entry"><strong>'+esc(x.source||'Unknown')+'</strong><span class="muted"> · '+metricValue(x.sessions)+' sessions</span></div>').join(''):'';
+ const pages=Array.isArray(d.top_pages)?d.top_pages.map(x=>'<div class="entry"><strong>'+esc(x.page_path||'Unknown page')+'</strong><span class="muted"> · '+metricValue(x.views)+' views</span></div>').join(''):'';
+ latestBox.innerHTML='<p><strong>'+esc(r.summary||'Daily report saved.')+'</strong></p><p class="muted">Property: '+esc(d.property_name||'Not specified')+' · Measurement ID: '+esc(d.measurement_id||'Not verified')+' · Date range: '+esc(typeof d.date_range==='string'?d.date_range:(d.date_range?JSON.stringify(d.date_range):'Not specified'))+'</p><div class="stats">'+metrics+'</div>'+(leads?'<h4>Lead / contact events</h4><div class="stats">'+leads+'</div>':'')+(sources?'<h4>Traffic sources</h4>'+sources:'')+(pages?'<h4>Top pages</h4>'+pages:'')+(d.freshness_note?'<p class="muted">Freshness: '+esc(d.freshness_note)+'</p>':'')+(Array.isArray(d.limitations)&&d.limitations.length?'<p class="muted">Limitations: '+esc(d.limitations.join('; '))+'</p>':'');
+ historyBox.innerHTML=reports.length>1?reports.slice(1).map(x=>'<article class="entry"><strong>'+esc(x.report_date)+'</strong> · '+esc(x.source_status)+'<p>'+esc(x.summary||'Daily report')+'</p></article>').join(''):'<p class="muted">No earlier archived reports.</p>';
+}
 let googleSheetConfigured=false;
 async function signIn(){
  const key=$('key').value.trim(),email=$('email').value.trim().toLowerCase(),password=$('password').value;
@@ -255,6 +290,7 @@ async function signIn(){
   await loadCoreProfiles();
   await loadOutreach();
   await loadRnd();
+  await loadDailyAnalytics();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -493,6 +529,7 @@ function configureGoogleSheet(){
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
 $('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd()});
+$('refreshDailyAnalytics').addEventListener('click',loadDailyAnalytics);
 $('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
