@@ -133,6 +133,12 @@
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Time (IST)</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Activity</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Source</th></tr></thead><tbody id="liveActivityRows"><tr><td colspan="4" class="muted" style="padding:12px">Loading live activity…</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">These are first-party events recorded by the SWEKSHA website, not Google Analytics totals. Active sessions are an estimate based on distinct session IDs seen in the last five minutes. This panel refreshes while you are signed in and the dashboard tab is open; it does not run when your browser is closed.</p>
 </div>
+<div class="card" id="ga4RealtimePanel" style="background:#f7f8ff;border:1px solid #c9c9ef;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Google Analytics · Live Realtime</h3><p class="muted" style="margin:4px 0">Direct GA4 Realtime Data API · rolling last 30 minutes</p></div><span id="ga4RealtimeStatus" class="muted">Checking secure connection…</span></div>
+ <div class="stats"><div class="stat"><span class="muted">Active users · last 30 min</span><strong id="ga4RealtimeUsers">—</strong></div><div class="stat"><span class="muted">Events · last 30 min</span><strong id="ga4RealtimeEvents">—</strong></div></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Event</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Event count</th></tr></thead><tbody id="ga4RealtimeRows"><tr><td colspan="4" class="muted" style="padding:12px">Waiting for secure GA4 credentials.</td></tr></tbody></table></div>
+ <p id="ga4RealtimeUpdated" class="muted">This is the direct Google Analytics realtime window, not full-day totals. It refreshes every 60 seconds after credentials are configured.</p>
+</div>
 <div class="stats">
 <div class="stat"><span class="muted">GA4 property</span><strong style="font-size:16px">SWEKSHA</strong></div>
 <div class="stat"><span class="muted">Measurement ID</span><strong style="font-size:16px">G-BS07RECY42</strong></div>
@@ -319,7 +325,7 @@
 const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
 const ADMIN='kamatrajukumar2000@gmail.com';
 const $=id=>document.getElementById(id);
-let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false;
+let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false,ga4RealtimeTimer=null,ga4RealtimeBusy=false,ga4RealtimeConfigured=true;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
 let googleSheetConfigured=false;
@@ -343,6 +349,9 @@ async function signIn(){
   await loadAppQrAnalytics();
   await loadDailyAnalyticsHistory();
   startLiveActivityPolling();
+  loadGa4Realtime();
+  if(ga4RealtimeTimer)clearInterval(ga4RealtimeTimer);
+  ga4RealtimeTimer=setInterval(loadGa4Realtime,60000);
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -555,6 +564,34 @@ async function deleteRnd(id){
  rndSay('Research record deleted.');await loadRnd();
 }
 
+async function loadGa4Realtime(){
+ if(!db||ga4RealtimeBusy||!ga4RealtimeConfigured)return;
+ ga4RealtimeBusy=true;
+ const status=$('ga4RealtimeStatus');
+ status.textContent='● Fetching from Google…';
+ try{
+  const {data,error}=await db.functions.invoke('ga4-realtime',{body:{}});
+  if(error)throw error;
+  if(!data?.configured){
+   ga4RealtimeConfigured=false;
+   status.textContent='Setup required';
+   $('ga4RealtimeUpdated').textContent=data?.error||'Add the GA4 service-account credentials in Supabase Edge Function secrets.';
+   $('ga4RealtimeRows').innerHTML='<tr><td colspan="4" class="muted" style="padding:12px">GA4 connection is deployed but credentials are not configured.</td></tr>';
+   return;
+  }
+  $('ga4RealtimeUsers').textContent=Number(data.activeUsers||0).toLocaleString('en-IN');
+  $('ga4RealtimeEvents').textContent=Number(data.eventCount||0).toLocaleString('en-IN');
+  $('ga4RealtimeRows').innerHTML=(data.rows||[]).slice(0,30).map(r=>'<tr><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.eventName)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;overflow-wrap:anywhere">'+esc(r.pagePath)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+Number(r.activeUsers||0).toLocaleString('en-IN')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+Number(r.eventCount||0).toLocaleString('en-IN')+'</td></tr>').join('')||'<tr><td colspan="4" class="muted" style="padding:12px">No GA4 realtime events in this window.</td></tr>';
+  const fetched=data.fetchedAt?new Date(data.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'}):'just now';
+  status.textContent='● Connected · live API';
+  $('ga4RealtimeUpdated').textContent='Last successful Google fetch: '+fetched+' IST · '+data.window+'.';
+ }catch(e){
+  status.textContent='Connection error';
+  $('ga4RealtimeUpdated').textContent='GA4 realtime fetch failed: '+(e.message||'Check Supabase secrets and Google Analytics permissions.');
+  $('ga4RealtimeRows').innerHTML='<tr><td colspan="4" class="muted" style="padding:12px">Could not fetch GA4 realtime data.</td></tr>';
+ }
+ finally{ga4RealtimeBusy=false}
+}
 async function loadLiveSiteActivity(){
  if(!db||liveActivityBusy)return;
  liveActivityBusy=true;
@@ -717,7 +754,7 @@ $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshAppQr').addEventListener('click',loadAppQrAnalytics);
 $('appQrRange').addEventListener('change',loadAppQrAnalytics);
-$('logout').addEventListener('click',async()=>{if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
+$('logout').addEventListener('click',async()=>{if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}if(ga4RealtimeTimer){clearInterval(ga4RealtimeTimer);ga4RealtimeTimer=null;}if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
 $('addOutreachContact').addEventListener('click',addOutreachContact);
