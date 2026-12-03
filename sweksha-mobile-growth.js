@@ -55,6 +55,46 @@
     field.remove();
     track('share', { method: 'copy_link', content_type: 'webpage', item_id: window.location.pathname });
   }
+  window.swekshaShareQrCard = function () {
+    var cardUrl = 'https://swekshacvd.com/sweksha-service-card.html';
+    var payload = {
+      title: 'SWEKSHA QR Service Card',
+      text: 'Share the SWEKSHA CVD / MPCVD machine service QR card with your factory or engineering contacts.',
+      url: cardUrl
+    };
+    if (navigator.share) {
+      navigator.share(payload).then(function () {
+        track('qr_card_share', { method: 'native', destination: cardUrl });
+      }).catch(function (error) {
+        if (error && error.name !== 'AbortError') copyQrCardLink(cardUrl);
+      });
+    } else copyQrCardLink(cardUrl);
+  };
+  function copyQrCardLink(cardUrl) {
+    function fallback() {
+      var field = document.createElement('textarea');
+      field.value = cardUrl;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        var copied = document.execCommand('copy');
+        toast(copied ? 'QR Service Card link copied. Share it with your contacts.' : 'Share this link: ' + cardUrl);
+      } catch (_) {
+        toast('Share this link: ' + cardUrl);
+      }
+      field.remove();
+      track('qr_card_share', { method: 'copy_link', destination: cardUrl });
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cardUrl).then(function () {
+        toast('QR Service Card link copied. Share it with your contacts.');
+        track('qr_card_share', { method: 'copy_link', destination: cardUrl });
+      }).catch(fallback);
+    } else fallback();
+  }
   function addManifest() {
     if (!document.querySelector('link[rel="manifest"]')) {
       var link = document.createElement('link'); link.rel = 'manifest'; link.href = '/manifest.webmanifest';
