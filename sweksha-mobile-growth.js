@@ -166,9 +166,12 @@
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 38px Arial';
       ctx.fillText('Call / WhatsApp: +91 78274 74249', 540, 1060);
-      ctx.fillStyle = '#d8e8f5';
-      ctx.font = '32px Arial';
-      ctx.fillText('swekshacvd.com', 540, 1120);
+      ctx.fillStyle = '#8be7dc';
+      ctx.font = 'bold 24px Arial';
+      ctx.fillText('WEBSITE LINK', 540, 1100);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Arial';
+      ctx.fillText('https://swekshacvd.com', 540, 1145);
       ctx.font = '26px Arial';
       ctx.fillText('Vacuum & Leak Testing  |  Power Supply & Magnetron', 540, 1190);
       ctx.fillText('Surat, Gujarat  •  Online consulting across India', 540, 1240);
