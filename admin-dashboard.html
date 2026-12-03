@@ -121,6 +121,18 @@
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="7" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">Comparison is calculated from saved daily reports, not estimated. Cached/partial reports are labelled. Daily history will grow when each new report is saved to the private reports table; this display does not itself fetch fresh GA4 data.</p>
 </div>
+<div class="card" id="liveSiteActivity" style="background:#f4fbf8;border:1px solid #b8dfcc;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Live Website Activity</h3><p class="muted" style="margin:4px 0">First-party website events · auto-refresh every 60 seconds while this dashboard is open</p></div><div class="row"><span id="liveActivityPulse" class="muted">● Connecting…</span><button id="refreshLiveActivity" type="button">Refresh now</button></div></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Active sessions · last 5 min</span><strong id="liveActiveSessions">—</strong></div>
+  <div class="stat"><span class="muted">Page views · last hour</span><strong id="livePageViewsHour">—</strong></div>
+  <div class="stat"><span class="muted">Page views · today IST</span><strong id="livePageViewsToday">—</strong></div>
+  <div class="stat"><span class="muted">Tracked events · last hour</span><strong id="liveEventsHour">—</strong></div>
+ </div>
+ <p id="liveActivityUpdated" class="muted" role="status" aria-live="polite">Waiting for first refresh…</p>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Time (IST)</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Activity</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Source</th></tr></thead><tbody id="liveActivityRows"><tr><td colspan="4" class="muted" style="padding:12px">Loading live activity…</td></tr></tbody></table></div>
+ <p class="muted" style="margin-bottom:0">These are first-party events recorded by the SWEKSHA website, not Google Analytics totals. Active sessions are an estimate based on distinct session IDs seen in the last five minutes. This panel refreshes while you are signed in and the dashboard tab is open; it does not run when your browser is closed.</p>
+</div>
 <div class="stats">
 <div class="stat"><span class="muted">GA4 property</span><strong style="font-size:16px">SWEKSHA</strong></div>
 <div class="stat"><span class="muted">Measurement ID</span><strong style="font-size:16px">G-BS07RECY42</strong></div>
@@ -307,7 +319,7 @@
 const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
 const ADMIN='kamatrajukumar2000@gmail.com';
 const $=id=>document.getElementById(id);
-let db=null,kind='reviews',rows=[],statusFilter='all';
+let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
 let googleSheetConfigured=false;
@@ -330,6 +342,7 @@ async function signIn(){
   await loadRnd();
   await loadAppQrAnalytics();
   await loadDailyAnalyticsHistory();
+  startLiveActivityPolling();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -542,6 +555,41 @@ async function deleteRnd(id){
  rndSay('Research record deleted.');await loadRnd();
 }
 
+async function loadLiveSiteActivity(){
+ if(!db||liveActivityBusy)return;
+ liveActivityBusy=true;
+ const pulse=$('liveActivityPulse'),updated=$('liveActivityUpdated'),body=$('liveActivityRows');
+ pulse.textContent='● Updating…';
+ try{
+  const now=new Date(),hourAgo=new Date(now.getTime()-60*60*1000),fiveAgo=new Date(now.getTime()-5*60*1000);
+  const istParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+  const dayStart=new Date(istParts+'T00:00:00+05:30').toISOString();
+  const {data,error}=await db.from('site_activity_events').select('event_type,session_id,created_at,page_path,source,method,outcome').gte('created_at',dayStart).order('created_at',{ascending:false}).limit(2000);
+  if(error)throw error;
+  const events=data||[],hour=events.filter(e=>new Date(e.created_at)>=hourAgo),recent=events.filter(e=>new Date(e.created_at)>=fiveAgo);
+  const active=new Set(recent.map(e=>e.session_id).filter(Boolean));
+  $('liveActiveSessions').textContent=active.size.toLocaleString('en-IN');
+  $('livePageViewsHour').textContent=hour.filter(e=>e.event_type==='page_view').length.toLocaleString('en-IN');
+  $('livePageViewsToday').textContent=events.filter(e=>e.event_type==='page_view').length.toLocaleString('en-IN');
+  $('liveEventsHour').textContent=hour.length.toLocaleString('en-IN');
+  const labels={page_view:'Page view',app_view:'App view',app_install_cta:'Install CTA',app_install_prompt:'Install prompt',app_installed:'App installed',qr_scan:'QR scan',qr_card_view:'QR card viewed',share_click:'Share click',share_complete:'Share completed',qr_card_share:'QR shared'};
+  body.innerHTML=events.slice(0,25).map(e=>{
+   const time=new Date(e.created_at).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(time)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(labels[e.event_type]||e.event_type)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;overflow-wrap:anywhere">'+esc(e.page_path||'/')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc([e.source,e.method,e.outcome].filter(Boolean).join(' · ')||'—')+'</td></tr>';
+  }).join('')||'<tr><td colspan="4" class="muted" style="padding:12px">No first-party events recorded today yet.</td></tr>';
+  pulse.textContent='● Live · polling every 60 sec';
+  updated.textContent='Last checked: '+now.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' IST · '+events.length+' event(s) loaded for today.';
+ }catch(e){
+  pulse.textContent='● Update error';
+  updated.textContent='Live activity could not refresh: '+(e.message||'Check admin access.');
+ }finally{liveActivityBusy=false}
+}
+function startLiveActivityPolling(){
+ if(liveActivityTimer)clearInterval(liveActivityTimer);
+ loadLiveSiteActivity();
+ liveActivityTimer=setInterval(loadLiveSiteActivity,60000);
+}
+
 async function loadDailyAnalyticsHistory(){
  if(!db)return;
  const status=$('dailyAnalyticsStatus'),comparison=$('dailyAnalyticsComparison'),body=$('dailyAnalyticsRows');
@@ -666,9 +714,10 @@ $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
 $('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadAppQrAnalytics();loadDailyAnalyticsHistory()});
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
+$('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshAppQr').addEventListener('click',loadAppQrAnalytics);
 $('appQrRange').addEventListener('change',loadAppQrAnalytics);
-$('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
+$('logout').addEventListener('click',async()=>{if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
 $('addOutreachContact').addEventListener('click',addOutreachContact);
