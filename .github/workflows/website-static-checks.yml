@@ -91,6 +91,28 @@ jobs:
           print("sitemap.xml is valid, unique, and points to existing local files.")
           PY
 
+      - name: Validate shared analytics and admin dashboard JavaScript
+        shell: bash
+        run: |
+          node --check analytics.js
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          import subprocess
+          html = Path("admin-dashboard.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b([^>]*)>(.*?)</script\\s*>", html, flags=re.I | re.S)
+          checked = 0
+          for attrs, source in scripts:
+              if "src=" in attrs.lower() or not source.strip() or "application/ld+json" in attrs.lower():
+                  continue
+              result = subprocess.run(["node", "--check", "-"], input=source, text=True, capture_output=True)
+              if result.returncode:
+                  raise SystemExit("admin-dashboard.html inline JavaScript syntax error:\\n" + result.stderr)
+              checked += 1
+          print(f"JavaScript syntax passed: analytics.js and {checked} inline dashboard script(s).")
+          PY
+
       - name: Report public-page metadata and analytics coverage (non-blocking)
         run: python scripts/technical-audit.py
 
