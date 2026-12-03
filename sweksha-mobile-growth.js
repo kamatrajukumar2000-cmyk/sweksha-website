@@ -110,6 +110,25 @@
     }
   }
 
+  window.swekshaInstallApp = async function () {
+    track('install_cta_click', { app_name: 'SWEKSHA' });
+    var note = document.getElementById('sweksha-install-note');
+    if (installPrompt) {
+      installPrompt.prompt();
+      var choice = await installPrompt.userChoice;
+      track('install_prompt_result', { app_name: 'SWEKSHA', outcome: choice && choice.outcome ? choice.outcome : 'unknown' });
+      installPrompt = null;
+      if (note) note.textContent = choice && choice.outcome === 'accepted' ? 'SWEKSHA app installation accepted. Find it on your home screen.' : 'Installation was not completed. You can try again from your browser menu.';
+      return;
+    }
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (note) note.textContent = isIOS ? 'On iPhone/iPad: open this page in Safari, tap the Share icon, then choose “Add to Home Screen”.' : 'If Install is not offered, open swekshacvd.com in Chrome or your browser menu and choose “Install app” or “Add to Home Screen”.';
+    toast(isIOS ? 'Safari: Share → Add to Home Screen.' : 'Open the browser menu and choose Install app / Add to Home Screen.');
+  };
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest ? event.target.closest('#sweksha-install-app') : null;
+    if (button) window.swekshaInstallApp();
+  });
   window.addEventListener('beforeinstallprompt', function (event) {
     event.preventDefault(); installPrompt = event;
   });
