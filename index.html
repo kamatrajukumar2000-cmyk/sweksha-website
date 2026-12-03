@@ -124,10 +124,15 @@
     .hero p{color:#c9d6e3;font-size:18px;max-width:680px}
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
-    /* Keep the two main hero actions visually equal; combine duplicate support routes. */
-    .hero-primary-actions .hero-primary-action{flex:1 1 220px;min-width:220px;min-height:50px;justify-content:center;text-align:center}
-    .hero-primary-actions .hero-support-action{flex:1 1 100%;min-height:48px;justify-content:center;text-align:center}
-    @media(max-width:560px){.hero-primary-actions .hero-primary-action{flex:1 1 100%;min-width:0;width:100%}.hero-primary-actions .hero-support-action{width:100%}}
+    /* Compact hero actions: balanced buttons without taking over the phone screen. */
+    .hero-primary-actions{gap:8px;margin-top:20px}
+    .hero-primary-actions .hero-primary-action{flex:0 1 auto;min-width:0;min-height:40px;padding:9px 14px;justify-content:center;text-align:center;font-size:14px;white-space:nowrap}
+    .hero-primary-actions .hero-support-action{flex:0 1 auto;min-height:40px;padding:9px 14px;justify-content:center;text-align:center;font-size:14px}
+    @media(max-width:560px){
+      .hero-primary-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:7px}
+      .hero-primary-actions .hero-primary-action{flex:0 1 calc(50% - 4px);width:auto;min-width:0;min-height:38px;padding:8px 10px;font-size:13px}
+      .hero-primary-actions .hero-support-action{flex:0 1 auto;width:auto;min-height:38px;padding:8px 11px;font-size:12px}
+    }
     .hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);padding:28px;border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.18)}
     .hero-card h3{font-size:20px;margin-bottom:15px}
     .check{display:flex;gap:10px;margin:12px 0;color:#d8e4ef}
