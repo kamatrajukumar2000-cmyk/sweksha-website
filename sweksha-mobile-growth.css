@@ -7,3 +7,16 @@
 @media(max-width:640px){.sx-mobile-actions{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-between;gap:4px;padding:6px;border-radius:14px}.sx-mobile-actions a,.sx-mobile-actions button{flex:1;min-width:0;min-height:42px;padding:0 5px;font-size:11px;gap:4px}.sx-mobile-toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.sx-mobile-actions *{transition:none!important}}
 @media print{.sx-mobile-actions,.sx-mobile-toast{display:none!important}}
+
+/* Compact right-side round Share + QR actions. Homepage's original WhatsApp/call/video buttons remain untouched. */
+.sx-growth-quick-action{width:42px!important;height:42px!important;min-width:42px!important;border-radius:50%!important;border:1px solid rgba(139,231,220,.55)!important;background:#102f49!important;color:#eafcff!important;font-size:19px!important;font-weight:800!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 7px 20px rgba(0,0,0,.28)!important;text-decoration:none!important;cursor:pointer!important}
+.sx-growth-quick-action:hover{filter:brightness(1.18);transform:translateY(-2px)}
+.sx-home-quick-action{position:fixed!important;right:20px!important;z-index:51!important}
+#sweksha-share-link.sx-home-quick-action{bottom:308px!important;background:#123d59!important}
+#sweksha-qr-link.sx-home-quick-action{bottom:366px!important;background:#0c806e!important;border-color:#2dd4bf!important}
+.sx-page-quick-actions{position:fixed;right:14px;bottom:18px;z-index:9998;display:flex;flex-direction:column;gap:9px}
+@media(max-width:480px){
+ .sx-home-quick-action{right:12px!important;width:42px!important;height:42px!important;min-width:42px!important}
+ .sx-page-quick-actions{right:12px;bottom:14px}
+}
+@media print{.sx-home-quick-action,.sx-page-quick-actions{display:none!important}}
