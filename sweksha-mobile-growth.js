@@ -115,47 +115,59 @@
     field.remove();
     track('share', { method: 'copy_link', content_type: 'webpage', item_id: window.location.pathname });
   }
-  window.swekshaShareQrCard = function () {
-    track('share_click', { method: 'qr_card', source: 'qr_service_card' });
+  window.swekshaShareQrCard = async function () {
+    track('share_click', { method: 'qr_image', source: 'qr_service_card' });
+    var qrImage = document.querySelector('.qr img');
     var cardUrl = 'https://swekshacvd.com/sweksha-service-card.html';
-    var payload = {
-      title: 'SWEKSHA QR Service Card',
-      text: 'Share the SWEKSHA CVD / MPCVD machine service QR card with your factory or engineering contacts.',
-      url: cardUrl
-    };
-    if (navigator.share) {
-      navigator.share(payload).then(function () {
-        track('qr_card_share', { method: 'native', destination: cardUrl });
-      }).catch(function (error) {
-        if (error && error.name !== 'AbortError') copyQrCardLink(cardUrl);
-      });
-    } else copyQrCardLink(cardUrl);
-  };
-  function copyQrCardLink(cardUrl) {
-    function fallback() {
-      var field = document.createElement('textarea');
-      field.value = cardUrl;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
+    var qrUrl = qrImage && qrImage.src ? qrImage.src : 'https://api.qrserver.com/v1/create-qr-code/?size=640x640&data=' + encodeURIComponent('https://swekshacvd.com/qr/?source=shared-qr');
+    var caption = 'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting\\nMachine servicing • Troubleshooting • Plant setup • Technical support across India\\nScan the QR code to visit swekshacvd.com';
+    // Share the actual QR image as a PNG file. Do not pass the card URL as the
+    // Web Share URL: that causes WhatsApp Status to display a link preview.
+    if (navigator.share && navigator.canShare && window.File) {
       try {
-        var copied = document.execCommand('copy');
-        toast(copied ? 'QR Service Card link copied. Share it with your contacts.' : 'Share this link: ' + cardUrl);
-      } catch (_) {
-        toast('Share this link: ' + cardUrl);
+        var response = await fetch(qrUrl, { mode: 'cors', cache: 'force-cache' });
+        if (!response.ok) throw new Error('QR image could not be loaded');
+        var blob = await response.blob();
+        if (!blob.type || blob.type.indexOf('image/') !== 0) throw new Error('QR response was not an image');
+        var pngFile = new File([blob], 'SWEKSHA-Website-QR.png', { type: blob.type === 'image/png' ? blob.type : 'image/png' });
+        var shareData = { files: [pngFile], title: 'SWEKSHA Website QR Code', text: caption };
+        if (navigator.canShare({ files: [pngFile] })) {
+          await navigator.share(shareData);
+          track('qr_card_share', { method: 'native_image_file', outcome: 'shared' });
+          return;
+        }
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+        // Continue to a reliable save/share fallback if image-file sharing is unavailable.
       }
-      field.remove();
-      track('qr_card_share', { method: 'copy_link', destination: cardUrl });
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(cardUrl).then(function () {
-        toast('QR Service Card link copied. Share it with your contacts.');
-        track('qr_card_share', { method: 'copy_link', destination: cardUrl });
-      }).catch(fallback);
-    } else fallback();
-  }
+    // On browsers without image-file sharing, open the QR card itself. The
+    // user can save the visible QR image and attach it to WhatsApp Status.
+    track('qr_card_share', { method: 'open_qr_card_fallback', destination: cardUrl });
+    toast('Your QR image is ready. Save the QR picture, then attach it to WhatsApp Status.');
+    window.location.href = cardUrl + '#qr';
+  };
+  window.swekshaDownloadQrImage = async function () {
+    var qrImage = document.querySelector('.qr img');
+    if (!qrImage) return;
+    try {
+      var response = await fetch(qrImage.src, { mode: 'cors' });
+      if (!response.ok) throw new Error('Download unavailable');
+      var blob = await response.blob();
+      var objectUrl = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = 'SWEKSHA-Website-QR.png';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
+      toast('SWEKSHA QR image saved. You can add this picture to WhatsApp Status.');
+    } catch (_) {
+      window.open(qrImage.src, '_blank', 'noopener');
+      toast('Open the QR image, then save it to your phone.');
+    }
+  };
   function addManifest() {
     if (!document.querySelector('link[rel="manifest"]')) {
       var link = document.createElement('link'); link.rel = 'manifest'; link.href = '/manifest.webmanifest';
