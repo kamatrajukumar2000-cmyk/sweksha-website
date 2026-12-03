@@ -21,9 +21,7 @@
 <main class="wrap">
 <section id="loginPanel" class="panel login">
 <h1>Admin Login</h1><p class="muted">Sign in with the authorized Sweksha admin account.</p>
-<form id="configForm"><label class="field" for="publicKey">Supabase public publishable / anon key</label><input id="publicKey" autocomplete="off" placeholder="sb_publishable_… or eyJ…" required><p class="muted small">Use only the public key from Supabase → Project Settings → API Keys. Never enter a secret or service_role key.</p><button class="btn light" type="submit">Connect Supabase</button></form>
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-<form id="loginForm"><label class="field" for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label class="field" for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button id="loginButton" class="btn" type="submit">Sign in</button><button id="resetButton" class="btn light" type="button">Reset password</button></div></form>
+<form id="loginForm"><label class="field" for="email">Email / User ID</label><input id="email" type="email" autocomplete="username" placeholder="Enter your email address" required><label class="field" for="password">Password / Passcode</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your passcode" required><div style="margin-top:16px"><button id="loginButton" class="btn" type="submit">Login to Dashboard</button></div></form>
 <div id="loginMessage" class="message" role="status"></div>
 </section>
 
@@ -70,20 +68,20 @@
 'use strict';
 const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
 const ADMIN_EMAIL='kamatrajukumar2000@gmail.com';
+const SUPABASE_PUBLIC_KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
 const $=id=>document.getElementById(id);
 let client=null, enquiries=[], selectedId=null, machineListings=[], machinePartListings=[], diamondTradeListings=[];
 function say(id,text){$(id).textContent=text||''}
 function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function connect(key){
- if(!window.supabase||!window.supabase.createClient){say('loginMessage','Supabase library could not load. Check internet and refresh.');return false}
+function connect(){
+ if(!window.supabase||!window.supabase.createClient){say('loginMessage','Secure login service could not load. Refresh and try again.');return false}
  try{
-  client=window.supabase.createClient(SUPABASE_URL,key);
-  localStorage.setItem('sweksha_supabase_public_key',key);
-  say('loginMessage','Supabase connected. Sign in with the admin account.');
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
   client.auth.getSession().then(({data,error})=>{if(error)throw error;if(data.session)showDashboard(data.session.user)}).catch(e=>say('loginMessage',e.message));
   return true;
- }catch(e){say('loginMessage','Could not connect. Check the public key.');return false}
+ }catch(e){say('loginMessage','Secure login could not start. Please refresh.');return false}
 }
+
 async function showDashboard(user){
  const email=String(user&&user.email||'').toLowerCase();
  if(email!==ADMIN_EMAIL){await client.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');say('loginMessage','Access denied. This page is restricted to the authorized Sweksha admin email.');return}
@@ -269,19 +267,13 @@ function exportCsv(){
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='sweksha-enquiries-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
 }
-$('configForm').addEventListener('submit',e=>{e.preventDefault();connect($('publicKey').value.trim())});
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!client){say('loginMessage','First connect Supabase with the public key.');return}
+ if(!client){say('loginMessage','Secure login is still loading. Please try again.');return}
  $('loginButton').disabled=true;say('loginMessage','Signing in…');
  try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await showDashboard(data.user)}
  catch(err){say('loginMessage',err.message||'Sign-in failed. Check email and password.')}
  finally{$('loginButton').disabled=false}
-});
-$('resetButton').addEventListener('click',async()=>{
- if(!client){say('loginMessage','Connect Supabase first.');return}
- const email=$('email').value.trim();if(!email){say('loginMessage','Enter your admin email first.');return}
- const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- say('loginMessage',error?error.message:'If this email is registered, a password reset email will be sent.');
 });
 $('logoutButton').addEventListener('click',async()=>{if(client)await client.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');say('loginMessage','You have signed out.');$('topRight').textContent='Admin access'});
 $('refreshButton').addEventListener('click',async()=>{await loadEnquiries();await loadMachineListings()});
@@ -296,7 +288,7 @@ $('clearButton').addEventListener('click',()=>{$('searchInput').value='';$('stat
 $('exportButton').addEventListener('click',exportCsv);
 $('enquiryRows').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showDetails(b.dataset.view)});
 $('enquiryRows').addEventListener('change',e=>{const s=e.target.closest('[data-status]');if(s)updateStatus(s.dataset.status,s.value)});
-try{const saved=localStorage.getItem('sweksha_supabase_public_key');if(saved){$('publicKey').value=saved;connect(saved)}}catch(e){}
+connect();
 })();
 </script>
   <script src="sweksha-aura.js?v=2" defer></script>
