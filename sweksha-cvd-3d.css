@@ -55,3 +55,15 @@
  .sx3d-plant-svg{width:100%;height:auto;max-height:none;object-fit:contain}
  .sx3d-hero{gap:8px;padding:12px}
 }
+
+
+/* Use the real complete plant photo instead of a tiny CSS/SVG reactor on all screens. */
+.sx3d-hero{align-items:center;gap:clamp(16px,3vw,28px)}
+.sx3d-plant-scene{flex:0 1 520px;width:min(100%,520px);min-width:0;display:flex;align-items:center;justify-content:center;overflow:visible}
+.sx3d-plant-photo{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center;background:#07111f;border-radius:12px}
+@media(max-width:650px){
+  .sx3d-hero{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:100%;padding:10px;gap:10px}
+  .sx3d-plant-scene{display:flex;flex:0 0 auto;width:100%;max-width:100%;align-self:stretch;min-width:0}
+  .sx3d-plant-photo{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+  .sx3d-copy{width:100%;max-width:none}
+}
