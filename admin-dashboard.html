@@ -19,14 +19,11 @@
 <main class="wrap">
 <section id="login" class="card">
 <h1>Admin sign in</h1>
-<p class="muted">Sign in with the authorised SWEKSHA administrator account. Use only the Supabase publishable key. Never enter a service-role or secret key.</p>
-<label for="key">Supabase publishable key</label>
-<input id="key" autocomplete="off" value="sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf" placeholder="sb_publishable_…">
-<label for="email">Admin email</label>
-<input id="email" type="email" autocomplete="username" value="kamatrajukumar2000@gmail.com">
-<label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password">
-<button id="signin" type="button">Sign in securely</button>
+<label for="email">Email / User ID</label>
+<input id="email" type="email" autocomplete="username" placeholder="Enter your email address" required>
+<label for="password">Password / Passcode</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Enter your passcode" required>
+<button id="signin" type="button">Login to Dashboard</button>
 <p id="loginMsg" class="muted" role="status" aria-live="polite"></p>
 </section>
 <section id="app" class="hidden">
@@ -324,17 +321,17 @@
 (()=>{'use strict';
 const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
 const ADMIN='kamatrajukumar2000@gmail.com';
+const SUPABASE_PUBLIC_KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
 const $=id=>document.getElementById(id);
 let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false,ga4RealtimeTimer=null,ga4RealtimeBusy=false,ga4RealtimeConfigured=true;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
 let googleSheetConfigured=false;
 async function signIn(){
- const key=$('key').value.trim(),email=$('email').value.trim().toLowerCase(),password=$('password').value;
- if(!key||!email||!password){$('loginMsg').textContent='Enter the publishable key, admin email and password.';return}
- if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)&&!/^eyJ[A-Za-z0-9._-]+$/.test(key)){$('loginMsg').textContent='Use a valid Supabase publishable key or legacy anon JWT.';return}
+ const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+ if(!email||!password){$('loginMsg').textContent='Enter your email and passcode.';return}
  if(!window.supabase){$('loginMsg').textContent='Supabase library did not load. Refresh and try again.';return}
- db=window.supabase.createClient(SUPABASE_URL,key);
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
  $('signin').disabled=true;$('loginMsg').textContent='Signing in…';
  try{
   const {data,error}=await db.auth.signInWithPassword({email,password});
