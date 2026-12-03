@@ -20,3 +20,13 @@
  .sx-page-quick-actions{right:12px;bottom:14px}
 }
 @media print{.sx-home-quick-action,.sx-page-quick-actions{display:none!important}}
+
+
+/* App install sits immediately above Share; QR and existing contact actions stay available. */
+.sx-install-quick-action{width:auto!important;min-width:104px!important;height:42px!important;padding:0 12px!important;border-radius:999px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:linear-gradient(135deg,#23c7b7,#78eadb)!important;border:1px solid #a5fff2!important;color:#041820!important;font-size:12px!important;font-weight:900!important;letter-spacing:.1px!important;box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 18px rgba(35,199,183,.22)!important;white-space:nowrap!important}
+.sx-install-quick-action:hover{filter:brightness(1.08);transform:translateY(-2px)}
+#sweksha-install-quick-link.sx-home-quick-action{bottom:366px!important;right:20px!important}
+#sweksha-share-link.sx-home-quick-action{bottom:308px!important}
+#sweksha-qr-link.sx-home-quick-action{bottom:424px!important}
+.sx-page-quick-actions .sx-install-quick-action{align-self:flex-end}
+@media(max-width:480px){#sweksha-install-quick-link.sx-home-quick-action{right:12px!important}}
