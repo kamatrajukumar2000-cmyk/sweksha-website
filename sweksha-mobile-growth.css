@@ -30,3 +30,20 @@
 #sweksha-qr-link.sx-home-quick-action{bottom:424px!important}
 .sx-page-quick-actions .sx-install-quick-action{align-self:flex-end}
 @media(max-width:480px){#sweksha-install-quick-link.sx-home-quick-action{right:12px!important}}
+
+
+/* Stable right-edge vertical stack: pin every quick action to viewport coordinates. */
+#sweksha-assist-toggle,#sweksha-instagram-link,#sweksha-voice-call-link,#sweksha-video-call-link,#sweksha-share-link,#sweksha-install-quick-link,#sweksha-qr-link{position:fixed!important;bottom:auto!important;right:20px!important;transform:none!important}
+#sweksha-qr-link{top:calc(50% - 210px)!important}
+#sweksha-install-quick-link{top:calc(50% - 154px)!important}
+#sweksha-share-link{top:calc(50% - 98px)!important}
+#sweksha-video-call-link{top:calc(50% - 42px)!important}
+#sweksha-voice-call-link{top:calc(50% + 14px)!important}
+#sweksha-instagram-link{top:calc(50% + 70px)!important}
+#sweksha-assist-toggle{top:calc(50% + 126px)!important}
+#sweksha-install-quick-link.sx-install-quick-action{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#23c7b7,#087d78)!important;border:1px solid #a5fff2!important;color:#041820!important;box-shadow:0 7px 20px rgba(0,0,0,.3),0 0 15px rgba(35,199,183,.25)!important}
+.sx-install-mark{display:grid;place-items:center;width:25px;height:25px;border:1.5px solid rgba(4,24,32,.5);border-radius:8px;color:#041820;font-size:17px;font-weight:950;line-height:1}
+.sx-install-arrow{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:17px;height:17px;border:1px solid #07111f;border-radius:50%;background:#eafffa;color:#075b60;font-size:12px;font-weight:900;line-height:1}
+.sx-page-quick-actions{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+@media(max-width:480px){#sweksha-assist-toggle,#sweksha-instagram-link,#sweksha-voice-call-link,#sweksha-video-call-link,#sweksha-share-link,#sweksha-install-quick-link,#sweksha-qr-link{right:12px!important}}
+@media(max-height:620px){#sweksha-assist-toggle{top:auto!important;bottom:12px!important}#sweksha-instagram-link{top:auto!important;bottom:68px!important}#sweksha-voice-call-link{top:auto!important;bottom:124px!important}#sweksha-video-call-link{top:auto!important;bottom:180px!important}#sweksha-share-link{top:auto!important;bottom:236px!important}#sweksha-install-quick-link{top:auto!important;bottom:292px!important}#sweksha-qr-link{top:auto!important;bottom:348px!important}}
