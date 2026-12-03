@@ -70,7 +70,8 @@ for rel, path in pages:
         missing_description.append(rel)
     if not parser.canonical:
         missing_canonical.append(rel)
-    if not any(token in raw for token in TRACKING_IDS):
+    has_shared_analytics_loader = 'src="/analytics.js"' in raw.lower() or "src='/analytics.js'" in raw.lower()
+    if not any(token in raw for token in TRACKING_IDS) and not has_shared_analytics_loader:
         missing_tracking.append(rel)
 
 for label, items in (
