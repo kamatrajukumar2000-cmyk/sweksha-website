@@ -31,7 +31,7 @@
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#appQrAnalytics">App &amp; QR Analytics</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
 
 <section class="card" id="mediaOutreach" aria-labelledby="mediaOutreachTitle">
 <h2 id="mediaOutreachTitle">Media Outreach · Private Email CRM</h2>
@@ -202,6 +202,33 @@
 <p class="muted">Privacy: no visitor-level personal information is displayed here. The Google reports open in a separate tab and are protected by your Google account permissions.</p>
 </section>
 
+
+<section class="card" id="appQrAnalytics" aria-labelledby="appQrAnalyticsTitle">
+<h2 id="appQrAnalyticsTitle">SWEKSHA App &amp; QR Analytics</h2>
+<p class="muted">Private first-party activity tracking · Data begins when this tracking is deployed. Visitor details are limited to page, device category, browser family, source and event time; no names, phone numbers, precise location or raw IP addresses are collected.</p>
+<div class="row" style="justify-content:space-between">
+<label for="appQrRange"><strong>Report period</strong></label>
+<div class="row"><select id="appQrRange"><option value="today">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="all">All recorded</option></select><button id="refreshAppQr" type="button">Refresh activity</button></div>
+</div>
+<div class="stats" id="appQrStats">
+<div class="stat"><span class="muted">Confirmed app installs</span><strong id="appQrInstalls">—</strong></div>
+<div class="stat"><span class="muted">Install prompt accepted</span><strong id="appQrAccepted">—</strong></div>
+<div class="stat"><span class="muted">App views</span><strong id="appQrViews">—</strong></div>
+<div class="stat"><span class="muted">QR scans</span><strong id="appQrScans">—</strong></div>
+<div class="stat"><span class="muted">Share clicks</span><strong id="appQrShares">—</strong></div>
+<div class="stat"><span class="muted">Website page views</span><strong id="appQrPageViews">—</strong></div>
+</div>
+<p id="appQrStatus" class="muted" role="status" aria-live="polite">Sign in to load app and QR activity.</p>
+<h3>Recent visitor movement</h3>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:700px">
+<thead><tr><th style="text-align:left;padding:9px">Date / time</th><th style="text-align:left;padding:9px">Activity</th><th style="text-align:left;padding:9px">Source / method</th><th style="text-align:left;padding:9px">Page</th><th style="text-align:left;padding:9px">Device</th></tr></thead>
+<tbody id="appQrActivityRows"><tr><td colspan="5" class="muted" style="padding:12px">No activity loaded.</td></tr></tbody>
+</table>
+</div>
+<p class="muted">Install counts are split into browser-confirmed installs and accepted install prompts. Some browsers, especially iOS Safari manual “Add to Home Screen”, do not send a reliable install confirmation. “App views” count page views while the site is running in installed/standalone mode, not unique people. QR scans are counted when a scan opens the tracked QR link; repeated scans may count more than once.</p>
+</section>
+
 <section class="card" id="privateGoogleSheet" aria-labelledby="sheetTitle">
 <h2 id="sheetTitle">Daily Website Analytics · Google Sheet</h2>
 <p class="muted">Private admin area. Paste your Google Sheets URL once; it is saved only in this browser on this device. The sheet itself remains protected by Google sharing permissions.</p>
@@ -255,6 +282,7 @@ async function signIn(){
   await loadCoreProfiles();
   await loadOutreach();
   await loadRnd();
+  await loadAppQrAnalytics();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -466,6 +494,63 @@ async function deleteRnd(id){
  if(error){rndSay('Could not delete record: '+error.message);return}
  rndSay('Research record deleted.');await loadRnd();
 }
+
+const appQrLabels={page_view:'Website page view',app_view:'App view',app_install_cta:'Install button click',app_install_prompt:'Install prompt result',app_installed:'App installed',qr_scan:'QR scan',qr_card_view:'QR card opened',share_click:'Share clicked',share_complete:'Share completed',qr_card_share:'QR card shared'};
+function appQrPeriodStart(){
+ const v=$('appQrRange').value;
+ if(v==='all')return null;
+ const d=new Date();
+ if(v==='today')d.setHours(0,0,0,0);
+ else d.setDate(d.getDate()-Number(v));
+ return d.toISOString();
+}
+async function appQrCount(eventType,start){
+ let q=db.from('site_activity_events').select('id',{count:'exact',head:true}).eq('event_type',eventType);
+ if(start)q=q.gte('created_at',start);
+ const {count,error}=await q;
+ if(error)throw error;
+ return count||0;
+}
+async function loadAppQrAnalytics(){
+ if(!db)return;
+ const status=$('appQrStatus'),body=$('appQrActivityRows');
+ status.textContent='Loading private app and QR activity…';
+ body.innerHTML='<tr><td colspan="5" class="muted" style="padding:12px">Loading…</td></tr>';
+ try{
+  const start=appQrPeriodStart();
+  const types=['app_installed','app_install_prompt','app_view','qr_scan','share_click','page_view'];
+  const counts=await Promise.all(types.map(t=>appQrCount(t,start)));
+  const installAccepted=await appQrCount('app_install_prompt',start);
+  let acceptedQuery=db.from('site_activity_events').select('id',{count:'exact',head:true}).eq('event_type','app_install_prompt').eq('outcome','accepted');
+  if(start)acceptedQuery=acceptedQuery.gte('created_at',start);
+  const acceptedResult=await acceptedQuery;
+  if(acceptedResult.error)throw acceptedResult.error;
+  $('appQrInstalls').textContent=counts[0].toLocaleString('en-IN');
+  $('appQrAccepted').textContent=(acceptedResult.count||0).toLocaleString('en-IN');
+  $('appQrViews').textContent=counts[2].toLocaleString('en-IN');
+  $('appQrScans').textContent=counts[3].toLocaleString('en-IN');
+  $('appQrShares').textContent=counts[4].toLocaleString('en-IN');
+  $('appQrPageViews').textContent=counts[5].toLocaleString('en-IN');
+  let recent=db.from('site_activity_events').select('event_type,created_at,source,method,outcome,page_path,device_type,browser_name,os_name,referrer_host').order('created_at',{ascending:false}).limit(100);
+  if(start)recent=recent.gte('created_at',start);
+  const {data,error}=await recent;
+  if(error)throw error;
+  const rows=data||[];
+  if(!rows.length)body.innerHTML='<tr><td colspan="5" class="muted" style="padding:12px">No activity recorded in this period yet.</td></tr>';
+  else body.innerHTML=rows.map(r=>{
+   const when=new Date(r.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+   const activity=appQrLabels[r.event_type]||r.event_type;
+   const source=[r.source,r.method,r.outcome].filter(Boolean).join(' · ')||'—';
+   const device=[r.device_type,r.browser_name,r.os_name].filter(Boolean).join(' / ')||'—';
+   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(when)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(activity)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(source)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;overflow-wrap:anywhere">'+esc(r.page_path||'/')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(device)+'</td></tr>';
+  }).join('');
+  status.textContent=rows.length+' recent event(s) shown · counts cover '+($('appQrRange').selectedOptions[0]?.textContent||'selected period')+'.';
+ }catch(e){
+  status.textContent='App & QR analytics could not load: '+(e.message||'Check the private table permissions.');
+  body.innerHTML='<tr><td colspan="5" class="muted" style="padding:12px">Unable to load activity.</td></tr>';
+ }
+}
+
 function configureGoogleSheet(){
  const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
  const defaultSheetUrl='https://docs.google.com/spreadsheets/d/10epMYr4PhyFt81Ql2oPtwlXeFLAikqohfMOivsi2jSQ/edit?gid=422368918#gid=422368918';
@@ -492,7 +577,9 @@ function configureGoogleSheet(){
 
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd()});
+$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadAppQrAnalytics()});
+$('refreshAppQr').addEventListener('click',loadAppQrAnalytics);
+$('appQrRange').addEventListener('change',loadAppQrAnalytics);
 $('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
