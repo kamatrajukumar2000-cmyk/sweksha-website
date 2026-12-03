@@ -34,16 +34,14 @@
       }).catch(function (error) {
         if (error && error.name !== 'AbortError') copyLink();
       });
-    } else {
-      copyLink();
-    }
+    } else copyLink();
   }
   function copyLink() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(pageUrl).then(function () {
         track('share', { method: 'copy_link', content_type: 'webpage', item_id: window.location.pathname });
         toast('SWEKSHA page link copied. Share it with your factory or engineering contacts.');
-      }).catch(function () { showCopyFallback(); });
+      }).catch(showCopyFallback);
     } else showCopyFallback();
   }
   function showCopyFallback() {
@@ -52,14 +50,14 @@
     field.setAttribute('readonly', '');
     field.style.position = 'fixed'; field.style.opacity = '0';
     document.body.appendChild(field); field.select();
-    try { document.execCommand('copy'); toast('SWEKSHA page link copied.'); } catch (_) { toast('Copy this link: ' + pageUrl); }
+    try { document.execCommand('copy'); toast('SWEKSHA page link copied.'); }
+    catch (_) { toast('Copy this link: ' + pageUrl); }
     field.remove();
     track('share', { method: 'copy_link', content_type: 'webpage', item_id: window.location.pathname });
   }
   function addManifest() {
     if (!document.querySelector('link[rel="manifest"]')) {
-      var link = document.createElement('link');
-      link.rel = 'manifest'; link.href = '/manifest.webmanifest';
+      var link = document.createElement('link'); link.rel = 'manifest'; link.href = '/manifest.webmanifest';
       document.head.appendChild(link);
     }
     if (!document.querySelector('meta[name="theme-color"]')) {
@@ -74,46 +72,50 @@
       }, { once: true });
     }
   }
+  function makeButton(tag, id, label, title, symbol, href) {
+    var el = document.createElement(tag);
+    el.id = id;
+    el.className = 'sweksha-quick-action sx-growth-quick-action';
+    el.setAttribute('aria-label', label);
+    el.setAttribute('title', title);
+    if (tag === 'a') el.href = href;
+    else el.type = 'button';
+    el.textContent = symbol;
+    return el;
+  }
   function addActions() {
-    if (!document.body || document.querySelector('.sx-mobile-actions')) return;
-    var bar = document.createElement('nav');
-    bar.className = 'sx-mobile-actions';
-    bar.setAttribute('aria-label', 'SWEKSHA quick actions');
-    bar.innerHTML =
-      '<a class="sx-wa" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20need%20CVD%2FMPCVD%20machine%20service%20support." target="_blank" rel="noopener noreferrer" aria-label="Contact SWEKSHA on WhatsApp">WhatsApp</a>' +
-      '<a href="tel:+917827474249" aria-label="Call SWEKSHA">Call</a>' +
-      '<button type="button" class="sx-share" aria-label="Share this SWEKSHA page">Share</button>' +
-      '<a href="/sweksha-service-card.html" aria-label="Open SWEKSHA QR service card">QR Card</a>' +
-      '<button type="button" class="sx-install" hidden aria-label="Install SWEKSHA on this device">Install</button>';
-    document.body.appendChild(bar);
-    bar.querySelector('.sx-share').addEventListener('click', sharePage);
-    bar.querySelector('.sx-install').addEventListener('click', function () {
-      if (!installPrompt) {
-        toast('On iPhone: tap Share, then “Add to Home Screen”. On Android: use your browser menu and choose Install app.');
-        track('pwa_install_help', { platform: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : 'other' });
-        return;
-      }
-      installPrompt.prompt();
-      installPrompt.userChoice.then(function (choice) {
-        track('pwa_install_prompt', { outcome: choice && choice.outcome ? choice.outcome : 'unknown' });
-        installPrompt = null;
-        bar.querySelector('.sx-install').hidden = true;
-      }).catch(function () {});
+    if (!document.body || document.getElementById('sweksha-share-link')) return;
+    var share = makeButton('button', 'sweksha-share-link', 'Share this SWEKSHA page', 'Share', '↗');
+    share.addEventListener('click', sharePage);
+    var qr = makeButton('a', 'sweksha-qr-link', 'Open SWEKSHA QR service card', 'QR Service Card', '▦', '/sweksha-service-card.html');
+    qr.addEventListener('click', function () {
+      track('qr_card_open', { destination: '/sweksha-service-card.html' });
     });
-    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) bar.querySelector('.sx-install').hidden = false;
+
+    var videoCall = document.getElementById('sweksha-video-call-link');
+    if (videoCall) {
+      // Keep the existing WhatsApp, voice-call, Instagram and video-call controls untouched.
+      // The new Share and QR circles sit directly above the existing video-call circle.
+      document.body.appendChild(share);
+      document.body.appendChild(qr);
+      share.classList.add('sx-home-quick-action');
+      qr.classList.add('sx-home-quick-action');
+    } else {
+      var stack = document.createElement('nav');
+      stack.className = 'sx-page-quick-actions';
+      stack.setAttribute('aria-label', 'SWEKSHA share tools');
+      stack.appendChild(share);
+      stack.appendChild(qr);
+      document.body.appendChild(stack);
+    }
   }
 
   window.addEventListener('beforeinstallprompt', function (event) {
-    event.preventDefault();
-    installPrompt = event;
-    var button = document.querySelector('.sx-mobile-actions .sx-install');
-    if (button) button.hidden = false;
+    event.preventDefault(); installPrompt = event;
   });
   window.addEventListener('appinstalled', function () {
     track('pwa_installed', { app_name: 'SWEKSHA' });
     toast('SWEKSHA has been added to your device.');
-    var button = document.querySelector('.sx-mobile-actions .sx-install');
-    if (button) button.hidden = true;
   });
   addManifest();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addActions, { once: true });
