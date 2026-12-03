@@ -1,0 +1,47 @@
+name: SWEKSHA Website Health Monitor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sweksha-site-health
+  cancel-in-progress: true
+
+jobs:
+  check-public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public website and key entry points
+        shell: bash
+        run: |
+          set -uo pipefail
+          urls=(
+            "https://swekshacvd.com/"
+            "https://swekshacvd.com/machine-service-details.html"
+            "https://swekshacvd.com/sitemap.xml"
+            "https://swekshacvd.com/robots.txt"
+          )
+          failed=0
+          for url in "${urls[@]}"; do
+            result=$(curl --silent --show-error --location --output /dev/null \
+              --write-out "%{http_code} %{time_total}" --max-time 25 "$url") || result="000 25"
+            status=$(printf '%s' "$result" | awk '{print $1}')
+            elapsed=$(printf '%s' "$result" | awk '{print $2}')
+            printf '%s | HTTP %s | %ss\n' "$url" "$status" "$elapsed"
+            if [[ "$status" != "200" ]]; then
+              echo "::error title=Website endpoint failed::$url returned HTTP $status"
+              failed=1
+            fi
+            if awk "BEGIN {exit !($elapsed > 10)}"; then
+              echo "::warning title=Slow website endpoint::$url took $elapsed seconds"
+            fi
+          done
+          if [[ "$failed" -ne 0 ]]; then
+            exit 1
+          fi
