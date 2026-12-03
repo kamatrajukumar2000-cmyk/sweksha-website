@@ -8,6 +8,64 @@
   var pageTitle = document.title || 'SWEKSHA CVD Diamond Machine Service';
   var installPrompt = null;
 
+  var activitySupabaseUrl = 'https://xotqafgkubodqpirfpfb.supabase.co';
+  var activityPublishableKey = 'sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
+  function activitySessionId() {
+    try {
+      var existing = sessionStorage.getItem('sweksha_activity_session');
+      if (existing) return existing;
+      var created = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'sx-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      sessionStorage.setItem('sweksha_activity_session', created);
+      return created;
+    } catch (_) { return 'sx-' + Date.now().toString(36); }
+  }
+  function deviceDetails() {
+    var ua = navigator.userAgent || '';
+    var device = /ipad|tablet/i.test(ua) ? 'tablet' : (/mobi|iphone|ipod|android/i.test(ua) ? 'mobile' : 'desktop');
+    var browser = /edg\//i.test(ua) ? 'Edge' : (/opr\//i.test(ua) ? 'Opera' : (/firefox\//i.test(ua) ? 'Firefox' : (/crios|chrome\//i.test(ua) ? 'Chrome' : (/safari\//i.test(ua) ? 'Safari' : 'Other'))));
+    var os = /android/i.test(ua) ? 'Android' : (/iphone|ipad|ipod/i.test(ua) ? 'iOS' : (/windows/i.test(ua) ? 'Windows' : (/mac os/i.test(ua) ? 'macOS' : (/linux/i.test(ua) ? 'Linux' : 'Other'))));
+    return { device_type: device, browser_name: browser, os_name: os };
+  }
+  function saveActivity(eventType, params) {
+    try {
+      var p = params || {}, details = deviceDetails(), current = new URL(window.location.href);
+      var refHost = '';
+      try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}
+      var row = {
+        event_type: eventType,
+        session_id: activitySessionId(),
+        page_path: String(window.location.pathname || '/').slice(0, 300),
+        source: String(p.source || p.app_name || '').slice(0, 100) || null,
+        method: String(p.method || '').slice(0, 40) || null,
+        outcome: String(p.outcome || '').slice(0, 40) || null,
+        device_type: details.device_type,
+        browser_name: details.browser_name,
+        os_name: details.os_name,
+        referrer_host: refHost.slice(0, 120) || null,
+        campaign_source: (current.searchParams.get('utm_source') || '').slice(0, 100) || null,
+        campaign_medium: (current.searchParams.get('utm_medium') || '').slice(0, 100) || null,
+        campaign_name: (current.searchParams.get('utm_campaign') || '').slice(0, 120) || null
+      };
+      fetch(activitySupabaseUrl + '/rest/v1/site_activity_events', {
+        method: 'POST',
+        headers: {
+          apikey: activityPublishableKey,
+          Authorization: 'Bearer ' + activityPublishableKey,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify(row),
+        keepalive: true
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  var eventTypeMap = {
+    page_view: 'page_view', app_view: 'app_view',
+    install_cta_click: 'app_install_cta', install_prompt_result: 'app_install_prompt',
+    pwa_installed: 'app_installed', qr_scan: 'qr_scan',
+    qr_card_open: 'qr_card_view', share_click: 'share_click',
+    share: 'share_complete', qr_card_share: 'qr_card_share'
+  };
   function track(name, params) {
     var detail = Object.assign({ page_path: window.location.pathname }, params || {});
     window.dataLayer = window.dataLayer || [];
@@ -15,6 +73,7 @@
     if (typeof window.gtag === 'function') {
       try { window.gtag('event', name, detail); } catch (_) {}
     }
+    if (eventTypeMap[name]) saveActivity(eventTypeMap[name], detail);
   }
   function toast(message) {
     var old = document.querySelector('.sx-mobile-toast');
@@ -27,6 +86,7 @@
     window.setTimeout(function () { node.remove(); }, 4200);
   }
   function sharePage() {
+    track('share_click', { method: 'native_or_copy', source: 'website' });
     var payload = { title: pageTitle, text: 'SWEKSHA CVD/MPCVD machine service, repair and technical support across India.', url: pageUrl };
     if (navigator.share) {
       navigator.share(payload).then(function () {
@@ -56,6 +116,7 @@
     track('share', { method: 'copy_link', content_type: 'webpage', item_id: window.location.pathname });
   }
   window.swekshaShareQrCard = function () {
+    track('share_click', { method: 'qr_card', source: 'qr_service_card' });
     var cardUrl = 'https://swekshacvd.com/sweksha-service-card.html';
     var payload = {
       title: 'SWEKSHA QR Service Card',
@@ -183,6 +244,18 @@
     toast('SWEKSHA has been added to your device.');
   });
   addManifest();
+  track('page_view', { source: 'website' });
+  if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+    track('app_view', { source: 'installed_app' });
+  }
+  if (window.location.pathname === '/sweksha-service-card.html') {
+    track('qr_card_open', { source: 'service-card-page' });
+  }
+  if (window.location.pathname === '/qr/' || window.location.pathname === '/qr/index.html') {
+    var qrParams = new URLSearchParams(window.location.search);
+    track('qr_scan', { source: qrParams.get('source') || 'unknown' });
+    window.setTimeout(function () { window.location.replace('/'); }, 350);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addActions, { once: true });
   else addActions();
 })();
