@@ -14,10 +14,10 @@
     try {
       var existing = sessionStorage.getItem('sweksha_activity_session');
       if (existing) return existing;
-      var created = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'sx-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      var created = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
       sessionStorage.setItem('sweksha_activity_session', created);
       return created;
-    } catch (_) { return 'sx-' + Date.now().toString(36); }
+    } catch (_) { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); }
   }
   function deviceDetails() {
     var ua = navigator.userAgent || '';
