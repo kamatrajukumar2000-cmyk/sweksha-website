@@ -114,6 +114,13 @@
 <section class="card" id="privateAnalytics" aria-labelledby="analyticsTitle">
 <h2 id="analyticsTitle">Private Website Analytics</h2>
 <p class="muted">This section is visible only after the authorised administrator signs in. Analytics reports require access to the connected Google Analytics account.</p>
+<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div>
+ <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
+ <div id="dailyAnalyticsComparison" class="stats"></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="7" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
+ <p class="muted" style="margin-bottom:0">Comparison is calculated from saved daily reports, not estimated. Cached/partial reports are labelled. Daily history will grow when each new report is saved to the private reports table; this display does not itself fetch fresh GA4 data.</p>
+</div>
 <div class="stats">
 <div class="stat"><span class="muted">GA4 property</span><strong style="font-size:16px">SWEKSHA</strong></div>
 <div class="stat"><span class="muted">Measurement ID</span><strong style="font-size:16px">G-BS07RECY42</strong></div>
@@ -322,6 +329,7 @@ async function signIn(){
   await loadOutreach();
   await loadRnd();
   await loadAppQrAnalytics();
+  await loadDailyAnalyticsHistory();
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
@@ -534,6 +542,42 @@ async function deleteRnd(id){
  rndSay('Research record deleted.');await loadRnd();
 }
 
+async function loadDailyAnalyticsHistory(){
+ if(!db)return;
+ const status=$('dailyAnalyticsStatus'),comparison=$('dailyAnalyticsComparison'),body=$('dailyAnalyticsRows');
+ status.textContent='Loading saved daily GA4 reports…';
+ body.innerHTML='<tr><td colspan="7" class="muted" style="padding:12px">Loading…</td></tr>';
+ try{
+  const {data,error}=await db.from('daily_analytics_reports').select('report_date,report_type,generated_at,source_status,summary,report_data').eq('report_type','daily').order('report_date',{ascending:false}).limit(60);
+  if(error)throw error;
+  const reports=data||[];
+  if(!reports.length){status.textContent='No daily reports have been saved yet.';comparison.innerHTML='';body.innerHTML='<tr><td colspan="7" class="muted" style="padding:12px">No saved daily reports.</td></tr>';return}
+  const metric=(r,k)=>{const n=Number(r.report_data?.[k]);return Number.isFinite(n)?n:null};
+  const fmt=n=>n===null?'—':n.toLocaleString('en-IN');
+  const pct=(a,b)=>a===null||b===null||b===0?'—':((a-b)/b*100>0?'+':'')+((a-b)/b*100).toFixed(1)+'%';
+  const latest=reports[0],previous=reports[1]||null;
+  const fields=[['Active users','active_users'],['Sessions','sessions'],['Page views','page_views'],['Events','total_events']];
+  comparison.innerHTML=fields.map(([label,key])=>{
+   const a=metric(latest,key),b=previous?metric(previous,key):null,change=pct(a,b);
+   return '<div class="stat"><span class="muted">'+label+' · latest</span><strong>'+fmt(a)+'</strong><span class="muted">'+(previous?'vs previous day: '+change:'No previous day saved')+'</span></div>';
+  }).join('');
+  body.innerHTML=reports.map(r=>{
+   const d=r.report_data||{},seconds=metric(r,'engagement_time_sec'),users=metric(r,'active_users');
+   const avg=seconds!==null&&users?Math.round(seconds/users):null;
+   const avgText=avg===null?'—':Math.floor(avg/60)+'m '+(avg%60)+'s';
+   const statusText=({verified:'Verified',cached:'Cached snapshot',partial:'Partial report',unavailable:'Unavailable',unverified:'Unverified'})[r.source_status]||r.source_status||'Unverified';
+   const date=new Date(r.report_date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'active_users'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'sessions'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'page_views'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'total_events'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+avgText+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(statusText)+'</td></tr>';
+  }).join('');
+  const stamp=latest.generated_at?new Date(latest.generated_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'time not recorded';
+  status.textContent=reports.length+' saved daily report(s) loaded · latest report saved '+stamp+'.';
+ }catch(e){
+  status.textContent='Daily history could not load: '+(e.message||'Check administrator access.');
+  comparison.innerHTML='';
+  body.innerHTML='<tr><td colspan="7" class="muted" style="padding:12px">Unable to load saved reports.</td></tr>';
+ }
+}
+
 const appQrLabels={page_view:'Website page view',app_view:'App view',app_install_cta:'Install button click',app_install_prompt:'Install prompt result',app_installed:'App installed',qr_scan:'QR scan',qr_card_view:'QR card opened',share_click:'Share clicked',share_complete:'Share completed',qr_card_share:'QR card shared'};
 function appQrPeriodStart(){
  const v=$('appQrRange').value;
@@ -616,7 +660,8 @@ function configureGoogleSheet(){
 
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadAppQrAnalytics()});
+$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadAppQrAnalytics();loadDailyAnalyticsHistory()});
+$('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshAppQr').addEventListener('click',loadAppQrAnalytics);
 $('appQrRange').addEventListener('change',loadAppQrAnalytics);
 $('logout').addEventListener('click',async()=>{if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
