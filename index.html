@@ -123,6 +123,11 @@
     h1{font-size:clamp(38px,5vw,64px);line-height:1.08;margin-bottom:20px}
     .hero p{color:#c9d6e3;font-size:18px;max-width:680px}
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+    /* Keep the two main hero actions visually equal; combine duplicate support routes. */
+    .hero-primary-actions .hero-primary-action{flex:1 1 220px;min-width:220px;min-height:50px;justify-content:center;text-align:center}
+    .hero-primary-actions .hero-support-action{flex:1 1 100%;min-height:48px;justify-content:center;text-align:center}
+    @media(max-width:560px){.hero-primary-actions .hero-primary-action{flex:1 1 100%;min-width:0;width:100%}.hero-primary-actions .hero-support-action{width:100%}}
     .hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);padding:28px;border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.18)}
     .hero-card h3{font-size:20px;margin-bottom:15px}
     .check{display:flex;gap:10px;margin:12px 0;color:#d8e4ef}
@@ -569,11 +574,10 @@
           <h1 style="max-width:900px">CVD / MPCVD Machine Repair, Troubleshooting &amp; Plant Setup Support</h1>
           <p style="max-width:820px">Machine fault, plasma ignition problem, vacuum leak, MFC flow error, microwave power or chiller issue?</p>
           <p style="max-width:820px;margin-top:10px;color:#e4edf5;font-size:clamp(16px,2vw,20px);font-weight:650">Share your machine model and fault symptoms. Get a practical first response from SWEKSHA’s CVD machine service team in Surat, supporting customers across India.</p>
-          <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn btn-primary" type="button" id="openDemoBooking" onclick="trackEvent('demo_booking_open',{placement:'hero'})">Book a Demo</button>
-            <a class="btn btn-primary" href="tel:+917827474249" onclick="trackEvent('phone_click',{method:'phone',placement:'hero'})">Call Now · +91 78274 74249</a>
-            <a class="btn btn-outline" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20need%20CVD%2FMPCVD%20machine%20service.%20Machine%20model%3A%20____.%20Problem%3A%20____.%20City%3A%20____." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_click',{method:'whatsapp',placement:'hero'})">WhatsApp Machine Problem</a>
-            <a class="btn btn-outline" href="#request">Request Technical Support</a>
+          <div class="actions hero-primary-actions" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary hero-primary-action" type="button" id="openDemoBooking" onclick="trackEvent('demo_booking_open',{placement:'hero'})">Book a Demo</button>
+            <a class="btn btn-primary hero-primary-action" href="tel:+917827474249" onclick="trackEvent('phone_click',{method:'phone',placement:'hero'})">Call Now</a>
+            <a class="btn btn-outline hero-support-action" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20need%20CVD%2FMPCVD%20machine%20service.%20Machine%20model%3A%20____.%20Problem%3A%20____.%20City%3A%20____." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_click',{method:'whatsapp',placement:'hero'});trackEvent('technical_support_click',{placement:'hero',method:'whatsapp'})">WhatsApp / Technical Support</a>
           </div>
           <p style="max-width:820px;margin-top:14px;color:#c9d9e7;font-size:14px">Remote technical consultation · On-site service by confirmation · Vacuum / MFC / Power Supply / Magnetron / Plasma / Cooling</p>
           <div class="sx3d-hero" aria-label="Illustrative 3D CVD reactor and diamond visual">
