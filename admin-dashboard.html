@@ -556,11 +556,15 @@ async function loadDailyAnalyticsHistory(){
   const fmt=n=>n===null?'—':n.toLocaleString('en-IN');
   const pct=(a,b)=>a===null||b===null||b===0?'—':((a-b)/b*100>0?'+':'')+((a-b)/b*100).toFixed(1)+'%';
   const latest=reports[0],previous=reports[1]||null;
+  const latestProperty=latest.report_data?.measurement_id||null,previousProperty=previous?.report_data?.measurement_id||null;
+  const comparable=!!(previous&&latestProperty&&previousProperty&&latestProperty===previousProperty);
   const fields=[['Active users','active_users'],['Sessions','sessions'],['Page views','page_views'],['Events','total_events']];
   comparison.innerHTML=fields.map(([label,key])=>{
-   const a=metric(latest,key),b=previous?metric(previous,key):null,change=pct(a,b);
-   return '<div class="stat"><span class="muted">'+label+' · latest</span><strong>'+fmt(a)+'</strong><span class="muted">'+(previous?'vs previous day: '+change:'No previous day saved')+'</span></div>';
+   const a=metric(latest,key),b=comparable?metric(previous,key):null,change=pct(a,b);
+   const note=comparable?'vs previous day: '+change:(previous?'Previous saved day uses a different or unconfirmed GA4 property; comparison withheld.':'No previous day saved');
+   return '<div class="stat"><span class="muted">'+label+' · latest</span><strong>'+fmt(a)+'</strong><span class="muted">'+note+'</span></div>';
   }).join('');
+  if(previous&&!comparable)status.textContent='Warning: the two newest reports do not have matching confirmed GA4 measurement IDs. Daily counts are shown separately; percentage comparison is withheld until the property is consistent.';
   body.innerHTML=reports.map(r=>{
    const d=r.report_data||{},seconds=metric(r,'engagement_time_sec'),users=metric(r,'active_users');
    const avg=seconds!==null&&users?Math.round(seconds/users):null;
