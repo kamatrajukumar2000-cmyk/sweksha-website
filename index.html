@@ -2413,5 +2413,58 @@ section a:not(.btn):not(.nav-cta):not(.nav-login):hover{color:#c4f5ff}
 })();
 </script>
   <script src="/sweksha-mobile-growth.js?v=3" defer></script>
+
+<style id="sweksha-cvd-ambient-motion">
+/* Subtle animated CVD atmosphere: drifting plasma specks and soft technical glow */
+@keyframes sweksha-plasma-drift {
+  0% { background-position: 0 0, 100% 30%, 0 0; }
+  50% { background-position: 42px 26px, calc(100% - 34px) 72%, 0 0; }
+  100% { background-position: 0 0, 100% 30%, 0 0; }
+}
+@keyframes sweksha-glow-breathe {
+  0%,100% { opacity:.34; transform:scale(1); }
+  50% { opacity:.62; transform:scale(1.035); }
+}
+main section:not(.hero) {
+  position:relative;
+  background-image:
+    radial-gradient(circle, rgba(91,220,255,.20) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(35,199,183,.15) 1px, transparent 2px),
+    linear-gradient(145deg,rgba(8,27,47,.98),rgba(5,19,35,.98) 58%,rgba(8,34,55,.98)) !important;
+  background-size: 170px 170px, 245px 245px, 100% 100%;
+  animation:sweksha-plasma-drift 26s ease-in-out infinite;
+}
+main section.band:not(.hero) {
+  background-image:
+    radial-gradient(circle, rgba(91,220,255,.18) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(35,199,183,.14) 1px, transparent 2px),
+    linear-gradient(125deg,rgba(11,34,57,.98),rgba(7,23,41,.98) 58%,rgba(9,31,51,.98)) !important;
+}
+main section:not(.hero)::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  width:min(42vw,440px);height:min(42vw,440px);
+  right:-12%;top:8%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(35,199,183,.10),rgba(35,199,183,.025) 42%,transparent 70%);
+  filter:blur(10px);
+  animation:sweksha-glow-breathe 12s ease-in-out infinite;
+}
+main section:not(.hero) > .container { position:relative; z-index:1; }
+@media(max-width:760px) {
+  main section:not(.hero) {
+    background-size:190px 190px,270px 270px,100% 100%;
+    animation-duration:34s;
+  }
+  main section:not(.hero)::after {
+    width:260px;height:260px;right:-32%;top:4%;filter:blur(14px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  main section:not(.hero),main section:not(.hero)::after { animation:none!important; }
+}
+</style>
+
 </body>
 </html>
