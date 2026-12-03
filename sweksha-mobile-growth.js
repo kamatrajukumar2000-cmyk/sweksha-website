@@ -125,7 +125,7 @@
   }
   function addActions() {
     if (!document.body || document.getElementById('sweksha-share-link')) return;
-    var install = makeButton('button', 'sweksha-install-quick-link', 'Install SWEKSHA App', 'Install App', '↓ Install');
+    var install = makeButton('button', 'sweksha-install-quick-link', 'Install SWEKSHA App', 'Install SWEKSHA App', 'S');
     install.classList.add('sx-install-quick-action');
     install.addEventListener('click', function () { window.swekshaInstallApp(); });
     var share = makeButton('button', 'sweksha-share-link', 'Share this SWEKSHA page', 'Share', '↗');
