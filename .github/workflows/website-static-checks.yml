@@ -84,12 +84,15 @@ jobs:
                   errors.append(f"sitemap.xml is invalid: {exc}")
 
           if errors:
-              print("\n".join("ERROR: " + e for e in errors))
+              print("\\n".join("ERROR: " + e for e in errors))
               raise SystemExit(1)
 
           print(f"HTML parsing passed for {len(html_files)} changed pages.")
           print("sitemap.xml is valid, unique, and points to existing local files.")
           PY
+
+      - name: Report public-page metadata and analytics coverage (non-blocking)
+        run: python scripts/technical-audit.py
 
       - name: Package isolated website preview
         if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/audit/')
