@@ -180,7 +180,7 @@
       URL.revokeObjectURL(objectUrl);
     }
   }
-  window.swekshaShareQrCard = async function () {
+  window.swekshaCopyWebsiteLink = function () {\n    var websiteUrl = 'https://swekshacvd.com/';\n    function copied() { track('share', { method: 'copy_website_url', content_type: 'website', item_id: '/' }); toast('Website link copied. WhatsApp Status में Link sticker लगाकर यह URL paste करें: ' + websiteUrl); }\n    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(websiteUrl).then(copied).catch(function () { toast('Copy this website link: ' + websiteUrl); }); }\n    else {\n      var field = document.createElement('textarea'); field.value = websiteUrl; field.setAttribute('readonly', ''); field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field); field.select();\n      try { document.execCommand('copy'); copied(); } catch (_) { toast('Copy this website link: ' + websiteUrl); }\n      field.remove();\n    }\n  };\n  window.swekshaShareQrCard = async function () {
     track('share_click', { method: 'branded_qr_image', source: 'qr_service_card' });
     try {
       var cardFile = await buildSwekshaQrCardFile();
