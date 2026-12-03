@@ -1,11 +1,11 @@
 /* SWEKSHA public CVD-site analytics coverage.
- * Uses the GA4 Measurement ID already present in the production site source.
+ * Uses the GA4 Measurement ID verified from the connected GA4 account and published GTM configuration.
  * This file is included only on public CVD pages that previously had no GA4 tag.
  * Existing tagged pages are intentionally not modified here to avoid duplicate page_view events.
  */
 (function () {
   'use strict';
-  var measurementId = 'G-BS07RECY42';
+  var measurementId = 'G-RR0TN11ECY';
   if (window.__swekshaGa4Initialized) return;
   window.__swekshaGa4Initialized = true;
 
