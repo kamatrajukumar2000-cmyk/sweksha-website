@@ -46,3 +46,12 @@
   .sx3d-reactor,.sx3d-plasma,.sx3d-diamond{animation:none!important}
   #services .card,.defect-grid>.card,.defect-card,.cvd-learning-card,.machine-market-card,.step,.diag-step{transition:none!important}
 }
+
+/* Complete plant illustration: keep the whole plant visible at every viewport */
+.sx3d-plant-scene{flex:0 1 430px;width:min(100%,430px);min-width:0;display:grid;place-items:center;overflow:visible}
+.sx3d-plant-svg{display:block;width:100%;height:auto;max-height:250px;overflow:visible;filter:drop-shadow(0 12px 20px rgba(0,0,0,.24))}
+@media(max-width:650px){
+ .sx3d-plant-scene{align-self:center;flex:0 1 auto;width:100%;max-width:100%;min-width:0}
+ .sx3d-plant-svg{width:100%;height:auto;max-height:none;object-fit:contain}
+ .sx3d-hero{gap:8px;padding:12px}
+}
