@@ -120,7 +120,7 @@
     var qrImage = document.querySelector('.qr img');
     var cardUrl = 'https://swekshacvd.com/sweksha-service-card.html';
     var qrUrl = qrImage && qrImage.src ? qrImage.src : 'https://api.qrserver.com/v1/create-qr-code/?size=640x640&data=' + encodeURIComponent('https://swekshacvd.com/qr/?source=shared-qr');
-    var caption = 'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting\\nMachine servicing • Troubleshooting • Plant setup • Technical support across India\\nScan the QR code to visit swekshacvd.com';
+    var caption = 'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting\\nMachine servicing • Troubleshooting • Plant setup • Technical support across India\\nScan this QR code to open the SWEKSHA website';
     // Share the actual QR image as a PNG file. Do not pass the card URL as the
     // Web Share URL: that causes WhatsApp Status to display a link preview.
     if (navigator.share && navigator.canShare && window.File) {
