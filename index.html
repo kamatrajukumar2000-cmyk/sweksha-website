@@ -112,12 +112,12 @@
     .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
     .hero{position:relative;overflow:hidden;padding:0;background:#06101d;color:#fff}
     .hero-carousel{display:grid;position:relative}
-    .hero-slide{grid-area:1/1;padding:92px 0 112px;background-image:linear-gradient(rgba(3,12,25,.28),rgba(3,12,25,.28)),url("./cvd-plant-banner.jpg.png");background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#06101d;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+    .hero-slide{grid-area:1/1;padding:92px 0 112px;background-image:linear-gradient(rgba(3,12,25,.20),rgba(3,12,25,.10)),url("./cvd-plant-banner.jpg.png");background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;background-color:#06101d;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
     .hero-slide.is-active{z-index:1;opacity:1;visibility:visible}
     .hero-slide-setup{background-image:linear-gradient(rgba(3,12,25,.28),rgba(3,12,25,.28)),url("./cvd-plant-banner.jpg.png")}
     .hero-slide-troubleshooting{background-image:linear-gradient(rgba(3,12,25,.28),rgba(3,12,25,.28)),url("./cvd-plant-banner.jpg.png")}
     .hero-slide-process{background-image:linear-gradient(rgba(3,12,25,.28),rgba(3,12,25,.28)),url("./cvd-plant-banner.jpg.png")}
-    @media(max-width:768px){.hero-slide,.hero-slide-setup,.hero-slide-troubleshooting,.hero-slide-process{background-position:center;background-attachment:scroll}}
+    @media(max-width:768px){.hero-slide,.hero-slide-setup,.hero-slide-troubleshooting,.hero-slide-process{background-position:center bottom;background-size:100% auto;background-attachment:scroll;padding-bottom:calc(50vw + 34px)}.hero-slide>.container{min-height:0!important;padding-bottom:0!important}}
     .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
     .eyebrow{display:inline-block;color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;margin-bottom:16px}
     h1{font-size:clamp(38px,5vw,64px);line-height:1.08;margin-bottom:20px}
@@ -585,16 +585,6 @@
             <a class="btn btn-outline hero-support-action" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20need%20CVD%2FMPCVD%20machine%20service.%20Machine%20model%3A%20____.%20Problem%3A%20____.%20City%3A%20____." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_click',{method:'whatsapp',placement:'hero'});trackEvent('technical_support_click',{placement:'hero',method:'whatsapp'})">WhatsApp / Technical Support</a>
           </div>
           <p style="max-width:820px;margin-top:14px;color:#c9d9e7;font-size:14px">Remote technical consultation · On-site service by confirmation · Vacuum / MFC / Power Supply / Magnetron / Plasma / Cooling</p>
-          <div class="sx3d-hero" aria-label="Complete CVD diamond plant photograph and information">
-            <div class="sx3d-plant-scene">
-              <img class="sx3d-plant-photo" src="./cvd-plant-banner.jpg.png" alt="Complete CVD diamond growing plant setup showing the reactor machine and supporting equipment" loading="eager" decoding="async">
-            </div>
-            <div class="sx3d-copy">
-              <span class="sx3d-kicker">Explore the technology</span>
-              <strong>Complete CVD / MPCVD Diamond Plant</strong>
-              <p>View the full plant setup in one picture. The image scales to fit mobile screens without cropping the machine or its surrounding equipment.</p>
-            </div>
-          </div>
           </div>
         </div>
       </div>
