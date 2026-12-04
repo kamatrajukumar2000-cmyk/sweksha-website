@@ -533,8 +533,8 @@
 </style>
 
 <style id="sweksha-cvd-plant-visual-static">
-.cvd-plant-visual-band{display:block;width:100%;height:clamp(260px,42vw,560px);min-height:220px;overflow:hidden;background:#f4f7fa url("./cvd-plant-banner.jpg.png") center center/cover no-repeat;margin:0;padding:0}
-@media(max-width:760px){.cvd-plant-visual-band{height:clamp(220px,62vw,360px);background-position:center center;background-size:cover}}
+.cvd-plant-visual-band{display:block;width:100%;margin:0;padding:0;overflow:visible;line-height:0;background:transparent!important}
+.cvd-plant-visual-band img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;margin:0;padding:0}
 </style>
 </head>
   
@@ -604,7 +604,7 @@
 
 
     <!-- Static plant photograph directly below the existing homepage hero -->
-    <section class="cvd-plant-visual-band" aria-label="CVD machine plant photograph" role="img"></section>
+    <section class="cvd-plant-visual-band" aria-label="CVD machine plant photograph"><img src="./cvd-plant-banner.jpg.png" alt="CVD diamond-growing plant photograph" loading="eager" decoding="async"></section>
 
 <dialog id="demoBookingDialog" aria-labelledby="demoBookingTitle" style="width:min(680px,94vw);max-width:none;max-height:92vh;padding:0;border:1px solid #cbd8e5;border-radius:18px;box-shadow:0 24px 80px #0008;color:#182333">
   <div style="background:#07111f;color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><p style="color:#8be7dc;font-size:12px;font-weight:800;letter-spacing:1px">SWEKSHA · DEMO REQUEST</p><h2 id="demoBookingTitle" style="font-size:25px;margin:4px 0 0">Book a CVD / MPCVD Demo</h2></div><button type="button" id="closeDemoBooking" aria-label="Close form" style="background:#ffffff20;color:#fff;border:1px solid #ffffff55;border-radius:50%;width:40px;height:40px;font-size:22px">×</button></div>
