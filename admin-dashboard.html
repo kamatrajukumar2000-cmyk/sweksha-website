@@ -310,7 +310,7 @@
 </div>
 <div class="card">
 <div class="tabs"><button class="active" data-kind="reviews" type="button">Customer Reviews</button><button data-kind="enquiries" type="button">Service Enquiries</button></div>
-<div id="enquiryTools" class="hidden"><div class="stats" id="stats"></div><div class="toolbar"><input id="searchRecords" type="search" placeholder="Search name, phone, email, company or service…"><button id="exportCsv" type="button">Export CSV</button></div><div class="tabs" id="statusFilters"><button class="active" data-filter="all" type="button">All</button><button data-filter="demo" type="button">Demo Bookings</button><button data-filter="new" type="button">New</button><button data-filter="contacted" type="button">Contacted</button><button data-filter="in_progress" type="button">In progress</button><button data-filter="resolved" type="button">Resolved</button><button data-filter="spam" type="button">Spam</button></div></div>
+<div id="enquiryTools" class="hidden"><div class="stats" id="stats"></div><div class="toolbar"><input id="searchRecords" type="search" placeholder="Search name, phone, email, company or service…"><button id="exportCsv" type="button">Export CSV</button></div><div class="tabs" id="statusFilters"><button class="active" data-filter="all" type="button">All</button><button data-filter="demo" type="button">Demo Bookings</button><button data-filter="chat" type="button">AI Chat Leads</button><button data-filter="new" type="button">New</button><button data-filter="contacted" type="button">Contacted</button><button data-filter="in_progress" type="button">In progress</button><button data-filter="resolved" type="button">Resolved</button><button data-filter="spam" type="button">Spam</button></div></div>
 <p id="msg" class="muted" role="status" aria-live="polite">Choose a section.</p>
 <div id="records"></div>
 </div>
@@ -375,7 +375,8 @@ function render(){
  const term=kind==='enquiries'?$('searchRecords').value.trim().toLowerCase():'';
  const visible=rows.filter(r=>{
   if(kind==='enquiries'&&statusFilter==='demo'&&r.enquiry_type!=='demo_booking')return false;
-  if(kind==='enquiries'&&statusFilter!=='all'&&statusFilter!=='demo'&&(r.status||'new')!==statusFilter)return false;
+  if(kind==='enquiries'&&statusFilter==='chat'&&r.enquiry_type!=='chat_assistant')return false;
+  if(kind==='enquiries'&&statusFilter!=='all'&&statusFilter!=='demo'&&statusFilter!=='chat'&&(r.status||'new')!==statusFilter)return false;
   if(!term)return true;
   return [r.name,r.email,r.whatsapp,r.subject,r.message,r.department,r.service_category,r.company,r.country,r.source_page,r.enquiry_type].some(v=>String(v||'').toLowerCase().includes(term));
  });
