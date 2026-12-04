@@ -76,6 +76,19 @@ Deno.serve(async (req: Request) => {
     if (call) {
       let args: any;
       try { args = JSON.parse(call.arguments || "{}"); } catch { return json({ error: "Could not read enquiry details." }, 422, origin); }
+      const lastUserText = String(messages[messages.length - 1]?.role === "user" ? messages[messages.length - 1].content : "").trim();
+      const previousAssistantText = String([...messages].reverse().find((item: any) => item.role === "assistant")?.content || "");
+      const consentAsked = /(may we contact|can we contact|permission|consent|follow.?up|share your details|contact you)/i.test(previousAssistantText);
+      const explicitYes = /^(yes|yes please|yeah|yep|i agree|i consent|haan|han|ha|ji haan|bilkul|theek hai|okay|ok|sure|please do)[.!\\s]*$/i.test(lastUserText)
+        || /^(yes|haan|ji haan|i agree|i consent|please do)\\b/i.test(lastUserText);
+      if (!consentAsked || !explicitYes) {
+        return json({ reply: language === "en"
+          ? "Before I submit this, may SWEKSHA contact you about your enquiry? Please reply Yes or No."
+          : language === "mix"
+          ? "Submit karne se pehle confirm karein: kya SWEKSHA aapki enquiry ke liye contact kar sakta hai? Yes ya No reply karein."
+          : "भेजने से पहले पुष्टि करें: क्या SWEKSHA आपकी enquiry के लिए आपसे संपर्क कर सकता है? कृपया हाँ या नहीं लिखें।"
+        }, 200, origin);
+      }
       const name = String(args.name || "").trim().slice(0, 120);
       const whatsapp = String(args.whatsapp || "").trim().slice(0, 40);
       const email = String(args.email || "").trim().slice(0, 254);
