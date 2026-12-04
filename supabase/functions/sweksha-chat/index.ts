@@ -78,9 +78,9 @@ Deno.serve(async (req: Request) => {
       try { args = JSON.parse(call.arguments || "{}"); } catch { return json({ error: "Could not read enquiry details." }, 422, origin); }
       const lastUserText = String(messages[messages.length - 1]?.role === "user" ? messages[messages.length - 1].content : "").trim();
       const previousAssistantText = String([...messages].reverse().find((item: any) => item.role === "assistant")?.content || "");
-      const consentAsked = /(may we contact|can we contact|permission|consent|follow.?up|share your details|contact you)/i.test(previousAssistantText);
-      const explicitYes = /^(yes|yes please|yeah|yep|i agree|i consent|haan|han|ha|ji haan|bilkul|theek hai|okay|ok|sure|please do)[.!\\s]*$/i.test(lastUserText)
-        || /^(yes|haan|ji haan|i agree|i consent|please do)\\b/i.test(lastUserText);
+      const consentAsked = /(may we contact|can we contact|permission|consent|follow.?up|share your details|contact you|संपर्क|अनुमति|सहमति)/i.test(previousAssistantText);
+      const explicitYes = /^(yes|yes please|yeah|yep|i agree|i consent|haan|han|ha|ji haan|हाँ|हां|जी हाँ|बिल्कुल|ठीक है|bilkul|theek hai|okay|ok|sure|please do)[.!\\s]*$/i.test(lastUserText)
+        || /^(yes|haan|ji haan|हाँ|हां|जी हाँ|i agree|i consent|please do)\\b/i.test(lastUserText);
       if (!consentAsked || !explicitYes) {
         return json({ reply: language === "en"
           ? "Before I submit this, may SWEKSHA contact you about your enquiry? Please reply Yes or No."
