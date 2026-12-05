@@ -327,11 +327,52 @@ let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liv
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
 let googleSheetConfigured=false;
+let authStateSubscription=null,manualSignOut=false,authRecoveryBusy=false;
+function stopDashboardPolling(){
+ if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}
+ if(ga4RealtimeTimer){clearInterval(ga4RealtimeTimer);ga4RealtimeTimer=null;}
+}
+function requireAdminReauthentication(reason){
+ stopDashboardPolling();
+ $('app').classList.add('hidden');
+ $('login').classList.remove('hidden');
+ $('who').textContent='';
+ $('password').value='';
+ $('loginMsg').textContent=reason||'Your administrator session expired or was signed out. Please sign in again to refresh private dashboard data.';
+}
+function watchAdminAuthState(){
+ if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}
+ const {data:{subscription}}=db.auth.onAuthStateChange((event)=>{
+  if(event==='SIGNED_OUT'&&!manualSignOut&&!$('app').classList.contains('hidden')){
+   requireAdminReauthentication('Your administrator session expired or was signed out. Please sign in again to continue using the private dashboard.');
+  }
+ });
+ authStateSubscription=subscription;
+}
+async function recoverAdminSessionAfterReadError(error){
+ const isPermissionFailure=error?.code==='42501'||error?.status===401||/permission denied for table|invalid refresh token|refresh_token_not_found/i.test(error?.message||'');
+ if(!isPermissionFailure||!db||authRecoveryBusy)return false;
+ authRecoveryBusy=true;
+ try{
+  const {data,error:authError}=await db.auth.getUser();
+  if(authError||!data?.user||(data.user.email||'').toLowerCase()!==ADMIN){
+   requireAdminReauthentication('Your administrator login has expired or is no longer valid. Please sign in again; private dashboard data remains protected.');
+   try{await db.auth.signOut({scope:'local'});}catch(_){}
+   return true;
+  }
+ }catch(_){
+  requireAdminReauthentication('Your administrator login could not be verified. Please sign in again; private dashboard data remains protected.');
+  try{await db.auth.signOut({scope:'local'});}catch(__){}
+  return true;
+ }finally{authRecoveryBusy=false}
+ return false;
+}
 async function signIn(){
  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
  if(!email||!password){$('loginMsg').textContent='Enter your email and passcode.';return}
  if(!window.supabase){$('loginMsg').textContent='Supabase library did not load. Refresh and try again.';return}
  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+ watchAdminAuthState();
  $('signin').disabled=true;$('loginMsg').textContent='Signing in…';
  try{
   const {data,error}=await db.auth.signInWithPassword({email,password});
@@ -615,6 +656,7 @@ async function loadLiveSiteActivity(){
   pulse.textContent='● Live · polling every 60 sec';
   updated.textContent='Last checked: '+now.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' IST · '+events.length+' event(s) loaded for today.';
  }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
   pulse.textContent='● Update error';
   updated.textContent='Live activity could not refresh: '+(e.message||'Check admin access.');
  }finally{liveActivityBusy=false}
@@ -682,6 +724,7 @@ async function loadDailyAnalyticsHistory(){
   const newestDate=new Date(latest.report_date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
   status.textContent=reports.length+' saved daily report(s) loaded from Supabase · latest report date '+newestDate+' · saved '+stamp+' IST.';
  }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
   status.textContent='Daily history could not load from Supabase: '+(e.message||'Check administrator sign-in and the daily analytics read policy.');
   comparison.innerHTML='';
   body.innerHTML='<tr><td colspan="8" class="muted" style="padding:12px">Unable to load saved reports. Refresh after signing in with the authorised SWEKSHA administrator account.</td></tr>';
@@ -775,7 +818,7 @@ $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshAppQr').addEventListener('click',loadAppQrAnalytics);
 $('appQrRange').addEventListener('change',loadAppQrAnalytics);
-$('logout').addEventListener('click',async()=>{if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}if(ga4RealtimeTimer){clearInterval(ga4RealtimeTimer);ga4RealtimeTimer=null;}if(db)await db.auth.signOut();db=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
+$('logout').addEventListener('click',async()=>{manualSignOut=true;stopDashboardPolling();if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}if(db)await db.auth.signOut({scope:'local'});db=null;manualSignOut=false;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginMsg').textContent='You have signed out.';$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
 $('addOutreachContact').addEventListener('click',addOutreachContact);
