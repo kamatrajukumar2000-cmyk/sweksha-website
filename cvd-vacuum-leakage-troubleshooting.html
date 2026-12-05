@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVD Machine Vacuum Leakage Troubleshooting | SWEKSHA</title>
+<meta name="description" content="Understand CVD/MPCVD vacuum leakage symptoms, pressure-rise patterns, possible causes and safe checks before requesting machine service.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://swekshacvd.com/cvd-vacuum-leakage-troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SWEKSHA CVD TECHNOLOGY">
+<meta property="og:title" content="CVD Machine Vacuum Leakage Troubleshooting | SWEKSHA">
+<meta property="og:description" content="A safety-focused guide to vacuum pressure rise, leak symptoms, pump and gauge checks, and service preparation for CVD/MPCVD machines.">
+<meta property="og:url" content="https://swekshacvd.com/cvd-vacuum-leakage-troubleshooting.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"CVD Machine Vacuum Leakage Troubleshooting",
+  "description":"A practical, safety-focused guide to vacuum pressure behaviour, possible leak sources and service preparation for CVD and MPCVD equipment.",
+  "url":"https://swekshacvd.com/cvd-vacuum-leakage-troubleshooting.html",
+  "publisher":{"@type":"Organization","name":"SWEKSHA CVD TECHNOLOGY","url":"https://swekshacvd.com/"}
+}
+</script>
+<link rel="stylesheet" href="/sweksha-aura.css?v=1">
+<link rel="stylesheet" href="/sweksha-mobile-growth.css?v=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<script defer src="/sweksha-analytics.js?v=20261203"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8fb;color:#182333;font:16px/1.7 Arial,sans-serif}
+header{background:#07111f;color:#fff;padding:20px 5%}header a{color:#8be7dc;text-decoration:none}
+main{max-width:960px;margin:32px auto;padding:0 18px}.panel{background:#fff;border:1px solid #dfe7ef;border-radius:16px;padding:clamp(22px,4vw,42px);box-shadow:0 12px 35px #07111f12}
+.eyebrow{color:#087f75;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;color:#07111f;margin:10px 0 16px}h2{color:#0b5260;margin:30px 0 10px}h3{color:#102b3a;margin:22px 0 8px}
+li{margin:7px 0}.note{background:#fff8e9;border-left:4px solid #e7a23b;padding:14px 16px;margin:22px 0}.danger{background:#fff0f0;border-color:#c33}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:11px;border:1px solid #dfe7ef;text-align:left;vertical-align:top}th{background:#e5faf7}
+.cta{display:inline-block;background:#23c7b7;color:#07111f;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;margin:8px 8px 0 0}
+.secondary{display:inline-block;border:1px solid #0b7d73;color:#0b625b;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:8px;margin:8px 8px 0 0}
+footer{max-width:960px;margin:18px auto 35px;padding:0 18px;color:#647184;font-size:14px}
+</style>
+</head>
+<body>
+<header><strong>SWEKSHA CVD TECHNOLOGY</strong><p><a href="/">Home</a> · <a href="/cvd-mpcvd-knowledge-hub.html">Technical Knowledge Hub</a> · <a href="/machine-service-details.html">Machine Service</a></p></header>
+<main><article class="panel">
+<p class="eyebrow">CVD / MPCVD troubleshooting · Vacuum system</p>
+<h1>Vacuum Leakage Troubleshooting in CVD / MPCVD Diamond Machines</h1>
+<p>A vacuum problem does not automatically mean that the chamber has a leak. Slow pump-down, a pressure rise after isolation, unstable pressure or difficulty reaching the normal base pressure can also be related to pump condition, valve position, chamber outgassing, contamination, gauge error or a change in the connected vacuum system. The purpose of this guide is to help machine owners record the symptoms and identify when a qualified inspection is needed—not to replace the machine manufacturer's leak-test procedure.</p>
+<p>SWEKSHA CVD Diamond Machine Service &amp; Consulting supports technical review of vacuum pumps, chamber sealing, pressure measurement and helium leak-test requirements in Surat, Gujarat, with scheduled service support across India.</p>
+<h2>Common vacuum symptoms</h2>
+<table><thead><tr><th>Observed symptom</th><th>Possible areas to review</th></tr></thead><tbody>
+<tr><td>Pump-down takes longer than the machine's normal baseline</td><td>Pump condition, valve state, restrictions, chamber load, seal condition or a leak</td></tr>
+<tr><td>Pressure rises after the chamber is isolated</td><td>Possible leak, trapped volume, outgassing, virtual leak or valve-seat leakage</td></tr>
+<tr><td>Pressure fluctuates during pumping</td><td>Gas load, unstable pumping, valve/throttle behaviour, process gas isolation or gauge signal</td></tr>
+<tr><td>One gauge disagrees with another</td><td>Gauge type/range, calibration, contamination, location or electrical signal issue</td></tr>
+<tr><td>Vacuum performance changed after maintenance</td><td>Seal installation, flange cleanliness, fitting condition, valve connection or maintenance-related contamination</td></tr>
+<tr><td>Pump noise, temperature or alarm has changed</td><td>Pump lubrication/condition, cooling, exhaust restriction or a mechanical/electrical fault</td></tr>
+</tbody></table>
+<h2>First distinguish the likely fault area</h2>
+<h3>1. Chamber or vacuum-line leakage</h3>
+<p>A real leak may introduce gas continuously and prevent the system from reaching its established pressure baseline. Potential locations depend on the machine design and can include door seals, viewports, feedthroughs, service ports, flanges, bellows, valves and vacuum-line joints. A pressure trend alone cannot identify the exact leak location.</p>
+<h3>2. Pumping-system performance</h3>
+<p>A worn or poorly maintained pump, an exhaust-side restriction, unsuitable pump operating conditions or a pump isolation issue can look similar to a chamber leak. Compare current pump-down behaviour with the machine's own documented baseline and review pump maintenance and alarm records. Do not assume that replacing a chamber seal will solve a pump-related problem.</p>
+<h3>3. Outgassing, moisture or contamination</h3>
+<p>Water vapour, residues, recently exposed internal surfaces or process deposits can increase the gas load. The pressure response may change with time and recent chamber history. Review cleaning, venting, maintenance and previous process records using the site's approved procedures.</p>
+<h3>4. Valve, throttle and isolation behaviour</h3>
+<p>An isolation valve that does not fully close, a damaged valve seat, a throttle-control issue or an unintended connected volume can affect pressure behaviour. Note the machine state and valve status shown by the approved control interface. Do not force a valve or change control parameters to mask the symptom.</p>
+<h3>5. Pressure gauge or signal error</h3>
+<p>A contaminated, out-of-range or incorrectly configured gauge may report misleading values. Record the gauge make/model, measurement range, calibration status and location. Compare readings only where the gauges are suitable for the same pressure range and the machine documentation permits that comparison.</p>
+<h2>Safe first checks for the operator</h2>
+<ol>
+<li>Record the machine make/model, chamber identification and the last known normal pump-down or pressure baseline.</li>
+<li>Note the starting pressure, elapsed time and displayed pressure trend, including units and timestamps.</li>
+<li>Record whether the symptom occurs during pump-down, after isolation, during standby or only after a process cycle.</li>
+<li>Check the normal external status indications for pump, cooling, valve and pressure-controller alarms without opening equipment or bypassing interlocks.</li>
+<li>Review recent maintenance, chamber cleaning, seal replacement, venting, viewport work or vacuum-line changes.</li>
+<li>Record pump make/model, service history and any unusual noise, temperature or alarm indication.</li>
+<li>Photograph external gauges, nameplates and alarm displays only where site rules permit; avoid sharing confidential production screens.</li>
+</ol>
+<h2>When helium leak testing may be appropriate</h2>
+<p>Where a leak is suspected and the machine design and site procedure allow it, a qualified technician may recommend a suitable helium leak-test method. The test method, detector configuration, test limits and acceptance criteria must be selected for the actual equipment and manufacturer's requirements. A helium leak test is not interchangeable with a general pressure-rise observation, and a negative result under one test condition does not prove that every possible leak path is absent.</p>
+<p>For more detail about the purpose and service context of helium leak testing, see the <a href="/helium-leak-testing.html">Helium Leak Testing &amp; Vacuum Pressure Monitoring guide</a>. For pump-specific symptoms, see <a href="/vacuum-pump-error.html">CVD Diamond Machine Vacuum Pump Error</a>.</p>
+<h2>Important safety limits</h2>
+<div class="note danger"><strong>Safety:</strong> Do not loosen vacuum fittings, open a chamber under vacuum, vent a hot system, remove guards, open energized panels or operate a damaged vacuum vessel. Follow the machine manufacturer's approved shutdown, venting, isolation and maintenance procedures. Only trained and authorised personnel should perform leak testing, electrical checks or vacuum-system intervention.</div>
+<ul>
+<li>Never use a flame or an unapproved gas to search for a leak.</li>
+<li>Do not pressurise a vacuum chamber unless the manufacturer explicitly designed and approved it for that condition.</li>
+<li>Do not bypass door, vacuum, cooling or other safety interlocks.</li>
+<li>Do not change process recipes or pressure-control settings as an experiment.</li>
+</ul>
+<h2>When to request technical service</h2>
+<p>Arrange a qualified inspection if pump-down performance remains outside the machine's normal baseline, pressure rises unexpectedly, a leak is suspected, the pump reports an alarm, gauges disagree materially or the issue returns after maintenance. The review may cover pump condition, chamber seals, vacuum-line joints, valve isolation, gauge suitability and whether helium leak testing is appropriate for the equipment.</p>
+<h2>Request CVD / MPCVD vacuum-system support</h2>
+<p>Share the machine make/model, pump make/model, gauge type, pressure trend with units and timestamps, symptom stage, alarm text, recent maintenance and plant city. Do not send passwords, PLC credentials, confidential recipes or customer production records.</p>
+<a class="cta" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%20CVD%20TECHNOLOGY%2C%20I%20need%20CVD%2FMPCVD%20vacuum%20system%20troubleshooting%20support.">Discuss a vacuum issue on WhatsApp</a>
+<a class="secondary" href="/cvd-mpcvd-knowledge-hub.html">Back to troubleshooting guides</a>
+<a class="secondary" href="/machine-service-details.html">View service scope</a>
+<h2>Frequently asked questions</h2>
+<h3>Does a pressure rise always prove a chamber leak?</h3>
+<p>No. Outgassing, moisture, virtual leaks, valve leakage, pump condition and gauge behaviour can also affect the reading. Diagnosis requires the machine design and suitable measurements.</p>
+<h3>Can an operator tighten fittings to stop a suspected leak?</h3>
+<p>No. Do not tighten or loosen vacuum fittings while the system is operating. Follow the manufacturer's isolation and maintenance procedure and use authorised personnel.</p>
+<h3>Does helium leak testing replace pump maintenance?</h3>
+<p>No. Leak testing and pump-condition checks answer different questions and may both be needed as part of a systematic inspection.</p>
+</article></main>
+<footer>SWEKSHA CVD Diamond Machine Service &amp; Consulting · Surat, Gujarat, India · On-site service by prior scheduling · <a href="/">Website home</a></footer>
+<script defer src="/sweksha-aura.js?v=2"></script>
+<script defer src="/sweksha-mobile-growth.js?v=1"></script>
+</body></html>
