@@ -581,7 +581,7 @@
           <div class="actions hero-primary-actions" style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-primary hero-primary-action" type="button" id="openDemoBooking" onclick="trackEvent('demo_booking_open',{placement:'hero'})">Book a Demo</button>
             <a class="btn btn-primary hero-primary-action" href="tel:+917827474249" onclick="trackEvent('phone_click',{method:'phone',placement:'hero'})">Call Now</a>
-            <a class="btn btn-outline hero-support-action" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20need%20CVD%2FMPCVD%20machine%20service.%20Machine%20model%3A%20____.%20Problem%3A%20____.%20City%3A%20____." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_click',{method:'whatsapp',placement:'hero'});trackEvent('technical_support_click',{placement:'hero',method:'whatsapp'})">WhatsApp / Technical Support</a>
+            <a class="btn btn-outline hero-support-action" href="#request" onclick="trackEvent('enquiry_form_open',{placement:'hero'});">Enquiry</a>
           </div>
           <p style="max-width:820px;margin-top:14px;color:#c9d9e7;font-size:14px">Remote technical consultation · On-site service by confirmation · Vacuum / MFC / Power Supply / Magnetron / Plasma / Cooling</p>
           </div>
@@ -1253,14 +1253,14 @@
           <p>Tell us what your machine needs. We review the details with you and confirm the service scope before work begins.</p>
         </div>
         <div class="steps">
-          <div class="step"><h3>Contact Us</h3><p>Tell us about your CVD diamond machine, plant setup or technical problem through the service form or WhatsApp.</p></div>
+          <div class="step"><h3>Contact Us</h3><p>Tell us about your CVD diamond machine, plant setup or technical problem through the website enquiry form.</p></div>
           <div class="step"><h3>Share Machine Details</h3><p>Share your machine type or model, symptoms, recent changes and relevant photos or videos to help us understand the issue.</p></div>
           <div class="step"><h3>Get Consultation</h3><p>We review your requirements and discuss the service scope, estimated charges, availability and next steps.</p></div>
           <div class="step"><h3>Get Service Support</h3><p>Receive online consulting or arrange on-site machine inspection and plant service, subject to availability and agreed scope.</p></div>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="#request">Request a Service</a>
-          <a class="btn btn-outline" style="color:var(--text);border-color:var(--border)" href="https://wa.me/917827474249" target="_blank" rel="noopener noreferrer">Contact Us on WhatsApp</a>
+          <a class="btn btn-outline" style="color:var(--text);border-color:var(--border)" href="#request" onclick="trackEvent('enquiry_form_open',{placement:'process_section'});">Submit Enquiry</a>
         </div>
       </div>
     </section>
@@ -1405,24 +1405,28 @@
         <div class="section-head">
           <span class="eyebrow">Service Request</span>
           <h2>Tell us about your machine.</h2>
-          <p>After submitting, WhatsApp will open with your request details so you can send them directly.</p>
+          <p>Submit your details securely through this form. Your enquiry is saved to the SWEKSHA system for review; no WhatsApp message is required.</p>
         </div>
         <div class="form-wrap">
           <div class="contact-panel">
             <h3>Need quick support?</h3>
-            <p>For urgent machine problems, send the machine model, issue description, recent changes and any available photos/screenshots on WhatsApp.</p>
-            <div class="contact-line"><strong>Phone / WhatsApp</strong><br>+91 78274 74249</div>
+            <p>Share your machine model, issue description and service requirement. Our team will review your submitted enquiry and contact you using the details you provide.</p>
+            <div class="contact-line"><strong>Phone</strong><br>+91 78274 74249</div>
             <div class="contact-line"><strong>Email</strong><br><span data-nosnippet>kamatrajukumar2000@gmail.com</span></div>
             <div class="contact-line"><strong>Service Location</strong><br>Surat, Gujarat, India<br>On-site machine visits at the customer’s plant by appointment.</div>
           </div>
 
           <form id="serviceForm">
             <h3>Share Machine Details</h3>
-            <p class="notice">Share your machine type or model, symptoms, recent changes and relevant photos or videos to help us understand the issue. You can attach photos/videos after WhatsApp opens.</p>
+            <p class="notice">Please provide your contact details, machine information and problem description. The form sends your enquiry directly to the SWEKSHA database for review.</p>
             <label for="name">Your Name *</label>
             <input id="name" required minlength="2" maxlength="120" placeholder="Enter your name">
             <label for="company">Company / Business</label>
             <input id="company" maxlength="120" placeholder="Company name">
+            <label for="serviceEmail">Email Address (optional)</label>
+            <input id="serviceEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com">
+            <label for="serviceLocation">City / Country (optional)</label>
+            <input id="serviceLocation" maxlength="120" placeholder="e.g. Surat, India">
             <label for="machine">Machine Type / Model *</label>
             <input id="machine" required maxlength="150" placeholder="Example: CVD machine model">
             <label for="service">Service Required *</label>
@@ -1439,11 +1443,11 @@
             <textarea id="problem" required minlength="5" maxlength="2500" placeholder="What is happening? Include error messages, pressure/power readings or when the issue started..."></textarea>
             <label for="recentChanges">Recent Changes (optional)</label>
             <textarea id="recentChanges" maxlength="1000" placeholder="Any recent maintenance, parts replacement, settings or process changes?"></textarea>
-            <label for="serviceContact">Your Contact Number *</label>
-            <input id="serviceContact" required maxlength="40" type="tel" placeholder="Your phone / WhatsApp number">
-            <button class="btn btn-primary" type="submit">Send Request on WhatsApp</button>
-            <div class="notice">After WhatsApp opens, attach relevant photos/videos if available. Please do not send passwords, confidential credentials or sensitive personal information.</div>
-            <p id="serviceRequestStatus" class="notice" role="status" aria-live="polite">Your request will open in WhatsApp. Please send the prepared message there to complete your enquiry.</p>
+            <label for="serviceContact">Phone / WhatsApp Number *</label>
+            <input id="serviceContact" required minlength="7" maxlength="40" type="tel" autocomplete="tel" placeholder="+91 …">
+            <button class="btn btn-primary" type="submit">Submit Enquiry</button>
+            <div class="notice">Please do not submit passwords, machine access credentials or confidential process recipes. You can share relevant photos/videos later if our team requests them through an agreed contact channel.</div>
+            <p id="serviceRequestStatus" class="notice" role="status" aria-live="polite">Your enquiry will be saved in the SWEKSHA system. A confirmation will appear after successful submission.</p>
           </form>
         </div>
       </div>
@@ -1855,36 +1859,29 @@
       const problem = document.getElementById('problem').value.trim();
       const recentChanges = document.getElementById('recentChanges').value.trim();
       const contact = document.getElementById('serviceContact').value.trim();
+      const email = document.getElementById('serviceEmail').value.trim();
+      const locationDetails = document.getElementById('serviceLocation').value.trim();
       const status = document.getElementById('serviceRequestStatus');
       const submitButton = this.querySelector('button[type="submit"]');
       const originalButtonText = submitButton.textContent;
 
-      const msg =
-`Hello Sweksha CVD Diamond Machine Service & Consulting,
-
-I want lab grown diamond machine service/consulting.
-
-Name: ${name}
-Company: ${company || 'Not provided'}
-Machine Type / Model: ${machine}
-Service Required: ${service}
-Defect Search / Reference: ${defectSearchValue || 'Not specified'}
-Symptoms / Problem / Requirement: ${problem}
-Recent Changes: ${recentChanges || 'Not provided'}
-My Contact Number: ${contact}
-
-I will attach relevant photos/videos in WhatsApp if available. Please contact me regarding the service.`;
+      if (!/^[+0-9() .-]{7,40}$/.test(contact)) {
+        status.textContent = 'Please enter a valid phone / WhatsApp number including country code.';
+        return;
+      }
 
       const publicKey = 'sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
       const record = {
         name: name,
-        email: null,
+        email: email || null,
         whatsapp: contact,
         subject: (service + ' — ' + machine + (company ? ' — ' + company : '')).slice(0, 300),
         message: ('Problem: ' + problem +
           '\nService required: ' + service +
           '\nMachine type / model: ' + machine +
           '\nCompany: ' + (company || 'Not provided') +
+          '\nCity / Country: ' + (locationDetails || 'Not provided') +
+          '\nEmail: ' + (email || 'Not provided') +
           '\nRecent changes: ' + (recentChanges || 'Not provided') +
           '\nDefect reference: ' + (defectSearchValue || 'Not specified')).slice(0, 5000),
         status: 'new',
@@ -1897,7 +1894,7 @@ I will attach relevant photos/videos in WhatsApp if available. Please contact me
 
       submitButton.disabled = true;
       submitButton.textContent = 'Saving Enquiry…';
-      status.textContent = 'Saving your enquiry to the SWEKSHA database. WhatsApp will open after the save is confirmed.';
+      status.textContent = 'Saving your enquiry securely to the SWEKSHA system…';
 
       try {
         const response = await fetch('https://xotqafgkubodqpirfpfb.supabase.co/rest/v1/enquiries', {
@@ -1923,14 +1920,8 @@ I will attach relevant photos/videos in WhatsApp if available. Please contact me
           submission_method: 'website_form'
         });
 
-        status.textContent = 'Your enquiry is saved in the SWEKSHA database. ';
-        const whatsappLink = document.createElement('a');
-        whatsappLink.href = 'https://wa.me/917827474249?text=' + encodeURIComponent(msg);
-        whatsappLink.target = '_blank';
-        whatsappLink.rel = 'noopener noreferrer';
-        whatsappLink.textContent = 'Open WhatsApp Enquiry ↗';
-        status.appendChild(whatsappLink);
-        submitButton.textContent = 'Enquiry Saved ✓';
+        status.textContent = 'Thank you. Your enquiry has been saved successfully in the SWEKSHA system. Our team will review the details and contact you using the phone number or email you provided.';
+        submitButton.textContent = 'Enquiry Submitted ✓';
       } catch (error) {
         status.textContent = 'Database save failed. Your enquiry was NOT saved. ' + error.message + ' Please retry or contact SWEKSHA by phone.';
         submitButton.disabled = false;
