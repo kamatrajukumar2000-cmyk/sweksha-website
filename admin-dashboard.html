@@ -576,9 +576,10 @@ async function loadGa4Realtime(){
    $('ga4RealtimeRows').innerHTML='<tr><td colspan="4" class="muted" style="padding:12px">GA4 connection is deployed but credentials are not configured.</td></tr>';
    return;
   }
-  $('ga4RealtimeUsers').textContent=Number(data.activeUsers||0).toLocaleString('en-IN');
-  $('ga4RealtimeEvents').textContent=Number(data.eventCount||0).toLocaleString('en-IN');
-  $('ga4RealtimeRows').innerHTML=(data.rows||[]).slice(0,30).map(r=>'<tr><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.eventName)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;overflow-wrap:anywhere">'+esc(r.pagePath)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+Number(r.activeUsers||0).toLocaleString('en-IN')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+Number(r.eventCount||0).toLocaleString('en-IN')+'</td></tr>').join('')||'<tr><td colspan="4" class="muted" style="padding:12px">No GA4 realtime events in this window.</td></tr>';
+  const realtimeMetric=value=>value===null||value===undefined||value===''?'—':Number.isFinite(Number(value))?Number(value).toLocaleString('en-IN'):'—';
+  $('ga4RealtimeUsers').textContent=realtimeMetric(data.activeUsers);
+  $('ga4RealtimeEvents').textContent=realtimeMetric(data.eventCount);
+  $('ga4RealtimeRows').innerHTML=(data.rows||[]).slice(0,30).map(r=>'<tr><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.eventName)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;overflow-wrap:anywhere">'+esc(r.pagePath)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+realtimeMetric(r.activeUsers)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+realtimeMetric(r.eventCount)+'</td></tr>').join('')||'<tr><td colspan="4" class="muted" style="padding:12px">No GA4 realtime events in this window.</td></tr>';
   const fetched=data.fetchedAt?new Date(data.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'}):'just now';
   status.textContent='● Connected · live API';
   $('ga4RealtimeUpdated').textContent='Last successful Google fetch: '+fetched+' IST · '+data.window+'.';
@@ -668,7 +669,12 @@ async function loadDailyAnalyticsHistory(){
    const channels=d.channel_sessions&&typeof d.channel_sessions==='object'
     ?Object.entries(d.channel_sessions).map(([name,count])=>esc(name)+': '+fmt(Number(count))).join(' · ')
     :'';
-   const detail=[r.summary||'',channels?'Channel sessions — '+channels:'',Array.isArray(d.limitations)&&d.limitations.length?'Notes — '+d.limitations.join(' '):''].filter(Boolean).join(' ');
+   const deviceSummary=Array.isArray(d.device_breakdown)&&d.device_breakdown.length?'Devices — '+d.device_breakdown.map(x=>x.device+': '+fmt(x.sessions)+' sessions / '+fmt(x.active_users)+' users').join(', '):'';
+   const countrySummary=Array.isArray(d.country_breakdown)&&d.country_breakdown.length?'Countries — '+d.country_breakdown.map(x=>x.country+': '+fmt(x.sessions)+' sessions').join(', '):'';
+   const audienceSummary=Array.isArray(d.new_returning_breakdown)&&d.new_returning_breakdown.length?'New/returning — '+d.new_returning_breakdown.map(x=>x.type+': '+fmt(x.sessions)+' sessions / '+fmt(x.active_users)+' users').join(', '):'';
+   const pageSummary=Array.isArray(d.top_pages)&&d.top_pages.length?'Top GA4 pages — '+d.top_pages.slice(0,6).map(x=>x.page_path+' ('+fmt(x.views)+' views)').join(', '):'';
+   const tracker=d.site_activity&&typeof d.site_activity==='object'?'Website tracker — '+fmt(d.site_activity.event_rows)+' events, '+fmt(d.site_activity.page_view_events)+' page views, '+fmt(d.site_activity.distinct_sessions)+' sessions, '+fmt(d.site_activity.distinct_pages)+' pages':'';
+   const detail=[r.summary||'',channels?'Channel sessions — '+channels:'',deviceSummary,countrySummary,audienceSummary,pageSummary,tracker,Array.isArray(d.limitations)&&d.limitations.length?'Notes — '+d.limitations.join(' '):''].filter(Boolean).join(' ');
    return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'active_users'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'sessions'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'page_views'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'total_events'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+avgText+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(statusText)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;min-width:260px;white-space:normal">'+esc(detail||'No additional report details.')+'</td></tr>';
   }).join('');
   body.innerHTML=rowsHtml;
