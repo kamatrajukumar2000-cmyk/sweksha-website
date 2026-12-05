@@ -12,9 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {
     "admin-dashboard.html", "jobs-admin.html", "marketplace-admin.html",
     "image-viewer.html", "google4628ca05e1abb52e.html",
+    "sweksha-rnd-assistant.html", "ai-business-manager.html",
 }
 PUBLIC_DIRS = ("teacher",)
-TRACKING_IDS = ("GTM-MFFXFFRJ", "G-BS07RECY42", "G-RR0TN11ECY")
+TRACKING_IDS = ("G-BS07RECY42",)
 
 class HeadParser(HTMLParser):
     def __init__(self):
@@ -70,14 +71,15 @@ for rel, path in pages:
         missing_description.append(rel)
     if not parser.canonical:
         missing_canonical.append(rel)
-    if not any(token in raw for token in TRACKING_IDS):
+    has_shared_analytics = "sweksha-analytics.js" in raw
+    if not has_shared_analytics and not any(token in raw for token in TRACKING_IDS):
         missing_tracking.append(rel)
 
 for label, items in (
     ("Missing title", missing_title),
     ("Missing meta description", missing_description),
     ("Missing canonical", missing_canonical),
-    ("No known GA4/GTM ID in source", missing_tracking),
+    ("No primary GA4 tag or shared analytics script", missing_tracking),
 ):
     print(f"\\n{label}: {len(items)}")
     for item in items:
