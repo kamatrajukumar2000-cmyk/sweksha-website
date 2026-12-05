@@ -33,3 +33,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media (prefers-reduced-motion:reduce){
   .sx-card-hover,.sx-card-hover.sx-card-hover-active{transition:none!important;transform:none!important}
 }
+
+
+/* SWEKSHA soft-spectrum finish for light cards and internal links.
+   Pastel rainbow accents keep white surfaces clean and text contrast intact. */
+:root{
+  --sx-rainbow:linear-gradient(100deg,#f08bb5 0%,#f5b66f 20%,#e8d77a 39%,#8acfae 58%,#79bde9 77%,#b49be8 100%);
+}
+:where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card){
+  box-shadow:0 0 0 1px rgba(240,139,181,.075),0 0 0 2px rgba(245,182,111,.055),0 0 0 3px rgba(121,189,233,.045),0 8px 24px rgba(50,65,100,.045);
+  transition:box-shadow .24s ease,border-color .24s ease,transform .24s ease;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card):hover{
+    box-shadow:0 0 0 1px rgba(240,139,181,.22),0 0 0 2px rgba(245,182,111,.17),0 0 0 3px rgba(138,207,174,.13),0 0 0 4px rgba(121,189,233,.10),0 14px 32px rgba(76,85,145,.10);
+  }
+}
+/* Rainbow underline is limited to ordinary internal text links on light cards.
+   Buttons retain their existing brand colours and visual hierarchy. */
+:where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card) a[href^="#"]:not(.btn):not(.button):not([class*="btn-"]),
+:where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card) a[href^="./"]:not(.btn):not(.button):not([class*="btn-"]),
+:where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card) a[href^="/"]:not(.btn):not(.button):not([class*="btn-"]){
+  text-decoration:none;
+  background-image:var(--sx-rainbow);
+  background-repeat:no-repeat;
+  background-size:100% 2px;
+  background-position:left calc(100% - 1px);
+  padding-bottom:2px;
+}
+@media (hover:hover) and (pointer:fine){
+  :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card) a[href^="#"]:not(.btn):not(.button):not([class*="btn-"]):hover,
+  :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card) a[href^="./"]:not(.btn):not(.button):not([class*="btn-"]):hover,
+  :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card) a[href^="/"]:not(.btn):not(.button):not([class*="btn-"]):hover{
+    background-size:100% 3px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card){transition:none!important}
+}
