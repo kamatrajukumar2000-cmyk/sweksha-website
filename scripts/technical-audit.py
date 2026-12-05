@@ -75,7 +75,7 @@ for rel, path in pages:
     # Also recognise page-local analytics loaders such as teacher/analytics.js.
     # The HTML may only reference the script; the GA4 ID lives inside that file.
     local_analytics = False
-    script_sources = re.findall(r'<script\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\']', raw, flags=re.IGNORECASE)
+    script_sources = re.findall(r"""<script\b[^>]*\bsrc=["']([^"']+)["']""", raw, flags=re.IGNORECASE)
     for src in script_sources:
         clean_src = src.split("?", 1)[0]
         if clean_src.startswith(("http://", "https://", "//")):
@@ -96,8 +96,8 @@ for label, items in (
     ("Missing canonical", missing_canonical),
     ("No primary GA4 tag or shared analytics script", missing_tracking),
 ):
-    print(f"\\n{label}: {len(items)}")
+    print(f"\n{label}: {len(items)}")
     for item in items:
         print(f"  - {item}")
 
-print("\\nInventory complete. Findings are informational; no files were modified.")
+print("\nInventory complete. Findings are informational; no files were modified.")
