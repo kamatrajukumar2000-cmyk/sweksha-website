@@ -9,3 +9,27 @@ body::after{content:"";position:fixed;left:var(--sx-x);top:var(--sx-y);width:210
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid hsl(var(--sx-hue),90%,65%);outline-offset:3px}
 }
 @media (prefers-reduced-motion:reduce){body::before,body::after{display:none!important}.sx-aura-target{transition:none!important}}
+
+
+/* SWEKSHA site-wide lightweight 3D card interaction.
+   Transform-only motion; no external libraries, images, timers or layout shifts. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .sx-card-hover{
+    --sx-card-tilt-x:0deg;
+    --sx-card-tilt-y:0deg;
+    transform:perspective(950px) translate3d(0,0,0) rotateX(0deg) rotateY(0deg);
+    transform-style:preserve-3d;
+    transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,border-color .22s ease;
+  }
+  .sx-card-hover.sx-card-hover-active{
+    transform:perspective(950px) translate3d(0,-5px,0) rotateX(var(--sx-card-tilt-x)) rotateY(var(--sx-card-tilt-y)) scale(1.008);
+    box-shadow:0 18px 40px rgba(7,17,31,.16),0 0 0 1px rgba(35,199,183,.16);
+    border-color:rgba(35,199,183,.5);
+  }
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .sx-card-hover:active{transform:translateY(-2px);transition:transform .12s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  .sx-card-hover,.sx-card-hover.sx-card-hover-active{transition:none!important;transform:none!important}
+}

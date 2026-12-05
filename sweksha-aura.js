@@ -51,3 +51,47 @@ addEventListener("pointerleave",()=>{if(target){target.classList.remove("sx-aura
 addEventListener("pointerenter",()=>root.style.setProperty("--sx-aura-opacity",".34"));
 paint(lastX,lastY);
 })();
+
+/* Site-wide card lift and gentle pointer tilt. Delegated so cards loaded later work too. */
+(()=>{"use strict";
+ const fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!fine||reduced)return;
+ const selector='[class*="card"],[class*="tile"],[class*="step"],[class*="faq"],[class*="feature"],[class*="listing"],[class*="service"],[class*="guide"],[class*="panel"],[class*="item"]';
+ const excluded='header,footer,nav,main,.hero,.hero-slide,.sx3d-hero,.sx3d-copy,.container,.grid,.grid3,.section-head';
+ let active=null;
+ function findCard(node){
+  if(!(node instanceof Element))return null;
+  const card=node.closest(selector);
+  if(!card||card.matches(excluded))return null;
+  const rect=card.getBoundingClientRect();
+  return rect.width>110&&rect.height>65?card:null;
+ }
+ function reset(){
+  if(!active)return;
+  active.classList.remove("sx-card-hover-active");
+  active.style.removeProperty("--sx-card-tilt-x");
+  active.style.removeProperty("--sx-card-tilt-y");
+  active=null;
+ }
+ document.addEventListener("pointermove",event=>{
+  const card=findCard(event.target);
+  if(card!==active){reset();active=card;if(active)active.classList.add("sx-card-hover","sx-card-hover-active")}
+  if(!card)return;
+  const r=card.getBoundingClientRect();
+  const px=(event.clientX-r.left)/Math.max(1,r.width);
+  const py=(event.clientY-r.top)/Math.max(1,r.height);
+  card.style.setProperty("--sx-card-tilt-x",((.5-py)*3.2).toFixed(2)+"deg");
+  card.style.setProperty("--sx-card-tilt-y",((px-.5)*3.2).toFixed(2)+"deg");
+ },{passive:true});
+ document.addEventListener("pointerout",event=>{
+  if(!active)return;
+  if(event.target===active||active.contains(event.target)){
+   if(!active.contains(event.relatedTarget))reset();
+  }
+ });
+ document.addEventListener("focusin",event=>{
+  const card=findCard(event.target);
+  if(card)card.classList.add("sx-card-hover");
+ });
+})();
