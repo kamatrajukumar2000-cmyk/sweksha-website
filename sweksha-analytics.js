@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  var measurementId = 'G-RR0TN11ECY';
+  var measurementId = 'G-BS07RECY42';
   if (window.__swekshaGa4Initialized) return;
   window.__swekshaGa4Initialized = true;
 
