@@ -574,7 +574,15 @@ async function loadDailyAnalyticsHistory(){
    .select('report_date,report_type,generated_at,source_status,summary,report_data')
    .eq('report_type','daily').order('report_date',{ascending:false}).order('generated_at',{ascending:false}).limit(60);
   if(error)throw error;
-  const reports=data||[];
+  const rawReports=data||[];
+  // Keep the newest saved version for each calendar day; historical duplicates remain archived.
+  const latestByDate=new Map();
+  for(const report of rawReports){
+   const existing=latestByDate.get(report.report_date);
+   if(!existing||new Date(report.generated_at||0)>new Date(existing.generated_at||0))latestByDate.set(report.report_date,report);
+  }
+  const reports=[...latestByDate.values()].sort((a,b)=>b.report_date.localeCompare(a.report_date));
+  const duplicateDays=rawReports.length-reports.length;
   if(!reports.length){
    status.textContent='No daily reports are visible to this administrator. Check the signed-in account and daily_analytics_reports SELECT policy.';
    comparison.innerHTML='';
@@ -619,7 +627,7 @@ async function loadDailyAnalyticsHistory(){
   body.innerHTML=rowsHtml;
   const stamp=latest.generated_at?new Date(latest.generated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'time not recorded';
   const newestDate=new Date(latest.report_date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-  status.textContent=reports.length+' saved daily report(s) loaded from Supabase · latest report date '+newestDate+' · saved '+stamp+' IST.';
+  status.textContent=reports.length+' unique daily report date(s) loaded from Supabase · latest report date '+newestDate+' · saved '+stamp+' IST.'+(duplicateDays?' · '+duplicateDays+' older duplicate snapshot(s) hidden; archive preserved.':'');
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
   status.textContent='Daily history could not load from Supabase: '+(e.message||'Check administrator sign-in and the daily analytics read policy.');
@@ -631,10 +639,11 @@ async function loadDailyAnalyticsHistory(){
 function appQrPeriodStart(){
  const v=$('appQrRange').value;
  if(v==='all')return null;
- const d=new Date();
- if(v==='today')d.setHours(0,0,0,0);
- else d.setDate(d.getDate()-Number(v));
- return d.toISOString();
+ if(v==='today'){
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  return new Date(today+'T00:00:00+05:30').toISOString();
+ }
+ return new Date(Date.now()-Number(v)*24*60*60*1000).toISOString();
 }
 async function appQrCount(eventType,start){
  let q=db.from('site_activity_events').select('id',{count:'exact',head:true}).eq('event_type',eventType);
@@ -645,14 +654,12 @@ async function appQrCount(eventType,start){
 }
 async function loadAppQrAnalytics(){
  if(!db)return;
- const status=$('appQrStatus'),body=$('appQrActivityRows');
+ const status=$('appQrStatus');
  status.textContent='Loading private app and QR activity…';
- body.innerHTML='<tr><td colspan="5" class="muted" style="padding:12px">Loading…</td></tr>';
  try{
   const start=appQrPeriodStart();
   const types=['app_installed','app_install_prompt','app_view','qr_scan','share_click'];
   const counts=await Promise.all(types.map(t=>appQrCount(t,start)));
-  const installAccepted=await appQrCount('app_install_prompt',start);
   let acceptedQuery=db.from('site_activity_events').select('id',{count:'exact',head:true}).eq('event_type','app_install_prompt').eq('outcome','accepted');
   if(start)acceptedQuery=acceptedQuery.gte('created_at',start);
   const acceptedResult=await acceptedQuery;
@@ -664,11 +671,10 @@ async function loadAppQrAnalytics(){
   $('appQrShares').textContent=counts[4].toLocaleString('en-IN');
   status.textContent='App and QR action counts cover '+($('appQrRange').selectedOptions[0]?.textContent||'selected period')+'. Visitor page views are shown in Live Website Activity above.';
  }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
   status.textContent='App & QR analytics could not load: '+(e.message||'Check the private table permissions.');
-  body.innerHTML='<tr><td colspan="5" class="muted" style="padding:12px">Unable to load activity.</td></tr>';
  }
 }
-
 function configureGoogleSheet(){
  const input=$('googleSheetUrl'),msg=$('googleSheetMsg'),wrap=$('googleSheetFrameWrap'),frame=$('googleSheetFrame'),open=$('openGoogleSheet');
  const defaultSheetUrl='https://docs.google.com/spreadsheets/d/10epMYr4PhyFt81Ql2oPtwlXeFLAikqohfMOivsi2jSQ/edit?gid=422368918#gid=422368918';
