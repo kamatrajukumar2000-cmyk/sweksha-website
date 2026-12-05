@@ -658,7 +658,7 @@ async function loadAppQrAnalytics(){
  status.textContent='Loading private app and QR activity…';
  try{
   const start=appQrPeriodStart();
-  const types=['app_installed','app_install_prompt','app_view','qr_scan','share_click'];
+  const types=['app_installed','app_view','qr_scan','share_click'];
   const counts=await Promise.all(types.map(t=>appQrCount(t,start)));
   let acceptedQuery=db.from('site_activity_events').select('id',{count:'exact',head:true}).eq('event_type','app_install_prompt').eq('outcome','accepted');
   if(start)acceptedQuery=acceptedQuery.gte('created_at',start);
@@ -666,9 +666,9 @@ async function loadAppQrAnalytics(){
   if(acceptedResult.error)throw acceptedResult.error;
   $('appQrInstalls').textContent=counts[0].toLocaleString('en-IN');
   $('appQrAccepted').textContent=(acceptedResult.count||0).toLocaleString('en-IN');
-  $('appQrViews').textContent=counts[2].toLocaleString('en-IN');
-  $('appQrScans').textContent=counts[3].toLocaleString('en-IN');
-  $('appQrShares').textContent=counts[4].toLocaleString('en-IN');
+  $('appQrViews').textContent=counts[1].toLocaleString('en-IN');
+  $('appQrScans').textContent=counts[2].toLocaleString('en-IN');
+  $('appQrShares').textContent=counts[3].toLocaleString('en-IN');
   status.textContent='App and QR action counts cover '+($('appQrRange').selectedOptions[0]?.textContent||'selected period')+'. Visitor page views are shown in Live Website Activity above.';
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
