@@ -641,6 +641,7 @@
   try{
    const response=await fetch(api,{method:'POST',headers:{apikey:publicKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(record)});
    if(!response.ok){const detailText=await response.text();throw new Error('Database save failed (HTTP '+response.status+'). '+detailText.slice(0,240))}
+   trackEvent('generate_lead',{method:'website_form',form_name:'demo_booking',lead_type:'cvd_mpcvd_demo'});
    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'sweksha_demo_booking_saved',enquiry_type:'demo_booking',submission_method:'website_form'});
    status.textContent='Your demo request is saved. It will appear in the private Admin Dashboard under Service Enquiries → Demo Bookings. ';
    const link=document.createElement('a');link.href=waUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open WhatsApp Inquiry ↗';link.style.cssText='display:inline-block;margin-top:8px;color:#087f73;font-weight:800';status.appendChild(link);
@@ -1911,6 +1912,7 @@ I will attach relevant photos/videos in WhatsApp if available. Please contact me
         }
 
         trackEvent('service_request_submit', {method: 'website_form'});
+        trackEvent('generate_lead', {method: 'website_form', form_name: 'service_request', lead_type: 'cvd_mpcvd_machine_service'});
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'sweksha_service_enquiry_saved',
