@@ -71,3 +71,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media (prefers-reduced-motion:reduce){
   :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card,.tile,.item,.feature-card,.service-card,.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,.job-card){transition:none!important}
 }
+
+
+/* SWEKSHA full inner-page colour atmosphere.
+   Keep the black homepage and private/admin tools unchanged. */
+:where(body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap)){
+  background-color:#f2f6ff!important;
+  background-image:
+    radial-gradient(ellipse at 8% 8%,rgba(255,190,218,.42) 0,transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(164,218,255,.42) 0,transparent 32%),
+    radial-gradient(ellipse at 12% 58%,rgba(194,239,220,.36) 0,transparent 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(221,203,255,.40) 0,transparent 35%),
+    linear-gradient(135deg,#f8f4ff 0%,#eff8ff 36%,#f3fbf7 68%,#fff5f1 100%)!important;
+  background-attachment:fixed!important;
+}
+:where(body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap)) main{
+  background:transparent!important;
+}
+:where(body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap)) :where(.panel,.section,.content-card,.guide,.info-card,.service-card,.knowledge-card,.step-card,.feature-card,.faq-item,.tile,.listing-card,.machine-card){
+  background-image:linear-gradient(145deg,rgba(255,255,255,.97),rgba(244,249,255,.94))!important;
+  border-color:rgba(135,166,205,.28)!important;
+  box-shadow:0 12px 34px rgba(56,83,130,.075),0 1px 0 rgba(255,255,255,.9) inset!important;
+}
+:where(body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap)) :where(h1,h2,h3){
+  text-wrap:balance;
+}
+:where(body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap)) :where(table th){
+  background:linear-gradient(100deg,#e6f5ff,#e8f8f1)!important;
+}
+@media(max-width:700px){
+  :where(body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap)){
+    background-attachment:scroll!important;
+  }
+}
