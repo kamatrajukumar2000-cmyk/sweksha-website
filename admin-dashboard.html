@@ -115,8 +115,8 @@
  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div>
  <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
  <div id="dailyAnalyticsComparison" class="stats"></div>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="7" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
- <p class="muted" style="margin-bottom:0">Comparison is calculated from saved daily reports, not estimated. Cached/partial reports are labelled. Daily history will grow when each new report is saved to the private reports table; this display does not itself fetch fresh GA4 data.</p>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report details / channel split</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="8" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
+ <p class="muted" style="margin-bottom:0">Comparison is calculated only when the GA4 property identity matches. Missing metrics remain blank (—), never converted to zero. Report summaries, channel splits and data limitations are shown from the saved private snapshot. Use Refresh daily history after a report is saved.</p>
 </div>
 <div class="card" id="liveSiteActivity" style="background:#f4fbf8;border:1px solid #b8dfcc;margin-top:14px">
  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Live Website Activity</h3><p class="muted" style="margin:4px 0">First-party website events · auto-refresh every 60 seconds while this dashboard is open</p></div><div class="row"><span id="liveActivityPulse" class="muted">● Connecting…</span><button id="refreshLiveActivity" type="button">Refresh now</button></div></div>
@@ -627,40 +627,58 @@ function startLiveActivityPolling(){
 async function loadDailyAnalyticsHistory(){
  if(!db)return;
  const status=$('dailyAnalyticsStatus'),comparison=$('dailyAnalyticsComparison'),body=$('dailyAnalyticsRows');
- status.textContent='Loading saved daily GA4 reports…';
- body.innerHTML='<tr><td colspan="7" class="muted" style="padding:12px">Loading…</td></tr>';
+ status.textContent='Loading saved daily GA4 reports from the private archive…';
+ body.innerHTML='<tr><td colspan="8" class="muted" style="padding:12px">Loading saved reports…</td></tr>';
  try{
-  const {data,error}=await db.from('daily_analytics_reports').select('report_date,report_type,generated_at,source_status,summary,report_data').eq('report_type','daily').order('report_date',{ascending:false}).limit(60);
+  const {data,error}=await db.from('daily_analytics_reports')
+   .select('report_date,report_type,generated_at,source_status,summary,report_data')
+   .eq('report_type','daily').order('report_date',{ascending:false}).order('generated_at',{ascending:false}).limit(60);
   if(error)throw error;
   const reports=data||[];
-  if(!reports.length){status.textContent='No daily reports have been saved yet.';comparison.innerHTML='';body.innerHTML='<tr><td colspan="7" class="muted" style="padding:12px">No saved daily reports.</td></tr>';return}
-  const metric=(r,k)=>{const n=Number(r.report_data?.[k]);return Number.isFinite(n)?n:null};
+  if(!reports.length){
+   status.textContent='No daily reports are visible to this administrator. Check the signed-in account and daily_analytics_reports SELECT policy.';
+   comparison.innerHTML='';
+   body.innerHTML='<tr><td colspan="8" class="muted" style="padding:12px">No saved daily reports were returned by Supabase.</td></tr>';
+   return;
+  }
+  const metric=(r,k)=>{
+   const value=r.report_data?.[k];
+   if(value===null||value===undefined||value==='')return null;
+   const n=Number(value);
+   return Number.isFinite(n)?n:null;
+  };
   const fmt=n=>n===null?'—':n.toLocaleString('en-IN');
   const pct=(a,b)=>a===null||b===null||b===0?'—':((a-b)/b*100>0?'+':'')+((a-b)/b*100).toFixed(1)+'%';
+  const propertyOf=r=>r?.report_data?.property_id||r?.report_data?.ga4_property_id||r?.report_data?.measurement_id||null;
   const latest=reports[0],previous=reports[1]||null;
-  const latestProperty=latest.report_data?.measurement_id||null,previousProperty=previous?.report_data?.measurement_id||null;
+  const latestProperty=propertyOf(latest),previousProperty=propertyOf(previous);
   const comparable=!!(previous&&latestProperty&&previousProperty&&latestProperty===previousProperty);
   const fields=[['Active users','active_users'],['Sessions','sessions'],['Page views','page_views'],['Events','total_events']];
   comparison.innerHTML=fields.map(([label,key])=>{
    const a=metric(latest,key),b=comparable?metric(previous,key):null,change=pct(a,b);
-   const note=comparable?'vs previous day: '+change:(previous?'Previous saved day uses a different or unconfirmed GA4 property; comparison withheld.':'No previous day saved');
-   return '<div class="stat"><span class="muted">'+label+' · latest</span><strong>'+fmt(a)+'</strong><span class="muted">'+note+'</span></div>';
+   const note=comparable?'vs previous saved report: '+change:(previous?'Comparison withheld: GA4 property identity is different or unconfirmed.':'No previous day saved');
+   return '<div class="stat"><span class="muted">'+label+' · latest saved day</span><strong>'+fmt(a)+'</strong><span class="muted">'+note+'</span></div>';
   }).join('');
-  if(previous&&!comparable)status.textContent='Warning: the two newest reports do not have matching confirmed GA4 measurement IDs. Daily counts are shown separately; percentage comparison is withheld until the property is consistent.';
-  body.innerHTML=reports.map(r=>{
+  const rowsHtml=reports.map(r=>{
    const d=r.report_data||{},seconds=metric(r,'engagement_time_sec'),users=metric(r,'active_users');
-   const avg=seconds!==null&&users?Math.round(seconds/users):null;
+   const avg=seconds!==null&&users!==null&&users>0?Math.round(seconds/users):null;
    const avgText=avg===null?'—':Math.floor(avg/60)+'m '+(avg%60)+'s';
    const statusText=({verified:'Verified',cached:'Cached snapshot',partial:'Partial report',unavailable:'Unavailable',unverified:'Unverified'})[r.source_status]||r.source_status||'Unverified';
    const date=new Date(r.report_date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'active_users'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'sessions'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'page_views'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'total_events'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+avgText+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(statusText)+'</td></tr>';
+   const channels=d.channel_sessions&&typeof d.channel_sessions==='object'
+    ?Object.entries(d.channel_sessions).map(([name,count])=>esc(name)+': '+fmt(Number(count))).join(' · ')
+    :'';
+   const detail=[r.summary||'',channels?'Channel sessions — '+channels:'',Array.isArray(d.limitations)&&d.limitations.length?'Notes — '+d.limitations.join(' '):''].filter(Boolean).join(' ');
+   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'active_users'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'sessions'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'page_views'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+fmt(metric(r,'total_events'))+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+avgText+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(statusText)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;min-width:260px;white-space:normal">'+esc(detail||'No additional report details.')+'</td></tr>';
   }).join('');
-  const stamp=latest.generated_at?new Date(latest.generated_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'time not recorded';
-  status.textContent=reports.length+' saved daily report(s) loaded · latest report saved '+stamp+'.';
+  body.innerHTML=rowsHtml;
+  const stamp=latest.generated_at?new Date(latest.generated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'time not recorded';
+  const newestDate=new Date(latest.report_date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  status.textContent=reports.length+' saved daily report(s) loaded from Supabase · latest report date '+newestDate+' · saved '+stamp+' IST.';
  }catch(e){
-  status.textContent='Daily history could not load: '+(e.message||'Check administrator access.');
+  status.textContent='Daily history could not load from Supabase: '+(e.message||'Check administrator sign-in and the daily analytics read policy.');
   comparison.innerHTML='';
-  body.innerHTML='<tr><td colspan="7" class="muted" style="padding:12px">Unable to load saved reports.</td></tr>';
+  body.innerHTML='<tr><td colspan="8" class="muted" style="padding:12px">Unable to load saved reports. Refresh after signing in with the authorised SWEKSHA administrator account.</td></tr>';
  }
 }
 
