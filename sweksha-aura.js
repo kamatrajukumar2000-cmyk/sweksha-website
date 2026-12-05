@@ -63,7 +63,7 @@ paint(lastX,lastY);
  function findCard(node){
   if(!(node instanceof Element))return null;
   const card=node.closest(selector);
-  if(!card||card.matches(excluded)||card.closest(excluded))return null;
+  if(!card||card.matches(excluded))return null;
   const rect=card.getBoundingClientRect();
   return rect.width>110&&rect.height>65?card:null;
  }
