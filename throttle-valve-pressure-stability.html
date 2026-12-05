@@ -3,53 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CVD Machine Throttle Valve & Pressure Stability | SWEKSHA</title>
-<meta name="description" content="Troubleshooting guide for CVD diamond machine chamber-pressure instability, throttle valve response and vacuum pressure monitoring.">
-
-<style>
-:root{color-scheme:light;--navy:#10233f;--blue:#1459a6;--soft:#f3f7fb;--text:#263548}
-*{box-sizing:border-box}body{margin:0;font:16px/1.65 Arial,Helvetica,sans-serif;color:var(--text);background:#f7f9fc}header{background:var(--navy);color:#fff;padding:20px}header a{color:#fff;text-decoration:none;font-weight:700}.wrap{width:min(920px,92%);margin:auto}.hero{padding:42px 0 24px}.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}h1,h2{line-height:1.25;color:var(--navy)}h1{font-size:clamp(2rem,5vw,3rem);margin:.4em 0}article{background:#fff;border:1px solid #e1e8f0;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 4px 16px #10233f0a}.cta{display:inline-block;background:var(--blue);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700}footer{padding:24px 0;color:#56677a}li{margin:.4em 0}
-</style>
+<title>CVD Machine Pressure Controller &amp; Throttle Valve Troubleshooting | SWEKSHA</title>
+<meta name="description" content="Troubleshoot CVD/MPCVD chamber-pressure instability, pressure-controller alarms, setpoint mismatch and throttle-valve response with safe checks and service guidance.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://swekshacvd.com/throttle-valve-pressure-stability.html">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="SWEKSHA FOUNDATION CLUB">
-<meta property="og:title" content="CVD Diamond Machine Throttle Valve &amp; Pressure Stability | Sweksha">
-<meta property="og:description" content="Troubleshooting guide for CVD diamond machine chamber-pressure instability, throttle valve response and vacuum pressure monitoring.">
+<meta property="og:site_name" content="SWEKSHA CVD TECHNOLOGY">
+<meta property="og:title" content="CVD Machine Pressure Controller &amp; Throttle Valve Troubleshooting | SWEKSHA">
+<meta property="og:description" content="A practical guide to chamber-pressure instability, controller indications, throttle-valve response and safe service preparation.">
 <meta property="og:url" content="https://swekshacvd.com/throttle-valve-pressure-stability.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="CVD Diamond Machine Throttle Valve &amp; Pressure Stability | Sweksha">
-<meta name="twitter:description" content="Troubleshooting guide for CVD diamond machine chamber-pressure instability, throttle valve response and vacuum pressure monitoring.">
+<meta name="twitter:title" content="CVD Machine Pressure Controller &amp; Throttle Valve Troubleshooting | SWEKSHA">
+<meta name="twitter:description" content="Understand pressure-controller alarms, setpoint mismatch and throttle-valve response in CVD/MPCVD machines.">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "CVD Diamond Machine Throttle Valve & Pressure Stability | Sweksha",
-  "description": "Troubleshooting guide for CVD diamond machine chamber-pressure instability, throttle valve response and vacuum pressure monitoring.",
-  "url": "https://swekshacvd.com/throttle-valve-pressure-stability.html",
-  "publisher": {
-    "@type": "Organization",
-    "name": "SWEKSHA FOUNDATION CLUB",
-    "url": "https://swekshacvd.com/"
-  }
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"CVD Machine Pressure Controller and Throttle Valve Troubleshooting",
+  "description":"A safety-focused guide to pressure-controller indications, chamber-pressure instability, throttle-valve behaviour and service preparation for CVD/MPCVD equipment.",
+  "url":"https://swekshacvd.com/throttle-valve-pressure-stability.html",
+  "publisher":{"@type":"Organization","name":"SWEKSHA CVD TECHNOLOGY","url":"https://swekshacvd.com/"}
 }
 </script>
-  <link rel="stylesheet" href="sweksha-aura.css?v=1">
-  <script defer src="/sweksha-analytics.js?v=20261203"></script>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#07111f">
-  <link rel="stylesheet" href="/sweksha-mobile-growth.css?v=1">
+<link rel="stylesheet" href="/sweksha-aura.css?v=1">
+<link rel="stylesheet" href="/sweksha-mobile-growth.css?v=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<script defer src="/sweksha-analytics.js?v=20261203"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8fb;color:#182333;font:16px/1.7 Arial,sans-serif}
+header{background:#07111f;color:#fff;padding:20px 5%}header a{color:#8be7dc;text-decoration:none}
+main{max-width:960px;margin:32px auto;padding:0 18px}.panel{background:#fff;border:1px solid #dfe7ef;border-radius:16px;padding:clamp(22px,4vw,42px);box-shadow:0 12px 35px #07111f12}
+.eyebrow{color:#087f75;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;color:#07111f;margin:10px 0 16px}h2{color:#0b5260;margin:30px 0 10px}h3{color:#102b3a;margin:22px 0 8px}
+li{margin:7px 0}.note{background:#fff8e9;border-left:4px solid #e7a23b;padding:14px 16px;margin:22px 0}.danger{background:#fff0f0;border-color:#c33}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:11px;border:1px solid #dfe7ef;text-align:left;vertical-align:top}th{background:#e5faf7}
+.cta{display:inline-block;background:#23c7b7;color:#07111f;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;margin:8px 8px 0 0}
+.secondary{display:inline-block;border:1px solid #0b7d73;color:#0b625b;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:8px;margin:8px 8px 0 0}
+footer{max-width:960px;margin:18px auto 35px;padding:0 18px;color:#647184;font-size:14px}
+</style>
 </head>
 <body>
-<header><div class="wrap"><a href="./">Sweksha CVD Diamond Machine Service &amp; Consulting</a></div></header>
-<main class="wrap">
-<section class="hero"><span class="eyebrow">Machine troubleshooting guide</span><h1>Throttle Valve & Pressure Stability Problems</h1><p>Stable chamber pressure depends on the vacuum system, throttle valve, pressure measurement, gas flow and control settings working together. A pressure fluctuation should be diagnosed from trends and alarms rather than by changing settings at random.</p></section>
-<article><h2>Common symptoms</h2><ul><li>Chamber pressure hunts or oscillates</li><li>Pressure does not reach the setpoint</li><li>Slow response after gas-flow or recipe changes</li><li>Throttle valve position or pressure sensor readings appear inconsistent</li></ul></article>
-<article><h2>Useful diagnostic information</h2><ul><li>Record target and actual pressure over time</li><li>Note throttle-valve position, gas-flow readings and alarm codes</li><li>Check maintenance history and inspect for obvious leaks using approved procedures</li><li>Compare sensor readings and valve response with the manufacturer's service procedure</li></ul></article>
-<article><h2>Important safety note</h2><p>Do not bypass interlocks or adjust vacuum-control parameters without authorization. Follow the equipment manufacturer's procedures; work on electrical, RF/microwave and vacuum systems should be performed by qualified personnel.</p></article>
-<article><h2>Need technical support?</h2><p>Share your machine model, the alarm or symptom, pressure/flow readings where available, and recent maintenance history. Do not send passwords or confidential access credentials.</p><p><a class="cta" href="https://wa.me/917827474249?text=Hello%20Sweksha%20CVD%20Diamond%20Machine%20Service%20%26%20Consulting%2C%20I%20need%20help%20with%3A%20Throttle%20Valve%20%26%20Pressure%20Stability%20Problems.%20Please%20advise%20what%20machine%20details%20and%20readings%20you%20need.">Discuss this issue on WhatsApp</a></p><p><a href="./index.html#defects">Back to Machine Defects</a></p></article>
-<footer>Sweksha CVD Diamond Machine Service &amp; Consulting · Technical assessment depends on machine design, manufacturer procedures and service scope.</footer>
-</main>
-  <script src="sweksha-aura.js?v=2" defer></script>
-  <script src="/sweksha-mobile-growth.js?v=1" defer></script>
-</body>
-</html>
+<header><strong>SWEKSHA CVD TECHNOLOGY</strong><p><a href="/">Home</a> · <a href="/cvd-mpcvd-knowledge-hub.html">Technical Knowledge Hub</a> · <a href="/machine-service-details.html">Machine Service</a></p></header>
+<main><article class="panel">
+<p class="eyebrow">CVD / MPCVD troubleshooting · Pressure-control system</p>
+<h1>Pressure Controller &amp; Throttle Valve Problems in CVD / MPCVD Machines</h1>
+<p>Stable chamber pressure depends on several systems working together: pressure measurement, the pressure controller, throttle valve, vacuum pump, gas delivery and machine control sequence. If actual pressure does not follow the displayed target, fluctuates or responds slowly, the cause may be a sensor, controller signal, valve mechanism, pump condition, gas-load change or control interaction. A pressure fluctuation alone does not prove that the controller or throttle valve has failed.</p>
+<p>SWEKSHA CVD Diamond Machine Service &amp; Consulting supports technical review of pressure controllers, throttle valves, vacuum measurement and related CVD/MPCVD faults in Surat, Gujarat, with scheduled service support across India.</p>
+<h2>Common symptoms and possible fault areas</h2>
+<table><thead><tr><th>Observed symptom</th><th>Possible areas to review</th></tr></thead><tbody>
+<tr><td>Actual pressure does not reach the displayed target</td><td>Gauge range/calibration, controller mode, valve response, pump capacity, gas load or system leakage</td></tr>
+<tr><td>Pressure hunts or oscillates around the target</td><td>Pressure-sensor signal, valve movement, gas-flow variation, pump response or control-loop interaction</td></tr>
+<tr><td>Pressure responds slowly after a machine-state change</td><td>Valve/mechanical response, pump condition, gas delivery, controller status or sequence timing</td></tr>
+<tr><td>Controller display and HMI show different values</td><td>Signal scaling, communication, units, update delay or different measurement sources</td></tr>
+<tr><td>Controller alarm or communication fault appears</td><td>Power supply, wiring, connector, communication link, configuration or device fault</td></tr>
+<tr><td>Throttle-valve position appears fixed or inconsistent</td><td>Drive/actuator status, feedback signal, mechanical condition, interlock or controller command</td></tr>
+<tr><td>Pressure changes when MFC channels change state</td><td>Gas-load change, supply instability, exhaust capacity or interaction between gas and pressure control</td></tr>
+</tbody></table>
+<h2>Understand the main components</h2>
+<h3>1. Pressure gauge or sensor</h3>
+<p>The pressure controller can only regulate from the measurement signal it receives. Confirm the gauge make/model, measurement technology, specified range, units, calibration status and the value displayed by the approved machine interface. Gauges designed for different pressure ranges may not be directly comparable. A contaminated, damaged or incorrectly configured sensor can create a misleading pressure indication.</p>
+<h3>2. Pressure controller</h3>
+<p>Record the controller manufacturer and model, selected operating mode shown on the display, target pressure, measured pressure, status indicators and exact alarm text. A mismatch between the controller display and HMI may involve signal scaling, communication, units or separate data sources. Do not alter controller parameters, tuning values, limits or configuration without the manufacturer's approved procedure and qualified support.</p>
+<h3>3. Throttle valve and actuator</h3>
+<p>The throttle valve regulates conductance between the chamber and pumping system on machines designed to use it. Review the externally visible status and any position/feedback indication available through the approved interface. Slow or inconsistent response can be associated with actuator, drive, feedback, mechanical condition, contamination or interlock state. Do not force the valve or manually move an actuator while the system is operating.</p>
+<h3>4. Vacuum pump and exhaust path</h3>
+<p>Reduced pumping performance, an exhaust restriction, pump alarm or an isolation-valve issue can affect pressure control even when the controller and throttle valve are functioning. Compare the current behaviour with the machine's normal pump-down baseline and review pump service records. See the <a href="/cvd-vacuum-leakage-troubleshooting.html">vacuum leakage troubleshooting guide</a> if pressure rise or leak symptoms are also present.</p>
+<h3>5. Gas delivery and machine sequence</h3>
+<p>Gas flow changes alter the gas load seen by the pumping system. Record whether the pressure problem starts with one MFC channel, several channels, a machine sequence transition or a repeatable alarm. Compare timestamps across pressure, flow and valve-status records. See the <a href="/cvd-mfc-flow-instability.html">MFC flow instability guide</a> for gas-delivery checks.</p>
+<h2>Safe information to collect first</h2>
+<ol>
+<li>Record machine make/model, pressure-controller make/model, gauge make/model and throttle-valve identification if available.</li>
+<li>Note target pressure and actual pressure with units, timestamps and the stage of operation.</li>
+<li>Record controller display/status, HMI value, valve-position indication and exact alarm text without changing settings.</li>
+<li>Note whether the issue is continuous, intermittent, startup-related or linked to a particular machine sequence.</li>
+<li>Record whether one or several gas-flow channels are active when the pressure changes.</li>
+<li>Review recent work on gauges, controllers, valve actuators, vacuum pumps, gas lines or electrical connections.</li>
+<li>Photograph external nameplates and display indications only where site rules permit; do not share passwords or confidential production screens.</li>
+</ol>
+<h2>Safe fault-isolation approach</h2>
+<ul>
+<li>Start with the alarm history and the machine's documented normal pressure trend.</li>
+<li>Check whether the controller, HMI and gauge are displaying the same units and measurement source.</li>
+<li>Compare pressure behaviour with pump status, gas-flow indications and valve feedback over the same timestamps.</li>
+<li>Use only external status information and checks permitted by the machine manufacturer and site procedure.</li>
+<li>Escalate electrical measurements, controller configuration, actuator inspection and valve service to qualified personnel.</li>
+</ul>
+<div class="note danger"><strong>Important safety note:</strong> Do not bypass vacuum or door interlocks, open energized control panels, force a throttle valve, loosen vacuum/gas fittings or change controller tuning and process settings by trial and error. Follow the machine manufacturer's isolation and service procedures. Hydrogen and methane systems must be handled only under the site's approved gas-safety controls.</div>
+<h2>When technical service may be required</h2>
+<p>Arrange a qualified inspection if pressure remains outside the machine's normal operating baseline, controller alarms recur, displayed values disagree, valve feedback is abnormal or pressure instability returns after maintenance. A service review may include gauge suitability, controller status and signal path, valve actuator/feedback, pump performance, gas-flow interaction and the relevant PLC/HMI alarm history. Calibration, repair or replacement depends on the exact equipment model and test results.</p>
+<h2>Request CVD / MPCVD pressure-control support</h2>
+<p>Share the machine make/model, controller and gauge make/model, target-versus-actual pressure trend, valve indication, exact alarm, affected operating stage, recent maintenance and plant city. Do not send passwords, PLC credentials, confidential recipes or customer production data.</p>
+<a class="cta" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%20CVD%20TECHNOLOGY%2C%20I%20need%20CVD%2FMPCVD%20pressure%20controller%20or%20throttle%20valve%20troubleshooting%20support.">Discuss a pressure-control issue on WhatsApp</a>
+<a class="secondary" href="/cvd-mpcvd-knowledge-hub.html">Back to troubleshooting guides</a>
+<a class="secondary" href="/machine-service-details.html">View service scope</a>
+<h2>Frequently asked questions</h2>
+<h3>Does pressure fluctuation always mean the throttle valve is faulty?</h3>
+<p>No. Gauge signals, controller status, gas flow, pump performance, valve feedback and machine sequence can all influence chamber pressure.</p>
+<h3>Should I change controller tuning to stop pressure hunting?</h3>
+<p>Do not change tuning or configuration by trial and error. Preserve the current settings and follow the manufacturer's approved procedure with qualified support.</p>
+<h3>What information helps identify the fault?</h3>
+<p>Time-stamped target and actual pressure, controller and HMI indications, valve feedback, gas-flow status, pump alarms and recent maintenance history are useful for an initial review.</p>
+</article></main>
+<footer>SWEKSHA CVD Diamond Machine Service &amp; Consulting · Surat, Gujarat, India · On-site service by prior scheduling · <a href="/">Website home</a></footer>
+<script defer src="/sweksha-aura.js?v=2"></script>
+<script defer src="/sweksha-mobile-growth.js?v=1"></script>
+</body></html>
