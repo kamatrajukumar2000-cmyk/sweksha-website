@@ -101,3 +101,62 @@ for label, items in (
         print(f"  - {item}")
 
 print("\nInventory complete. Findings are informational; no files were modified.")
+
+# Additional non-blocking checks: duplicate titles, mixed GA4 IDs and broken local references.
+from collections import defaultdict
+from urllib.parse import urlparse, unquote
+
+title_pages = defaultdict(list)
+ga4_pages = defaultdict(set)
+broken_local = []
+for rel, path in pages:
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    parser = HeadParser()
+    try:
+        parser.feed(raw)
+    except Exception:
+        pass
+    title = " ".join(parser.title_text.split()).casefold()
+    if title:
+        title_pages[title].append(rel)
+
+    for measurement_id in re.findall(r"\bG-[A-Z0-9]{6,}\b", raw):
+        ga4_pages[rel].add(measurement_id)
+
+    # Resolve local links and assets without making network requests.
+    refs = re.findall(r"""\b(?:href|src)=["']([^"'#]+)(?:#[^"']*)?["']""", raw, flags=re.IGNORECASE)
+    for ref in refs:
+        ref = ref.strip()
+        if not ref or ref.startswith(("mailto:", "tel:", "javascript:", "data:", "blob:")):
+            continue
+        parsed = urlparse(ref)
+        if parsed.scheme or parsed.netloc:
+            continue
+        target_path = unquote(parsed.path)
+        if not target_path:
+            continue
+        if target_path.startswith("/"):
+            candidate = ROOT / target_path.lstrip("/")
+        else:
+            candidate = path.parent / target_path
+        if candidate.is_dir():
+            candidate = candidate / "index.html"
+        if not candidate.exists():
+            broken_local.append((rel, ref))
+
+duplicates = {title: files for title, files in title_pages.items() if len(files) > 1}
+mixed_ga4 = {rel: sorted(ids) for rel, ids in ga4_pages.items() if len(ids) > 1}
+
+print(f"\nDuplicate page titles: {len(duplicates)}")
+for title, files in sorted(duplicates.items()):
+    print(f"  - {title[:100]}: {', '.join(files)}")
+
+print(f"\nPages containing multiple GA4 measurement IDs: {len(mixed_ga4)}")
+for rel, ids in sorted(mixed_ga4.items()):
+    print(f"  - {rel}: {', '.join(ids)}")
+
+print(f"\nBroken local href/src references: {len(broken_local)}")
+for rel, ref in broken_local[:100]:
+    print(f"  - {rel}: {ref}")
+if len(broken_local) > 100:
+    print(f"  ... and {len(broken_local) - 100} more")
