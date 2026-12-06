@@ -354,6 +354,19 @@
     toast(isIOS ? 'Safari: Share → Add to Home Screen.' : 'Open the browser menu and choose Install app / Add to Home Screen.');
   };
   document.addEventListener('click', function (event) {
+    var target = event.target && event.target.closest ? event.target.closest('a,button,[role="button"]') : null;
+    if (!target) return;
+    var href = (target.getAttribute('href') || '').toLowerCase();
+    var label = [target.id, target.className, target.getAttribute('aria-label'), target.getAttribute('title'), target.textContent].join(' ').toLowerCase();
+    var category = '';
+    if (/whatsapp|wa\.me/.test(href + ' ' + label)) category = 'whatsapp';
+    else if (/^tel:/.test(href) || /(^|[\s_-])call([\s_-]|$)/.test(label)) category = 'call';
+    else if (/instagram\.com/.test(href) || /instagram/.test(label)) category = 'instagram';
+    else if (/video-call|video call|videocall|zoom\.us|meet\.google/.test(href + ' ' + label)) category = 'video';
+    else if (/contact/.test(label) || /^#(contact|request)$/.test(href) || /mailto:/.test(href)) category = 'contact';
+    if (category) track('share_click', { method: 'contact_button_' + category, source: 'website_quick_action' });
+  }, true);
+  document.addEventListener('click', function (event) {
     var button = event.target && event.target.closest ? event.target.closest('#sweksha-install-app') : null;
     if (button) window.swekshaInstallApp();
   });
