@@ -695,10 +695,14 @@ async function loadOperationsOverview(){
    $(id).textContent=Number(count||0).toLocaleString('en-IN');
    return count||0;
   }));
-  const {data,error}=await db.from('enquiries').select('id,name,company,whatsapp,email,subject,service_category,created_at,status').order('created_at',{ascending:false}).limit(100);
+  const [{data,error},{count:whatsappCount,error:whatsappError}]=await Promise.all([
+   db.from('enquiries').select('id,name,company,whatsapp,email,subject,service_category,created_at,status').order('created_at',{ascending:false}).limit(100),
+   db.from('enquiries').select('id',{count:'exact',head:true}).not('whatsapp','is',null).neq('whatsapp','')
+  ]);
   if(error)throw error;
+  if(whatsappError)throw whatsappError;
   const contacts=data||[];
-  $('opsWhatsappContacts').textContent=contacts.filter(r=>String(r.whatsapp||'').trim()).length.toLocaleString('en-IN')+(contacts.length===100?'+':'');
+  $('opsWhatsappContacts').textContent=Number(whatsappCount||0).toLocaleString('en-IN');
   body.innerHTML=contacts.map(r=>{
    const phone=String(r.whatsapp||'').replace(/[^+\\d]/g,'');
    const date=r.created_at?new Date(r.created_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'}):'—';
