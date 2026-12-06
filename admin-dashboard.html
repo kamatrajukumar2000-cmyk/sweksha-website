@@ -701,10 +701,9 @@ async function loadContactButtonAnalytics(){
    .in('event_type',['share_click','share_complete','app_install_cta','app_install_prompt','app_installed','qr_scan','qr_card_view','qr_card_share'])
    .order('created_at',{ascending:false}).limit(5000);
   if(start)activityQuery=activityQuery.gte('created_at',start);
-  const [{data,error},{count:enquiryCount,error:enquiryError}]=await Promise.all([
-   activityQuery,
-   db.from('enquiries').select('id',{count:'exact',head:true})
-  ]);
+  let enquiryQuery=db.from('enquiries').select('id',{count:'exact',head:true});
+  if(start)enquiryQuery=enquiryQuery.gte('created_at',start);
+  const [{data,error},{count:enquiryCount,error:enquiryError}]=await Promise.all([activityQuery,enquiryQuery]);
   if(error)throw error;
   if(enquiryError)throw enquiryError;
   const events=data||[];
