@@ -1687,7 +1687,7 @@
             <div class="icon">&#9742;</div>
             <h3>Call / WhatsApp</h3>
             <p><a onclick="trackEvent('phone_click', {method: 'phone'});" href="tel:+917827474249">+91 78274 74249</a></p>
-            <p><a href="https://wa.me/917827474249" target="_blank" rel="noopener noreferrer">Send a WhatsApp message</a></p>
+            <p><a id="sweksha-contact-whatsapp-link" data-sweksha-contact="whatsapp" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%20CVD%20TECHNOLOGY%2C%0AI%20need%20CVD%2FMPCVD%20machine%20service%20support.%0AMachine%20model%3A%20%0AProblem%20%2F%20alarm%3A%20%0ACity%3A%20%0APlease%20guide%20me%20on%20the%20next%20steps." target="_blank" rel="noopener noreferrer" aria-label="Send a CVD machine service enquiry on WhatsApp">Send a WhatsApp enquiry ↗</a></p>
           </div>
           <div class="card">
             <div class="icon">@</div>
@@ -2097,12 +2097,12 @@ function renderReviews(reviews){
     /* Compact circular quick actions, matching the WhatsApp floating button */
     .sweksha-quick-action{position:fixed;right:20px;z-index:50;width:46px;height:46px;min-width:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:900;text-decoration:none;box-shadow:0 7px 20px rgba(0,0,0,.24);cursor:pointer;transition:transform .18s ease,filter .18s ease}
     .sweksha-quick-action:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    #sweksha-assist-toggle{bottom:76px;background:#23c7b7;color:#07111f}
+    #sweksha-assist-toggle{bottom:76px;background:#23c7b7;color:#07111f}\n    #sweksha-whatsapp-link{bottom:308px;background:#25D366;color:#fff;font-size:12px;border:1px solid #fff}
     #sweksha-instagram-link{bottom:134px;background:#c13584;color:#fff}
     #sweksha-voice-call-link{bottom:192px;background:#23c7b7;color:#07111f}
     #sweksha-video-call-link{bottom:250px;background:#0d1b2d;color:#fff;border:1px solid #23c7b7}
     #sweksha-assist-panel{right:20px}
-    @media(max-width:480px){.sweksha-quick-action{right:12px;width:44px;height:44px;min-width:44px}#sweksha-assist-toggle{bottom:76px}#sweksha-instagram-link{bottom:134px}#sweksha-voice-call-link{bottom:192px}#sweksha-video-call-link{bottom:250px}#sweksha-assist-panel{right:12px}}
+    @media(max-width:480px){.sweksha-quick-action{right:12px;width:44px;height:44px;min-width:44px}#sweksha-whatsapp-link{bottom:308px}#sweksha-assist-toggle{bottom:76px}#sweksha-instagram-link{bottom:134px}#sweksha-voice-call-link{bottom:192px}#sweksha-video-call-link{bottom:250px}#sweksha-assist-panel{right:12px}}
     #sweksha-assist-panel{position:fixed;right:20px;bottom:150px;width:min(360px,calc(100vw - 32px));z-index:50;background:#fff;border:1px solid #dfe7ef;border-radius:16px;box-shadow:0 18px 50px rgba(7,17,31,.25);overflow:hidden;color:#182333}
     #sweksha-assist-panel[hidden]{display:none}
     .sweksha-assist-head{background:#07111f;color:#fff;padding:15px 18px;font-weight:800}
@@ -2140,7 +2140,7 @@ function renderReviews(reviews){
     @media(prefers-reduced-motion:reduce){.about-photo-frame,.about-photo-stage img{transition:none}}
 
 </style>
-    <a id="sweksha-voice-call-link" class="sweksha-quick-action" href="tel:+917827474249" onclick="trackEvent('voice_call_click',{method:'phone'});" aria-label="Call Sweksha by phone" title="Voice Call">☎</a>
+    <a id="sweksha-whatsapp-link" class="sweksha-quick-action" data-sweksha-contact="whatsapp" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%20CVD%20TECHNOLOGY%2C%0AI%20need%20CVD%2FMPCVD%20machine%20service%20support.%0AMachine%20model%3A%20%0AProblem%20%2F%20alarm%3A%20%0ACity%3A%20%0APlease%20guide%20me%20on%20the%20next%20steps." target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp with a prefilled CVD service enquiry" title="WhatsApp">WA</a>\n  <a id="sweksha-voice-call-link" class="sweksha-quick-action" href="tel:+917827474249" onclick="trackEvent('voice_call_click',{method:'phone'});" aria-label="Call Sweksha by phone" title="Voice Call">☎</a>
   <a id="sweksha-video-call-link" class="sweksha-quick-action" href="https://wa.me/917827474249?text=Hello%20Sweksha%2C%20I%20would%20like%20to%20start%20a%20video%20call." target="_blank" rel="noopener noreferrer" onclick="trackEvent('video_call_click',{method:'whatsapp'});" aria-label="Request a video call on WhatsApp" title="Video Call">▶</a>
   <a id="sweksha-instagram-link" class="sweksha-quick-action" href="https://www.instagram.com/kumar_raju3060/" target="_blank" rel="noopener noreferrer" aria-label="Open Sweksha on Instagram" title="Instagram">◎</a>
   <button id="sweksha-assist-toggle" class="sweksha-quick-action" type="button" aria-expanded="false" aria-controls="sweksha-assist-panel" aria-label="Open Service Help" title="Service Help">?</button>
@@ -2433,7 +2433,7 @@ section a:not(.btn):not(.nav-cta):not(.nav-login):hover{color:#c4f5ff}
  document.addEventListener('submit',e=>{const f=e.target;if(f instanceof HTMLFormElement)send('form_submit_attempt',{form_id:f.id||'unnamed_form',form_action:f.getAttribute('action')||'inline'})},true);
 })();
 </script>
-  <script src="/sweksha-mobile-growth.js?v=3" defer></script>
+  <script src="/sweksha-mobile-growth.js?v=4" defer></script>
 
 <style id="sweksha-cvd-ambient-motion">
 /* Subtle animated CVD atmosphere: drifting plasma specks and soft technical glow */
