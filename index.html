@@ -1719,7 +1719,7 @@
     <div class="container small">&#169; <span id="year"></span> Sweksha CVD Diamond Machine Service & Consulting. All rights reserved. &#8226; Service outcomes can vary by machine, material and process conditions.<br></div>
   </footer>
 
-  <a class="float-wa sweksha-quick-action" style="bottom:18px;width:46px;height:46px" onclick="trackEvent('whatsapp_click', {method: 'whatsapp'});" href="https://wa.me/917827474249?text=Hello%20Sweksha%20CVD%20Diamond%20Machine%20Service%20%26%20Consulting,%20I%20need%20lab%20grown%20diamond%20machine%20service%20consulting." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">WA</a>
+  <a class="float-wa sweksha-quick-action" style="bottom:18px;width:46px;height:46px" href="#request" onclick="trackEvent('enquiry_form_open',{placement:'floating_whatsapp'});" aria-label="WhatsApp Enquiry — complete the service form first" title="WhatsApp Enquiry — save your details first">WA</a>
 
   <script id="initialReviews" type="application/json">[]</script>
   <script>
@@ -1920,8 +1920,33 @@
           submission_method: 'website_form'
         });
 
-        status.textContent = 'Thank you. Your enquiry has been saved successfully in the SWEKSHA system. Our team will review the details and contact you using the phone number or email you provided.';
-        submitButton.textContent = 'Enquiry Submitted ✓';
+        status.textContent = 'Your enquiry is saved in the SWEKSHA database. Click below to continue to WhatsApp and send the prepared details to our team. The message will not be sent until you press Send in WhatsApp.';
+        const whatsappMessage = [
+          'Hello SWEKSHA CVD Technology, I have submitted a CVD / MPCVD service enquiry.',
+          'Name: ' + name,
+          'Company: ' + (company || 'Not provided'),
+          'City / Country: ' + (locationDetails || 'Not provided'),
+          'Machine: ' + machine,
+          'Service required: ' + service,
+          'Problem: ' + problem,
+          'Recent changes: ' + (recentChanges || 'Not provided'),
+          'Defect reference: ' + (defectSearchValue || 'Not specified'),
+          'My WhatsApp / Phone: ' + contact,
+          'Email: ' + (email || 'Not provided')
+        ].join('\\n');
+        const whatsappLink = document.createElement('a');
+        whatsappLink.href = 'https://wa.me/917827474249?text=' + encodeURIComponent(whatsappMessage);
+        whatsappLink.target = '_blank';
+        whatsappLink.rel = 'noopener noreferrer';
+        whatsappLink.className = 'btn btn-outline';
+        whatsappLink.style.cssText = 'display:inline-flex;margin-top:10px;color:#087f73;border-color:#087f73';
+        whatsappLink.textContent = 'Continue to WhatsApp with Enquiry Details ↗';
+        whatsappLink.addEventListener('click', function () {
+          trackEvent('whatsapp_click', {method:'whatsapp',placement:'service_form',lead_status:'database_saved'});
+        });
+        status.appendChild(document.createElement('br'));
+        status.appendChild(whatsappLink);
+        submitButton.textContent = 'Enquiry Saved ✓';
       } catch (error) {
         status.textContent = 'Database save failed. Your enquiry was NOT saved. ' + error.message + ' Please retry or contact SWEKSHA by phone.';
         submitButton.disabled = false;
