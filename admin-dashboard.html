@@ -28,7 +28,35 @@
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="#appQrAnalytics">App &amp; QR Analytics</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#contactButtonAnalytics">Website Button Activity</a><a href="#appQrAnalytics">App &amp; QR Analytics</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
+
+<section class="card" id="contactButtonAnalytics" aria-labelledby="contactButtonAnalyticsTitle">
+<h2 id="contactButtonAnalyticsTitle">Website Button Activity · Private Tracking</h2>
+<p class="muted">Shows clicks on SWEKSHA's eight contact and quick-action symbols, plus saved service enquiries. Counts are recorded from the date this tracking is deployed; earlier button clicks cannot be reconstructed unless they were already recorded.</p>
+<div class="row" style="justify-content:space-between;margin:12px 0">
+<label for="contactActivityRange">Report period</label>
+<select id="contactActivityRange"><option value="today">Today · IST</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="all">All recorded history</option></select>
+<button id="refreshContactActivity" type="button">Refresh activity</button>
+</div>
+<div class="stats" id="contactActivityStats">
+<div class="stat"><span class="muted">Service enquiries</span><strong id="contactEnquiryCount">—</strong></div>
+<div class="stat"><span class="muted">WhatsApp clicks</span><strong id="contactWhatsappCount">—</strong></div>
+<div class="stat"><span class="muted">Contact clicks</span><strong id="contactContactCount">—</strong></div>
+<div class="stat"><span class="muted">Instagram clicks</span><strong id="contactInstagramCount">—</strong></div>
+<div class="stat"><span class="muted">Call clicks</span><strong id="contactCallCount">—</strong></div>
+<div class="stat"><span class="muted">Video clicks</span><strong id="contactVideoCount">—</strong></div>
+<div class="stat"><span class="muted">Scanner visits</span><strong id="contactScannerCount">—</strong></div>
+<div class="stat"><span class="muted">QR Code opens / shares</span><strong id="contactQrCount">—</strong></div>
+<div class="stat"><span class="muted">SWEKSHA App actions</span><strong id="contactAppCount">—</strong></div>
+<div class="stat"><span class="muted">All tracked button actions</span><strong id="contactAllClicks">—</strong></div>
+</div>
+<p id="contactActivityStatus" class="muted" role="status" aria-live="polite">Sign in to load website button activity.</p>
+<h3>Button-wise details</h3>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Website symbol</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Clicks / actions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Unique visitors</th></tr></thead><tbody id="contactActivityBreakdown"><tr><td colspan="3" class="muted" style="padding:12px">Waiting for administrator sign-in…</td></tr></tbody></table></div>
+<h3>Recent button activity</h3>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Time (IST)</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Button / action</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Device</th></tr></thead><tbody id="contactActivityRecent"><tr><td colspan="4" class="muted" style="padding:12px">No activity loaded.</td></tr></tbody></table></div>
+<p class="muted">A click means the visitor pressed a website button; it does not prove a WhatsApp message was sent, a call connected, or an Instagram profile was followed. Enquiries are counted separately from the existing customer enquiry records. Visitor identity is privacy-preserving: session counts only, no names or phone numbers in this panel.</p>
+</section>
 
 <section class="card" id="mediaOutreach" aria-labelledby="mediaOutreachTitle">
 <h2 id="mediaOutreachTitle">Media Outreach · Private Email CRM</h2>
@@ -282,6 +310,7 @@ async function signIn(){
   await loadOutreach();
   await loadRnd();
   await loadAppQrAnalytics();
+  await loadContactButtonAnalytics();
   await loadDailyAnalyticsHistory();
   startLiveActivityPolling();
   loadGa4Realtime();
@@ -652,6 +681,67 @@ async function appQrCount(eventType,start){
  if(error)throw error;
  return count||0;
 }
+function contactActivityStart(){
+ const range=$('contactActivityRange').value;
+ if(range==='all')return null;
+ if(range==='today'){
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  return new Date(today+'T00:00:00+05:30').toISOString();
+ }
+ return new Date(Date.now()-Number(range)*24*60*60*1000).toISOString();
+}
+async function loadContactButtonAnalytics(){
+ if(!db)return;
+ const status=$('contactActivityStatus'),body=$('contactActivityBreakdown'),recent=$('contactActivityRecent');
+ status.textContent='Loading button clicks and enquiry totals…';
+ try{
+  const start=contactActivityStart();
+  let activityQuery=db.from('site_activity_events')
+   .select('event_type,method,session_id,created_at,page_path,device_type')
+   .in('event_type',['share_click','share_complete','app_install_cta','app_install_prompt','app_installed','qr_scan','qr_card_view','qr_card_share'])
+   .order('created_at',{ascending:false}).limit(5000);
+  if(start)activityQuery=activityQuery.gte('created_at',start);
+  const [{data,error},{count:enquiryCount,error:enquiryError}]=await Promise.all([
+   activityQuery,
+   db.from('enquiries').select('id',{count:'exact',head:true})
+  ]);
+  if(error)throw error;
+  if(enquiryError)throw enquiryError;
+  const events=data||[];
+  const groups=[
+   {key:'whatsapp',label:'WhatsApp',match:e=>e.method==='contact_button_whatsapp'},
+   {key:'contact',label:'Contact',match:e=>e.method==='contact_button_contact'},
+   {key:'instagram',label:'Instagram',match:e=>e.method==='contact_button_instagram'},
+   {key:'call',label:'Call',match:e=>e.method==='contact_button_call'},
+   {key:'video',label:'Video',match:e=>e.method==='contact_button_video'},
+   {key:'scanner',label:'Scanner',match:e=>e.event_type==='qr_scan'},
+   {key:'qr',label:'QR Code',match:e=>e.event_type==='qr_card_view'||e.event_type==='qr_card_share'},
+   {key:'app',label:'SWEKSHA App',match:e=>['app_install_cta','app_install_prompt','app_installed'].includes(e.event_type)}
+  ];
+  let all=0;
+  const grouped=groups.map(g=>{
+   const matches=events.filter(g.match);all+=matches.length;
+   return {...g,total:matches.length,visitors:new Set(matches.map(e=>e.session_id).filter(Boolean)).size};
+  });
+  $('contactEnquiryCount').textContent=Number(enquiryCount||0).toLocaleString('en-IN');
+  const ids={whatsapp:'contactWhatsappCount',contact:'contactContactCount',instagram:'contactInstagramCount',call:'contactCallCount',video:'contactVideoCount',scanner:'contactScannerCount',qr:'contactQrCount',app:'contactAppCount'};
+  grouped.forEach(g=>$(ids[g.key]).textContent=g.total.toLocaleString('en-IN'));
+  $('contactAllClicks').textContent=all.toLocaleString('en-IN');
+  body.innerHTML=grouped.map(g=>'<tr><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(g.label)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+g.total.toLocaleString('en-IN')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+g.visitors.toLocaleString('en-IN')+'</td></tr>').join('');
+  const labels={contact_button_whatsapp:'WhatsApp button',contact_button_contact:'Contact button',contact_button_instagram:'Instagram button',contact_button_call:'Call button',contact_button_video:'Video button',app_install_cta:'SWEKSHA App · install button',app_install_prompt:'SWEKSHA App · install choice',app_installed:'SWEKSHA App · installed',qr_scan:'Scanner · QR visit',qr_card_view:'QR Code · opened',qr_card_share:'QR Code · shared'};
+  const activityEvents=events.filter(e=>e.method&&e.method.indexOf('contact_button_')===0||['qr_scan','qr_card_view','qr_card_share','app_install_cta','app_install_prompt','app_installed'].includes(e.event_type)).slice(0,30);
+  recent.innerHTML=activityEvents.map(e=>{
+   const time=new Date(e.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(time)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(labels[e.method]||labels[e.event_type]||e.event_type)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef;overflow-wrap:anywhere">'+esc(e.page_path||'/')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(e.device_type||'—')+'</td></tr>';
+  }).join('')||'<tr><td colspan="4" class="muted" style="padding:12px">No button actions recorded for this period.</td></tr>';
+  status.textContent=events.length.toLocaleString('en-IN')+' website activity event(s) checked · '+($('contactActivityRange').selectedOptions[0]?.textContent||'selected period')+' · latest events shown in IST.';
+ }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
+  status.textContent='Button activity could not load: '+(e.message||'Check administrator access and table permissions.');
+  body.innerHTML='<tr><td colspan="3" class="muted" style="padding:12px">Could not load button activity.</td></tr>';
+  recent.innerHTML='<tr><td colspan="4" class="muted" style="padding:12px">Could not load recent activity.</td></tr>';
+ }
+}
 async function loadAppQrAnalytics(){
  if(!db)return;
  const status=$('appQrStatus');
@@ -701,7 +791,9 @@ function configureGoogleSheet(){
 
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadAppQrAnalytics();loadDailyAnalyticsHistory()});
+$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadAppQrAnalytics();loadContactButtonAnalytics();loadDailyAnalyticsHistory()});
+$('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
+$('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshAppQr').addEventListener('click',loadAppQrAnalytics);
