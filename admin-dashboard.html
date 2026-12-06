@@ -671,10 +671,21 @@ async function loadContactButtonAnalytics(){
   if(start)activityQuery=activityQuery.gte('created_at',start);
   let enquiryQuery=db.from('enquiries').select('id',{count:'exact',head:true});
   if(start)enquiryQuery=enquiryQuery.gte('created_at',start);
-  const [{data,error},{count:enquiryCount,error:enquiryError}]=await Promise.all([activityQuery,enquiryQuery]);
-  if(error)throw error;
-  if(enquiryError)throw enquiryError;
-  const events=data||[];
+  const [events,enquiryResult]=await Promise.all([
+   (async()=>{
+    const collected=[];
+    for(let offset=0;;offset+=1000){
+     const {data,error}=await activityQuery.range(offset,offset+999);
+     if(error)throw error;
+     collected.push(...(data||[]));
+     if(!data||data.length<1000)break;
+    }
+    return collected;
+   })(),
+   enquiryQuery
+  ]);
+  if(enquiryResult.error)throw enquiryResult.error;
+  const enquiryCount=enquiryResult.count;
   const groups=[
    {key:'whatsapp',label:'WhatsApp',match:e=>e.method==='contact_button_whatsapp'},
    {key:'contact',label:'Contact',match:e=>e.method==='contact_button_contact'},
