@@ -30,6 +30,28 @@
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
 <div class="card links"><strong>Other admin areas</strong><br><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
 
+<section class="card" id="operationsOverview" aria-labelledby="operationsOverviewTitle">
+<h2 id="operationsOverviewTitle">SWEKSHA · All Reports & Customer Overview</h2>
+<p class="muted">One administrator-only snapshot of the records already saved in SWEKSHA databases. Use Refresh to reload counts and recent contact records. A WhatsApp button click is not treated as a confirmed conversation.</p>
+<div class="stats">
+<div class="stat"><span class="muted">Saved daily GA4 reports</span><strong id="opsDailyReports">—</strong></div>
+<div class="stat"><span class="muted">Website activity events</span><strong id="opsSiteEvents">—</strong></div>
+<div class="stat"><span class="muted">Service enquiries</span><strong id="opsEnquiries">—</strong></div>
+<div class="stat"><span class="muted">Enquiries with WhatsApp</span><strong id="opsWhatsappContacts">—</strong></div>
+<div class="stat"><span class="muted">Media outreach contacts</span><strong id="opsMediaContacts">—</strong></div>
+<div class="stat"><span class="muted">Private R&amp;D reports</span><strong id="opsResearch">—</strong></div>
+<div class="stat"><span class="muted">Machine sale listings</span><strong id="opsMachineSales">—</strong></div>
+<div class="stat"><span class="muted">Machine parts listings</span><strong id="opsParts">—</strong></div>
+<div class="stat"><span class="muted">Marketplace listings</span><strong id="opsMarketplace">—</strong></div>
+<div class="stat"><span class="muted">Job applications</span><strong id="opsJobApplications">—</strong></div>
+<div class="stat"><span class="muted">Candidate profiles</span><strong id="opsCandidates">—</strong></div>
+</div>
+<div class="row" style="justify-content:space-between"><h3>Saved customer WhatsApp / enquiry contacts</h3><button id="refreshOperationsOverview" type="button">Refresh all report counts</button></div>
+<p id="opsOverviewStatus" class="muted" role="status" aria-live="polite">Sign in to load the saved database reports.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Name / Company</th><th style="padding:9px;border-bottom:1px solid #dce5ed">WhatsApp</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Email</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Service / Subject</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Action</th></tr></thead><tbody id="opsContactRows"><tr><td colspan="6" class="muted" style="padding:12px">Waiting for administrator sign-in…</td></tr></tbody></table></div>
+<p class="muted">This contact list contains only details people submitted through SWEKSHA website enquiry forms. Personal WhatsApp address-book contacts and chats are not automatically accessible; import those separately when you provide an exported contacts file. Counts remain separate from visitor clicks and from sent WhatsApp messages.</p>
+</section>
+
 <section class="card" id="contactButtonAnalytics" aria-labelledby="contactButtonAnalyticsTitle">
 <h2 id="contactButtonAnalyticsTitle">All Website Activity &amp; Enquiries · One Report</h2>
 <p class="muted">One combined report for all eight website actions, app installs and views, QR activity, and saved service enquiries. Counts are recorded from the date each tracking event was introduced; earlier unrecorded actions cannot be reconstructed.</p>
@@ -296,6 +318,7 @@ async function signIn(){
   await loadRnd();
   await loadContactButtonAnalytics();
   await loadDailyAnalyticsHistory();
+  await loadOperationsOverview();
   startLiveActivityPolling();
   loadGa4Realtime();
   if(ga4RealtimeTimer)clearInterval(ga4RealtimeTimer);
@@ -649,6 +672,50 @@ async function loadDailyAnalyticsHistory(){
  }
 }
 
+async function loadOperationsOverview(){
+ if(!db)return;
+ const status=$('opsOverviewStatus'),body=$('opsContactRows');
+ status.textContent='Refreshing saved SWEKSHA report counts and enquiry contacts…';
+ const specs=[
+  ['opsDailyReports','daily_analytics_reports'],
+  ['opsSiteEvents','site_activity_events'],
+  ['opsEnquiries','enquiries'],
+  ['opsMediaContacts','media_outreach'],
+  ['opsResearch','market_rnd_research'],
+  ['opsMachineSales','machine_sales_listings'],
+  ['opsParts','machine_part_listings'],
+  ['opsMarketplace','marketplace_listings'],
+  ['opsJobApplications','job_applications'],
+  ['opsCandidates','candidate_profiles']
+ ];
+ try{
+  const results=await Promise.all(specs.map(async([id,table])=>{
+   const {count,error}=await db.from(table).select('*',{count:'exact',head:true});
+   if(error)throw new Error(table+': '+error.message);
+   $(id).textContent=Number(count||0).toLocaleString('en-IN');
+   return count||0;
+  }));
+  const [{data,error},{count:whatsappCount,error:whatsappError}]=await Promise.all([
+   db.from('enquiries').select('id,name,company,whatsapp,email,subject,service_category,created_at,status').order('created_at',{ascending:false}).limit(100),
+   db.from('enquiries').select('id',{count:'exact',head:true}).not('whatsapp','is',null).neq('whatsapp','')
+  ]);
+  if(error)throw error;
+  if(whatsappError)throw whatsappError;
+  const contacts=data||[];
+  $('opsWhatsappContacts').textContent=Number(whatsappCount||0).toLocaleString('en-IN');
+  body.innerHTML=contacts.map(r=>{
+   const phone=String(r.whatsapp||'').replace(/[^+\\d]/g,'');
+   const date=r.created_at?new Date(r.created_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'}):'—';
+   const action=phone?'<a href="https://wa.me/'+phone.replace(/^\\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'—';
+   return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.name||'—')+'<br><span class="muted">'+esc(r.company||'')+'</span></td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.whatsapp||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.email||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.service_category||r.subject||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+action+'</td></tr>';
+  }).join('')||'<tr><td colspan="6" class="muted" style="padding:12px">No website enquiry contacts are saved yet.</td></tr>';
+  status.textContent='Updated from Supabase just now · '+results.reduce((a,n)=>a+n,0).toLocaleString('en-IN')+' records/events across the listed report tables · '+contacts.length+' latest enquiry contact(s) displayed.';
+ }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
+  status.textContent='Some report counts could not be refreshed: '+(e.message||'Check administrator access and table policies.');
+ }
+}
+
 function contactActivityStart(){
  const range=$('contactActivityRange').value;
  if(range==='all')return null;
@@ -749,8 +816,9 @@ function configureGoogleSheet(){
 
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory()});
+$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory();loadOperationsOverview()});
 $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
+$('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
