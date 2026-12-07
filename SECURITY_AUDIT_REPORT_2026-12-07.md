@@ -37,6 +37,22 @@ Read-only review of the production Supabase project `sweksha-cvd-service` and th
 - Removed browser-side count requests to the two intentionally restricted legacy tables.
 - Preserved the existing admin login, enquiry records, marketplace policies, candidate privacy policies, and other dashboard sections.
 
+## Server-side monitoring implementation (source branch only)
+
+- Added `public.security_events` migration source. The table enables and forces RLS, revokes all browser-role privileges, and grants only SELECT/INSERT to `service_role`.
+- Instrumented the existing `ga4-realtime` Edge Function to record server-side outcomes: GA4 success, missing/invalid configuration, authenticated non-admin denial, unsupported method, and fetch errors.
+- Added the authenticated `security-monitor` Edge Function. It verifies the signed-in administrator and returns only the latest 100 server audit events from the previous 24 hours.
+- Connected the admin Security Center to that function with a 60-second refresh, summary counters, and an event table.
+- Added explicit coverage labels: this first integration monitors the instrumented GA4 Edge Function only. It does not claim to monitor all website requests, Supabase gateway rejections, or blocked requests.
+- No visitor IP address or visitor country is collected. `edge_region`, when populated by the runtime, describes the server execution region, not the visitor's location.
+- Added `supabase/config.toml` settings keeping JWT verification enabled for both Edge Functions.
+
+## Production deployment boundary
+
+The migration and function source are in the review branch only. The database migration has **not** been applied and neither Edge Function has been deployed. This preserves the production environment until the owner approves the PR and deployment.
+
+Supabase project-level gateway/auth logs remain available through the Supabase Logs interface and the connected project log query. To surface those logs, including gateway-blocked requests and any trustworthy client IP/country fields, the next integration needs a supported provider log drain or a separately authorized platform-logs integration. No personal access token or broad management credential has been added to Edge Function secrets.
+
 ## Verification still required
 - Review the pull request and run the repository's configured checks.
 - Sign in as the authorised administrator and confirm the two counters show **Restricted** without generating new 403 requests.
