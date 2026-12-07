@@ -252,7 +252,7 @@
 </div>
 <div class="card">
 <div class="tabs"><button class="active" data-kind="reviews" type="button">Customer Reviews</button><button data-kind="enquiries" type="button">Service Enquiries</button></div>
-<div id="enquiryTools" class="hidden"><div class="stats" id="stats"></div><div class="toolbar"><input id="searchRecords" type="search" placeholder="Search name, phone, email, company or service…"><button id="exportCsv" type="button">Export CSV</button></div><div class="tabs" id="statusFilters"><button class="active" data-filter="all" type="button">All</button><button data-filter="demo" type="button">Demo Bookings</button><button data-filter="new" type="button">New</button><button data-filter="contacted" type="button">Contacted</button><button data-filter="in_progress" type="button">In progress</button><button data-filter="resolved" type="button">Resolved</button><button data-filter="spam" type="button">Spam</button></div></div>
+<div id="enquiryTools" class="hidden"><div class="stats" id="stats"></div><div class="toolbar"><input id="searchRecords" type="search" placeholder="Search name, phone, email, company or service…"><button id="exportCsv" type="button">Export CSV</button></div><div class="tabs" id="statusFilters"><button class="active" data-filter="all" type="button">All</button><button data-filter="demo" type="button">Demo Bookings</button><button data-filter="chat" type="button">AI Chat Leads</button><button data-filter="new" type="button">New</button><button data-filter="contacted" type="button">Contacted</button><button data-filter="in_progress" type="button">In progress</button><button data-filter="resolved" type="button">Resolved</button><button data-filter="spam" type="button">Spam</button></div></div>
 <p id="msg" class="muted" role="status" aria-live="polite">Choose a section.</p>
 <div id="records"></div>
 </div>
@@ -359,7 +359,8 @@ function render(){
  const term=kind==='enquiries'?$('searchRecords').value.trim().toLowerCase():'';
  const visible=rows.filter(r=>{
   if(kind==='enquiries'&&statusFilter==='demo'&&r.enquiry_type!=='demo_booking')return false;
-  if(kind==='enquiries'&&statusFilter!=='all'&&statusFilter!=='demo'&&(r.status||'new')!==statusFilter)return false;
+  if(kind==='enquiries'&&statusFilter==='chat'&&r.enquiry_type!=='chat_assistant')return false;
+  if(kind==='enquiries'&&statusFilter!=='all'&&statusFilter!=='demo'&&statusFilter!=='chat'&&(r.status||'new')!==statusFilter)return false;
   if(!term)return true;
   return [r.name,r.email,r.whatsapp,r.subject,r.message,r.department,r.service_category,r.company,r.country,r.source_page,r.enquiry_type].some(v=>String(v||'').toLowerCase().includes(term));
  });
@@ -369,7 +370,7 @@ function render(){
   const phone=String(r.whatsapp||'').replace(/[^+\d]/g,'');
   const detail=isReview
    ?'<h3>'+esc(r.name||'Customer')+' · '+esc(r.rating)+'/5 ★</h3><p>'+esc(r.review)+'</p>'
-   :'<h3>'+esc(r.name||'Customer')+' <span class="muted">· '+esc(r.company||'Individual')+'</span></h3><p><strong>'+esc(r.subject||r.service_category||r.enquiry_type||'Service enquiry')+'</strong></p><p>'+esc(r.message)+'</p><p class="meta">Email: '+esc(r.email||'—')+' · WhatsApp: '+esc(r.whatsapp||'—')+'</p><p class="meta">Department: '+esc(r.department||'—')+' · Country: '+esc(r.country||'—')+' · Source: '+esc(r.source_page||'—')+'</p><div class="record-actions">'+(phone?'<a href="https://wa.me/'+phone.replace(/^\+/,'')+'" target="_blank" rel="noopener">WhatsApp</a><a href="tel:'+phone+'">Call</a>':'')+(r.email?'<a href="mailto:'+encodeURIComponent(r.email)+'">Email</a>':'')+'</div>';
+   :'<h3>'+esc(r.name||'Customer')+' <span class="muted">· '+esc(r.company||'Individual')+'</span></h3><p><strong>'+esc(r.subject||r.service_category||r.enquiry_type||'Service enquiry')+'</strong></p><p>'+esc(r.message)+'</p><p class="meta">Email: '+esc(r.email||'—')+' · WhatsApp: '+esc(r.whatsapp||'—')+'</p><p class="meta">Type: '+esc(r.enquiry_type==='chat_assistant'?'AI Chat Assistant':r.enquiry_type||'Website form')+' · Department: '+esc(r.department||'—')+' · Country: '+esc(r.country||'—')+' · Source: '+esc(r.source_page||'—')+'</p><div class="record-actions">'+(phone?'<a href="https://wa.me/'+phone.replace(/^\+/,'')+'" target="_blank" rel="noopener">WhatsApp</a><a href="tel:'+phone+'">Call</a>':'')+(r.email?'<a href="mailto:'+encodeURIComponent(r.email)+'">Email</a>':'')+'</div>';
   const options=isReview?['pending','approved','rejected']:['new','contacted','in_progress','resolved','spam'];
   return '<article class="entry"><div class="row"><span class="status status-'+esc(r.status||'new')+'">'+esc(r.status||'new').replace('_',' ').toUpperCase()+'</span><span class="muted">'+esc(r.created_at?new Date(r.created_at).toLocaleString():'—')+'</span></div>'+detail+'<div class="row"><label for="status-'+esc(r.id)+'">Status</label><select id="status-'+esc(r.id)+'" data-id="'+esc(r.id)+'">'+options.map(v=>'<option value="'+v+'" '+((r.status|| (isReview?'pending':'new'))===v?'selected':'')+'>'+v.replace('_',' ')+'</option>').join('')+'</select><button type="button" data-save="'+esc(r.id)+'">Save status</button></div></article>';
  }).join('');
