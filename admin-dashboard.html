@@ -203,6 +203,7 @@
      <div class="stat"><span class="muted">Events · 24h (latest 100)</span><strong id="serverSecurity24h">—</strong></div>
      <div class="stat"><span class="muted">Successful</span><strong id="serverSecuritySuccess">—</strong></div>
      <div class="stat"><span class="muted">Denied</span><strong id="serverSecurityDenied">—</strong></div>
+     <div class="stat"><span class="muted">Authentication failures</span><strong id="serverSecurityAuthFailures">—</strong></div>
      <div class="stat"><span class="muted">Errors / degraded</span><strong id="serverSecurityErrors">—</strong></div>
     </div>
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #d7e1e9">Time (IST)</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Component / event</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Request</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Result</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Details / server region</th></tr></thead><tbody id="serverSecurityRows"><tr><td colspan="5" class="muted" style="padding:12px">Waiting for Edge Function deployment and first server event…</td></tr></tbody></table></div>
@@ -611,6 +612,7 @@ async function loadServerSecurityEvents(){
   $('serverSecurity24h').textContent=Number(summary.events24h||0).toLocaleString('en-IN');
   $('serverSecuritySuccess').textContent=Number(summary.success||0).toLocaleString('en-IN');
   $('serverSecurityDenied').textContent=Number(summary.denied||0).toLocaleString('en-IN');
+  $('serverSecurityAuthFailures').textContent=Number(summary.authFailures||0).toLocaleString('en-IN');
   $('serverSecurityErrors').textContent=(Number(summary.errors||0)+Number(summary.degraded||0)).toLocaleString('en-IN');
   const events=(data.events||[]).slice(0,50);
   body.innerHTML=events.map(e=>{
@@ -620,7 +622,7 @@ async function loadServerSecurityEvents(){
    return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(time)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.component||'—')+'<br><span class="muted">'+esc(e.event_type||'—')+'</span></td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.request_method||'—')+' '+esc(e.request_path||'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(result)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef;min-width:220px">'+esc(detail||'—')+'</td></tr>';
   }).join('')||'<tr><td colspan="5" class="muted" style="padding:12px">No server-side events recorded in the last 24 hours. After deployment, monitored Edge Function calls will appear here.</td></tr>';
   const coverage=data.coverage||{};
-  $('serverSecurityCoverage').textContent='Coverage: '+(coverage.monitoredComponents||[]).join(', ')+' · Client IP: not collected · visitor country: not collected · gateway-blocked requests: not connected. '+(coverage.note||'');
+  $('serverSecurityCoverage').textContent='Coverage: '+(coverage.monitoredComponents||[]).join(', ')+' · Function authentication failures: '+(coverage.authenticationAttempts==='captured_at_function_boundary'?'captured':'not connected')+' · Client IP: not collected · visitor country: not collected · gateway-blocked requests: not connected. '+(coverage.note||'');
   status.textContent='● Connected · '+(data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST':'just now')+' · '+events.length+' event(s) returned';
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
