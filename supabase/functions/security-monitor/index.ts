@@ -142,7 +142,16 @@ async function fetchPlatformEvents(projectRef: string, accessToken: string, star
           OR positionCaseInsensitive(log_attributes['msg'], 'invalid') > 0
         )
       )
-      OR (source IN ('function_logs', 'postgres_logs', 'postgrest_logs') AND upper(severity_text) IN ('ERROR', 'FATAL'))
+      OR (source IN ('function_logs', 'postgres_logs', 'postgrest_logs')
+        AND upper(severity_text) IN ('ERROR', 'FATAL')
+        AND NOT (
+          source = 'postgres_logs'
+          AND (
+            positionCaseInsensitive(event_message, 'permission denied for table candidate_profiles') > 0
+            OR positionCaseInsensitive(event_message, 'permission denied for table marketplace_listings') > 0
+          )
+        )
+      )
     ORDER BY timestamp DESC
     LIMIT 200
   `;
