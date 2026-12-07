@@ -47,23 +47,31 @@ Deno.serve(async (req: Request) => {
     }
     const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const { data, error } = await admin
-      .from("security_events")
-      .select("id,created_at,component,event_type,request_method,request_path,http_status,outcome,details,actor_type,edge_region,request_id")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(100);
-    if (error) throw new Error("Security event query failed: " + error.message);
+    const [eventRows, totalCount, successCount, deniedCount, degradedCount, errorCount] = await Promise.all([
+      admin.from("security_events")
+        .select("id,created_at,component,event_type,request_method,request_path,http_status,outcome,details,actor_type,edge_region,request_id")
+        .gte("created_at", since)
+        .order("created_at", { ascending: false })
+        .limit(100),
+      admin.from("security_events").select("id", { count: "exact", head: true }).gte("created_at", since),
+      admin.from("security_events").select("id", { count: "exact", head: true }).gte("created_at", since).eq("outcome", "success"),
+      admin.from("security_events").select("id", { count: "exact", head: true }).gte("created_at", since).eq("outcome", "denied"),
+      admin.from("security_events").select("id", { count: "exact", head: true }).gte("created_at", since).eq("outcome", "degraded"),
+      admin.from("security_events").select("id", { count: "exact", head: true }).gte("created_at", since).eq("outcome", "error"),
+    ]);
+    for (const result of [eventRows, totalCount, successCount, deniedCount, degradedCount, errorCount]) {
+      if (result.error) throw new Error("Security event query failed: " + result.error.message);
+    }
 
-    const events = data || [];
+    const events = eventRows.data || [];
     const summary = {
-      events24h: events.length,
-      success: events.filter((e: any) => e.outcome === "success").length,
-      denied: events.filter((e: any) => e.outcome === "denied").length,
-      degraded: events.filter((e: any) => e.outcome === "degraded").length,
-      errors: events.filter((e: any) => e.outcome === "error").length,
+      events24h: totalCount.count || 0,
+      success: successCount.count || 0,
+      denied: deniedCount.count || 0,
+      degraded: degradedCount.count || 0,
+      errors: errorCount.count || 0,
       returned: events.length,
-      window: "Last 24 hours · latest 100 events",
+      window: "Last 24 hours · latest 100 events shown",
     };
     return new Response(JSON.stringify({
       ok: true,
