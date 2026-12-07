@@ -45,3 +45,13 @@
 - SQL verification confirmed RLS enabled/forced and no SELECT access for browser roles on `security_events`.
 - Post-hardening advisor scan no longer reports the five auth RLS initialization-plan warnings.
 - Runtime admin dashboard confirmation is still pending a fresh administrator session/request after deployment.
+
+
+## Follow-up implementation prepared — 7 December 2026
+
+- Branch `security/server-side-event-monitoring` adds explicit function-boundary authentication monitoring.
+- The proposed monitor records missing bearer credentials (401), invalid bearer credentials (401), verified non-admin users (403), unsupported methods (405), and monitoring query failures in the private ledger.
+- For this function only, deployment must set `verify_jwt = false` so missing/invalid bearer requests reach the handler. The handler then verifies each supplied token using Supabase Auth `getUser` before any ledger data is returned. The private ledger remains inaccessible to browser roles.
+- The dashboard adds an authentication-failure counter and accurately distinguishes function-boundary events from gateway-blocked traffic.
+- Supabase gateway/platform requests rejected before function execution still require a separate provider-log integration and remain outside this function-only ledger.
+- This is a review branch only; production deployment and website publication are pending approval.
