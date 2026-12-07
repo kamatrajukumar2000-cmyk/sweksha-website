@@ -197,6 +197,17 @@
     <div class="stat"><span class="muted">Attacker IP / identity</span><strong id="securityAiIdentity">Not captured</strong></div>
    </div>
    <p id="securityAiRecommendation" class="muted">The board will show a recommendation after scanning. A suspicious pattern is not proof of a successful attack.</p>
+   <section class="card" id="serverSecurityPanel" style="background:#f7fafc;border:1px solid #d7e1e9;margin-top:12px">
+    <div class="row" style="justify-content:space-between"><div><h4 style="margin:0">Server-side Security Events</h4><p class="muted" style="margin:4px 0">Authenticated Edge Function audit ledger · refreshes every 60 seconds</p></div><span id="serverSecurityStatus" class="muted" role="status" aria-live="polite">Waiting for server monitor…</span></div>
+    <div class="stats">
+     <div class="stat"><span class="muted">Events · 24h (latest 100)</span><strong id="serverSecurity24h">—</strong></div>
+     <div class="stat"><span class="muted">Successful</span><strong id="serverSecuritySuccess">—</strong></div>
+     <div class="stat"><span class="muted">Denied</span><strong id="serverSecurityDenied">—</strong></div>
+     <div class="stat"><span class="muted">Errors / degraded</span><strong id="serverSecurityErrors">—</strong></div>
+    </div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #d7e1e9">Time (IST)</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Component / event</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Request</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Result</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Details / server region</th></tr></thead><tbody id="serverSecurityRows"><tr><td colspan="5" class="muted" style="padding:12px">Waiting for Edge Function deployment and first server event…</td></tr></tbody></table></div>
+    <p id="serverSecurityCoverage" class="muted" style="margin-bottom:0">Client IP, visitor country and requests blocked at the Supabase gateway are not connected. This ledger covers only instrumented Edge Functions.</p>
+   </section>
   </section>
   <p class="muted">Important limitation: this panel flags unusual patterns only among events that the website successfully recorded. It cannot see blocked requests, direct scans of missing files, or traffic that never runs the website tracker. GitHub Pages does not expose visitor IP addresses or server request logs to this dashboard, so IP/location and a person's identity are not available here. Treat flags as leads for review, not proof of an attack.</p>
  </section>
@@ -276,7 +287,7 @@ const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
 const ADMIN='kamatrajukumar2000@gmail.com';
 const SUPABASE_PUBLIC_KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
 const $=id=>document.getElementById(id);
-let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false,ga4RealtimeTimer=null,ga4RealtimeBusy=false,ga4RealtimeConfigured=true;
+let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false,ga4RealtimeTimer=null,ga4RealtimeBusy=false,ga4RealtimeConfigured=true,securityMonitorTimer=null,securityMonitorBusy=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
 let googleSheetConfigured=false;
@@ -284,6 +295,7 @@ let authStateSubscription=null,manualSignOut=false,authRecoveryBusy=false;
 function stopDashboardPolling(){
  if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}
  if(ga4RealtimeTimer){clearInterval(ga4RealtimeTimer);ga4RealtimeTimer=null;}
+ if(securityMonitorTimer){clearInterval(securityMonitorTimer);securityMonitorTimer=null;}
 }
 function requireAdminReauthentication(reason){
  stopDashboardPolling();
@@ -341,6 +353,7 @@ async function signIn(){
   await loadDailyAnalyticsHistory();
   await loadOperationsOverview();
   startLiveActivityPolling();
+  startServerSecurityPolling();
   loadGa4Realtime();
   if(ga4RealtimeTimer)clearInterval(ga4RealtimeTimer);
   ga4RealtimeTimer=setInterval(loadGa4Realtime,60000);
@@ -584,6 +597,41 @@ async function loadGa4Realtime(){
   $('ga4RealtimeRows').innerHTML='<tr><td colspan="4" class="muted" style="padding:12px">Could not fetch GA4 realtime data.</td></tr>';
  }
  finally{ga4RealtimeBusy=false}
+}
+async function loadServerSecurityEvents(){
+ if(!db||securityMonitorBusy)return;
+ securityMonitorBusy=true;
+ const status=$('serverSecurityStatus'),body=$('serverSecurityRows');
+ status.textContent='● Fetching authenticated server-side events…';
+ try{
+  const {data,error}=await db.functions.invoke('security-monitor',{body:{}});
+  if(error)throw error;
+  if(!data?.ok)throw new Error(data?.error||'Server security monitor is not ready.');
+  const summary=data.summary||{};
+  $('serverSecurity24h').textContent=Number(summary.events24h||0).toLocaleString('en-IN');
+  $('serverSecuritySuccess').textContent=Number(summary.success||0).toLocaleString('en-IN');
+  $('serverSecurityDenied').textContent=Number(summary.denied||0).toLocaleString('en-IN');
+  $('serverSecurityErrors').textContent=(Number(summary.errors||0)+Number(summary.degraded||0)).toLocaleString('en-IN');
+  const events=(data.events||[]).slice(0,50);
+  body.innerHTML=events.map(e=>{
+   const time=e.created_at?new Date(e.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+   const result=(e.outcome||'unknown').toUpperCase()+(e.http_status?' · HTTP '+e.http_status:'');
+   const detail=[e.details,e.edge_region?'Edge region: '+e.edge_region:''].filter(Boolean).join(' · ');
+   return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(time)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.component||'—')+'<br><span class="muted">'+esc(e.event_type||'—')+'</span></td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.request_method||'—')+' '+esc(e.request_path||'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(result)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef;min-width:220px">'+esc(detail||'—')+'</td></tr>';
+  }).join('')||'<tr><td colspan="5" class="muted" style="padding:12px">No server-side events recorded in the last 24 hours. After deployment, monitored Edge Function calls will appear here.</td></tr>';
+  const coverage=data.coverage||{};
+  $('serverSecurityCoverage').textContent='Coverage: '+(coverage.monitoredComponents||[]).join(', ')+' · Client IP: not collected · visitor country: not collected · gateway-blocked requests: not connected. '+(coverage.note||'');
+  status.textContent='● Connected · '+(data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST':'just now')+' · '+events.length+' event(s) returned';
+ }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
+  status.textContent='Server monitor unavailable: '+(e.message||'Function not deployed or server table not migrated.');
+  $('serverSecurityCoverage').textContent='This preview requires the private security_events migration and security-monitor Edge Function to be deployed. Existing website activity monitoring remains separate.';
+ }finally{securityMonitorBusy=false}
+}
+function startServerSecurityPolling(){
+ if(securityMonitorTimer)clearInterval(securityMonitorTimer);
+ loadServerSecurityEvents();
+ securityMonitorTimer=setInterval(loadServerSecurityEvents,60000);
 }
 async function loadLiveSiteActivity(){
  if(!db||liveActivityBusy)return;
