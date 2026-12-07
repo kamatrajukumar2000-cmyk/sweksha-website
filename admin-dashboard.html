@@ -28,7 +28,7 @@
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
 
 <section class="card" id="operationsOverview" aria-labelledby="operationsOverviewTitle">
 <h2 id="operationsOverviewTitle">SWEKSHA · All Reports & Customer Overview</h2>
@@ -50,6 +50,97 @@
 <p id="opsOverviewStatus" class="muted" role="status" aria-live="polite">Sign in to load the saved database reports.</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Name / Company</th><th style="padding:9px;border-bottom:1px solid #dce5ed">WhatsApp</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Email</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Service / Subject</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Action</th></tr></thead><tbody id="opsContactRows"><tr><td colspan="6" class="muted" style="padding:12px">Waiting for administrator sign-in…</td></tr></tbody></table></div>
 <p class="muted">This contact list contains only details people submitted through SWEKSHA website enquiry forms. Personal WhatsApp address-book contacts and chats are not automatically accessible; import those separately when you provide an exported contacts file. Counts remain separate from visitor clicks and from sent WhatsApp messages.</p>
+</section>
+
+<section class="card" id="privateAnalytics" aria-labelledby="analyticsTitle">
+<h2 id="analyticsTitle">Private Website Analytics</h2>
+<p class="muted">This section is visible only after the authorised administrator signs in. Analytics reports require access to the connected Google Analytics account.</p>
+<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div>
+ <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
+ <div id="dailyAnalyticsComparison" class="stats"></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report details / channel split</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="8" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
+ <p class="muted" style="margin-bottom:0">Comparison is calculated only when the GA4 property identity matches. Missing metrics remain blank (—), never converted to zero. Report summaries, channel splits and data limitations are shown from the saved private snapshot. Use Refresh daily history after a report is saved.</p>
+</div>
+<div class="card" id="liveSiteActivity" style="background:#f4fbf8;border:1px solid #b8dfcc;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Live Website Activity</h3><p class="muted" style="margin:4px 0">First-party website events · auto-refresh every 60 seconds while this dashboard is open</p></div><div class="row"><span id="liveActivityPulse" class="muted">● Connecting…</span><button id="refreshLiveActivity" type="button">Refresh now</button></div></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Active sessions · last 5 min</span><strong id="liveActiveSessions">—</strong></div>
+  <div class="stat"><span class="muted">Page views · last hour</span><strong id="livePageViewsHour">—</strong></div>
+  <div class="stat"><span class="muted">Page views · today IST</span><strong id="livePageViewsToday">—</strong></div>
+  <div class="stat"><span class="muted">Tracked events · last hour</span><strong id="liveEventsHour">—</strong></div>
+ </div>
+ <section class="card" id="securityWatchPanel" style="background:#fff8ed;border:1px solid #ead4aa;margin-top:14px">
+  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Security Watch · Suspicious activity indicators</h3><p class="muted" style="margin:4px 0">Automated anomaly checks on first-party events recorded by SWEKSHA</p></div><span class="muted" id="securityWatchStatus">Waiting for activity scan…</span></div>
+  <div class="stats">
+   <div class="stat"><span class="muted">Flagged sessions · last 5 min</span><strong id="securityFlaggedSessions">—</strong></div>
+   <div class="stat"><span class="muted">High-volume sessions</span><strong id="securityHighVolumeSessions">—</strong></div>
+   <div class="stat"><span class="muted">Suspicious path signals</span><strong id="securityPathSignals">—</strong></div>
+  </div>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #ead4aa">Signal (IST)</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Page / reason</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Device / browser</th></tr></thead><tbody id="securityWatchRows"><tr><td colspan="3" class="muted" style="padding:12px">Waiting for first scan…</td></tr></tbody></table></div>
+  <section class="card" id="securityAiBoard" style="background:#f4f8ff;border:1px solid #c6d8ed;margin-top:14px">
+   <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">AI Security Board · Automated rule-based triage</h3><p class="muted" style="margin:4px 0">Free, explainable checks on recorded first-party activity · no external AI API</p></div><strong id="securityAiRisk" aria-live="polite">Not assessed</strong></div>
+   <p id="securityAiSummary" class="muted">Waiting for the first activity scan.</p>
+   <div class="stats">
+    <div class="stat"><span class="muted">Recorded events scanned</span><strong id="securityAiScanned">—</strong></div>
+    <div class="stat"><span class="muted">Distinct flagged sessions</span><strong id="securityAiFlagged">—</strong></div>
+    <div class="stat"><span class="muted">Verified blocked attacks</span><strong id="securityAiBlocked">Not measured</strong></div>
+    <div class="stat"><span class="muted">Attacker IP / identity</span><strong id="securityAiIdentity">Not captured</strong></div>
+   </div>
+   <p id="securityAiRecommendation" class="muted">The board will show a recommendation after scanning. A suspicious pattern is not proof of a successful attack.</p>
+   <section class="card" id="serverSecurityPanel" style="background:#f7fafc;border:1px solid #d7e1e9;margin-top:12px">
+    <div class="row" style="justify-content:space-between"><div><h4 style="margin:0">Server-side Security Events</h4><p class="muted" style="margin:4px 0">Authenticated Edge Function audit ledger · refreshes every 60 seconds</p></div><span id="serverSecurityStatus" class="muted" role="status" aria-live="polite">Waiting for server monitor…</span></div>
+    <div class="stats">
+     <div class="stat"><span class="muted">Events · 24h (latest 100)</span><strong id="serverSecurity24h">—</strong></div>
+     <div class="stat"><span class="muted">Successful</span><strong id="serverSecuritySuccess">—</strong></div>
+     <div class="stat"><span class="muted">Denied</span><strong id="serverSecurityDenied">—</strong></div>
+     <div class="stat"><span class="muted">Authentication failures</span><strong id="serverSecurityAuthFailures">—</strong></div>
+     <div class="stat"><span class="muted">Errors / degraded</span><strong id="serverSecurityErrors">—</strong></div>
+    </div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #d7e1e9">Time (IST)</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Component / event</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Request</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Result</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Details / server region</th></tr></thead><tbody id="serverSecurityRows"><tr><td colspan="5" class="muted" style="padding:12px">Waiting for Edge Function deployment and first server event…</td></tr></tbody></table></div>
+    <p id="serverSecurityCoverage" class="muted" style="margin-bottom:0">Client IP, visitor country and requests blocked at the Supabase gateway are not connected. This ledger covers only instrumented Edge Functions.</p>
+   </section>
+  </section>
+  <p class="muted">Important limitation: this panel flags unusual patterns only among events that the website successfully recorded. It cannot see blocked requests, direct scans of missing files, or traffic that never runs the website tracker. GitHub Pages does not expose visitor IP addresses or server request logs to this dashboard, so IP/location and a person's identity are not available here. Treat flags as leads for review, not proof of an attack.</p>
+ </section>
+ <p id="liveActivityUpdated" class="muted" role="status" aria-live="polite">Waiting for first refresh…</p>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Time (IST)</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Activity</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Source</th></tr></thead><tbody id="liveActivityRows"><tr><td colspan="4" class="muted" style="padding:12px">Loading live activity…</td></tr></tbody></table></div>
+ <p class="muted" style="margin-bottom:0">These are first-party events recorded by the SWEKSHA website, not Google Analytics totals. Active sessions are an estimate based on distinct session IDs seen in the last five minutes. This panel refreshes while you are signed in and the dashboard tab is open; it does not run when your browser is closed.</p>
+</div>
+<div class="card" id="ga4RealtimePanel" style="background:#f7f8ff;border:1px solid #c9c9ef;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Google Analytics · Live Realtime</h3><p class="muted" style="margin:4px 0">Direct GA4 Realtime Data API · rolling last 30 minutes</p></div><span id="ga4RealtimeStatus" class="muted">Checking secure connection…</span></div>
+ <div class="stats"><div class="stat"><span class="muted">Active users · last 30 min</span><strong id="ga4RealtimeUsers">—</strong></div><div class="stat"><span class="muted">Events · last 30 min</span><strong id="ga4RealtimeEvents">—</strong></div></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Event</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Event count</th></tr></thead><tbody id="ga4RealtimeRows"><tr><td colspan="4" class="muted" style="padding:12px">Waiting for secure GA4 credentials.</td></tr></tbody></table></div>
+ <p id="ga4RealtimeUpdated" class="muted">This is the direct Google Analytics realtime window, not full-day totals. It refreshes every 60 seconds after credentials are configured.</p>
+</div>
+<div class="card" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
+<strong>Historical reports are shown once above.</strong>
+<p class="muted">The duplicate hard-coded 2 Dec and 3 Dec snapshot cards have been removed because those dates are already in the saved Daily Visitors table. The 30 Nov snapshot is retained below because it is not present in the saved daily-report archive. Live Website Activity remains separate first-party tracker data.</p>
+<p class="muted">GA4 property ID: 550291270 · Measurement ID: G-BS07RECY42 · Time zone: Asia/Kolkata. Missing or unverified property identity is not compared.</p>
+</div>
+<div class="card" id="ga4LegacyNov30Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
+<h3 style="margin-top:0">Legacy historical snapshot · 30 November 2026</h3>
+<p class="muted">Retained as a one-off historical record; this date is not present in the saved daily-report archive. Use the source status with caution when comparing it to newer reports.</p>
+<div class="stats">
+<div class="stat"><span class="muted">Active Users</span><strong>59</strong></div>
+<div class="stat"><span class="muted">Sessions</span><strong>118</strong></div>
+<div class="stat"><span class="muted">Page Views</span><strong>323</strong></div>
+</div>
+<p><strong>Compared with 29 November:</strong> 20 Active Users · 40 Sessions · 290 Page Views. Active Users increased by 39 (+195%) day over day.</p>
+<p class="muted">Traffic sources · Sessions: Cross-network 85 · Organic Search 15 · Unassigned 13 · Direct 7 · AI Assistant 4 · Paid Search 3 · Organic Social 2.</p>
+<p class="muted">Contact and engagement events: WhatsApp Click 9 · Video Call Click 12 · Voice Call Click 3 · First Visits 105 · Scroll Events 47. Click events are not confirmed enquiries or completed conversations.</p>
+</div>
+<div class="record-actions">
+<a href="https://analytics.google.com/analytics/web/#/p550291270/reports/intelligenthome" target="_blank" rel="noopener noreferrer">Open GA4 Overview ↗</a>
+<a href="https://analytics.google.com/analytics/web/#/p550291270/realtime/overview" target="_blank" rel="noopener noreferrer">Live Visitors ↗</a>
+<a href="https://search.google.com/search-console?resource_id=sc-domain%3Aswekshacvd.com" target="_blank" rel="noopener noreferrer">Google Search Console ↗</a>
+</div>
+<div class="card" style="background:#f3f6fa;margin-top:16px">
+<strong>Daily growth checklist</strong>
+<p class="muted">Check active users, sessions, page views, source/medium, top pages and tracked enquiries. Compare complete India-local days, not a partial current day.</p>
+<p class="muted">Target: +100 genuine active users over the previous completed day. This is a growth goal, not a guaranteed result.</p>
+</div>
+<p class="muted">Privacy: no visitor-level personal information is displayed here. The Google reports open in a separate tab and are protected by your Google account permissions.</p>
 </section>
 
 <section class="card" id="contactButtonAnalytics" aria-labelledby="contactButtonAnalyticsTitle">
@@ -161,96 +252,7 @@
 <div id="rndList" aria-live="polite"><p class="muted">Sign in to load private R&amp;D records.</p></div>
 </section>
 
-<section class="card" id="privateAnalytics" aria-labelledby="analyticsTitle">
-<h2 id="analyticsTitle">Private Website Analytics</h2>
-<p class="muted">This section is visible only after the authorised administrator signs in. Analytics reports require access to the connected Google Analytics account.</p>
-<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
- <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div>
- <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
- <div id="dailyAnalyticsComparison" class="stats"></div>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report details / channel split</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="8" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
- <p class="muted" style="margin-bottom:0">Comparison is calculated only when the GA4 property identity matches. Missing metrics remain blank (—), never converted to zero. Report summaries, channel splits and data limitations are shown from the saved private snapshot. Use Refresh daily history after a report is saved.</p>
-</div>
-<div class="card" id="liveSiteActivity" style="background:#f4fbf8;border:1px solid #b8dfcc;margin-top:14px">
- <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Live Website Activity</h3><p class="muted" style="margin:4px 0">First-party website events · auto-refresh every 60 seconds while this dashboard is open</p></div><div class="row"><span id="liveActivityPulse" class="muted">● Connecting…</span><button id="refreshLiveActivity" type="button">Refresh now</button></div></div>
- <div class="stats">
-  <div class="stat"><span class="muted">Active sessions · last 5 min</span><strong id="liveActiveSessions">—</strong></div>
-  <div class="stat"><span class="muted">Page views · last hour</span><strong id="livePageViewsHour">—</strong></div>
-  <div class="stat"><span class="muted">Page views · today IST</span><strong id="livePageViewsToday">—</strong></div>
-  <div class="stat"><span class="muted">Tracked events · last hour</span><strong id="liveEventsHour">—</strong></div>
- </div>
- <section class="card" id="securityWatchPanel" style="background:#fff8ed;border:1px solid #ead4aa;margin-top:14px">
-  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Security Watch · Suspicious activity indicators</h3><p class="muted" style="margin:4px 0">Automated anomaly checks on first-party events recorded by SWEKSHA</p></div><span class="muted" id="securityWatchStatus">Waiting for activity scan…</span></div>
-  <div class="stats">
-   <div class="stat"><span class="muted">Flagged sessions · last 5 min</span><strong id="securityFlaggedSessions">—</strong></div>
-   <div class="stat"><span class="muted">High-volume sessions</span><strong id="securityHighVolumeSessions">—</strong></div>
-   <div class="stat"><span class="muted">Suspicious path signals</span><strong id="securityPathSignals">—</strong></div>
-  </div>
-  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #ead4aa">Signal (IST)</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Page / reason</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Device / browser</th></tr></thead><tbody id="securityWatchRows"><tr><td colspan="3" class="muted" style="padding:12px">Waiting for first scan…</td></tr></tbody></table></div>
-  <section class="card" id="securityAiBoard" style="background:#f4f8ff;border:1px solid #c6d8ed;margin-top:14px">
-   <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">AI Security Board · Automated rule-based triage</h3><p class="muted" style="margin:4px 0">Free, explainable checks on recorded first-party activity · no external AI API</p></div><strong id="securityAiRisk" aria-live="polite">Not assessed</strong></div>
-   <p id="securityAiSummary" class="muted">Waiting for the first activity scan.</p>
-   <div class="stats">
-    <div class="stat"><span class="muted">Recorded events scanned</span><strong id="securityAiScanned">—</strong></div>
-    <div class="stat"><span class="muted">Distinct flagged sessions</span><strong id="securityAiFlagged">—</strong></div>
-    <div class="stat"><span class="muted">Verified blocked attacks</span><strong id="securityAiBlocked">Not measured</strong></div>
-    <div class="stat"><span class="muted">Attacker IP / identity</span><strong id="securityAiIdentity">Not captured</strong></div>
-   </div>
-   <p id="securityAiRecommendation" class="muted">The board will show a recommendation after scanning. A suspicious pattern is not proof of a successful attack.</p>
-   <section class="card" id="serverSecurityPanel" style="background:#f7fafc;border:1px solid #d7e1e9;margin-top:12px">
-    <div class="row" style="justify-content:space-between"><div><h4 style="margin:0">Server-side Security Events</h4><p class="muted" style="margin:4px 0">Authenticated Edge Function audit ledger · refreshes every 60 seconds</p></div><span id="serverSecurityStatus" class="muted" role="status" aria-live="polite">Waiting for server monitor…</span></div>
-    <div class="stats">
-     <div class="stat"><span class="muted">Events · 24h (latest 100)</span><strong id="serverSecurity24h">—</strong></div>
-     <div class="stat"><span class="muted">Successful</span><strong id="serverSecuritySuccess">—</strong></div>
-     <div class="stat"><span class="muted">Denied</span><strong id="serverSecurityDenied">—</strong></div>
-     <div class="stat"><span class="muted">Authentication failures</span><strong id="serverSecurityAuthFailures">—</strong></div>
-     <div class="stat"><span class="muted">Errors / degraded</span><strong id="serverSecurityErrors">—</strong></div>
-    </div>
-    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #d7e1e9">Time (IST)</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Component / event</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Request</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Result</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Details / server region</th></tr></thead><tbody id="serverSecurityRows"><tr><td colspan="5" class="muted" style="padding:12px">Waiting for Edge Function deployment and first server event…</td></tr></tbody></table></div>
-    <p id="serverSecurityCoverage" class="muted" style="margin-bottom:0">Client IP, visitor country and requests blocked at the Supabase gateway are not connected. This ledger covers only instrumented Edge Functions.</p>
-   </section>
-  </section>
-  <p class="muted">Important limitation: this panel flags unusual patterns only among events that the website successfully recorded. It cannot see blocked requests, direct scans of missing files, or traffic that never runs the website tracker. GitHub Pages does not expose visitor IP addresses or server request logs to this dashboard, so IP/location and a person's identity are not available here. Treat flags as leads for review, not proof of an attack.</p>
- </section>
- <p id="liveActivityUpdated" class="muted" role="status" aria-live="polite">Waiting for first refresh…</p>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Time (IST)</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Activity</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Source</th></tr></thead><tbody id="liveActivityRows"><tr><td colspan="4" class="muted" style="padding:12px">Loading live activity…</td></tr></tbody></table></div>
- <p class="muted" style="margin-bottom:0">These are first-party events recorded by the SWEKSHA website, not Google Analytics totals. Active sessions are an estimate based on distinct session IDs seen in the last five minutes. This panel refreshes while you are signed in and the dashboard tab is open; it does not run when your browser is closed.</p>
-</div>
-<div class="card" id="ga4RealtimePanel" style="background:#f7f8ff;border:1px solid #c9c9ef;margin-top:14px">
- <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Google Analytics · Live Realtime</h3><p class="muted" style="margin:4px 0">Direct GA4 Realtime Data API · rolling last 30 minutes</p></div><span id="ga4RealtimeStatus" class="muted">Checking secure connection…</span></div>
- <div class="stats"><div class="stat"><span class="muted">Active users · last 30 min</span><strong id="ga4RealtimeUsers">—</strong></div><div class="stat"><span class="muted">Events · last 30 min</span><strong id="ga4RealtimeEvents">—</strong></div></div>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Event</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Event count</th></tr></thead><tbody id="ga4RealtimeRows"><tr><td colspan="4" class="muted" style="padding:12px">Waiting for secure GA4 credentials.</td></tr></tbody></table></div>
- <p id="ga4RealtimeUpdated" class="muted">This is the direct Google Analytics realtime window, not full-day totals. It refreshes every 60 seconds after credentials are configured.</p>
-</div>
-<div class="card" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
-<strong>Historical reports are shown once above.</strong>
-<p class="muted">The duplicate hard-coded 2 Dec and 3 Dec snapshot cards have been removed because those dates are already in the saved Daily Visitors table. The 30 Nov snapshot is retained below because it is not present in the saved daily-report archive. Live Website Activity remains separate first-party tracker data.</p>
-<p class="muted">GA4 property ID: 550291270 · Measurement ID: G-BS07RECY42 · Time zone: Asia/Kolkata. Missing or unverified property identity is not compared.</p>
-</div>
-<div class="card" id="ga4LegacyNov30Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
-<h3 style="margin-top:0">Legacy historical snapshot · 30 November 2026</h3>
-<p class="muted">Retained as a one-off historical record; this date is not present in the saved daily-report archive. Use the source status with caution when comparing it to newer reports.</p>
-<div class="stats">
-<div class="stat"><span class="muted">Active Users</span><strong>59</strong></div>
-<div class="stat"><span class="muted">Sessions</span><strong>118</strong></div>
-<div class="stat"><span class="muted">Page Views</span><strong>323</strong></div>
-</div>
-<p><strong>Compared with 29 November:</strong> 20 Active Users · 40 Sessions · 290 Page Views. Active Users increased by 39 (+195%) day over day.</p>
-<p class="muted">Traffic sources · Sessions: Cross-network 85 · Organic Search 15 · Unassigned 13 · Direct 7 · AI Assistant 4 · Paid Search 3 · Organic Social 2.</p>
-<p class="muted">Contact and engagement events: WhatsApp Click 9 · Video Call Click 12 · Voice Call Click 3 · First Visits 105 · Scroll Events 47. Click events are not confirmed enquiries or completed conversations.</p>
-</div>
-<div class="record-actions">
-<a href="https://analytics.google.com/analytics/web/#/p550291270/reports/intelligenthome" target="_blank" rel="noopener noreferrer">Open GA4 Overview ↗</a>
-<a href="https://analytics.google.com/analytics/web/#/p550291270/realtime/overview" target="_blank" rel="noopener noreferrer">Live Visitors ↗</a>
-<a href="https://search.google.com/search-console?resource_id=sc-domain%3Aswekshacvd.com" target="_blank" rel="noopener noreferrer">Google Search Console ↗</a>
-</div>
-<div class="card" style="background:#f3f6fa;margin-top:16px">
-<strong>Daily growth checklist</strong>
-<p class="muted">Check active users, sessions, page views, source/medium, top pages and tracked enquiries. Compare complete India-local days, not a partial current day.</p>
-<p class="muted">Target: +100 genuine active users over the previous completed day. This is a growth goal, not a guaranteed result.</p>
-</div>
-<p class="muted">Privacy: no visitor-level personal information is displayed here. The Google reports open in a separate tab and are protected by your Google account permissions.</p>
-</section>
+
 
 
 
