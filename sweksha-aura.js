@@ -41,6 +41,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 /* SWEKSHA Aura Field — lightweight, accessible pointer interaction */
 (()=>{"use strict";
 const root=document.documentElement;
+if(document.body?.hasAttribute("data-sweksha-static-ui"))return;
 const fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!fine||reduced)return;
@@ -54,6 +55,7 @@ paint(lastX,lastY);
 
 /* Site-wide card lift and gentle pointer tilt. Delegated so cards loaded later work too. */
 (()=>{"use strict";
+ if(document.body?.hasAttribute("data-sweksha-static-ui"))return;
  const fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!fine||reduced)return;
