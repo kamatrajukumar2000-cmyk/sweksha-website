@@ -28,7 +28,7 @@ Read-only review of the production Supabase project `sweksha-cvd-service` and th
    - The 24-hour PostgreSQL error sample includes one unsupported `jsonb_object_length(jsonb)` call and several one-off missing-column / missing-relation queries. These need to be traced to their originating dashboard or maintenance query before changing schema.
 
 6. **Unauthenticated requests.**
-   - Two isolated HTTP 401 requests were observed against unrelated public API resources from outside India. No successful access is demonstrated by these responses. They are not enough to identify an attacker or establish malicious intent.
+   - Three isolated HTTP 401 requests were observed against unrelated public API resources from outside India. No successful access is demonstrated by these responses. They are not enough to identify an attacker or establish malicious intent.
 
 ## Branch changes
 - Added an administrator-only **AI Security Board · Automated rule-based triage** inside the existing Security Watch panel.
