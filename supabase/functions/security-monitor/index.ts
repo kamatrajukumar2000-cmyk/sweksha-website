@@ -33,6 +33,7 @@ type PlatformLogRow = {
   severity_text?: string;
   auth_status?: number | string;
   auth_path?: string;
+  auth_method?: string;
   auth_message?: string;
   auth_level?: string;
 };
@@ -67,8 +68,9 @@ function json(body: Record<string, unknown>, status = 200): Response {
 
 function mapPlatformRow(row: PlatformLogRow): AuditEvent {
   const source = String(row.source || "platform");
-  const path = String(source === "auth_logs" ? row.auth_path || "" : row.request_path || "").slice(0, 240);
-  const method = String(row.request_method || "").slice(0, 12);
+  const rawPath = String(source === "auth_logs" ? row.auth_path || "" : row.request_path || "");
+  const path = rawPath.split(/[?#]/, 1)[0].slice(0, 240);
+  const method = String(source === "auth_logs" ? row.auth_method || "" : row.request_method || "").slice(0, 12);
   const status = Number(source === "auth_logs" ? row.auth_status || 0 : row.http_status || 0);
   const authFailure = source === "auth_logs";
   const expectedPolicyBlock = source === "edge_logs" && status === 403 && method === "HEAD" &&
