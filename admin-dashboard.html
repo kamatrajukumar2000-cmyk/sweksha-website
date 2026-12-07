@@ -590,7 +590,7 @@ async function loadLiveSiteActivity(){
   const bySession=new Map();
   recent.forEach(e=>{if(!e.session_id)return;const list=bySession.get(e.session_id)||[];list.push(e);bySession.set(e.session_id,list)});
   const volumeFlags=[...bySession.entries()].filter(([,list])=>list.length>=25).map(([sessionId,list])=>({sessionId,list,reason:list.length+' tracked events in 5 minutes'}));
-  const pathPattern=/(^|\\/)(\\.env|\\.git|wp-admin|wp-login|phpmyadmin|xmlrpc\\.php)(\\/|$)|\\.php(?:$|\\?)|\\.sql(?:$|\\?)|\\.bak(?:$|\\?)/i;
+  const pathPattern=/(^|\/)(\.env|\.git|wp-admin|wp-login|phpmyadmin|xmlrpc\.php)(\/|$)|\.php(?:$|\?)|\.sql(?:$|\?)|\.bak(?:$|\?)/i;
   const pathFlags=recent.filter(e=>pathPattern.test(e.page_path||''));
   const flaggedIds=new Set([...volumeFlags.map(x=>x.sessionId),...pathFlags.map(x=>x.session_id).filter(Boolean)]);
   $('securityFlaggedSessions').textContent=flaggedIds.size.toLocaleString('en-IN');
