@@ -198,7 +198,7 @@
    </div>
    <p id="securityAiRecommendation" class="muted">The board will show a recommendation after scanning. A suspicious pattern is not proof of a successful attack.</p>
    <section class="card" id="serverSecurityPanel" style="background:#f7fafc;border:1px solid #d7e1e9;margin-top:12px">
-    <div class="row" style="justify-content:space-between"><div><h4 style="margin:0">Server-side Security Events</h4><p class="muted" style="margin:4px 0">Authenticated Edge Function audit ledger · refreshes every 60 seconds</p></div><span id="serverSecurityStatus" class="muted" role="status" aria-live="polite">Waiting for server monitor…</span></div>
+    <div class="row" style="justify-content:space-between"><div><h4 style="margin:0">Server-side Security Events</h4><p class="muted" style="margin:4px 0">Authenticated server ledger + Supabase platform logs · refreshes every 60 seconds</p></div><span id="serverSecurityStatus" class="muted" role="status" aria-live="polite">Waiting for server monitor…</span></div>
     <div class="stats">
      <div class="stat"><span class="muted">Events · 24h (latest 100)</span><strong id="serverSecurity24h">—</strong></div>
      <div class="stat"><span class="muted">Successful</span><strong id="serverSecuritySuccess">—</strong></div>
@@ -618,11 +618,11 @@ async function loadServerSecurityEvents(){
   body.innerHTML=events.map(e=>{
    const time=e.created_at?new Date(e.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
    const result=(e.outcome||'unknown').toUpperCase()+(e.http_status?' · HTTP '+e.http_status:'');
-   const detail=[e.details,e.edge_region?'Edge region: '+e.edge_region:''].filter(Boolean).join(' · ');
+   const detail=[e.severity?'Severity: '+e.severity:'',e.details,e.edge_region?'Edge region: '+e.edge_region:''].filter(Boolean).join(' · ');
    return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(time)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.component||'—')+'<br><span class="muted">'+esc(e.event_type||'—')+'</span></td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.request_method||'—')+' '+esc(e.request_path||'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(result)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef;min-width:220px">'+esc(detail||'—')+'</td></tr>';
   }).join('')||'<tr><td colspan="5" class="muted" style="padding:12px">No server-side events recorded in the last 24 hours. After deployment, monitored Edge Function calls will appear here.</td></tr>';
   const coverage=data.coverage||{};
-  $('serverSecurityCoverage').textContent='Coverage: '+(coverage.monitoredComponents||[]).join(', ')+' · Function authentication failures: '+(coverage.authenticationAttempts==='captured_at_function_boundary'?'captured':'not connected')+' · Client IP: not collected · visitor country: not collected · gateway-blocked requests: not connected. '+(coverage.note||'');
+  $('serverSecurityCoverage').textContent='Coverage: '+(coverage.monitoredComponents||[]).join(', ')+' · Platform logs: '+(coverage.platformLogsStatus==='connected'?'connected':'not connected')+' · Gateway-blocked requests: '+(coverage.gatewayBlockedRequests==='captured_from_supabase_platform_logs'?'captured':'not connected')+' · Client IP: not collected · visitor country: not collected. '+(coverage.note||'');
   status.textContent='● Connected · '+(data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST':'just now')+' · '+events.length+' event(s) returned';
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
