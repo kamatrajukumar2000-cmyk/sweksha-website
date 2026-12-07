@@ -28,7 +28,7 @@
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
 
 <section class="card" id="operationsOverview" aria-labelledby="operationsOverviewTitle">
 <h2 id="operationsOverviewTitle">SWEKSHA · All Reports & Customer Overview</h2>
@@ -42,9 +42,9 @@
 <div class="stat"><span class="muted">Private R&amp;D reports</span><strong id="opsResearch">—</strong></div>
 <div class="stat"><span class="muted">Machine sale listings</span><strong id="opsMachineSales">—</strong></div>
 <div class="stat"><span class="muted">Machine parts listings</span><strong id="opsParts">—</strong></div>
-<div class="stat"><span class="muted">Marketplace listings</span><strong id="opsMarketplace">—</strong></div>
+<div class="stat"><span class="muted">Legacy marketplace table · restricted</span><strong id="opsMarketplace">—</strong></div>
 <div class="stat"><span class="muted">Job applications</span><strong id="opsJobApplications">—</strong></div>
-<div class="stat"><span class="muted">Candidate profiles</span><strong id="opsCandidates">—</strong></div>
+<div class="stat"><span class="muted">Candidate profiles · restricted</span><strong id="opsCandidates">—</strong></div>
 </div>
 <div class="row" style="justify-content:space-between"><h3>Saved customer WhatsApp / enquiry contacts</h3><button id="refreshOperationsOverview" type="button">Refresh all report counts</button></div>
 <p id="opsOverviewStatus" class="muted" role="status" aria-live="polite">Sign in to load the saved database reports.</p>
@@ -187,6 +187,28 @@
    <div class="stat"><span class="muted">Suspicious path signals</span><strong id="securityPathSignals">—</strong></div>
   </div>
   <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #ead4aa">Signal (IST)</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Page / reason</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Device / browser</th></tr></thead><tbody id="securityWatchRows"><tr><td colspan="3" class="muted" style="padding:12px">Waiting for first scan…</td></tr></tbody></table></div>
+  <section class="card" id="securityAiBoard" style="background:#f4f8ff;border:1px solid #c6d8ed;margin-top:14px">
+   <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">AI Security Board · Automated rule-based triage</h3><p class="muted" style="margin:4px 0">Free, explainable checks on recorded first-party activity · no external AI API</p></div><strong id="securityAiRisk" aria-live="polite">Not assessed</strong></div>
+   <p id="securityAiSummary" class="muted">Waiting for the first activity scan.</p>
+   <div class="stats">
+    <div class="stat"><span class="muted">Recorded events scanned</span><strong id="securityAiScanned">—</strong></div>
+    <div class="stat"><span class="muted">Distinct flagged sessions</span><strong id="securityAiFlagged">—</strong></div>
+    <div class="stat"><span class="muted">Verified blocked attacks</span><strong id="securityAiBlocked">Not measured</strong></div>
+    <div class="stat"><span class="muted">Attacker IP / identity</span><strong id="securityAiIdentity">Not captured</strong></div>
+   </div>
+   <p id="securityAiRecommendation" class="muted">The board will show a recommendation after scanning. A suspicious pattern is not proof of a successful attack.</p>
+   <section class="card" id="serverSecurityPanel" style="background:#f7fafc;border:1px solid #d7e1e9;margin-top:12px">
+    <div class="row" style="justify-content:space-between"><div><h4 style="margin:0">Server-side Security Events</h4><p class="muted" style="margin:4px 0">Authenticated Edge Function audit ledger · refreshes every 60 seconds</p></div><span id="serverSecurityStatus" class="muted" role="status" aria-live="polite">Waiting for server monitor…</span></div>
+    <div class="stats">
+     <div class="stat"><span class="muted">Events · 24h (latest 100)</span><strong id="serverSecurity24h">—</strong></div>
+     <div class="stat"><span class="muted">Successful</span><strong id="serverSecuritySuccess">—</strong></div>
+     <div class="stat"><span class="muted">Denied</span><strong id="serverSecurityDenied">—</strong></div>
+     <div class="stat"><span class="muted">Errors / degraded</span><strong id="serverSecurityErrors">—</strong></div>
+    </div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #d7e1e9">Time (IST)</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Component / event</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Request</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Result</th><th style="padding:8px;border-bottom:1px solid #d7e1e9">Details / server region</th></tr></thead><tbody id="serverSecurityRows"><tr><td colspan="5" class="muted" style="padding:12px">Waiting for Edge Function deployment and first server event…</td></tr></tbody></table></div>
+    <p id="serverSecurityCoverage" class="muted" style="margin-bottom:0">Client IP, visitor country and requests blocked at the Supabase gateway are not connected. This ledger covers only instrumented Edge Functions.</p>
+   </section>
+  </section>
   <p class="muted">Important limitation: this panel flags unusual patterns only among events that the website successfully recorded. It cannot see blocked requests, direct scans of missing files, or traffic that never runs the website tracker. GitHub Pages does not expose visitor IP addresses or server request logs to this dashboard, so IP/location and a person's identity are not available here. Treat flags as leads for review, not proof of an attack.</p>
  </section>
  <p id="liveActivityUpdated" class="muted" role="status" aria-live="polite">Waiting for first refresh…</p>
@@ -265,7 +287,7 @@ const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
 const ADMIN='kamatrajukumar2000@gmail.com';
 const SUPABASE_PUBLIC_KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
 const $=id=>document.getElementById(id);
-let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false,ga4RealtimeTimer=null,ga4RealtimeBusy=false,ga4RealtimeConfigured=true;
+let db=null,kind='reviews',rows=[],statusFilter='all',liveActivityTimer=null,liveActivityBusy=false,ga4RealtimeTimer=null,ga4RealtimeBusy=false,ga4RealtimeConfigured=true,securityMonitorTimer=null,securityMonitorBusy=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(v){$('msg').textContent=v}
 let googleSheetConfigured=false;
@@ -273,6 +295,7 @@ let authStateSubscription=null,manualSignOut=false,authRecoveryBusy=false;
 function stopDashboardPolling(){
  if(liveActivityTimer){clearInterval(liveActivityTimer);liveActivityTimer=null;}
  if(ga4RealtimeTimer){clearInterval(ga4RealtimeTimer);ga4RealtimeTimer=null;}
+ if(securityMonitorTimer){clearInterval(securityMonitorTimer);securityMonitorTimer=null;}
 }
 function requireAdminReauthentication(reason){
  stopDashboardPolling();
@@ -330,6 +353,7 @@ async function signIn(){
   await loadDailyAnalyticsHistory();
   await loadOperationsOverview();
   startLiveActivityPolling();
+  startServerSecurityPolling();
   loadGa4Realtime();
   if(ga4RealtimeTimer)clearInterval(ga4RealtimeTimer);
   ga4RealtimeTimer=setInterval(loadGa4Realtime,60000);
@@ -574,6 +598,41 @@ async function loadGa4Realtime(){
  }
  finally{ga4RealtimeBusy=false}
 }
+async function loadServerSecurityEvents(){
+ if(!db||securityMonitorBusy)return;
+ securityMonitorBusy=true;
+ const status=$('serverSecurityStatus'),body=$('serverSecurityRows');
+ status.textContent='● Fetching authenticated server-side events…';
+ try{
+  const {data,error}=await db.functions.invoke('security-monitor',{body:{}});
+  if(error)throw error;
+  if(!data?.ok)throw new Error(data?.error||'Server security monitor is not ready.');
+  const summary=data.summary||{};
+  $('serverSecurity24h').textContent=Number(summary.events24h||0).toLocaleString('en-IN');
+  $('serverSecuritySuccess').textContent=Number(summary.success||0).toLocaleString('en-IN');
+  $('serverSecurityDenied').textContent=Number(summary.denied||0).toLocaleString('en-IN');
+  $('serverSecurityErrors').textContent=(Number(summary.errors||0)+Number(summary.degraded||0)).toLocaleString('en-IN');
+  const events=(data.events||[]).slice(0,50);
+  body.innerHTML=events.map(e=>{
+   const time=e.created_at?new Date(e.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+   const result=(e.outcome||'unknown').toUpperCase()+(e.http_status?' · HTTP '+e.http_status:'');
+   const detail=[e.details,e.edge_region?'Edge region: '+e.edge_region:''].filter(Boolean).join(' · ');
+   return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(time)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.component||'—')+'<br><span class="muted">'+esc(e.event_type||'—')+'</span></td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(e.request_method||'—')+' '+esc(e.request_path||'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(result)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef;min-width:220px">'+esc(detail||'—')+'</td></tr>';
+  }).join('')||'<tr><td colspan="5" class="muted" style="padding:12px">No server-side events recorded in the last 24 hours. After deployment, monitored Edge Function calls will appear here.</td></tr>';
+  const coverage=data.coverage||{};
+  $('serverSecurityCoverage').textContent='Coverage: '+(coverage.monitoredComponents||[]).join(', ')+' · Client IP: not collected · visitor country: not collected · gateway-blocked requests: not connected. '+(coverage.note||'');
+  status.textContent='● Connected · '+(data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST':'just now')+' · '+events.length+' event(s) returned';
+ }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
+  status.textContent='Server monitor unavailable: '+(e.message||'Function not deployed or server table not migrated.');
+  $('serverSecurityCoverage').textContent='This preview requires the private security_events migration and security-monitor Edge Function to be deployed. Existing website activity monitoring remains separate.';
+ }finally{securityMonitorBusy=false}
+}
+function startServerSecurityPolling(){
+ if(securityMonitorTimer)clearInterval(securityMonitorTimer);
+ loadServerSecurityEvents();
+ securityMonitorTimer=setInterval(loadServerSecurityEvents,60000);
+}
 async function loadLiveSiteActivity(){
  if(!db||liveActivityBusy)return;
  liveActivityBusy=true;
@@ -602,6 +661,14 @@ async function loadLiveSiteActivity(){
   ].sort((x,y)=>new Date(y.time)-new Date(x.time)).slice(0,20);
   $('securityWatchRows').innerHTML=signals.map(x=>'<tr><td style="padding:9px;border-top:1px solid #ead4aa;white-space:nowrap">'+esc(new Date(x.time).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'}))+' IST<br><strong>'+esc(x.reason)+'</strong></td><td style="padding:9px;border-top:1px solid #ead4aa;overflow-wrap:anywhere">'+esc(x.page||'/')+'</td><td style="padding:9px;border-top:1px solid #ead4aa">'+esc([x.device?.device_type,x.device?.browser_name,x.device?.os_name].filter(Boolean).join(' · ')||'Not recorded')+'</td></tr>').join('')||'<tr><td colspan="3" class="muted" style="padding:12px">No anomaly indicators found in the tracked events from the last five minutes.</td></tr>';
   $('securityWatchStatus').textContent='Scanned '+recent.length+' recorded event(s) · '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
+  const flaggedCount=flaggedIds.size;
+  const reviewLevel=(pathFlags.length>=3||volumeFlags.length>=3)?'REVIEW PRIORITY':(flaggedCount?'REVIEW SIGNALS':'NO TRACKED SIGNALS');
+  $('securityAiRisk').textContent=reviewLevel;
+  $('securityAiScanned').textContent=recent.length.toLocaleString('en-IN');
+  $('securityAiFlagged').textContent=flaggedCount.toLocaleString('en-IN');
+  $('securityAiSummary').textContent=recent.length+' first-party event(s) scanned in the last five minutes. '+volumeFlags.length+' high-volume session(s) and '+pathFlags.length+' suspicious-path signal(s) were detected. These indicators may include legitimate testing or unusual navigation and are not confirmed attacks.';
+  $('securityAiRecommendation').textContent=flaggedCount?'Review the listed paths and session patterns against expected customer activity. Preserve evidence and verify with provider-side logs before declaring an incident. No automatic IP blocking or account changes are performed.':'No suspicious pattern was found in the currently recorded first-party events. Continue monitoring; untracked or blocked requests are outside this browser-side scan.';
+
   $('liveActiveSessions').textContent=active.size.toLocaleString('en-IN');
   $('livePageViewsHour').textContent=hour.filter(e=>e.event_type==='page_view').length.toLocaleString('en-IN');
   $('livePageViewsToday').textContent=events.filter(e=>e.event_type==='page_view').length.toLocaleString('en-IN');
@@ -701,6 +768,10 @@ async function loadOperationsOverview(){
  if(!db)return;
  const status=$('opsOverviewStatus'),body=$('opsContactRows');
  status.textContent='Refreshing saved SWEKSHA report counts and enquiry contacts…';
+ // These two legacy tables are intentionally denied to browser roles by RLS.
+ // Do not weaken those protections merely to populate dashboard counters.
+ $('opsMarketplace').textContent='Restricted';
+ $('opsCandidates').textContent='Restricted';
  const specs=[
   ['opsDailyReports','daily_analytics_reports'],
   ['opsSiteEvents','site_activity_events'],
@@ -709,9 +780,7 @@ async function loadOperationsOverview(){
   ['opsResearch','market_rnd_research'],
   ['opsMachineSales','machine_sales_listings'],
   ['opsParts','machine_part_listings'],
-  ['opsMarketplace','marketplace_listings'],
-  ['opsJobApplications','job_applications'],
-  ['opsCandidates','candidate_profiles']
+  ['opsJobApplications','job_applications']
  ];
  try{
   const results=await Promise.all(specs.map(async([id,table])=>{
@@ -734,7 +803,7 @@ async function loadOperationsOverview(){
    const action=phone?'<a href="https://wa.me/'+phone.replace(/^\\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'—';
    return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.name||'—')+'<br><span class="muted">'+esc(r.company||'')+'</span></td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.whatsapp||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.email||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.service_category||r.subject||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+action+'</td></tr>';
   }).join('')||'<tr><td colspan="6" class="muted" style="padding:12px">No website enquiry contacts are saved yet.</td></tr>';
-  status.textContent='Updated from Supabase just now · '+results.reduce((a,n)=>a+n,0).toLocaleString('en-IN')+' records/events across the listed report tables · '+contacts.length+' latest enquiry contact(s) displayed.';
+  status.textContent='Updated from Supabase just now · '+results.reduce((a,n)=>a+n,0).toLocaleString('en-IN')+' records/events across accessible report tables · '+contacts.length+' latest enquiry contact(s) displayed. Legacy candidate and marketplace tables remain restricted by design.';
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
   status.textContent='Some report counts could not be refreshed: '+(e.message||'Check administrator access and table policies.');

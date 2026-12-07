@@ -8,6 +8,21 @@ const cors = {
   "Content-Type": "application/json",
 };
 
+type SecurityEvent = {
+  component: string; event_type: string; request_method: string; request_path: string;
+  http_status: number; outcome: "success" | "degraded" | "denied" | "error";
+  details?: string; actor_type?: string; edge_region?: string | null; request_id?: string;
+};
+async function recordSecurityEvent(client: any, event: SecurityEvent) {
+  if (!client) { console.error("Security event ledger unavailable; check server-side Supabase secret configuration."); return; }
+  const { error } = await client.from("security_events").insert({
+    ...event, details: event.details?.slice(0, 500) ?? null,
+    edge_region: event.edge_region?.slice(0, 40) ?? null,
+    request_id: event.request_id?.slice(0, 120) ?? null,
+  });
+  if (error) console.error("Security event ledger write failed:", error.message);
+}
+
 function b64url(input: Uint8Array | string) {
   const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
   let binary = "";
@@ -59,22 +74,46 @@ function nullableMetric(value: unknown): number | null {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return new Response(JSON.stringify({ error: "POST required" }), { status: 405, headers: cors });
+  const requestId = req.headers.get("x-request-id") || crypto.randomUUID();
+  const requestPath = new URL(req.url).pathname;
+  const edgeRegion = Deno.env.get("SB_REGION") || null;
+  let auditClient: any = null;
+  const audit = (eventType: string, outcome: SecurityEvent["outcome"], status: number, details: string, actorType = "unknown") =>
+    recordSecurityEvent(auditClient, {
+      component: "ga4-realtime", event_type: eventType,
+      request_method: req.method.slice(0, 12), request_path: requestPath.slice(0, 300),
+      http_status: status, outcome, details, actor_type: actorType,
+      edge_region: edgeRegion, request_id: requestId,
+    });
   try {
     const url = Deno.env.get("SUPABASE_URL")!;
     const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
+    let secretKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+    if (!secretKey) {
+      try { secretKey = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default || ""; } catch { secretKey = ""; }
+    }
+    if (secretKey) auditClient = createClient(url, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    if (req.method !== "POST") {
+      await audit("method_not_allowed", "denied", 405, "Only POST is supported.", "unknown");
+      return new Response(JSON.stringify({ error: "POST required" }), { status: 405, headers: cors });
+    }
     const authHeader = req.headers.get("Authorization") || "";
     const token = authHeader.replace(/^Bearer\s+/i, "");
-    if (!token) return new Response(JSON.stringify({ error: "Sign-in required" }), { status: 401, headers: cors });
+    if (!token) {
+      await audit("authentication_missing", "denied", 401, "No bearer token reached the function.", "anonymous");
+      return new Response(JSON.stringify({ error: "Sign-in required" }), { status: 401, headers: cors });
+    }
     const supabase = createClient(url, anon, { global: { headers: { Authorization: "Bearer " + token } } });
     const { data: { user }, error: authError } = await supabase.auth.getUser(token);
     if (authError || user?.email?.toLowerCase() !== "kamatrajukumar2000@gmail.com") {
+      await audit("administrator_authorization_denied", "denied", 403, "Authenticated user did not pass the SWEKSHA administrator allowlist.", "non_admin");
       return new Response(JSON.stringify({ error: "Administrator access required" }), { status: 403, headers: cors });
     }
 
     const raw = Deno.env.get("GA4_SERVICE_ACCOUNT_JSON");
     const propertyId = Deno.env.get("GA4_PROPERTY_ID");
     if (!raw || !propertyId) {
+      await audit("ga4_credentials_missing", "degraded", 200, "GA4 service account or property ID is not configured.", "admin");
       return new Response(JSON.stringify({
         configured: false,
         status: "setup_required",
@@ -85,6 +124,7 @@ Deno.serve(async (req: Request) => {
     let service: { client_email?: string; private_key?: string };
     try { service = JSON.parse(raw); } catch { throw new Error("GA4_SERVICE_ACCOUNT_JSON is not valid JSON."); }
     if (!service.client_email || !service.private_key || !/^\d+$/.test(propertyId)) {
+      await audit("ga4_configuration_invalid", "degraded", 200, "GA4 service account JSON or numeric property ID is invalid.", "admin");
       return new Response(JSON.stringify({
         configured: false,
         status: "invalid_setup",
@@ -113,6 +153,7 @@ Deno.serve(async (req: Request) => {
       activeUsers: nullableMetric(r.metricValues?.[0]?.value),
       eventCount: nullableMetric(r.metricValues?.[1]?.value),
     }));
+    await audit("ga4_realtime_fetch_succeeded", "success", 200, "Google Analytics Realtime API returned a report.", "admin");
     return new Response(JSON.stringify({
       configured: true,
       source: "Google Analytics 4 Realtime Data API",
@@ -124,6 +165,8 @@ Deno.serve(async (req: Request) => {
       fetchedAt: new Date().toISOString(),
     }), { headers: cors });
   } catch (error) {
-    return new Response(JSON.stringify({ configured: false, status: "fetch_error", error: error instanceof Error ? error.message : "Unexpected analytics error" }), { status: 502, headers: cors });
+    const safeMessage = error instanceof Error ? error.message.slice(0, 350) : "Unexpected analytics error";
+    await audit("ga4_realtime_fetch_failed", "error", 502, safeMessage, "admin");
+    return new Response(JSON.stringify({ configured: false, status: "fetch_error", error: safeMessage }), { status: 502, headers: cors });
   }
 });

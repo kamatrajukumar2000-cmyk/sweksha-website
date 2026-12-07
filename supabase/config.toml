@@ -1,0 +1,6 @@
+# Supabase local/deployment configuration for SWEKSHA Edge Functions.
+[functions.ga4-realtime]
+verify_jwt = true
+
+[functions.security-monitor]
+verify_jwt = true
