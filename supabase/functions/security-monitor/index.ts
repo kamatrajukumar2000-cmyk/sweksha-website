@@ -195,7 +195,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const authorization = req.headers.get("Authorization") || "";
-    const tokenMatch = authorization.match(/^Bearer\\s+(.+)$/i);
+    const tokenMatch = authorization.match(/^Bearer\s+(.+)$/i);
     const token = tokenMatch?.[1]?.trim() || "";
     if (!token) {
       await audit("authentication_missing", "denied", 401, "Request reached the function without a bearer token.", "anonymous");
