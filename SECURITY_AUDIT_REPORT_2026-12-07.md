@@ -1,65 +1,47 @@
 # SWEKSHA Security Audit — 7 December 2026
 
-## Scope
-Read-only review of the production Supabase project `sweksha-cvd-service` and the current GitHub Pages admin dashboard. No production SQL, Supabase settings, credentials, or deployment were changed.
+## Deployment status
 
-## Verified findings
+- PR #162 merged to `main`; GitHub Pages deployment and static checks passed.
+- Supabase migration `20261207034928` created the private `public.security_events` ledger.
+- Edge Functions `ga4-realtime` (version 4) and `security-monitor` (version 1) are active with JWT verification enabled.
+- A follow-up production migration `20261207035049` pinned five admin-only RLS policies to the verified administrator Auth UUID. The migration source is recorded in the follow-up PR.
+- Security event ledger checks passed: RLS enabled and forced; `anon` and `authenticated` have no SELECT privilege; `service_role` has SELECT/INSERT.
 
-1. **Two legacy tables are intentionally closed to browser roles.**
-   - `public.candidate_profiles` and `public.marketplace_listings` both have RLS enabled.
-   - Their policies explicitly deny all browser access to `anon` and `authenticated`.
-   - Table SELECT grants are absent for those roles.
-   - The dashboard previously issued count-only HEAD requests to both tables, producing 21 HTTP 403 responses per table (42 total) and PostgreSQL `42501` permission errors in the observed 24-hour window.
-   - Repair in this branch: the dashboard no longer queries those two protected legacy tables. Their counters display **Restricted**. The protective RLS policies are preserved; no permissions are widened.
+## Platform log review — previous 24 hours
 
-2. **Security monitoring coverage is limited by the hosting architecture.**
-   - The existing browser-side watcher sees only events recorded by `site_activity_events`.
-   - It cannot see requests blocked before the page tracker loads, GitHub Pages origin request logs, or all Supabase gateway traffic.
-   - It does not capture visitor IP addresses or reliable attacker identity, and cannot confirm whether a request was blocked.
-   - Repair in this branch: add an explainable, rule-based security briefing to the admin panel. It reports the scanned event count, flagged sessions, suspicious-path signals, review priority, and next-step guidance. It explicitly labels IP/identity and verified blocked-attack counts as unavailable rather than inventing them.
+- Supabase platform logs showed 3 unauthenticated HTTP 401 requests to REST resources: two requests to the public reviews endpoint (from GB and CA geolocations) and one request to the enquiries endpoint (from ID geolocation). These requests were rejected with 401. This is consistent with unauthenticated probing or automated requests, but the evidence does not identify a person or prove malicious intent.
+- 42 HTTP 403 HEAD requests to `candidate_profiles` and `marketplace_listings` came from the logged-in SWEKSHA administrator browser session. They were caused by the old dashboard trying to count intentionally restricted tables. They are expected policy denials, not evidence of an external attacker. The dashboard fix in PR #162 removed these count queries; the protections remain intact.
+- The observed platform logs include provider metadata such as request IP, country/region, user agent, response status and path. These fields are available in the Supabase project logs, but are not yet streamed into the in-product Security Center.
+- No successful unauthorized access was demonstrated in the reviewed 401/403 records. Do not label a source as an identified attacker based only on an IP or geolocation.
 
-3. **Supabase security advisor warning.**
-   - Leaked Password Protection is disabled. Enable it in Supabase Auth password security settings after reviewing the impact on sign-in/password updates.
+## Security monitor coverage
 
-4. **RLS performance advisories.**
-   - Five policies use auth functions in a way that may re-evaluate per row. This is a performance warning, not evidence of an intrusion. Policy changes should be reviewed and tested separately.
+- The private event ledger and admin-only `security-monitor` function are live.
+- The monitor currently reports events emitted by the instrumented `ga4-realtime` Edge Function only. The ledger was empty immediately after deployment because no post-deployment request had yet emitted a record.
+- The dashboard refreshes the monitor every 60 seconds and explicitly discloses that gateway-blocked requests, visitor IP and visitor country are not included in this first-party ledger.
+- Supabase project-level logs can show gateway/auth activity, but connecting those records to the in-product board needs a supported, securely authorized server-side log integration. Do not expose a Management API token or service-role key in browser code.
 
-5. **Other isolated database query errors.**
-   - The 24-hour PostgreSQL error sample includes one unsupported `jsonb_object_length(jsonb)` call and several one-off missing-column / missing-relation queries. These need to be traced to their originating dashboard or maintenance query before changing schema.
+## RLS and advisor results
 
-6. **Unauthenticated requests.**
-   - Three isolated HTTP 401 requests were observed against unrelated public API resources from outside India. No successful access is demonstrated by these responses. They are not enough to identify an attacker or establish malicious intent.
+- Five prior auth-function initialization-plan performance warnings were addressed by changing the policies to compare `(select auth.uid())` with the verified administrator UUID.
+- Post-change policy inspection confirmed the five policies are now UUID-bound and retain their original commands and roles.
+- The private `security_events` table intentionally has RLS enabled with no browser policies; its only intended access path is through trusted server-side functions using `service_role`.
+- Remaining security warning: Supabase Auth Leaked Password Protection is disabled. The current Supabase connector does not expose the Auth password-security toggle; enable it in the Supabase Dashboard under Authentication password security after reviewing the impact on password sign-in/update flows.
+- Remaining info-level performance notices include indexes not yet used on newly created tables. Do not drop them until query patterns and production usage have been observed.
 
-## Branch changes
-- Added an administrator-only **AI Security Board · Automated rule-based triage** inside the existing Security Watch panel.
-- Added an anchor link to the Security Center from the admin dashboard navigation.
-- Added explicit unavailable states for attacker IP/identity and confirmed blocked-attack counts.
-- Removed browser-side count requests to the two intentionally restricted legacy tables.
-- Preserved the existing admin login, enquiry records, marketplace policies, candidate privacy policies, and other dashboard sections.
+## Known findings / limitations
 
-## Server-side monitoring implementation (source branch only)
+- The 401 events are rejected requests, not proof of a successful compromise or a named attacker.
+- Geolocation is approximate and should not be treated as a person's identity or exact physical location.
+- The Security Center is not a WAF and does not yet ingest all provider gateway/auth logs.
+- The new server-side ledger has no events until the updated monitored function receives a post-deployment call.
 
-- Added `public.security_events` migration source. The table enables and forces RLS, revokes all browser-role privileges, and grants only SELECT/INSERT to `service_role`.
-- Instrumented the existing `ga4-realtime` Edge Function to record server-side outcomes: GA4 success, missing/invalid configuration, authenticated non-admin denial, unsupported method, and fetch errors.
-- Added the authenticated `security-monitor` Edge Function. It verifies the signed-in administrator and returns only the latest 100 server audit events from the previous 24 hours.
-- Connected the admin Security Center to that function with a 60-second refresh, summary counters, and an event table.
-- Added explicit coverage labels: this first integration monitors the instrumented GA4 Edge Function only. It does not claim to monitor all website requests, Supabase gateway rejections, or blocked requests.
-- No visitor IP address or visitor country is collected. `edge_region`, when populated by the runtime, describes the server execution region, not the visitor's location.
-- Added `supabase/config.toml` settings keeping JWT verification enabled for both Edge Functions.
+## Verification
 
-## Production deployment boundary
-
-The migration and function source are in the review branch only. The database migration has **not** been applied and neither Edge Function has been deployed. This preserves the production environment until the owner approves the PR and deployment.
-
-Supabase project-level gateway/auth logs remain available through the Supabase Logs interface and the connected project log query. To surface those logs, including gateway-blocked requests and any trustworthy client IP/country fields, the next integration needs a supported provider log drain or a separately authorized platform-logs integration. No personal access token or broad management credential has been added to Edge Function secrets.
-
-## Verification still required
-- Review the pull request and run the repository's configured checks.
-- Sign in as the authorised administrator and confirm the two counters show **Restricted** without generating new 403 requests.
-- Confirm the new board updates from the first-party event feed and displays its limitations.
-- If IP-level source attribution and blocked-request confirmation are required, integrate a supported server-side security-log source (for example, provider-side gateway/WAF logs) through a separately secured backend. Do not expose management tokens or service-role keys in the browser.
-- Review and enable Leaked Password Protection in Supabase Auth settings.
-- Do not merge or deploy until the owner approves.
-
-## Status
-This is a proposed source-code repair on a separate Git branch. Production website and production database remain unchanged.
+- GitHub Actions: Security Monitor checks passed; Website static checks passed; GitHub Pages deploy passed.
+- Supabase project status: ACTIVE_HEALTHY.
+- Migration history contains the private security ledger and admin UUID policy hardening migrations.
+- SQL verification confirmed RLS enabled/forced and no SELECT access for browser roles on `security_events`.
+- Post-hardening advisor scan no longer reports the five auth RLS initialization-plan warnings.
+- Runtime admin dashboard confirmation is still pending a fresh administrator session/request after deployment.
