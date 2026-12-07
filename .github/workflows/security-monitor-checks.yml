@@ -1,0 +1,23 @@
+name: SWEKSHA security monitor checks
+
+on:
+  pull_request:
+    paths:
+      - "admin-dashboard.html"
+      - "supabase/**"
+
+permissions:
+  contents: read
+
+jobs:
+  edge-function-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check monitored Edge Functions
+        run: deno check --no-lock supabase/functions/ga4-realtime/index.ts supabase/functions/security-monitor/index.ts
