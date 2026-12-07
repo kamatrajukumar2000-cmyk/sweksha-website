@@ -179,6 +179,16 @@
   <div class="stat"><span class="muted">Page views · today IST</span><strong id="livePageViewsToday">—</strong></div>
   <div class="stat"><span class="muted">Tracked events · last hour</span><strong id="liveEventsHour">—</strong></div>
  </div>
+ <section class="card" id="securityWatchPanel" style="background:#fff8ed;border:1px solid #ead4aa;margin-top:14px">
+  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Security Watch · Suspicious activity indicators</h3><p class="muted" style="margin:4px 0">Automated anomaly checks on first-party events recorded by SWEKSHA</p></div><span class="muted" id="securityWatchStatus">Waiting for activity scan…</span></div>
+  <div class="stats">
+   <div class="stat"><span class="muted">Flagged sessions · last 5 min</span><strong id="securityFlaggedSessions">—</strong></div>
+   <div class="stat"><span class="muted">High-volume sessions</span><strong id="securityHighVolumeSessions">—</strong></div>
+   <div class="stat"><span class="muted">Suspicious path signals</span><strong id="securityPathSignals">—</strong></div>
+  </div>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #ead4aa">Signal (IST)</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Page / reason</th><th style="padding:9px;border-bottom:1px solid #ead4aa">Device / browser</th></tr></thead><tbody id="securityWatchRows"><tr><td colspan="3" class="muted" style="padding:12px">Waiting for first scan…</td></tr></tbody></table></div>
+  <p class="muted">Important limitation: this panel flags unusual patterns only among events that the website successfully recorded. It cannot see blocked requests, direct scans of missing files, or traffic that never runs the website tracker. GitHub Pages does not expose visitor IP addresses or server request logs to this dashboard, so IP/location and a person's identity are not available here. Treat flags as leads for review, not proof of an attack.</p>
+ </section>
  <p id="liveActivityUpdated" class="muted" role="status" aria-live="polite">Waiting for first refresh…</p>
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Time (IST)</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Activity</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Source</th></tr></thead><tbody id="liveActivityRows"><tr><td colspan="4" class="muted" style="padding:12px">Loading live activity…</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">These are first-party events recorded by the SWEKSHA website, not Google Analytics totals. Active sessions are an estimate based on distinct session IDs seen in the last five minutes. This panel refreshes while you are signed in and the dashboard tab is open; it does not run when your browser is closed.</p>
@@ -573,10 +583,25 @@ async function loadLiveSiteActivity(){
   const now=new Date(),hourAgo=new Date(now.getTime()-60*60*1000),fiveAgo=new Date(now.getTime()-5*60*1000);
   const istParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   const dayStart=new Date(istParts+'T00:00:00+05:30').toISOString();
-  const {data,error}=await db.from('site_activity_events').select('event_type,session_id,created_at,page_path,source,method,outcome').gte('created_at',dayStart).order('created_at',{ascending:false}).limit(2000);
+  const {data,error}=await db.from('site_activity_events').select('event_type,session_id,created_at,page_path,source,method,outcome,device_type,browser_name,os_name').gte('created_at',dayStart).order('created_at',{ascending:false}).limit(2000);
   if(error)throw error;
   const events=data||[],hour=events.filter(e=>new Date(e.created_at)>=hourAgo),recent=events.filter(e=>new Date(e.created_at)>=fiveAgo);
   const active=new Set(recent.map(e=>e.session_id).filter(Boolean));
+  const bySession=new Map();
+  recent.forEach(e=>{if(!e.session_id)return;const list=bySession.get(e.session_id)||[];list.push(e);bySession.set(e.session_id,list)});
+  const volumeFlags=[...bySession.entries()].filter(([,list])=>list.length>=25).map(([sessionId,list])=>({sessionId,list,reason:list.length+' tracked events in 5 minutes'}));
+  const pathPattern=/(^|\/)(\.env|\.git|wp-admin|wp-login|phpmyadmin|xmlrpc\.php)(\/|$)|\.php(?:$|\?)|\.sql(?:$|\?)|\.bak(?:$|\?)/i;
+  const pathFlags=recent.filter(e=>pathPattern.test(e.page_path||''));
+  const flaggedIds=new Set([...volumeFlags.map(x=>x.sessionId),...pathFlags.map(x=>x.session_id).filter(Boolean)]);
+  $('securityFlaggedSessions').textContent=flaggedIds.size.toLocaleString('en-IN');
+  $('securityHighVolumeSessions').textContent=volumeFlags.length.toLocaleString('en-IN');
+  $('securityPathSignals').textContent=pathFlags.length.toLocaleString('en-IN');
+  const signals=[
+   ...volumeFlags.map(x=>({time:x.list[x.list.length-1]?.created_at,page:x.list[x.list.length-1]?.page_path,reason:x.reason,device:x.list[x.list.length-1]})),
+   ...pathFlags.map(e=>({time:e.created_at,page:e.page_path,reason:'Path resembles a common admin/config probe',device:e}))
+  ].sort((x,y)=>new Date(y.time)-new Date(x.time)).slice(0,20);
+  $('securityWatchRows').innerHTML=signals.map(x=>'<tr><td style="padding:9px;border-top:1px solid #ead4aa;white-space:nowrap">'+esc(new Date(x.time).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'}))+' IST<br><strong>'+esc(x.reason)+'</strong></td><td style="padding:9px;border-top:1px solid #ead4aa;overflow-wrap:anywhere">'+esc(x.page||'/')+'</td><td style="padding:9px;border-top:1px solid #ead4aa">'+esc([x.device?.device_type,x.device?.browser_name,x.device?.os_name].filter(Boolean).join(' · ')||'Not recorded')+'</td></tr>').join('')||'<tr><td colspan="3" class="muted" style="padding:12px">No anomaly indicators found in the tracked events from the last five minutes.</td></tr>';
+  $('securityWatchStatus').textContent='Scanned '+recent.length+' recorded event(s) · '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
   $('liveActiveSessions').textContent=active.size.toLocaleString('en-IN');
   $('livePageViewsHour').textContent=hour.filter(e=>e.event_type==='page_view').length.toLocaleString('en-IN');
   $('livePageViewsToday').textContent=events.filter(e=>e.event_type==='page_view').length.toLocaleString('en-IN');
