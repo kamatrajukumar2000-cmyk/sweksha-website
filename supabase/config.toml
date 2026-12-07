@@ -3,4 +3,5 @@
 verify_jwt = true
 
 [functions.security-monitor]
-verify_jwt = true
+# The handler performs explicit Supabase Auth getUser verification and records missing/invalid tokens.
+verify_jwt = false
