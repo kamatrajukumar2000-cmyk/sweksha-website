@@ -60,6 +60,17 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 <section class="card" id="privateAnalytics" aria-labelledby="analyticsTitle">
 <h2 id="analyticsTitle">Private Website Analytics</h2>
 <p class="muted">This section is visible only after the authorised administrator signs in. Analytics reports require access to the connected Google Analytics account.</p>
+<section class="card" id="activeUsersProfile" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Active Users · Monthly Profile</h3><p class="muted" style="margin:4px 0">Last 30 days · Daily Google Analytics users · India time</p></div><span class="muted" id="activeUsersProfileStatus" role="status" aria-live="polite">Loading monthly profile…</span></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Today</span><strong id="activeUsersToday">—</strong></div>
+  <div class="stat"><span class="muted">Yesterday</span><strong id="activeUsersYesterday">—</strong></div>
+  <div class="stat"><span class="muted">Day before yesterday</span><strong id="activeUsersDayBefore">—</strong></div>
+  <div class="stat"><span class="muted">Days with saved reports</span><strong id="activeUsersDaysRecorded">—</strong></div>
+ </div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report status</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="3" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
+ <p class="muted" style="margin-bottom:0">Each row shows that day's active users. Missing reports stay blank and are never treated as zero. Daily counts are not added together because that would not represent unique users across the month.</p>
+</section>
 <div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div>
  <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
@@ -701,6 +712,34 @@ function startLiveActivityPolling(){
  liveActivityTimer=setInterval(loadLiveSiteActivity,60000);
 }
 
+function renderActiveUsersProfile(reports){
+ const status=$('activeUsersProfileStatus'),todayEl=$('activeUsersToday'),yesterdayEl=$('activeUsersYesterday'),beforeEl=$('activeUsersDayBefore'),daysEl=$('activeUsersDaysRecorded'),body=$('activeUsersMonthlyRows');
+ const fmt=value=>value===null?'—':value.toLocaleString('en-IN');
+ const metric=r=>{
+  const value=r?.report_data?.active_users;
+  if(value===null||value===undefined||value==='')return null;
+  const n=Number(value);
+  return Number.isFinite(n)?n:null;
+ };
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const shiftDate=(date,days)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)};
+ const byDate=new Map(reports.map(r=>[r.report_date,r]));
+ const getCount=date=>byDate.has(date)?metric(byDate.get(date)):null;
+ todayEl.textContent=fmt(getCount(today));
+ yesterdayEl.textContent=fmt(getCount(shiftDate(today,-1)));
+ beforeEl.textContent=fmt(getCount(shiftDate(today,-2)));
+ const dates=Array.from({length:30},(_,i)=>shiftDate(today,-i));
+ const saved=dates.filter(date=>byDate.has(date));
+ daysEl.textContent=saved.length+' / 30';
+ body.innerHTML=dates.map(date=>{
+  const report=byDate.get(date),count=report?metric(report):null;
+  const label=new Date(date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const state=report?(({verified:'Verified',cached:'Saved snapshot',partial:'Partial report',unavailable:'Unavailable',unverified:'Unverified'})[report.source_status]||report.source_status||'Unverified'):'No report saved';
+  return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(label)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+fmt(count)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(state)+'</td></tr>';
+ }).join('');
+ status.textContent=saved.length+' of 30 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved reports in this period')+'.';
+}
+
 async function loadDailyAnalyticsHistory(){
  if(!db)return;
  const status=$('dailyAnalyticsStatus'),comparison=$('dailyAnalyticsComparison'),body=$('dailyAnalyticsRows');
@@ -721,11 +760,13 @@ async function loadDailyAnalyticsHistory(){
   const reports=[...latestByDate.values()].sort((a,b)=>b.report_date.localeCompare(a.report_date));
   const duplicateDays=rawReports.length-reports.length;
   if(!reports.length){
+   renderActiveUsersProfile([]);
    status.textContent='No daily reports are visible to this administrator. Check the signed-in account and daily_analytics_reports SELECT policy.';
    comparison.innerHTML='';
    body.innerHTML='<tr><td colspan="8" class="muted" style="padding:12px">No saved daily reports were returned by Supabase.</td></tr>';
    return;
   }
+  renderActiveUsersProfile(reports);
   const metric=(r,k)=>{
    const value=r.report_data?.[k];
    if(value===null||value===undefined||value==='')return null;
