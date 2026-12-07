@@ -120,7 +120,7 @@ async function fetchPlatformEvents(projectRef: string, accessToken: string, star
       timestamp,
       source,
       coalesce(log_attributes['request.path'], log_attributes['request.pathname']) AS request_path,
-      log_attributes['request.method'] AS request_method,
+      coalesce(log_attributes['request.method'], log_attributes['method']) AS request_method,
       toInt32OrZero(log_attributes['response.status_code']) AS http_status,
       log_attributes['request_id'] AS request_id,
       severity_text,
