@@ -12,9 +12,14 @@
 
 #mediaOutreach .tabs{margin:12px 0}#mediaOutreach .tabs button{padding:9px 12px}#mediaOutreach .outreach-row{border-top:1px solid #e3e9ef;padding:14px 0}#mediaOutreach .outreach-row h3{margin:3px 0}#mediaOutreach .outreach-meta{font-size:13px;color:#657184;overflow-wrap:anywhere}#mediaOutreach .outreach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#mediaOutreach .outreach-actions button{padding:7px 10px;font-size:13px}
 
-#marketRnd .rnd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}#marketRnd textarea{display:block;width:100%;min-height:90px;margin:6px 0 12px;padding:10px;border:1px solid #cbd6e0;border-radius:8px;font:inherit}#marketRnd .rnd-item{border-top:1px solid #e3e9ef;padding:15px 0}#marketRnd .rnd-meta{font-size:13px;color:#657184}#marketRnd .rnd-sources a{display:inline-block;margin:5px 10px 4px 0;color:#1257a6;overflow-wrap:anywhere}#marketRnd .rnd-item h3{margin:5px 0}#marketRnd .rnd-item p{white-space:pre-wrap;overflow-wrap:anywhere}#marketRnd .rnd-filters{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,220px);gap:10px;margin:12px 0}#marketRnd input,#marketRnd select{max-width:100%}@media(max-width:600px){#marketRnd .rnd-filters{grid-template-columns:1fr}}</style>
+#marketRnd .rnd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}#marketRnd textarea{display:block;width:100%;min-height:90px;margin:6px 0 12px;padding:10px;border:1px solid #cbd6e0;border-radius:8px;font:inherit}#marketRnd .rnd-item{border-top:1px solid #e3e9ef;padding:15px 0}#marketRnd .rnd-meta{font-size:13px;color:#657184}#marketRnd .rnd-sources a{display:inline-block;margin:5px 10px 4px 0;color:#1257a6;overflow-wrap:anywhere}#marketRnd .rnd-item h3{margin:5px 0}#marketRnd .rnd-item p{white-space:pre-wrap;overflow-wrap:anywhere}#marketRnd .rnd-filters{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,220px);gap:10px;margin:12px 0}#marketRnd input,#marketRnd select{max-width:100%}@media(max-width:600px){#marketRnd .rnd-filters{grid-template-columns:1fr}}
+/* Admin dashboard: keep every panel stationary; no cursor-follow aura, tilt or hover lift. */
+body[data-sweksha-static-ui]::before,body[data-sweksha-static-ui]::after{display:none!important;content:none!important}
+body[data-sweksha-static-ui] .sx-aura-target,body[data-sweksha-static-ui] .sx-aura-active{filter:none!important;box-shadow:inherit!important;transition:none!important}
+body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-card-hover-active,body[data-sweksha-static-ui] .card:hover,body[data-sweksha-static-ui] .stat:hover{transform:none!important;transition:none!important;will-change:auto!important}
+</style>
 </head>
-<body>
+<body data-sweksha-static-ui>
 <header><strong>Sweksha Foundation Club · Admin Dashboard</strong></header>
 <main class="wrap">
 <section id="login" class="card">
