@@ -124,10 +124,11 @@ async function fetchPlatformEvents(projectRef: string, accessToken: string, star
       toInt32OrZero(log_attributes['response.status_code']) AS http_status,
       log_attributes['request_id'] AS request_id,
       severity_text,
-      JSONExtractInt(event_message, 'status') AS auth_status,
-      JSONExtractString(event_message, 'path') AS auth_path,
-      JSONExtractString(event_message, 'msg') AS auth_message,
-      JSONExtractString(event_message, 'level') AS auth_level
+      toInt32OrZero(log_attributes['status']) AS auth_status,
+      log_attributes['path'] AS auth_path,
+      log_attributes['method'] AS auth_method,
+      log_attributes['msg'] AS auth_message,
+      log_attributes['level'] AS auth_level
     FROM logs
     WHERE
       (source = 'edge_logs' AND toInt32OrZero(log_attributes['response.status_code']) >= 400)
@@ -135,10 +136,10 @@ async function fetchPlatformEvents(projectRef: string, accessToken: string, star
       OR (
         source = 'auth_logs'
         AND (
-          JSONExtractInt(event_message, 'status') >= 400
-          OR lower(JSONExtractString(event_message, 'level')) IN ('error', 'fatal')
-          OR positionCaseInsensitive(JSONExtractString(event_message, 'msg'), 'failed') > 0
-          OR positionCaseInsensitive(JSONExtractString(event_message, 'msg'), 'invalid') > 0
+          toInt32OrZero(log_attributes['status']) >= 400
+          OR lower(log_attributes['level']) IN ('error', 'fatal')
+          OR positionCaseInsensitive(log_attributes['msg'], 'failed') > 0
+          OR positionCaseInsensitive(log_attributes['msg'], 'invalid') > 0
         )
       )
       OR (source IN ('function_logs', 'postgres_logs', 'postgrest_logs') AND upper(severity_text) IN ('ERROR', 'FATAL'))
