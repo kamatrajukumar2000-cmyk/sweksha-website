@@ -1948,6 +1948,8 @@
         whatsappLink.style.cssText = 'display:inline-flex;margin-top:10px;color:#087f73;border-color:#087f73';
         whatsappLink.textContent = 'Continue to WhatsApp with Enquiry Details ↗';
         whatsappLink.addEventListener('click', function () {
+          // Mark this click so the delegated contact tracker does not count it twice.
+          whatsappLink.dataset.swekshaWhatsappEventTracked = 'true';
           trackEvent('whatsapp_click', {method:'whatsapp',placement:'service_form',lead_status:'database_saved'});
         });
         status.appendChild(document.createElement('br'));
@@ -2432,7 +2434,7 @@ section a:not(.btn):not(.nav-cta):not(.nav-login):hover{color:#c4f5ff}
   const el=e.target.closest('a,button,input[type="submit"]');if(!el)return;
   const href=el.getAttribute('href')||'';
   if(/^tel:/i.test(href))send('phone_click',{link_url:href});
-  else if(/wa\.me|whatsapp/i.test(href))send('whatsapp_click',{link_url:href});
+  else if(/wa\.me|whatsapp/i.test(href) && el.dataset.swekshaWhatsappEventTracked!=='true')send('whatsapp_click',{link_url:href});
   else if(/mailto:/i.test(href))send('email_click',{link_url:href});
   else if(el.matches('button[type="submit"],input[type="submit"]'))send('form_submit_click',{form_id:el.closest('form')?.id||'unknown'});
  },true);
