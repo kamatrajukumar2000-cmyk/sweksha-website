@@ -68,7 +68,7 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
   <div class="stat"><span class="muted">Day before yesterday</span><strong id="activeUsersDayBefore">—</strong></div>
   <div class="stat"><span class="muted">Days with saved reports</span><strong id="activeUsersDaysRecorded">—</strong></div>
  </div>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report status</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="3" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">GA4 report status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Website tracker · separate</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="3" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">Each row shows that day's active users. Missing reports stay blank and are never treated as zero. Daily counts are not added together because that would not represent unique users across the month.</p>
 </section>
 <div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
@@ -712,7 +712,7 @@ function startLiveActivityPolling(){
  liveActivityTimer=setInterval(loadLiveSiteActivity,60000);
 }
 
-function renderActiveUsersProfile(reports){
+function renderActiveUsersProfile(reports,trackerByDate=new Map()){
  const status=$('activeUsersProfileStatus'),todayEl=$('activeUsersToday'),yesterdayEl=$('activeUsersYesterday'),beforeEl=$('activeUsersDayBefore'),daysEl=$('activeUsersDaysRecorded'),body=$('activeUsersMonthlyRows');
  const fmt=value=>value===null?'—':value.toLocaleString('en-IN');
  const metric=r=>{
@@ -734,10 +734,12 @@ function renderActiveUsersProfile(reports){
  body.innerHTML=dates.map(date=>{
   const report=byDate.get(date),count=report?metric(report):null;
   const label=new Date(date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-  const state=report?(({verified:'Verified',cached:'Saved snapshot',partial:'Partial report',unavailable:'Unavailable',unverified:'Unverified'})[report.source_status]||report.source_status||'Unverified'):'No report saved';
-  return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(label)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+fmt(count)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(state)+'</td></tr>';
+  const state=report?(({verified:'Verified',cached:'Saved snapshot',partial:'Partial report',unavailable:'Unavailable',unverified:'Unverified'})[report.source_status]||report.source_status||'Unverified'):'No GA4 report saved';
+  const tracker=trackerByDate.get(date);
+  const trackerText=tracker?('Sessions '+fmt(tracker.sessions)+' · Views '+fmt(tracker.pageViews)+' · Events '+fmt(tracker.events)+' · Pages '+fmt(tracker.pages)):'—';
+  return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(label)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+fmt(count)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(state)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef;min-width:230px">'+esc(trackerText)+'</td></tr>';
  }).join('');
- status.textContent=saved.length+' of 30 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved reports in this period')+'.';
+ status.textContent=saved.length+' of 30 GA4 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved GA4 reports in this period')+'. First-party tracker counts are shown separately.';
 }
 
 async function loadDailyAnalyticsHistory(){
@@ -759,14 +761,38 @@ async function loadDailyAnalyticsHistory(){
   }
   const reports=[...latestByDate.values()].sort((a,b)=>b.report_date.localeCompare(a.report_date));
   const duplicateDays=rawReports.length-reports.length;
+  const todayIst=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const trackerStart=new Date(shiftDate(todayIst,-29)+'T00:00:00+05:30').toISOString();
+  const trackerByDate=new Map();
+  try{
+   const trackerEvents=[];
+   for(let offset=0;;offset+=1000){
+    const {data:batch,error:trackerError}=await db.from('site_activity_events').select('event_type,session_id,page_path,created_at').gte('created_at',trackerStart).order('created_at',{ascending:true}).range(offset,offset+999);
+    if(trackerError)throw trackerError;
+    trackerEvents.push(...(batch||[]));
+    if(!batch||batch.length<1000)break;
+   }
+   for(const event of trackerEvents){
+    const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(event.created_at));
+    const item=trackerByDate.get(date)||{sessions:new Set(),pageViews:0,events:0,pages:new Set()};
+    if(event.session_id)item.sessions.add(event.session_id);
+    if(event.event_type==='page_view')item.pageViews++;
+    item.events++;
+    if(event.page_path)item.pages.add(event.page_path);
+    trackerByDate.set(date,item);
+   }
+   for(const item of trackerByDate.values()){item.sessions=item.sessions.size;item.pages=item.pages.size;}
+  }catch(trackerError){
+   status.textContent='GA4 archive loaded; first-party tracker unavailable: '+(trackerError.message||'check site activity permissions.');
+  }
   if(!reports.length){
-   renderActiveUsersProfile([]);
+   renderActiveUsersProfile([],trackerByDate);
    status.textContent='No daily reports are visible to this administrator. Check the signed-in account and daily_analytics_reports SELECT policy.';
    comparison.innerHTML='';
    body.innerHTML='<tr><td colspan="8" class="muted" style="padding:12px">No saved daily reports were returned by Supabase.</td></tr>';
    return;
   }
-  renderActiveUsersProfile(reports);
+  renderActiveUsersProfile(reports,trackerByDate);
   const metric=(r,k)=>{
    const value=r.report_data?.[k];
    if(value===null||value===undefined||value==='')return null;
@@ -805,7 +831,7 @@ async function loadDailyAnalyticsHistory(){
   body.innerHTML=rowsHtml;
   const stamp=latest.generated_at?new Date(latest.generated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'time not recorded';
   const newestDate=new Date(latest.report_date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-  status.textContent=reports.length+' unique daily report date(s) loaded from Supabase · latest report date '+newestDate+' · saved '+stamp+' IST.'+(duplicateDays?' · '+duplicateDays+' older duplicate snapshot(s) hidden; archive preserved.':'');
+  status.textContent=reports.length+' unique GA4 report date(s) loaded from Supabase · latest GA4 report date '+newestDate+' · saved '+stamp+' IST. First-party tracker: '+trackerByDate.size+' date(s) with activity.'+(duplicateDays?' · '+duplicateDays+' older duplicate snapshot(s) hidden; archive preserved.':'');
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
   status.textContent='Daily history could not load from Supabase: '+(e.message||'Check administrator sign-in and the daily analytics read policy.');
