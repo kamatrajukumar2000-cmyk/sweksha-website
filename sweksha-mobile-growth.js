@@ -358,7 +358,11 @@
     if (!target) return;
     var href = (target.getAttribute('href') || '').toLowerCase();
     var label = [target.id, target.className, target.getAttribute('aria-label'), target.getAttribute('title'), target.textContent].join(' ').toLowerCase();
-    var category = '';\n    var explicitCategory = target.getAttribute('data-sweksha-contact') || '';\n    if (/^(whatsapp|call|instagram|video|contact)$/.test(explicitCategory)) category = explicitCategory;\n    else if (/whatsapp|wa\\.me/.test(href + ' ' + label)) category = 'whatsapp';\n    else if (/^tel:/.test(href) || /(^|[\s_-])call([\s_-]|$)/.test(label)) category = 'call';
+    var category = '';
+    var explicitCategory = target.getAttribute('data-sweksha-contact') || '';
+    if (/^(whatsapp|call|instagram|video|contact)$/.test(explicitCategory)) category = explicitCategory;
+    else if (/whatsapp|wa\\.me/.test(href + ' ' + label)) category = 'whatsapp';
+    else if (/^tel:/.test(href) || /(^|[\s_-])call([\s_-]|$)/.test(label)) category = 'call';
     else if (/instagram\.com/.test(href) || /instagram/.test(label)) category = 'instagram';
     else if (/video-call|video call|videocall|zoom\.us|meet\.google/.test(href + ' ' + label)) category = 'video';
     else if (/contact/.test(label) || /^#(contact|request)$/.test(href) || /mailto:/.test(href)) category = 'contact';
