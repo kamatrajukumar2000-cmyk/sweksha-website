@@ -449,13 +449,19 @@
 }
 </script>
 
-<!-- Google Analytics 4 -->
+<!-- Google tag: GA4 + Google Ads (shared gtag loader; avoid duplicate scripts) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BS07RECY42"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+
+  // Existing GA4 measurement.
   gtag('config', 'G-BS07RECY42');
+
+  // Google Ads account tag. This installs the base Ads tag on the campaign landing page.
+  // Conversion events must only be sent after a verified lead/call action.
+  gtag('config', 'AW-18556971008');
 
   function trackEvent(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
