@@ -762,7 +762,9 @@ async function loadDailyAnalyticsHistory(){
   const reports=[...latestByDate.values()].sort((a,b)=>b.report_date.localeCompare(a.report_date));
   const duplicateDays=rawReports.length-reports.length;
   const todayIst=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const trackerStart=new Date(shiftDate(todayIst,-29)+'T00:00:00+05:30').toISOString();
+  const trackerStartDate=new Date(todayIst+'T00:00:00Z');
+  trackerStartDate.setUTCDate(trackerStartDate.getUTCDate()-29);
+  const trackerStart=new Date(trackerStartDate.toISOString().slice(0,10)+'T00:00:00+05:30').toISOString();
   const trackerByDate=new Map();
   try{
    const trackerEvents=[];
