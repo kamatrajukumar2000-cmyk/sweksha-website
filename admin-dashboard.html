@@ -68,7 +68,7 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
   <div class="stat"><span class="muted">Day before yesterday</span><strong id="activeUsersDayBefore">—</strong></div>
   <div class="stat"><span class="muted">Days with saved reports</span><strong id="activeUsersDaysRecorded">—</strong></div>
  </div>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report status</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="3" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Tracked website activity · separate from GA4</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="4" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">Each row shows that day's active users. Missing reports stay blank and are never treated as zero. Daily counts are not added together because that would not represent unique users across the month.</p>
 </section>
 <div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
@@ -714,7 +714,7 @@ function startLiveActivityPolling(){
 
 function renderActiveUsersProfile(reports){
  const status=$('activeUsersProfileStatus'),todayEl=$('activeUsersToday'),yesterdayEl=$('activeUsersYesterday'),beforeEl=$('activeUsersDayBefore'),daysEl=$('activeUsersDaysRecorded'),body=$('activeUsersMonthlyRows');
- const fmt=value=>value===null?'—':value.toLocaleString('en-IN');
+ const fmt=value=>value===null?'—':Number(value).toLocaleString('en-IN');
  const metric=r=>{
   const value=r?.report_data?.active_users;
   if(value===null||value===undefined||value==='')return null;
@@ -732,12 +732,16 @@ function renderActiveUsersProfile(reports){
  const saved=dates.filter(date=>byDate.has(date));
  daysEl.textContent=saved.length+' / 30';
  body.innerHTML=dates.map(date=>{
-  const report=byDate.get(date),count=report?metric(report):null;
+  const report=byDate.get(date),count=report?metric(report):null,activity=report?.report_data?.site_activity||null;
   const label=new Date(date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
   const state=report?(({verified:'Verified',cached:'Saved snapshot',partial:'Partial report',unavailable:'Unavailable',unverified:'Unverified'})[report.source_status]||report.source_status||'Unverified'):'No report saved';
-  return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(label)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+fmt(count)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(state)+'</td></tr>';
+  const activityText=activity
+   ?fmt(activity.distinct_sessions)+' tracked sessions · '+fmt(activity.page_view_events)+' page views · '+fmt(activity.event_rows)+' events · '+fmt(activity.distinct_pages)+' pages'
+   :'—';
+  const activityNote=activity&&activity.qr_card_views?'<div class="muted">'+fmt(activity.qr_card_views)+' QR card view(s)</div>':'';
+  return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(label)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+fmt(count)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+esc(state)+'</td><td style="padding:8px;border-top:1px solid #e3e9ef;min-width:245px">'+activityText+activityNote+'</td></tr>';
  }).join('');
- status.textContent=saved.length+' of 30 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved reports in this period')+'.';
+ status.textContent=saved.length+' of 30 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved reports in this period')+'. Website tracker figures, where available, are displayed separately from GA4.';
 }
 
 async function loadDailyAnalyticsHistory(){
