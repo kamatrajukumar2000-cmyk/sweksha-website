@@ -103,15 +103,24 @@
     .btn-primary:hover{background:#63d9cd}
     .btn-outline{border-color:#7890a8;color:#fff}
     .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
-    .hero{position:relative;overflow:hidden;padding:0;background:#06101d;color:#fff}
+    .hero{position:relative;overflow:hidden;padding:0;background:#eaf2f8;color:#102a43}
     .hero-carousel{display:grid;position:relative}
-    .hero-slide{grid-area:1/1;padding:92px 0 112px;background-image:linear-gradient(90deg,rgba(6,16,29,.82) 0%,rgba(6,16,29,.62) 48%,rgba(6,16,29,.34) 100%),url("./images/homepage-cvd-mpcvd-plant.webp");background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#06101d;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+    .hero-slide{grid-area:1/1;padding:72px 0 88px;background-image:linear-gradient(90deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 46%,rgba(255,255,255,0) 100%),url("./images/homepage-cvd-mpcvd-plant.webp");background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#eaf2f8;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
     .hero-slide.is-active{z-index:1;opacity:1;visibility:visible}
-    .hero-slide-setup{background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(135deg,#06101d,#0b2943 58%,#06101d)}
-    .hero-slide-troubleshooting{background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(135deg,#06101d,#0b2943 58%,#06101d)}
-    .hero-slide-process{background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(135deg,#06101d,#0b2943 58%,#06101d)}
+    .hero-slide-setup{background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(135deg,#eaf2f8,#dceaf4 58%,#eaf2f8)}
+    .hero-slide-troubleshooting{background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(135deg,#eaf2f8,#dceaf4 58%,#eaf2f8)}
+    .hero-slide-process{background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(135deg,#eaf2f8,#dceaf4 58%,#eaf2f8)}
+    .hero-copy{color:#102a43;text-shadow:0 1px 12px rgba(255,255,255,.75)}
+    .hero-copy .eyebrow{color:#087e78}
+    .hero-copy h1{color:#102a43;text-shadow:0 2px 16px rgba(255,255,255,.75)}
+    .hero-copy p{color:#183b56!important}
+    .hero-card{width:100%;max-width:350px;justify-self:end;align-self:center;pointer-events:none;cursor:default;background:rgba(248,252,255,.88);border:1px solid rgba(255,255,255,.85);padding:17px 19px;border-radius:16px;box-shadow:0 12px 32px rgba(13,42,67,.14);color:#17364f}
+    .hero-card h3{font-size:17px;line-height:1.25;margin-bottom:10px;color:#123653}
+    .hero-card .check{gap:8px;margin:7px 0;color:#25445d;font-size:13px;line-height:1.35}
+    .hero-card .check b{color:#078b7d}
+    .hero-card>p{margin-top:10px!important;color:#087e78!important;font-size:11px!important;font-weight:750}
     @media(max-width:768px){.hero-slide,.hero-slide-setup,.hero-slide-troubleshooting,.hero-slide-process{background-position:center;background-size:cover;background-attachment:scroll;padding-bottom:72px}.hero-slide>.container{min-height:0!important;padding-bottom:0!important}}
-    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr);gap:26px;align-items:center}
     .eyebrow{display:inline-block;color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;margin-bottom:16px}
     h1{font-size:clamp(38px,5vw,64px);line-height:1.08;margin-bottom:20px}
     .hero p{color:#c9d6e3;font-size:18px;max-width:680px}
@@ -249,7 +258,7 @@
       .header-support{font-size:9px}
       .hero-slide{padding:60px 0 100px}
       .hero p{font-size:16px}.section-head h2{font-size:31px}
-      .hero-grid{gap:28px}.hero-card{padding:22px}
+      .hero-grid{gap:16px}.hero-card{justify-self:start;max-width:100%;padding:14px 16px}
     }
   
 
@@ -582,22 +591,21 @@
   <main id="home">
     <section class="hero" aria-label="SWEKSHA global CVD and MPCVD diamond technology">
       <div class="hero-slide is-active">
-        <div class="container hero-grid" style="max-width:1120px;padding-top:76px;padding-bottom:82px;min-height:440px">
+        <div class="container hero-grid" style="max-width:1180px;padding-top:58px;padding-bottom:62px;min-height:410px">
           <div class="hero-copy">
             <span class="eyebrow">SWEKSHA CVD / MPCVD · COMPLETE DIAMOND MANUFACTURING SOLUTIONS</span>
             <h1 style="max-width:760px">CVD / MPCVD Diamond Solutions</h1>
-            <p style="max-width:720px;margin-top:-8px;color:#8be7dc;font-size:clamp(17px,2vw,21px);font-weight:800">Complete Diamond Manufacturing Solutions</p>
+            <p style="max-width:720px;margin-top:-8px;color:#087e78;font-size:clamp(17px,2vw,21px);font-weight:800">Complete Diamond Manufacturing Solutions</p>
             <p style="max-width:720px">End-to-end support for the diamond manufacturing lifecycle—from CVD plant planning and MPCVD machine engineering to installation coordination, growth technology, production support, equipment and industry connections.</p>
-            <p style="max-width:720px;margin-top:10px;color:#e4edf5;font-size:clamp(16px,2vw,20px);font-weight:650">A manufacturing-solutions partner for plant owners, machine businesses and diamond producers. Our technical service capability remains a core strength—including Power Supply, Magnetron, RF/Microwave, Plasma, Vacuum, MFC, Pressure, PLC/HMI and Cooling systems. Based in Surat, India, with remote coordination and scheduled on-site support.</p>
+            <p style="max-width:720px;margin-top:10px;color:#183b56;font-size:clamp(16px,2vw,20px);font-weight:650">A manufacturing-solutions partner for plant owners, machine businesses and diamond producers. Our technical service capability remains a core strength—including Power Supply, Magnetron, RF/Microwave, Plasma, Vacuum, MFC, Pressure, PLC/HMI and Cooling systems. Based in Surat, India, with remote coordination and scheduled on-site support.</p>
             <div class="actions hero-primary-actions" style="display:flex;gap:10px;flex-wrap:wrap">
               <button class="btn btn-primary hero-primary-action" type="button" id="openDemoBooking" onclick="trackEvent('demo_booking_open',{placement:'hero'})">Book a Demo</button>
               <a class="btn btn-primary hero-primary-action" href="tel:+917827474249" onclick="trackEvent('phone_click',{method:'phone',placement:'hero'})">Call Now</a>
               <a class="btn btn-outline hero-support-action" href="#request" onclick="trackEvent('enquiry_form_open',{placement:'hero'});">Enquiry</a>
             </div>
-            <p style="max-width:720px;margin-top:14px;color:#c9d9e7;font-size:14px">CVD Plant Setup · MPCVD Engineering · Repair &amp; Maintenance · Spare Parts · Production Support</p>
+            <p style="max-width:720px;margin-top:14px;color:#25445d;font-size:14px">CVD Plant Setup · MPCVD Engineering · Repair &amp; Maintenance · Spare Parts · Production Support</p>
           </div>
           <aside class="hero-card" aria-label="SWEKSHA MPCVD diamond manufacturing solutions">
-            <img src="./images/sweksha-mpcvd-machine-card.jpg" alt="MPCVD diamond manufacturing machine" width="640" height="360" fetchpriority="high" decoding="async" style="display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;margin:0 0 18px;background:#0b2943">
             <h3>Complete Diamond Manufacturing Solutions</h3>
             <div class="check"><b>✓</b><span>CVD Plant Planning &amp; Setup Coordination</span></div>
             <div class="check"><b>✓</b><span>MPCVD Machines &amp; Engineering Support</span></div>
