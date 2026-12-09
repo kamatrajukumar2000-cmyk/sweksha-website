@@ -104,9 +104,6 @@
     .btn-outline{border-color:#7890a8;color:#fff}
     .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
     .hero{position:relative;overflow:hidden;padding:0;background:#06101d;color:#fff}
-    .service-card-image{display:block;width:100%;height:176px;object-fit:cover;border-radius:12px;margin:0 0 16px;border:1px solid rgba(120,144,168,.22);background:#f4f8fb}
-    #services .card{overflow:hidden}
-    @media(max-width:640px){.service-card-image{height:190px}}
     .hero-carousel{display:grid;position:relative}
     .hero-slide{grid-area:1/1;padding:92px 0 112px;background-image:radial-gradient(ellipse at 78% 24%,rgba(35,199,183,.16),transparent 42%),linear-gradient(90deg,rgba(6,16,29,.98) 0%,rgba(6,16,29,.88) 48%,rgba(6,16,29,.52) 100%),url("./images/sweksha-mpcvd-machine-card.jpg");background-size:cover;background-position:center,center,right center;background-repeat:no-repeat;background-color:#06101d;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
     .hero-slide.is-active{z-index:1;opacity:1;visibility:visible}
@@ -587,8 +584,9 @@
       <div class="hero-slide is-active">
         <div class="container hero-grid" style="max-width:1120px;padding-top:76px;padding-bottom:82px;min-height:440px">
           <div class="hero-copy">
-            <span class="eyebrow">SWEKSHA CVD · COMPLETE DIAMOND MANUFACTURING SOLUTIONS</span>
-            <h1 style="max-width:760px">Complete Diamond Manufacturing Solutions</h1>
+            <span class="eyebrow">SWEKSHA CVD · COMPLETE MPCVD DIAMOND MANUFACTURING SOLUTIONS</span>
+            <h1 style="max-width:760px">MPCVD Diamond Solutions</h1>
+            <p style="max-width:720px;margin-top:-8px;color:#8be7dc;font-size:clamp(17px,2vw,21px);font-weight:800">Complete Diamond Manufacturing Solutions</p>
             <p style="max-width:720px">End-to-end support for the diamond manufacturing lifecycle—from CVD plant planning and MPCVD machine engineering to installation coordination, growth technology, production support, equipment and industry connections.</p>
             <p style="max-width:720px;margin-top:10px;color:#e4edf5;font-size:clamp(16px,2vw,20px);font-weight:650">A manufacturing-solutions partner for plant owners, machine businesses and diamond producers. Our technical service capability remains a core strength—including Power Supply, Magnetron, RF/Microwave, Plasma, Vacuum, MFC, Pressure, PLC/HMI and Cooling systems. Based in Surat, India, with remote coordination and scheduled on-site support.</p>
             <div class="actions hero-primary-actions" style="display:flex;gap:10px;flex-wrap:wrap">
@@ -598,8 +596,9 @@
             </div>
             <p style="max-width:720px;margin-top:14px;color:#c9d9e7;font-size:14px">CVD Plant Setup · MPCVD Engineering · Repair &amp; Maintenance · Spare Parts · Production Support</p>
           </div>
-          <aside class="hero-card" aria-label="SWEKSHA CVD technical capabilities">
-            <h3>Complete Manufacturing Solutions</h3>
+          <aside class="hero-card" aria-label="SWEKSHA MPCVD diamond manufacturing solutions">
+            <img src="./images/sweksha-mpcvd-machine-card.jpg" alt="MPCVD diamond manufacturing machine" width="640" height="360" fetchpriority="high" decoding="async" style="display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;margin:0 0 18px;background:#0b2943">
+            <h3>Complete Diamond Manufacturing Solutions</h3>
             <div class="check"><b>✓</b><span>CVD Plant Planning &amp; Setup Coordination</span></div>
             <div class="check"><b>✓</b><span>MPCVD Machines &amp; Engineering Support</span></div>
             <div class="check"><b>✓</b><span>Diamond Growth &amp; Production Technology</span></div>
@@ -775,12 +774,12 @@
           <p>Share your machine issue, setup requirement or production target. We review the situation and recommend the next practical steps.</p>
         </div>
         <div class="grid3">
-          <div class="card"><img class="service-card-image" src="./images/sweksha-mpcvd-machine-card.jpg" alt="SWEKSHA MPCVD diamond growth machine" loading="lazy" decoding="async"><div class="icon">01</div><h3>Installation &amp; Machine Setup</h3><p>Support for CVD/MPCVD machine installation, commissioning and pre-production readiness checks, based on machine condition and agreed scope.</p></div>
-          <div class="card"><img class="service-card-image" src="./assets/our-services-mpcvd-bg.webp" alt="MPCVD machine engineering and technical service environment" loading="lazy" decoding="async"><div class="icon">02</div><h3>Troubleshooting</h3><p>Remote problem diagnosis for common machine, process and operating issues, with a structured service approach.</p></div>
-          <div class="card"><img class="service-card-image" src="./assets/cvd-seed-samples.jpg" alt="CVD diamond seed and substrate samples" loading="lazy" decoding="async"><div class="icon">03</div><h3>Color Optimization</h3><p>Process consulting aimed at improving consistency and moving production toward the desired diamond color range, subject to machine and material conditions.</p></div>
-          <div class="card"><img class="service-card-image" src="./assets/cvd-rough-diamond-sprite.jpg" alt="CVD rough diamond visual reference" loading="lazy" decoding="async"><div class="icon">04</div><h3>Process Review</h3><p>Review of available machine data, production observations and process settings to identify areas for improvement.</p></div>
+          <div class="card"><div class="icon">01</div><h3>Installation &amp; Machine Setup</h3><p>Support for CVD/MPCVD machine installation, commissioning and pre-production readiness checks, based on machine condition and agreed scope.</p></div>
+          <div class="card"><div class="icon">02</div><h3>Troubleshooting</h3><p>Remote problem diagnosis for common machine, process and operating issues, with a structured service approach.</p></div>
+          <div class="card"><div class="icon">03</div><h3>Color Optimization</h3><p>Process consulting aimed at improving consistency and moving production toward the desired diamond color range, subject to machine and material conditions.</p></div>
+          <div class="card"><div class="icon">04</div><h3>Process Review</h3><p>Review of available machine data, production observations and process settings to identify areas for improvement.</p></div>
           <div class="card"><div class="icon">05</div><h3>Technical Consulting</h3><p>Get troubleshooting, process review and planning support by phone or WhatsApp from anywhere in India or abroad.</p></div>
-          <div class="card"><img class="service-card-image" src="./images/sweksha-mpcvd-machine-card.jpg" alt="MPCVD machine for on-site plant service and maintenance" loading="lazy" decoding="async"><div class="icon">06</div><h3>Maintenance &amp; On-site Plant Service</h3><p>Planned maintenance, machine inspection, setup and troubleshooting visits. Service scope, travel and availability are confirmed before scheduling.</p></div>
+          <div class="card"><div class="icon">06</div><h3>Maintenance &amp; On-site Plant Service</h3><p>Planned maintenance, machine inspection, setup and troubleshooting visits. Service scope, travel and availability are confirmed before scheduling.</p></div>
         <div class="card"><div class="icon">07</div><h3>Machine Service &amp; Plant Setup Details</h3><p>Explore machine specifications, technical service scope, supported machine brands and service coverage.</p><p><a class="map-link" href="./machine-service-details.html">View Machine Service Details →</a></p><p><a class="map-link" href="./cvd-mpcvd-knowledge-hub.html">CVD / MPCVD Troubleshooting Knowledge Hub →</a></p></div>
         </div>
       </div>
