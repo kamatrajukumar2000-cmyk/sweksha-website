@@ -877,7 +877,7 @@
           <article class="defect-card" data-category="vacuum" data-text="vacuum leak pressure pump down slow base pressure seals flanges valves feedthrough helium detection repair">
             <div class="defect-icon">&#127744;</div><h3>Vacuum Leak</h3>
             <p>Pressure does not reach the expected base pressure or rises after isolation. Check seals, flanges, valves, feedthroughs and chamber condition.</p><span class="defect-tag">Vacuum</span>
-            <p style="margin-top:14px"><a class="btn btn-primary" href="#vacuum-leak-detail">View Troubleshooting Details &#8595;</a></p>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="./cvd-vacuum-leakage-troubleshooting.html">View Troubleshooting Details &#8595;</a></p>
           </article>
           <article class="defect-card" data-category="vacuum" data-text="helium leak testing helium leak rate vacuum pressure chamber flange o-ring seal leak detector">
             <div class="defect-icon">&#128270;</div><h3>Helium Leak Testing</h3>
@@ -887,17 +887,17 @@
           <article class="defect-card" data-category="vacuum" data-text="vacuum pump low pumping speed oil contamination overheating electrical fault pressure fluctuations oil filters pump-down maintenance">
             <div class="defect-icon">&#128295;</div><h3>Vacuum Pump Problem</h3>
             <p>Low vacuum, slow pump-down, pressure fluctuations, overheating, unusual noise or unexpected shutdown. Review pump, oil, filters, valves and electrical condition.</p><span class="defect-tag">Vacuum</span>
-            <p style="margin-top:14px"><a class="btn btn-primary" href="#vacuum-pump-detail">View Troubleshooting Guide &#8595;</a></p>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="./vacuum-pump-error.html">View Troubleshooting Guide &#8595;</a></p>
           </article>
           <article class="defect-card" data-category="gas" data-text="mfc mass flow controller gas flow incorrect calibration valve hydrogen h2 methane ch4 oxygen o2 nitrogen n2 argon gas supply">
             <div class="defect-icon">&#128168;</div><h3>MFC Flow Error</h3>
             <p>Displayed and actual gas flow may differ because of calibration drift, valve faults, contamination or control/communication problems.</p><span class="defect-tag">Gas</span>
-            <p style="margin-top:14px"><a class="btn btn-primary" href="#mfc-flow-detail">View Troubleshooting Guide &#8595;</a></p>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="./mfc-flow-error.html">View Troubleshooting Guide &#8595;</a></p>
           </article>
           <article class="defect-card" data-category="gas" data-text="gas leak blockage regulator purifier contamination moisture purity gas line hydrogen h2 methane ch4 oxygen o2 nitrogen n2 argon gas supply">
             <div class="defect-icon">&#129514;</div><h3>Gas Line / Purity Problem</h3>
             <p>Leakage, blockage, moisture or contamination can change plasma chemistry and diamond growth. Check regulators, fittings, purging and purification.</p><span class="defect-tag">Gas</span>
-            <p style="margin-top:14px"><a class="btn btn-primary" href="#gas-line-purity-detail">View Troubleshooting Guide &#8595;</a></p>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="./gas-line-purity-problem.html">View Troubleshooting Guide &#8595;</a></p>
           </article>
           <article class="defect-card" id="chamber-carbon-deposition-card" data-category="plasma" data-text="chamber carbon deposition carbon buildup deposits chamber plasma quartz holder stage contamination">
             <div class="defect-icon">&#9881;</div><h3>Chamber Carbon Deposition</h3>
@@ -907,12 +907,12 @@
           <article class="defect-card" data-category="microwave" data-text="quartz window carbon coating crack thermal damage">
             <div class="defect-icon">&#129695;</div><h3>Quartz Window Problem</h3>
             <p>Carbon deposition, cracking or thermal damage can disturb microwave coupling and change plasma behavior.</p><span class="defect-tag">Microwave / RF</span>
-            <p style="margin-top:14px"><a class="btn btn-primary" href="#quartz-window-detail">View Troubleshooting Guide &#8595;</a></p>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="./quartz-window-problem.html">View Troubleshooting Guide &#8595;</a></p>
           </article>
           <article class="defect-card" id="microwave-rf-power-fault-card" aria-label="Microwave / RF Power Fault troubleshooting card" data-category="microwave" data-text="microwave rf power fault magnetron generator low forward power high reflected power waveguide coupling matching network plasma power trip generator alarm">
             <div class="defect-icon">&#9889;</div><h3>Microwave / RF Power Fault</h3>
             <p>Low or missing power, high reflected power, generator trips or plasma power instability. Review machine alarms, cooling, pressure and power-delivery status.</p><span class="defect-tag">Microwave / RF</span>
-            <p style="margin-top:14px"><a class="btn btn-primary" href="#microwave-rf-power-detail">View Troubleshooting Guide &#8595;</a> <a href="./microwave-rf-power-fault.html">Read detailed guide</a></p>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="./microwave-rf-power-fault.html">View Troubleshooting Guide &#8595;</a></p>
           </article>
           <article class="defect-card" data-category="plasma" data-text="plasma ignition failure extinguish unstable">
             <div class="defect-icon">&#128293;</div><h3>Plasma Ignition Failure</h3>
@@ -942,455 +942,14 @@
           
         </div>
 
-        <details id="quartz-window-detail" data-category="microwave" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
-          <summary style="color:#23c7b7">Quartz Window Problem — Causes, Working Principle, Troubleshooting &amp; Repair</summary>
-          <div style="padding-top:16px;color:#d7e6f2">
-            <h3>CVD Diamond Machine — Quartz Window Problem</h3>
-            <p>A quartz window is a dielectric component used in some microwave plasma CVD reactors. It allows electromagnetic energy to enter the process chamber while separating the plasma environment from the power-generation side. A damaged, contaminated, overheated or incorrectly installed window may contribute to unstable plasma, poor diamond growth, increased reflected power, vacuum leakage or machine shutdown.</p>
-            <div class="defect-note">Not every CVD reactor uses a quartz window. Some designs use other dielectric materials or different chamber and antenna arrangements. Confirm the machine design and service manual before inspection or repair.</div>
-            <h3>1. What is a quartz window and how does it work?</h3>
-            <p>A quartz window is generally made from high-purity fused silica or another specified dielectric. In a microwave plasma CVD machine it may sit between the microwave transmission system and the reactor chamber. Depending on the design, it transmits electromagnetic energy, maintains a vacuum boundary, protects transmission components from the plasma and supports stable coupling. The microwave generator produces energy at the machine's designed frequency; a waveguide or coupling assembly carries it toward the reactor. The dielectric window allows energy to pass into the chamber, where it couples with process gas and creates plasma. The window does not generate microwave energy—it is a passive transmission and separation component. Material, thickness, shape, sealing and cooling requirements are machine-specific.</p>
-            <h3>2. Common problems, symptoms and causes</h3>
-            <ul>
-              <li><strong>Crack or chipped edge:</strong> May compromise mechanical strength and vacuum integrity. Possible symptoms include poor pump-down, pressure rise, unstable plasma or interlock trips. Causes can include thermal shock, uneven clamping, impact or excessive temperature.</li>
-              <li><strong>Carbon deposition / contamination:</strong> Deposits can change microwave transmission, cause localized heating or affect plasma distribution and process repeatability. Causes may include process chemistry, chamber condition or inadequate cleaning practices.</li>
-              <li><strong>Overheating / thermal damage:</strong> Discoloration, marks or cracks may result from excess temperature, uneven cooling, thermal gradients or abnormal microwave coupling.</li>
-              <li><strong>Seal leakage:</strong> Damaged gaskets, contaminated sealing surfaces or uneven clamping may cause slow pump-down or pressure instability.</li>
-              <li><strong>Poor microwave coupling:</strong> An intact window may still contribute to abnormal coupling if contaminated, incorrectly specified or improperly installed. Signs can include failed ignition, uneven plasma, increased reflected power or generator protection.</li>
-            </ul>
-            <h3>3. Troubleshooting sequence</h3>
-            <ol>
-              <li><strong>Record alarms and operating history:</strong> Note microwave/RF, reflected-power, vacuum/pressure, cooling and plasma ignition alarms. Compare timing with the last successful run and recent cleaning, maintenance, replacement or process changes.</li>
-              <li><strong>Inspect only after safe shutdown:</strong> Shut down, isolate and cool the machine as specified. Inspect accessible surfaces for cracks, chips, deposits, discoloration, overheating and visible seal or mounting damage. Never touch, loosen or remove a window while hot, under vacuum or while power may be present.</li>
-              <li><strong>Review vacuum behavior:</strong> Slow pump-down or pressure rise may indicate a leak, outgassing, contamination, valve trouble or pump issues. Use only the approved leak-test method. Normal vacuum with unstable plasma makes a leak less likely but does not rule out coupling or process faults.</li>
-              <li><strong>Review cooling:</strong> Check approved flow indications, inlet/outlet temperatures and alarms where applicable. If cooling is abnormal, do not continue plasma operation.</li>
-              <li><strong>Review power history:</strong> Compare forward and reflected power and interlock history. High reflected power can indicate abnormal coupling, chamber conditions or a microwave-system fault. Do not adjust matching systems or open generator compartments unless trained and authorized.</li>
-            </ol>
-            <h3>4. Repair and corrective action</h3>
-            <p><strong>Cracked or chipped window:</strong> Stop operation and follow the manufacturer's shutdown and isolation procedure. Have a qualified technician confirm the damage. Replace it with the approved part number and specification; inspect sealing surfaces and specified seals; reinstall using the manufacturer's mounting and torque procedure; then complete required vacuum, safety and microwave checks. Never patch a cracked window with glue, resin or an improvised repair.</p>
-            <p><strong>Contaminated window:</strong> Confirm the approved cleaning method for the exact material and any coating. Use only compatible materials and lint-free supplies. Avoid abrasive pads, unapproved chemicals and aggressive scraping. If deposits cannot be removed safely or the surface is damaged, arrange replacement or manufacturer evaluation.</p>
-            <p><strong>Overheating:</strong> Stop the process when a temperature alarm or abnormal heating occurs. Review cooling records, reflected-power/coupling diagnostics and mounting after equipment is safe. Correct the underlying cause before fitting a replacement, or the new window may fail again.</p>
-            <p><strong>Suspected vacuum leak:</strong> Review pump-down and pressure-rise behavior, inspect accessible seals using the approved procedure and have a qualified vacuum technician localize the leak. Replace damaged seals, verify seating and perform the manufacturer's vacuum acceptance test before plasma operation.</p>
-            <h3>5. Preventive maintenance checklist</h3>
-            <ul>
-              <li>Review quartz-window and microwave-related alarms.</li><li>Inspect for cracks, chips, deposits and discoloration.</li><li>Check cooling status and alarms where applicable.</li><li>Review pump-down and pressure stability.</li><li>Inspect accessible sealing areas for damage.</li><li>Confirm the correct window part number after replacement.</li><li>Record condition, maintenance date and required acceptance checks.</li>
-            </ul>
-            <h3>6. Safety: when to stop operation</h3>
-            <p>Stop the process and follow the machine's shutdown procedure if the window cracks or may be structurally damaged, microwave leakage is suspected, a safety interlock trips, cooling is lost, smoke/burning odor/arcing occurs or vacuum/pressure behavior exceeds permitted limits. Never bypass interlocks or open a hot or evacuated chamber. Microwave equipment may retain hazardous high voltage and stored energy after power is switched off; use the machine-specific isolation and lockout/tagout procedure.</p>
-            <h3>7. When should the window be replaced?</h3>
-            <p>Replace or request manufacturer evaluation for cracks, critical chips, permanent surface deterioration, failed vacuum or microwave acceptance checks, damage that approved cleaning cannot resolve, or when service-life/inspection criteria are exceeded. Do not decide based on plasma color alone; gas composition, pressure, power coupling and process conditions can also change plasma appearance.</p>
-            <h3>8. Service report — Sweksha CVD Diamond Machine Service &amp; Consulting</h3>
-            <p>Record machine manufacturer/model; window material and part number; reported symptom; exact alarm and time; pump-down/pressure observations; cooling flow and temperature observations; forward/reflected-power and interlock history; inspection or approved cleaning/replacement performed; required verification results; and final status (released for operation or held for further repair).</p>
-            <p><strong>Technical conclusion:</strong> Quartz window faults can arise from thermal stress, contamination, seal failure, incorrect installation, cooling problems or abnormal microwave coupling. Identify and correct the root cause rather than simply cleaning or replacing the window. Confirm the reactor's exact design and service manual before work.</p>
-          </div>
-        </details>
+        
 
-        <details id="mfc-flow-detail" data-category="gas" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
-          <summary style="color:#23c7b7">MFC Flow Error — Causes, Working Principle, Troubleshooting &amp; Solutions</summary>
-          <div style="padding-top:16px;color:#d7e6f2">
-            <h3>MFC Flow Error in CVD Diamond Machine</h3>
-            <p>In a CVD (Chemical Vapor Deposition) diamond machine, an MFC (Mass Flow Controller) controls how much gas enters the reactor chamber. If an MFC flow error occurs, actual gas flow may not match the machine controller or HMI setpoint. This can contribute to unstable chamber pressure, incorrect gas composition, plasma instability, poor diamond-growth conditions or an automatic shutdown. A flow error does not automatically mean the MFC itself is defective.</p>
+        
+        
+        
+      
 
-            <h3>1. What Is an MFC?</h3>
-            <p>An MFC is installed in a gas supply line to measure and regulate a gas such as Hydrogen (H₂), Methane (CH₄), Argon (Ar), Nitrogen (N₂) or Oxygen (O₂), where used. An MFC generally contains a flow sensor, control valve and electronic control circuitry.</p>
-            <p>The machine controller sends a flow setpoint; the MFC adjusts its valve to approach that requested flow. For example, if methane is set to 20 sccm and actual flow is 12 sccm, the difference is 8 sccm. If that deviation exceeds the machine's permitted tolerance for the specified time, a flow error may appear. The alarm wording and tolerance vary by MFC manufacturer and machine software.</p>
-
-            <h3>2. How Does an MFC Work?</h3>
-            <figure style="margin:0 0 22px;padding:16px;border:1px solid #24415f;border-radius:14px;background:#071522">
-              <svg viewBox="0 0 760 210" role="img" aria-labelledby="mfc-flow-title mfc-flow-desc" style="display:block;width:100%;height:auto;max-height:250px">
-                <title id="mfc-flow-title">Gas supply through MFC to CVD reactor</title>
-                <desc id="mfc-flow-desc">A gas cylinder and regulator feed a gas line, then an MFC, and finally the CVD reactor chamber.</desc>
-                <defs><marker id="mfc-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#23c7b7"/></marker></defs>
-                <g stroke="#23c7b7" stroke-width="5" fill="none" marker-end="url(#mfc-arrow)"><path d="M145 90 H205"/><path d="M355 90 H415"/><path d="M565 90 H625"/></g>
-                <g fill="#102b40" stroke="#7890a8" stroke-width="3"><rect x="25" y="45" width="120" height="95" rx="14"/><rect x="205" y="45" width="150" height="95" rx="14"/><rect x="415" y="35" width="150" height="115" rx="14" stroke="#23c7b7"/><rect x="625" y="45" width="110" height="95" rx="14"/></g>
-                <g fill="#eef6ff" font-size="17" text-anchor="middle"><text x="85" y="83">Gas supply</text><text x="85" y="108" font-size="14">Cylinder</text><text x="280" y="83">Regulator</text><text x="280" y="108" font-size="14">Pressure</text><text x="490" y="78">MFC</text><text x="490" y="103" font-size="14">Sensor + valve</text><text x="680" y="83">CVD reactor</text><text x="680" y="108" font-size="14">Chamber</text></g>
-                <text x="380" y="185" fill="#a9bfd4" font-size="14" text-anchor="middle">Setpoint → flow measurement and valve control → actual-flow feedback</text>
-              </svg>
-              <figcaption style="color:#a9bfd4;font-size:13px;text-align:center;margin-top:8px">Illustrative gas-flow path; actual machine arrangement and controls vary.</figcaption>
-            </figure>
-            <ol><li>Operator enters a gas-flow setpoint.</li><li>Controller sends it to the MFC through its electrical or communication interface.</li><li>Gas enters the MFC from the upstream supply.</li><li>MFC sensor measures flow; its control circuit compares actual flow with the requested value.</li><li>The valve adjusts to reduce the difference, and actual flow is reported to the controller.</li></ol>
-            <p>If the MFC cannot achieve the requested flow, the machine may report a flow deviation, low-flow or high-flow alarm, or communication error.</p>
-
-            <h3>3. Symptoms and What They May Indicate</h3>
-            <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Error / symptom</th><th>Possible indication</th></tr></thead><tbody>
-              <tr><td>Actual flow below setpoint</td><td>Supply restriction, insufficient pressure, valve issue or sensor problem</td></tr>
-              <tr><td>Actual flow above setpoint</td><td>Valve not regulating, incorrect signal or sensor issue</td></tr>
-              <tr><td>Flow remains at zero</td><td>No gas supply, closed valve, electrical fault or MFC not enabled</td></tr>
-              <tr><td>Flow fluctuates</td><td>Unstable gas pressure, regulator issue, control instability or intermittent signal</td></tr>
-              <tr><td>Flow does not respond to setpoint</td><td>Stuck valve, communication problem or control-signal fault</td></tr>
-              <tr><td>MFC communication error</td><td>Wiring, power, communication bus or controller configuration</td></tr>
-              <tr><td>Error only during plasma</td><td>Changing gas demand or chamber pressure; verify process and pressure-control system</td></tr>
-            </tbody></table></div>
-
-            <h3>4. Why Does an MFC Flow Error Occur?</h3>
-            <h4>A. Gas supply pressure is too low</h4><p>An MFC needs suitable upstream pressure and pressure difference across its control valve. If inlet pressure is too low, the valve may open fully and still not deliver the requested flow. Possible causes include low cylinder pressure, regulator fault, restricted supply, partly closed isolation valve, pressure drop under simultaneous demand or gas-cabinet fault. Compare pressure with the MFC manufacturer's specification and check whether it drops when flow is demanded. Do not increase regulator pressure blindly.</p>
-            <h4>B. Gas line blockage or restriction</h4><p>Filters, tubing, fittings, valves, regulators, manifolds or MFC passages may be restricted by contamination, particles, damaged tubing, incorrect fittings or a partly closed valve. If several MFCs on one supply show low flow, check the common supply/manifold; if only one is affected, the restriction may be local. Never open or remove pressurized gas fittings or filters; follow the manufacturer's safe isolation procedure.</p>
-            <h4>C. MFC control-valve problem</h4><p>Mechanical sticking, contamination, internal damage, actuator/electrical fault, incorrect command or configuration can cause zero flow, poor response, a valve near full opening with low flow, or flow above setpoint. Do not force the valve open or adjust it outside the approved manufacturer procedure. Professional inspection, repair or replacement may be required.</p>
-            <h4>D. Incorrect gas type or MFC configuration</h4><p>MFCs may be calibrated for a particular gas or mixture. An argon-configured device may not accurately measure methane unless properly configured/calibrated for it. Verify model, gas calibration, full-scale range, correction factor, analog scaling and communication settings against original documentation. Do not apply a generic correction factor.</p>
-            <h4>E. Electrical connection or communication failure</h4><p>Loose connectors, damaged cable, incorrect power, interface faults, analog scaling, address or configuration mismatch can cause missing, zero or unrealistic readings, blank displays or intermittent operation. A qualified technician should check power, wiring and diagnostics using the manufacturer's diagram. Do not reconnect energized wiring unless specifically permitted.</p>
-            <h4>F. Sensor malfunction or calibration drift</h4><p>Contamination, sensor damage, drift, wrong gas configuration or operation outside rated pressure, temperature or flow range can make the reported flow inaccurate. Compare with a suitable gas-compatible reference instrument using an approved procedure. Arrange authorized calibration or repair if outside tolerance. Setpoint and actual flow can differ temporarily while the MFC is adjusting; that alone is not proof of a fault.</p>
-
-            <h3>5. Where Does the Fault Originate?</h3>
-            <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Observation</th><th>Possible fault location</th></tr></thead><tbody>
-              <tr><td>All gas flows low</td><td>Common gas supply, regulator or manifold</td></tr>
-              <tr><td>Only one gas flow low</td><td>Individual line, MFC or configuration</td></tr>
-              <tr><td>Flow normal before plasma, unstable during plasma</td><td>Process conditions, gas-supply capacity or interaction with chamber pressure control</td></tr>
-              <tr><td>MFC actual flow correct, chamber pressure unstable</td><td>Throttle valve, vacuum pump, pressure sensor or chamber leakage</td></tr>
-              <tr><td>No display or communication</td><td>Power, wiring, communication bus or MFC electronics</td></tr>
-              <tr><td>Flow reading normal but process results abnormal</td><td>Gas composition, calibration accuracy, gas distribution, chamber conditions or other process variables</td></tr>
-            </tbody></table></div>
-            <p><strong>Important:</strong> MFC flow control and chamber-pressure control are different. The MFC controls gas entering the chamber; the throttle valve and pumping system regulate gas removal and chamber pressure. A chamber-pressure problem does not automatically mean the MFC has failed.</p>
-
-            <h3>6. Step-by-Step Troubleshooting</h3>
-            <ol><li><strong>Safety first:</strong> Record the exact alarm, affected gas, MFC model, setpoint, actual flow and when the error occurs (standby, gas admission, plasma ignition or process). If there is a gas leak, abnormal pressure, unsafe chamber condition or gas-cabinet alarm, follow the facility emergency shutdown procedure.</li><li><strong>Check supply:</strong> Verify gas availability, regulator status, supply alarms and inlet pressure against manufacturer specifications. Investigate insufficient pressure before replacing the MFC.</li><li><strong>Compare flow values:</strong> Determine whether actual flow is zero, low, high, fluctuating or slow to reach setpoint; check controller tolerance and whether the MFC responds.</li><li><strong>Isolate location:</strong> Compare other gas lines and controller signals. One affected line suggests an individual line/MFC; several affected lines suggest common supply or controller.</li><li><strong>Professional testing:</strong> Once safe, a qualified technician can inspect gas lines, connections, configuration, calibration and controller signals under manufacturer procedures. Replace or recalibrate only after identifying the cause.</li></ol>
-
-            <h3>7. MFC Troubleshooting Checklist</h3>
-            <ul><li>Record exact MFC alarm code and affected gas.</li><li>Record flow setpoint and actual reading.</li><li>Verify gas supply pressure against MFC specification.</li><li>Check whether other MFCs on the same supply are affected.</li><li>Check MFC power, communication and controller diagnostics.</li><li>Verify gas selection and MFC configuration.</li><li>Check calibration status and maintenance history.</li><li>Note whether the fault coincides with chamber pressure or plasma changes.</li><li>Inspect for leaks using the approved gas-safety procedure.</li><li>Document fault, corrective action and final test results.</li></ul>
-            <p><button class="btn btn-primary" type="button" onclick="(function(){const t=this.closest('details').querySelector('ul');const text=Array.from(t.querySelectorAll('li')).map(x=>'☐ '+x.textContent).join('\n');const area=document.createElement('textarea');area.value=text;area.style.cssText='width:100%;min-height:220px;margin-top:12px';t.after(area);area.select();document.execCommand('copy');area.setAttribute('aria-label','Copied checklist; select and copy if automatic copying is unavailable');})">Copy checklist</button></p>
-
-            <h3>8. Emergency Safety Stop — When Is It Necessary?</h3>
-            <p>Stop the process and follow the facility emergency procedure if a gas leak alarm activates; hydrogen or another hazardous gas is suspected to leak; gas-cabinet ventilation/exhaust monitoring is unsafe; pressure is outside permitted limits; a safety interlock or emergency shutdown activates; or abnormal gas flow cannot be controlled safely.</p>
-            <p>Evacuate when required by the facility alarm procedure and notify safety or gas-system personnel. Do not repair a leak, override an interlock, bypass an MFC alarm or open pressurized gas lines. Hydrogen and methane are flammable; some process gases may be toxic or otherwise hazardous. Gas-specific procedures are essential.</p>
-
-            <h3>9. How to Prevent MFC Flow Errors</h3>
-            <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Maintenance activity</th><th>Purpose</th></tr></thead><tbody><tr><td>Monitor supply pressure</td><td>Prevent insufficient or unstable inlet pressure</td></tr><tr><td>Maintain regulators and filters</td><td>Reduce contamination and restrictions</td></tr><tr><td>Inspect connectors and communication cables</td><td>Prevent intermittent signals and communication errors</td></tr><tr><td>Verify gas configuration</td><td>Avoid incorrect flow measurements</td></tr><tr><td>Follow calibration schedules</td><td>Maintain measurement accuracy</td></tr><tr><td>Record flow-deviation trends</td><td>Identify deterioration early</td></tr><tr><td>Maintain vacuum and pressure-control systems</td><td>Reduce process-related pressure instability</td></tr></tbody></table></div>
-            <p>Maintenance intervals should follow the MFC manufacturer's recommendations and the machine's operating conditions.</p>
-
-            <h3>10. Frequently Asked Questions</h3>
-            <h4>Why is my MFC flow showing zero?</h4><p>Possible causes include no gas supply, insufficient inlet pressure, closed or faulty valve, electrical issue or communication problem. Check alarms and supply condition before concluding the MFC is defective.</p>
-            <h4>Why does actual flow remain below setpoint?</h4><p>The MFC may lack inlet pressure or available gas flow. A restricted line, faulty valve, incorrect gas configuration or sensor malfunction may also cause it.</p>
-            <h4>Can a vacuum pump problem cause an MFC flow error?</h4><p>A pump problem can affect chamber pressure and process conditions and may indirectly contribute to unstable flow behavior or related alarms. The vacuum pump does not directly control the MFC setpoint; use gas-flow and pressure diagnostics to establish the cause.</p>
-            <h4>Should I replace the MFC whenever a flow error appears?</h4><p>No. First check gas supply, regulator, line restriction, communication, configuration and the MFC itself. Replacing a functioning MFC will not fix an upstream supply fault.</p>
-            <p style="margin-top:18px">For service support, share the machine model, exact alarm, affected gas, setpoint/actual-flow readings, recent changes and relevant photos or screenshots through the service request or WhatsApp contact on this website.</p>
-          </div>
-        </details>
-        <details id="gas-line-purity-detail" data-category="gas" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
-          <summary style="color:#23c7b7">Gas Line / Gas Purity Problem — Causes, Working Principle, Fault Locations, Troubleshooting &amp; Solutions</summary>
-          <div style="padding-top:16px;color:#d7e6f2">
-            <h3>Gas Line / Gas Purity Problem in CVD Diamond Machines</h3>
-            <p>In a CVD (Chemical Vapor Deposition) diamond machine, gas-line and gas-purity problems can directly affect diamond growth. The reactor requires gases with the correct composition, controlled flow and suitable purity. A contaminated, leaking or blocked line, or gas with unsuitable purity, may cause unstable plasma, incorrect gas flow, abnormal chamber pressure, poor diamond quality or process failure. This guide explains the gas-delivery system, likely causes, fault locations and safe diagnosis.</p>
-
-            <h3>1. What Is a Gas-Line Problem?</h3>
-            <p>A gas-line problem occurs when gas cannot travel from its source to the reactor in the required quantity, pressure or condition. Examples include low supply pressure, blocked line/filter, leaking fitting, regulator instability, fluctuating flow, incorrect gas connection, or moisture, oil, particles and other contaminants in the gas path.</p>
-
-            <h3>2. What Is a Gas-Purity Problem?</h3>
-            <p>Gas purity describes how much of the supplied gas is the intended gas and how much consists of unwanted substances. Methane may contain moisture, oxygen, nitrogen or other contaminants; hydrogen may acquire impurities from the source, regulator, tubing or maintenance work. Even if an MFC reports the correct flow, the gas may still be contaminated.</p>
-            <p><strong>Important:</strong> Correct flow does not automatically mean correct gas purity. A line can deliver 100 sccm at the expected pressure while its gas composition remains unsuitable. The relevant impurity limits depend on the process and gas specification.</p>
-
-            <h3>3. How Does the Gas Supply System Work?</h3>
-            <figure style="margin:0 0 22px;padding:16px;border:1px solid #24415f;border-radius:14px;background:#071522">
-              <svg viewBox="0 0 760 220" role="img" aria-labelledby="gas-path-title gas-path-desc" style="display:block;width:100%;height:auto;max-height:260px">
-                <title id="gas-path-title">CVD gas delivery system flow path</title>
-                <desc id="gas-path-desc">Gas source connects to regulator and isolation valves, gas line and filter, MFC, and the reactor chamber.</desc>
-                <defs><marker id="gas-path-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#23c7b7"/></marker></defs>
-                <g stroke="#23c7b7" stroke-width="5" fill="none" marker-end="url(#gas-path-arrow)"><path d="M145 92 H190"/><path d="M340 92 H385"/><path d="M535 92 H580"/></g>
-                <g fill="#102b40" stroke="#7890a8" stroke-width="3"><rect x="20" y="45" width="125" height="95" rx="13"/><rect x="190" y="45" width="150" height="95" rx="13"/><rect x="385" y="45" width="150" height="95" rx="13" stroke="#23c7b7"/><rect x="580" y="45" width="160" height="95" rx="13"/></g>
-                <g fill="#eef6ff" font-size="17" text-anchor="middle"><text x="82" y="82">Gas source</text><text x="82" y="108" font-size="14">Cylinder / cabinet</text><text x="265" y="82">Regulator + valves</text><text x="265" y="108" font-size="14">Pressure control</text><text x="460" y="82">Gas line + MFC</text><text x="460" y="108" font-size="14">Filter / flow control</text><text x="660" y="82">CVD reactor</text><text x="660" y="108" font-size="14">Chamber</text></g>
-                <text x="380" y="185" fill="#a9bfd4" font-size="14" text-anchor="middle">Supply → regulated pressure → controlled gas flow → reactor</text>
-              </svg>
-              <figcaption style="color:#a9bfd4;font-size:13px;text-align:center;margin-top:8px">Illustrative layout only; component order and arrangement vary by reactor.</figcaption>
-            </figure>
-            <p>A typical system includes a gas cylinder, gas cabinet or approved bulk source; pressure regulator and isolation valves; gas line, fittings and filters; MFC; and CVD reactor chamber. The gas source supplies gas, the regulator provides the required pressure range, the line transports it, and the MFC measures and controls flow before gas enters the chamber. The vacuum pump and throttle valve help control chamber pressure by removing gas; they do not replace the regulator or MFC.</p>
-            <ol><li>Gas is supplied from its designated source.</li><li>The regulator reduces supply pressure to the required operating range.</li><li>Gas travels through designated lines and fittings.</li><li>The MFC measures and regulates flow.</li><li>Gas enters the reactor chamber for the process.</li><li>The gas mixture is used under controlled chamber pressure and temperature.</li></ol>
-
-            <h3>4. Why Do Gas-Line and Gas-Purity Problems Occur?</h3>
-            <h4>A. Gas supply pressure is too low</h4>
-            <p>Insufficient upstream pressure or pressure difference across the MFC valve may prevent the requested flow. Possible causes include a nearly empty cylinder, faulty or incorrectly configured regulator, restricted supply, partly closed valve, or pressure drop when several lines operate.</p>
-            <p><strong>Symptoms:</strong> MFC actual flow below setpoint; unstable flow when process starts; several MFCs on the same supply showing low flow; or alarms during high demand.</p>
-            <p><strong>Checks:</strong> Record supply and MFC inlet pressure; compare with the manufacturer's specifications; observe whether pressure drops when flow is requested; compare other lines on the same supply; and arrange regulator/supply inspection if unstable. Do not raise regulator pressure without verifying the rated limits of the entire system.</p>
-            <h4>B. Gas line leakage</h4>
-            <p>Leak locations may include tubing connections, compression fittings, regulator connections, valve stems or seals, MFC inlet/outlet and reactor gas inlet. Causes include damaged tubing, incorrect fittings, damaged seals, vibration, corrosion, contamination on sealing surfaces or improper installation.</p>
-            <p><strong>Symptoms:</strong> flow not reaching expected value, unexpected pressure decrease, higher-than-expected gas consumption, gas detector/facility alarm, or unstable flow/pressure. A leak may not be visible or smellable; absence of odor does not establish safety.</p>
-            <p><strong>Correction:</strong> A qualified gas-system technician must isolate and make the system safe, inspect and repair or replace defective parts using the approved procedure, then perform the specified leak test and verify safe operation. Do not tighten pressurized fittings or use an open flame to find leaks.</p>
-            <h4>C. Gas-line contamination</h4>
-            <p>Contamination can enter during installation, maintenance, cylinder changes or operation. Common contaminants and possible sources include:</p>
-            <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Contaminant</th><th>Possible source</th></tr></thead><tbody><tr><td>Moisture / water vapor</td><td>Inadequately dried line, contaminated gas or improper maintenance</td></tr><tr><td>Oxygen</td><td>Air entering through a leak or during maintenance</td></tr><tr><td>Nitrogen</td><td>Air contamination or incorrect gas connection</td></tr><tr><td>Particles</td><td>Dirty tubing, damaged filters or construction debris</td></tr><tr><td>Oil / hydrocarbons</td><td>Incompatible lubricants, contaminated components or unsuitable equipment</td></tr><tr><td>Cleaning residues</td><td>Inadequate cleaning or drying after maintenance</td></tr></tbody></table></div>
-            <p>Depending on contaminant, concentration, process and reactor design, impurities may change plasma chemistry, growth rate, film quality or repeatability; contaminate the chamber or substrate; cause instability; or increase cleaning needs. Effects differ by impurity and process.</p>
-            <h4>D. Incorrect gas connection or cylinder identification</h4>
-            <p>Possible causes include the wrong cylinder connected, missing/unclear labels, incorrect line identification, maintenance connection error, or MFC configured for a different gas. Symptoms may include unexpected flow/pressure, abnormal plasma, unusual MFC readings or mismatch between gas identity and recipe.</p>
-            <p>Verify gas identity, cylinder label, line identification, MFC configuration and recipe against approved gas-system documentation. Never identify an unknown gas by opening a valve or smelling it.</p>
-            <h4>E. Moisture or air entering after maintenance</h4>
-            <p>After gas-line installation, regulator/MFC/filter replacement, tubing disconnection or chamber gas-line modification, air, moisture, particles or cleaning residues may remain if the approved maintenance and commissioning procedure was not completed.</p>
-            <p>Follow the manufacturer's approved cleaning, drying, purging and commissioning procedure for the specific gas, line design and contamination risk. Purging requires specified gas, equipment, ventilation, exhaust and safety controls; do not improvise a purge procedure.</p>
-            <h4>F. Wrong gas purity grade</h4>
-            <p>A gas may be chemically correct but still contain too much moisture, oxygen or another impurity for the process. Investigate by checking supplier certificate of analysis/conformity where available, the purity grade required by the reactor manufacturer, source identification, and compatibility of regulators, valves, tubing, filters and MFC. If needed, arrange appropriate gas analysis through a qualified laboratory or service provider. A stated purity such as 99.999% is not automatically suitable for every process; requirements depend on individual impurity limits.</p>
-
-            <h3>5. How to Identify the Source of the Problem</h3>
-            <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Observation</th><th>Possible source</th></tr></thead><tbody><tr><td>Several gas lines have low flow</td><td>Common supply, regulator or manifold</td></tr><tr><td>Only one gas line has low flow</td><td>Individual regulator, line, filter or MFC</td></tr><tr><td>Correct flow but poor diamond growth</td><td>Gas purity, composition, process settings or reactor condition</td></tr><tr><td>Unstable flow and fluctuating supply pressure</td><td>Regulator, supply capacity or line restriction</td></tr><tr><td>Purity issue after maintenance</td><td>Residual air/moisture, contamination or incorrect maintenance procedure</td></tr><tr><td>Unexpected pressure drop or gas alarm</td><td>Possible leak or supply fault; treat as a safety issue</td></tr><tr><td>MFC normal but gas analysis fails</td><td>Gas contamination, incorrect source or analyzer issue</td></tr></tbody></table></div>
-            <p><strong>Key diagnostic point:</strong> Flow and purity are different. A flow problem concerns the quantity delivered; a purity problem concerns gas composition. Both can occur together.</p>
-
-            <h3>6. Step-by-Step Troubleshooting Procedure</h3>
-            <ol><li><strong>Safety assessment:</strong> Record gas name/source, exact alarm, supply pressure, MFC setpoint and actual flow. If a leak alarm, suspected hazardous release or abnormal pressure occurs, stop the process and follow the facility emergency procedure.</li><li><strong>Verify gas identity:</strong> Confirm source/cylinder identification, line labels and approved recipe. If gas identity is uncertain, do not operate.</li><li><strong>Check pressure and flow:</strong> Compare supply pressure, inlet pressure and actual flow with manufacturer specifications. If inlet pressure is insufficient, investigate supply/regulator before replacing an MFC.</li><li><strong>Check affected line:</strong> Use normal machine diagnostics to compare the line with other lines. Do not swap gas lines or connect different gases to an MFC as a test.</li><li><strong>Verify purity:</strong> Review gas specification, supplier documentation and whether the fault followed cylinder replacement or maintenance. Arrange qualified gas analysis if needed.</li><li><strong>Repair and validation:</strong> A qualified technician repairs the fault, performs required leak/purity checks and verifies flow/pressure response under approved procedures. Record final test results before production release.</li></ol>
-
-            <h3>7. Gas-Line and Purity Maintenance Checklist</h3>
-            <p>Use this checklist during CVD diamond machine maintenance.</p>
-            <ul><li>Confirm correct gas source and cylinder identification.</li><li>Verify gas supply pressure against equipment specification.</li><li>Review gas-line and regulator maintenance history.</li><li>Check MFC setpoint and actual-flow readings.</li><li>Review supplier purity documentation.</li><li>Check whether the problem began after maintenance or cylinder replacement.</li><li>Verify approved leak-test and commissioning records.</li><li>Arrange gas-purity analysis if contamination is suspected.</li><li>Confirm flow and pressure stability after authorized repairs.</li><li>Document root cause and corrective action.</li></ul>
-
-            <h3>8. Emergency Safety Stop</h3>
-            <p>Stop the CVD process and follow the facility emergency procedure if a gas detector/gas cabinet alarm activates; a line is damaged or hazardous release is suspected; hydrogen or methane may be leaking; supply pressure exceeds permitted limits; a gas safety interlock activates; or flow cannot be controlled safely.</p>
-            <p>For a suspected leak, evacuate as directed by facility procedure and notify trained gas-system personnel. Do not repair a leaking line, tighten pressurized fittings, bypass an interlock or manually override an alarm. Hydrogen and methane are flammable; other process gases may be toxic or present additional hazards. Follow gas supplier safety documentation and machine instructions.</p>
-
-            <h3>9. How to Prevent Gas-Line and Gas-Purity Problems</h3>
-            <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Preventive maintenance</th><th>Benefit</th></tr></thead><tbody><tr><td>Use gas grades specified for process</td><td>Reduces risk of unsuitable purity</td></tr><tr><td>Maintain regulators and filters</td><td>Helps maintain stable delivery</td></tr><tr><td>Use compatible high-purity components</td><td>Reduces contamination risk</td></tr><tr><td>Follow approved cleaning/commissioning</td><td>Minimizes moisture, air and particles</td></tr><tr><td>Verify gas identity during cylinder changes</td><td>Prevents incorrect connections</td></tr><tr><td>Monitor pressure and MFC trends</td><td>Helps identify supply problems early</td></tr><tr><td>Perform scheduled leak testing</td><td>Helps maintain system integrity</td></tr><tr><td>Keep supplier documentation</td><td>Supports purity investigations</td></tr><tr><td>Document maintenance and repairs</td><td>Helps find recurring contamination sources</td></tr></tbody></table></div>
-            <p>Maintenance intervals and purity acceptance limits must follow reactor-manufacturer requirements and the particular gas/process recipe.</p>
-
-            <h3>10. Frequently Asked Questions</h3>
-            <h4>Can a gas-purity problem occur when MFC flow is normal?</h4><p>Yes. An MFC controls flow but does not necessarily detect every contaminant. Correct flow can still contain moisture, air or another impurity.</p>
-            <h4>Why can purity become poor after gas-line fitting?</h4><p>Air, moisture, particles or cleaning residues may enter during maintenance. Incorrect installation or unsuitable components can also introduce contamination. Clean, dry, test and commission only under the approved procedure.</p>
-            <h4>Can a gas leak cause an MFC flow error?</h4><p>Yes. A leak can change supply pressure and flow conditions. Low-flow alarms can also come from restriction, low supply pressure or MFC faults; diagnostics must establish the cause.</p>
-            <h4>Can gas purity affect diamond quality?</h4><p>Yes. Depending on gas and impurity, contamination may change plasma chemistry, deposition conditions and growth results. Effects depend on concentration and process conditions.</p>
-            <h4>Should the complete gas line be replaced if purity is poor?</h4><p>Not automatically. Identify the contamination source first; it may be the supply, regulator, filter, tubing, MFC, maintenance procedure or reactor. Clean, repair or replace affected parts as appropriate, then qualify the system.</p>
-            <p style="margin-top:18px">For service support, share the machine model, exact alarm, gas identity, setpoint/actual-flow readings, recent maintenance changes and relevant photos or screenshots using the service contact details on this website.</p>
-          </div>
-        </details>
-        <details id="vacuum-leak-detail" data-category="vacuum" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
-          <summary style="color:#23c7b7">Vacuum Leak Troubleshooting — Causes, Detection, Repair &amp; Prevention</summary>
-          <div style="padding-top:16px;color:#d7e6f2">
-            <h3>What Is a Vacuum Leak?</h3>
-            <p>A vacuum leak occurs when unwanted gas or atmospheric air enters a vacuum chamber, pipeline, or vacuum system through a damaged seal, loose connection, faulty valve, or other defective component. In a CVD (Chemical Vapor Deposition) diamond machine, maintaining the required chamber pressure and controlled gas environment is essential for stable diamond growth. Unwanted air can cause pressure instability, longer pump-down times and process disturbances, affecting the performance and reliability of the plant.</p>
-
-            <h3>Common Causes of Vacuum Leaks</h3>
-            <h4>A. Damaged O-Rings and Seals</h4>
-            <p>O-rings and vacuum seals are installed on chamber doors, flanges and other vacuum connections. Leaks may occur when an O-ring is cut, cracked, damaged, hardened, displaced or incorrectly installed; when dust, diamond powder or other contamination is present on sealing surfaces; or when the wrong seal size or material is used.</p>
-            <h4>B. Vacuum Pipeline and Hose Leakage</h4>
-            <p>Possible causes include cracked or damaged hoses, loose flange connections, improperly tightened clamps, damaged pipe joints or fittings, corrosion and mechanical damage. Even a small connection leak can affect chamber pressure and pumping performance.</p>
-            <h4>C. Vacuum Pump Problems</h4>
-            <p>Poor vacuum may be caused by pump performance rather than a chamber leak. Check for contaminated or degraded oil in oil-sealed pumps, worn internal seals or valves, blocked inlet or exhaust, reduced pumping capacity, incorrect operation or inadequate maintenance. Pump performance and chamber leakage should be evaluated separately.</p>
-            <h4>D. Vacuum Valve Leakage</h4>
-            <p>Isolation, throttle or other vacuum control valves may not close completely because of a damaged seat or seal, contamination, actuator problems or incorrect control signals. A faulty valve can cause pressure fluctuations, unwanted gas flow or difficulty maintaining chamber pressure.</p>
-            <h4>E. Chamber Feedthrough and Fitting Leakage</h4>
-            <p>Electrical feedthroughs, gas fittings and chamber-wall connections may leak because of damaged seals, loose or defective fittings, incorrect installation, damaged sealing surfaces or worn connection components.</p>
-
-            <h3>Symptoms and Possible Causes</h3>
-            <ul>
-              <li><strong>Chamber does not reach required vacuum:</strong> leak, pump problem or excessive gas load.</li>
-              <li><strong>Pressure increases unexpectedly:</strong> air ingress, outgassing or valve leakage.</li>
-              <li><strong>Pressure fluctuates continuously:</strong> leak, unstable gas flow or pressure-control problem.</li>
-              <li><strong>Pump-down time becomes longer:</strong> leak, pump degradation or contamination.</li>
-              <li><strong>CVD process becomes unstable:</strong> pressure variation or gas-control disturbance.</li>
-              <li><strong>Pump operates longer than usual:</strong> increased gas load or reduced pumping performance.</li>
-            </ul>
-            <p>If a chamber previously reached its specified vacuum in 30 minutes but now takes 60 minutes, inspect the vacuum system. These times are illustrative; actual pump-down time depends on chamber volume, pump capacity, system condition and operating requirements.</p>
-
-            <h3>How to Detect a Vacuum Leak</h3>
-            <h4>1. Check the Pressure Reading</h4>
-            <p>Inspect the vacuum gauge or pressure sensor. Record current chamber pressure, whether pressure decreases after pump startup, whether it remains stable and whether it increases unexpectedly. Confirm that the sensor reading is reliable; a faulty sensor can lead to incorrect diagnosis.</p>
-            <h4>2. Perform a Visual Inspection</h4>
-            <p>Inspect chamber doors and flanges, O-rings and sealing surfaces, vacuum pipes and flexible hoses, valve connections, fittings, feedthroughs and other chamber connections. Look for cracks, damaged seals, contamination and loose or defective connections.</p>
-            <h4>3. Perform a Pump-Down Test</h4>
-            <ol><li>Place the machine in the appropriate safe condition.</li><li>Start the pump according to the machine procedure.</li><li>Record chamber pressure at regular intervals.</li><li>Compare results with machine specifications or previous records.</li></ol>
-            <p>A slow pump-down does not automatically confirm a leak. Outgassing, contamination and pump performance can also affect the result.</p>
-            <h4>4. Perform a Pressure-Rise Test</h4>
-            <ol><li>Pump the chamber down to the specified test pressure.</li><li>Isolate it from the pump using the approved procedure.</li><li>Record pressure over a defined period.</li><li>Compare or calculate the pressure increase rate.</li></ol>
-            <p>A pressure rise beyond the acceptable limit indicates that further investigation is required, but does not always identify the exact leak location.</p>
-
-            <h3>How to Repair a Vacuum Leak</h3>
-            <h4>A. Replace Damaged O-Rings and Seals</h4>
-            <ol><li>Shut down the machine safely.</li><li>Bring the chamber to atmospheric pressure using the approved procedure.</li><li>Remove the damaged seal and clean the groove and mating surfaces.</li><li>Inspect for scratches, contamination or damage.</li><li>Install the correct replacement seal specified for the machine.</li><li>Close the chamber and perform a vacuum test.</li></ol>
-            <h4>B. Repair Vacuum Pipelines and Fittings</h4>
-            <ol><li>Identify the defective pipe, hose or connection.</li><li>Isolate and depressurize the system safely.</li><li>Replace damaged hoses or defective fittings.</li><li>Inspect flange surfaces and sealing components.</li><li>Tighten connections to manufacturer's specifications.</li><li>Perform a vacuum test after repair.</li></ol>
-            <p>Ordinary adhesive or general-purpose tape should not be used as a permanent vacuum-pipeline repair.</p>
-            <h4>C. Repair Vacuum Valves</h4>
-            <ol><li>Inspect the valve seat and internal seals.</li><li>Check for contamination or damage.</li><li>Replace defective sealing components.</li><li>Inspect actuator and control signals.</li><li>Verify opening and closing operation.</li><li>Test the valve and vacuum system again, following the manufacturer's instructions.</li></ol>
-            <h4>D. Perform Vacuum Pump Maintenance</h4>
-            <p>Check pump oil where applicable, inlet and exhaust, internal seals and valves, contamination or blockage, and pump performance. Service or repair as required. Pump maintenance and chamber leak repair are separate activities; evaluate both before identifying the final cause.</p>
-
-            <h3>Helium Leak Detection</h3>
-            <p>Helium leak detection is a professional method for locating small vacuum leaks. A helium leak detector identifies helium entering the system and helps locate the defective sealing point.</p>
-            <ol><li>Prepare the system under an approved test procedure.</li><li>Set up the detector according to its manufacturer's instructions.</li><li>Inspect potential leak locations, including chamber seals, flanges, valves and feedthroughs.</li><li>Use the detector response to locate the leak.</li><li>Repair the defective component and repeat the test to verify the repair.</li></ol>
-
-            <h3>Verification After Repair</h3>
-            <ul><li>Confirm the chamber reaches the specified base pressure.</li><li>Check pump-down time against acceptable limits.</li><li>Confirm pressure-rise results meet required limits.</li><li>Verify normal vacuum-pump operation and reliable sensor readings.</li><li>Confirm gas flow and chamber-pressure control are stable.</li><li>Check machine safety interlocks.</li></ul>
-            <p>Keep a service record of the leak location, repaired components, test conditions and final pressure readings.</p>
-
-            <div class="defect-note danger"><strong>Important Safety Precautions:</strong> Shut down the process according to machine procedure, isolate relevant gas supplies, safely manage hydrogen, methane and other process gases, and allow high-voltage power supplies and microwave systems to reach a safe condition. Confirm the chamber is at atmospheric pressure before opening it. Never loosen a vacuum fitting or chamber connection while the system is under vacuum. Helium testing requires suitable equipment, controlled gas supply and an approved procedure. Safely isolate and purge process gases before testing; do not introduce helium into an operating process without approval. Follow the manufacturer's maintenance instructions and applicable site safety procedures.</div>
-          </div>
-        </details>
-      <details id="microwave-rf-power-detail" data-category="microwave" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
-<summary style="color:#23c7b7">Microwave / RF Power Fault — Causes, Working Principle, Fault Locations, Troubleshooting &amp; Solutions</summary>
-<div style="padding-top:16px;color:#d7e6f2">
-<h3>Microwave / RF Power Fault in CVD Diamond Machines</h3>
-<p><strong>Causes, working principle, fault locations, troubleshooting, and solutions</strong></p>
-<p>In a CVD (Chemical Vapor Deposition) diamond machine, the microwave or RF power system provides the energy needed to create and maintain plasma inside the reactor chamber. If the system develops a fault, plasma may fail to ignite, become unstable, or shut down during the process. This can affect gas dissociation, process temperature, diamond growth rate, and overall machine performance.</p>
-<div class="defect-note" style="margin:18px 0;padding:14px;background:#071522;border:1px solid #24415f;border-radius:14px">
-<p style="margin:0 0 10px"><strong>Diagram 1 — Microwave power delivery (simplified)</strong></p>
-<svg viewBox="0 0 760 250" role="img" aria-label="Microwave generator feeds waveguide and coupling into reactor plasma; reflected power protection and cooling are monitored" style="width:100%;height:auto;display:block">
-<defs><marker id="mwArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#23c7b7"/></marker></defs>
-<g fill="#102b40" stroke="#23c7b7" stroke-width="2"><rect x="18" y="78" width="132" height="74" rx="10"/><rect x="202" y="78" width="142" height="74" rx="10"/><rect x="396" y="78" width="142" height="74" rx="10"/><rect x="590" y="78" width="150" height="74" rx="10"/></g>
-<g fill="#eef6ff" font-size="16" text-anchor="middle"><text x="84" y="108">Microwave</text><text x="84" y="130">generator</text><text x="273" y="108">Waveguide</text><text x="273" y="130">delivery</text><text x="467" y="108">Coupling /</text><text x="467" y="130">tuning</text><text x="665" y="108">Reactor</text><text x="665" y="130">plasma</text></g>
-<g stroke="#23c7b7" stroke-width="3" fill="none" marker-end="url(#mwArrow)"><path d="M150 115 H198"/><path d="M344 115 H392"/><path d="M538 115 H586"/></g>
-<path d="M665 157 V196 H84 V157" stroke="#f4b860" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-<g fill="#f4b860" font-size="14" text-anchor="middle"><text x="370" y="218">Reflected power / protection monitoring (system-dependent)</text></g>
-<text x="380" y="30" fill="#9db6ca" font-size="13" text-anchor="middle">Conceptual overview — exact components vary by machine</text>
-</svg>
-<p style="margin:10px 0 0"><strong>Cooling and interlocks</strong> protect the generator and should remain active; never bypass them.</p>
-</div>
-<div class="defect-note" style="margin:18px 0;padding:14px;background:#071522;border:1px solid #24415f;border-radius:14px">
-<p style="margin:0 0 10px"><strong>Diagram 2 — RF power delivery (simplified)</strong></p>
-<svg viewBox="0 0 760 230" role="img" aria-label="RF generator connects through matching network and RF cable to electrode and plasma chamber" style="width:100%;height:auto;display:block">
-<defs><marker id="rfArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#23c7b7"/></marker></defs>
-<g fill="#102b40" stroke="#23c7b7" stroke-width="2"><rect x="20" y="72" width="150" height="78" rx="10"/><rect x="225" y="72" width="150" height="78" rx="10"/><rect x="430" y="72" width="120" height="78" rx="10"/><rect x="605" y="52" width="135" height="118" rx="10"/></g>
-<g fill="#eef6ff" font-size="16" text-anchor="middle"><text x="95" y="103">RF generator</text><text x="300" y="103">Matching</text><text x="300" y="125">network</text><text x="490" y="103">RF cable /</text><text x="490" y="125">electrode</text><text x="672" y="96">Reactor</text><text x="672" y="118">chamber +</text><text x="672" y="140">plasma</text></g>
-<g stroke="#23c7b7" stroke-width="3" fill="none" marker-end="url(#rfArrow)"><path d="M170 111 H221"/><path d="M375 111 H426"/><path d="M550 111 H601"/></g>
-<path d="M672 174 V202 H95 V154" stroke="#f4b860" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-<text x="380" y="222" fill="#f4b860" font-size="14" text-anchor="middle">Forward / reflected power and matching status are diagnostic indicators</text>
-</svg>
-<p style="margin:10px 0 0">A matching network helps transfer power to the plasma load. The microwave and RF layouts are not interchangeable.</p>
-</div><p><strong>Important safety warning:</strong> Microwave and RF power systems can contain lethal high voltage, stored electrical energy, and hazardous electromagnetic radiation. Internal power supply, magnetron, RF amplifier, waveguide, and matching-network repairs must be performed by trained technicians following the equipment manufacturer's procedures. Never operate a microwave or RF system with covers, shielding, interlocks, or waveguide connections removed.</p>
-<h3>1. What is a microwave / RF power fault?</h3>
-<p>A fault occurs when the machine cannot generate, deliver, or control the required electromagnetic power. Common examples include:</p>
-<ul><li>Microwave generator does not start.</li><li>Magnetron does not generate required microwave power.</li><li>RF generator fails to produce required output.</li><li>Forward power is lower than setpoint or reflected power is too high.</li><li>Plasma does not ignite, ignites but becomes unstable, or shuts down.</li><li>Power drops during deposition or a generator alarm appears.</li></ul>
-<p>The exact fault depends on whether the machine uses a microwave generator, magnetron-based microwave source, or RF generator.</p>
-<h3>2. How does microwave / RF power work?</h3>
-<p><strong>A. Microwave power system:</strong> A typical system contains a microwave power generator, power supply, waveguide, circulator/isolator and reflected-power protection (where fitted), tuning or coupling system, and reactor chamber. In many systems a magnetron generates microwave energy; others may use a solid-state source.</p>
-<p><strong>B. RF power system:</strong> Common components include an RF generator, RF power amplifier, impedance matching network, RF cable and connectors, electrodes or another coupling arrangement, and reactor chamber. The RF generator produces an alternating signal. The matching network helps match generator impedance to the plasma load so power can transfer efficiently. Microwave waveguide and RF matching faults require different diagnostic approaches.</p>
-<h3>3. Symptoms and possible indications</h3>
-<div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Symptom</th><th>What it may indicate</th></tr></thead><tbody>
-<tr><td>Generator does not start</td><td>Power supply, interlock, control signal, or generator fault</td></tr><tr><td>Plasma does not ignite</td><td>Insufficient delivered power, incorrect process conditions, or coupling problem</td></tr><tr><td>Plasma ignites then extinguishes</td><td>Power instability, reflected power, gas-flow variation, or pressure-control problem</td></tr><tr><td>Forward power is low</td><td>Generator output problem, power limit, or poor power transfer</td></tr><tr><td>Reflected power is high</td><td>Impedance mismatch, coupling problem, or chamber/plasma condition</td></tr><tr><td>Power suddenly drops / generator overheats</td><td>Protection trip, cooling fault, electrical fault, or unstable load</td></tr><tr><td>RF matching cannot tune</td><td>Matching network, cable, electrode, or plasma load issue</td></tr><tr><td>Arcing or abnormal electrical noise</td><td>Possible electrical breakdown, damaged insulation, contamination, or poor connection</td></tr>
-</tbody></table></div>
-<p>A power fault is not always a defective generator. Gas flow, chamber pressure, cooling, and plasma conditions can also cause a generator alarm.</p>
-<h3>4. Why do microwave / RF power faults occur?</h3>
-<p><strong>A. Generator or power supply problem:</strong> Possible causes include power-supply component failure, overheating, input outside permitted range, protection activation, damaged electronics, or faulty power-control signal. Symptoms may include failure to start, low/fluctuating output, shutdown after a short time, or an alarm. Record the alarm and history. A qualified technician should check incoming supply, cooling, diagnostics, and control signals using service documentation. Internal repairs are not for unqualified personnel.</p>
-<p><strong>B. Magnetron problem:</strong> Possible faults include magnetron deterioration, magnetron power-supply failure, protection activation, cooling failure, excessive reflected energy, or damaged microwave connections. Output may be low or absent, alarms may appear, plasma may not ignite, or power may become unstable. A trained microwave technician should evaluate diagnostics, output, cooling, and delivery path. Do not replace a magnetron solely because plasma fails to ignite; gas, pressure, or coupling may be responsible.</p>
-<p><strong>C. High reflected power:</strong> Reflected energy is power not effectively absorbed by plasma that returns toward the source. The generator may reduce output or shut down for protection. Causes include incorrect coupling, plasma not established, abnormal pressure, gas-composition/flow instability, plasma position/shape changes, damaged delivery components, or tuning/matching faults. Record forward and reflected power, chamber pressure, gas-flow conditions, and whether the fault occurs at ignition or after stabilization. Never bypass protection or repeatedly reset a tripping generator.</p>
-<p><strong>D. Waveguide or microwave delivery problem:</strong> Damage/deformation, incorrect assembly, damaged seals/interfaces, deposits, poor alignment/coupling, or damaged protective components can reduce delivery. Shut down and make safe according to manufacturer procedures before qualified inspection. Covers and shielding must be installed before operation. Radiation leakage must be evaluated using prescribed equipment and procedure.</p>
-<p><strong>E. RF matching network problem:</strong> Possible causes include component failure, incorrect tuning, damaged RF cable/connector, electrical contact problems, unstable plasma load, or tuning motor/feedback fault. Symptoms include failure to reach commanded power, repeated tuning, high reflected RF, unstable plasma, or trips. Review matching status, forward/reflected power, plasma conditions, and alarms. Qualified personnel should inspect using approved procedures; do not alter settings without understanding approved process parameters.</p>
-<p><strong>F. Cooling system problem:</strong> Blocked airflow, fan failure, low coolant flow, high coolant temperature, circuit restriction, or faulty sensor may cause temperature alarms, output reduction, or shutdown. Verify external cooling indicators against specifications. Stop according to procedure if cooling is inadequate. Never defeat a cooling interlock.</p>
-<p><strong>G. Chamber pressure or gas-flow problem:</strong> Incorrect gas flow, MFC error, supply pressure problem, pressure outside process range, throttle-valve malfunction, pump deterioration, chamber contamination, or abnormal gas composition may make plasma difficult to ignite or maintain. Compare generator alarms with gas-flow, pressure, and vacuum diagnostics. Investigate the system that changed immediately before the fault.</p>
-<h3>5. How to locate the fault in a CVD machine</h3>
-<div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Observation</th><th>Possible source</th></tr></thead><tbody>
-<tr><td>Generator display blank</td><td>Electrical supply, generator power supply, or control system</td></tr><tr><td>Generator starts but output is absent</td><td>Generator, power supply, or protection condition</td></tr><tr><td>Forward power normal but reflected power high</td><td>Plasma load, coupling, waveguide, or matching system</td></tr><tr><td>Power stable but plasma does not ignite</td><td>Gas flow, pressure, chamber condition, or coupling</td></tr><tr><td>Plasma unstable when pressure changes</td><td>Vacuum pressure-control or gas-delivery system</td></tr><tr><td>Generator trips after several minutes</td><td>Cooling, thermal protection, or developing electrical fault</td></tr><tr><td>RF matching cannot complete</td><td>Matching network, RF delivery, or unstable plasma load</td></tr><tr><td>Fault follows MFC flow alarm</td><td>Gas supply or flow-control problem may be responsible</td></tr>
-</tbody></table></div>
-<p><strong>Important:</strong> Distinguish commanded power, actual generator output, and power effectively coupled into plasma. These are not necessarily the same measurement.</p>
-<h3>6. Step-by-step troubleshooting procedure</h3>
-<ol><li><strong>Safety and fault recording:</strong> Record generator make/model, exact alarm, operating mode, forward/reflected power, chamber pressure, and whether the fault occurred during ignition or deposition. For arcing, burning smell, cooling alarm, suspected leakage, or repeated protection trips, stop and follow facility safety procedure.</li>
-<li><strong>Check machine interlocks:</strong> Review external cooling, chamber, door, and generator status indicators. Do not bypass interlocks.</li>
-<li><strong>Review power readings:</strong> Compare commanded and actual power, forward/reflected power, output status, and alarm history. Determine whether output is absent or protection is reducing it.</li>
-<li><strong>Compare process conditions:</strong> Review MFC readings, gas supply, and chamber pressure at fault time. If the fault coincides with a gas or pressure change, investigate that system too.</li>
-<li><strong>Professional power-system inspection:</strong> A trained technician should evaluate generator, magnetron or RF amplifier, matching network, waveguide/RF connections, and cooling using manufacturer diagnostics. Internal work requires proper isolation and safe discharge.</li>
-<li><strong>Verify after repair:</strong> Follow the manufacturer's commissioning procedure to verify generator operation, protection functions, cooling, power stability, and plasma within the approved process window.</li></ol>
-<h3>7. Microwave / RF power maintenance checklist</h3>
-<p>Use this checklist during a CVD diamond machine maintenance visit.</p>
-<ul><li><label><input type="checkbox"> Record exact generator alarm and operating condition.</label></li><li><label><input type="checkbox"> Identify whether machine uses microwave or RF power.</label></li><li><label><input type="checkbox"> Record commanded, forward, and reflected power where available.</label></li><li><label><input type="checkbox"> Check external cooling indicators and alarms.</label></li><li><label><input type="checkbox"> Review gas flow and chamber pressure at fault time.</label></li><li><label><input type="checkbox"> Check machine interlock and generator status indications.</label></li><li><label><input type="checkbox"> Review generator and matching-network maintenance history.</label></li><li><label><input type="checkbox"> Note whether fault occurs at ignition or after stabilization.</label></li><li><label><input type="checkbox"> Arrange qualified inspection of power delivery system if needed.</label></li><li><label><input type="checkbox"> Document root cause, corrective action, and final test results.</label></li></ul>
-<h3>8. Emergency safety stop</h3>
-<p>Stop the process and follow facility emergency procedure for electrical arcing, smoke or burning smell; repeated generator trips; abnormal cooling/overheating; suspected microwave leakage or damaged shielding; damaged waveguide/RF cable/power components; or activated safety interlock. If smoke, fire, or suspected electrical/radiation danger occurs, keep clear and follow emergency response instructions.</p>
-<p><strong>Never:</strong> open an energized high-voltage enclosure; assume stored energy has discharged because power is off; bypass door, cooling, chamber, or reflected-power interlocks; operate with microwave shielding or waveguide covers removed; or repeatedly reset a generator with an unresolved fault.</p>
-<h3>9. How to prevent microwave / RF power faults</h3>
-<div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Preventive maintenance</th><th>Purpose</th></tr></thead><tbody><tr><td>Maintain cooling system</td><td>Prevent overheating and thermal shutdown</td></tr><tr><td>Monitor forward/reflected power trends</td><td>Identify abnormal power transfer</td></tr><tr><td>Maintain waveguide and RF delivery components</td><td>Reduce coupling and connection problems</td></tr><tr><td>Maintain matching network</td><td>Support stable RF power transfer</td></tr><tr><td>Verify gas flow and chamber pressure</td><td>Maintain suitable plasma conditions</td></tr><tr><td>Follow scheduled generator maintenance</td><td>Identify deteriorating components</td></tr><tr><td>Keep interlocks and protection functional</td><td>Protect personnel and equipment</td></tr><tr><td>Document power faults and repairs</td><td>Identify recurring failures</td></tr></tbody></table></div>
-<p>Maintenance intervals and acceptable power limits must follow the particular generator and reactor manufacturer's specifications.</p>
-<h3>10. Frequently asked questions</h3>
-<p><strong>Q1. Why does plasma fail to ignite even when the generator is working?</strong> Possible causes include insufficient power delivered to plasma, unsuitable gas flow, incorrect chamber pressure, poor coupling, or chamber conditions outside the ignition range. Displayed output does not guarantee required power is coupled into plasma.</p>
-<p><strong>Q2. Why does reflected power increase?</strong> Plasma load or coupling may have changed. Gas flow, chamber pressure, plasma position, matching system, or delivery components may be involved. Do not bypass protection.</p>
-<p><strong>Q3. Can a vacuum pump problem cause an RF or microwave fault?</strong> Yes, indirectly. A pump or throttle-valve problem can destabilize chamber pressure, affect plasma, and cause a generator/matching alarm. Diagnose both systems when the alarm coincides with pressure changes.</p>
-<p><strong>Q4. Can the magnetron be repaired?</strong> It depends on generator design and manufacturer service policy. A qualified microwave technician should decide whether repair or replacement is appropriate.</p>
-<p><strong>Q5. Should the generator be replaced whenever plasma stops?</strong> No. Gas flow, pressure control, cooling, interlocks, matching, or generator faults can stop plasma. Identify the cause before replacing expensive power components.</p>
-</div></details>
-
-        <details id="vacuum-pump-detail" data-category="vacuum" class="faq-item" style="margin-top:24px;background:#0c1c2e;color:#eef6ff;border-color:#24415f">
-        <summary style="color:#23c7b7">Vacuum Pump Problems — Causes, Troubleshooting &amp; Solutions</summary>
-        <div style="padding-top:16px;color:#d7e6f2">
-          <figure class="vacuum-pump-visual" style="margin:0 0 22px;padding:16px;border:1px solid #24415f;border-radius:14px;background:#071522">
-            <svg viewBox="0 0 760 300" role="img" aria-labelledby="vacuum-pump-svg-title vacuum-pump-svg-desc" style="display:block;width:100%;height:auto;max-height:320px">
-              <title id="vacuum-pump-svg-title">CVD vacuum pump system schematic</title>
-              <desc id="vacuum-pump-svg-desc">A reactor chamber connects through a vacuum line and valve to a vacuum pump, with a pressure gauge shown on the line.</desc>
-              <defs>
-                <linearGradient id="vp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e6f2"/><stop offset="1" stop-color="#7890a8"/></linearGradient>
-                <marker id="vp-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#23c7b7"/></marker>
-              </defs>
-              <g fill="none" stroke="#23c7b7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M185 150 H275 M355 150 H445 M525 150 H595" />
-                <path d="M245 150 H265" marker-end="url(#vp-arrow)"/><path d="M415 150 H435" marker-end="url(#vp-arrow)"/><path d="M565 150 H585" marker-end="url(#vp-arrow)"/>
-              </g>
-              <g>
-                <rect x="28" y="85" width="157" height="130" rx="16" fill="#102b40" stroke="#7890a8" stroke-width="3"/>
-                <rect x="50" y="105" width="113" height="90" rx="10" fill="url(#vp-metal)" opacity=".9"/>
-                <path d="M63 150 H150 M106 112 V188" stroke="#071522" stroke-width="4" opacity=".7"/>
-                <text x="106" y="252" fill="#eef6ff" font-size="18" text-anchor="middle">Reactor chamber</text>
-                <circle cx="315" cy="150" r="40" fill="#173d51" stroke="#23c7b7" stroke-width="4"/>
-                <path d="M315 119 L329 150 L315 181 L301 150 Z" fill="#23c7b7"/>
-                <text x="315" y="252" fill="#eef6ff" font-size="18" text-anchor="middle">Isolation valve</text>
-                <circle cx="485" cy="150" r="34" fill="#102b40" stroke="#d7e6f2" stroke-width="3"/>
-                <path d="M485 150 L505 135" stroke="#23c7b7" stroke-width="5" stroke-linecap="round"/>
-                <text x="485" y="252" fill="#eef6ff" font-size="18" text-anchor="middle">Pressure gauge</text>
-                <rect x="595" y="105" width="135" height="90" rx="18" fill="#173d51" stroke="#23c7b7" stroke-width="3"/>
-                <rect x="610" y="121" width="62" height="58" rx="8" fill="#071522" stroke="#7890a8" stroke-width="2"/>
-                <path d="M622 130 V170 M635 130 V170 M648 130 V170" stroke="#23c7b7" stroke-width="4"/>
-                <circle cx="698" cy="150" r="20" fill="#071522" stroke="#d7e6f2" stroke-width="3"/>
-                <text x="662" y="252" fill="#eef6ff" font-size="18" text-anchor="middle">Vacuum pump</text>
-              </g>
-            </svg>
-            <figcaption style="color:#a9bfd4;font-size:13px;text-align:center;margin-top:8px">Illustrative system layout — actual valve, gauge and pump arrangement varies by machine.</figcaption>
-          </figure>
-          <h3>Complete Technical Guide for CVD Diamond Machines</h3>
-          <p>A vacuum pump is a key component of a Chemical Vapor Deposition (CVD) diamond machine. It removes air and process gases from the reactor chamber and helps maintain vacuum conditions required for stable operation. Pump faults may cause low vacuum, slow pump-down, unstable chamber pressure, overheating, unusual noise or unexpected shutdown.</p>
-          <h3>1. Why Do Vacuum Pump Problems Occur?</h3>
-          <ul><li>Air leakage in the vacuum chamber, piping or connections.</li><li>Low, contaminated or incorrect pump oil in oil-sealed pumps.</li><li>Electrical supply problems or motor failure.</li><li>Blocked inlet or exhaust filters.</li><li>Worn internal components, bearings or seals.</li><li>Excessive gas load or unstable process gas flow.</li><li>Faulty pressure sensors, gauges or control valves.</li><li>Insufficient cooling or excessive operating temperature.</li><li>Improper installation or lack of preventive maintenance.</li></ul>
-          <p>A pump problem does not always mean the pump itself is damaged. The fault may be in the chamber, piping, pressure-control system or electrical circuit.</p>
-          <h3>2. Common Vacuum Pump Problems and Solutions</h3>
-          <h4>Problem 1: Vacuum Pump Is Not Starting</h4>
-          <p><strong>Possible causes:</strong> Electrical power supply failure; motor overload protection activated; faulty starter, contactor or control circuit; motor winding damage or mechanical seizure.</p>
-          <p><strong>How to troubleshoot:</strong></p><ol><li>Check machine alarms and electrical supply status.</li><li>Check the motor overload indicator.</li><li>After safe electrical isolation, inspect visible connections.</li><li>Have a qualified electrician test the motor and starter.</li></ol>
-          <p>Do not repeatedly reset an overload without identifying the cause.</p>
-          <h4>Problem 2: Vacuum Is Not Reaching the Required Pressure</h4>
-          <p><strong>Possible causes:</strong> Vacuum leakage through damaged seals; low or contaminated pump oil; worn internal pump components; blocked inlet filters or unsuitable pumping capacity.</p>
-          <p><strong>How to troubleshoot:</strong></p><ol><li>Inspect chamber seals, flange connections and vacuum pipes.</li><li>Check pump oil level and condition according to the manufacturer's instructions.</li><li>Inspect inlet filters for restrictions.</li><li>Perform an approved vacuum leak test.</li><li>Compare pump performance with its specified ultimate pressure.</li></ol>
-          <p>Replace damaged seals, contaminated oil or worn components as required.</p>
-          <h4>Problem 3: Vacuum Pressure Is Fluctuating</h4>
-          <p><strong>Possible causes:</strong> Unstable process gas flow; throttle-valve movement or control problems; faulty pressure sensor or incorrect calibration; vacuum leakage or changing pump performance.</p>
-          <p><strong>How to troubleshoot:</strong></p><ol><li>Review chamber pressure readings and machine alarms.</li><li>Check gas-flow stability.</li><li>Inspect throttle-valve movement and pressure-control signals.</li><li>Verify the pressure sensor using an approved calibration method.</li><li>Check the vacuum system for leaks.</li></ol>
-          <p>Avoid changing CVD process parameters randomly to compensate for pressure-control faults.</p>
-          <h4>Problem 4: Vacuum Pump Is Overheating</h4>
-          <p><strong>Possible causes:</strong> Insufficient cooling or poor ventilation; low, unsuitable or degraded pump oil; blocked exhaust or excessive operating load; operation outside the manufacturer's recommended pressure range.</p>
-          <p><strong>How to troubleshoot:</strong></p><ol><li>Stop the pump if it exceeds its temperature limit.</li><li>Allow it to cool safely.</li><li>Inspect the cooling system and ventilation.</li><li>Check oil condition and exhaust restrictions.</li><li>Verify the pump's operating conditions.</li></ol>
-          <p>Never touch a hot pump or open it while running.</p>
-          <h4>Problem 5: Vacuum Pump Is Making Noise or Vibrating</h4>
-          <p><strong>Possible causes:</strong> Worn bearings or internal mechanical damage; loose mounting bolts or piping; motor alignment problems; foreign material inside the pump.</p>
-          <p><strong>How to troubleshoot:</strong></p><ol><li>Stop the pump if noise or vibration is severe.</li><li>Isolate the electrical supply.</li><li>Inspect mounting points and visible piping.</li><li>Have alignment and internal components checked by qualified service personnel.</li></ol>
-          <p>Bearing replacement and internal pump repair should be performed by a qualified technician.</p>
-          <h3>3. Vacuum Leak: Causes and Solutions</h3>
-          <p>A vacuum leak occurs when unwanted air enters through a damaged seal, loose fitting, cracked pipe, faulty valve or chamber connection. In a CVD diamond machine, a leak may prevent required pressure, increase pump-down time and cause unstable chamber pressure.</p>
-          <p><strong>Common leak locations:</strong> Chamber door seals and O-rings; vacuum flange connections; hoses and flexible bellows; gas inlet and exhaust connections; pressure-gauge and sensor fittings; vacuum valves and throttle-valve connections.</p>
-          <p><strong>How to identify and repair:</strong></p><ol><li>Stop the CVD process and follow the approved shutdown procedure.</li><li>Inspect visible vacuum connections, seals and piping.</li><li>Clean chamber sealing surfaces using an approved method.</li><li>Replace damaged O-rings with compatible seals.</li><li>Inspect and repair damaged piping or valves.</li><li>Perform an approved vacuum leak test.</li><li>Confirm the chamber reaches and holds its specified vacuum pressure.</li></ol>
-          <p>Never loosen vacuum chamber fittings while the chamber is under vacuum. Do not use an open flame to locate a vacuum leak.</p>
-          <h3>4. Vacuum Pump Oil Problems</h3>
-          <p>Oil-sealed rotary-vane pumps use oil for lubrication, sealing and heat removal. Incorrect oil level or contaminated oil can reduce vacuum performance and damage internal components.</p>
-          <div class="defect-table-wrap"><table class="defect-table"><thead><tr><th>Oil problem</th><th>Possible cause</th><th>Corrective action</th></tr></thead><tbody>
-          <tr><td>Low oil level</td><td>Leakage or oil loss</td><td>Inspect for leaks and refill with specified oil.</td></tr><tr><td>Dirty or dark oil</td><td>Process contamination or overheating</td><td>Replace oil according to manufacturer's procedure.</td></tr><tr><td>Oil foaming</td><td>Moisture, contamination or unsuitable oil</td><td>Investigate contamination and use specified oil.</td></tr><tr><td>Oil leakage</td><td>Damaged seals, loose fittings or excessive oil</td><td>Identify the leak and repair its cause.</td></tr><tr><td>Oil mist at exhaust</td><td>Exhaust-filter problem or unsuitable operating conditions</td><td>Inspect exhaust filter and oil system.</td></tr>
-          </tbody></table></div>
-          <p><strong>Oil maintenance procedure:</strong></p><ol><li>Stop the pump and isolate its electrical supply.</li><li>Allow the pump to cool to a safe temperature.</li><li>Follow the manufacturer's oil draining and filling procedure.</li><li>Use only the specified vacuum pump oil.</li><li>Check oil level using the correct method.</li><li>Inspect for leakage after maintenance.</li><li>Verify pump operation and vacuum performance.</li></ol>
-          <p>Do not mix different oils unless the pump manufacturer confirms compatibility. Handle contaminated oil with appropriate protective equipment and disposal procedures.</p>
-          <h3>5. Blocked Filters and Exhaust Problems</h3>
-          <p>A blocked inlet or exhaust filter can restrict gas flow and affect pump performance. Filters may become blocked by dust or particles, CVD process deposits, oil mist or missed replacement intervals.</p>
-          <p><strong>How to troubleshoot:</strong></p><ol><li>Inspect inlet and exhaust filters according to the manufacturer's instructions.</li><li>Replace damaged or blocked filters with the correct type.</li><li>Check exhaust piping for restrictions.</li><li>Verify the pump operates within its specified pressure and gas-load range.</li></ol>
-          <p>Never operate a pump with a required exhaust filter removed or bypassed.</p>
-          <h3>6. Why Does a Vacuum Pump Take Too Long to Create Vacuum?</h3>
-          <p>Slow pump-down means the chamber takes longer than normal to reach target pressure. Possible causes include chamber or piping leaks; large chamber volume or excessive gas load; blocked piping; poor pump performance; incorrect valve operation; contamination or moisture; and incorrect sensor readings.</p>
-          <p><strong>Troubleshooting procedure:</strong> Record chamber pressure and time to reach it, then compare with normal performance records. If the pump cannot achieve specified performance under an approved isolated test, it may need maintenance. If the pump performs normally but the chamber takes too long, investigate chamber leakage, piping restrictions, valves and gas load.</p>
-          <p>Pump isolation tests must follow the manufacturer's approved procedure. Do not disconnect vacuum lines while the system is operating.</p>
-          <h3>7. Vacuum Pump Preventive Maintenance</h3>
-          <p>Preventive maintenance helps reduce unexpected downtime and improve vacuum-system reliability.</p>
-          <h4>Before Every Operation</h4><ul><li>Check pump status and machine alarms.</li><li>Observe abnormal noise, vibration or overheating.</li><li>Confirm visible vacuum piping is secure.</li></ul>
-          <h4>Weekly or According to Operating Hours</h4><ul><li>Inspect visible connections, hoses and filters.</li><li>Check oil level and condition on oil-sealed pumps.</li><li>Review vacuum pressure and pump-down performance records.</li></ul>
-          <h4>During Scheduled Maintenance</h4><ul><li>Replace pump oil and filters according to manufacturer intervals.</li><li>Inspect seals, valves and mechanical components.</li><li>Check motor, electrical connections and cooling arrangements.</li><li>Verify pressure measurement and vacuum performance.</li></ul>
-          <p>Maintenance intervals vary by pump type, operating conditions, process gases and manufacturer requirements. Follow the equipment-specific maintenance manual.</p>
-          <h3>8. Vacuum Pump Troubleshooting Checklist</h3>
-          <p>Use this checklist during routine inspection and maintenance planning.</p>
-          <ul><li><label><input type="checkbox"> Check pump electrical status and machine alarms.</label></li><li><label><input type="checkbox"> Inspect visible vacuum pipes, hoses and fittings.</label></li><li><label><input type="checkbox"> Check pump oil level and condition, if applicable.</label></li><li><label><input type="checkbox"> Inspect inlet and exhaust filters for blockage.</label></li><li><label><input type="checkbox"> Observe abnormal noise, vibration or temperature.</label></li><li><label><input type="checkbox"> Record chamber pressure and pump-down time.</label></li><li><label><input type="checkbox"> Inspect chamber seals and O-rings during scheduled maintenance.</label></li><li><label><input type="checkbox"> Verify vacuum performance after servicing.</label></li></ul>
-          <h3>9. Emergency Safety Stop</h3>
-          <p><strong>Immediately stop the equipment if you observe:</strong> smoke, burning smell or electrical sparks; severe mechanical noise or vibration; rapid overheating or motor overload; hazardous gas release; or unexpected vacuum loss that creates an unsafe process condition.</p>
-          <p><strong>Safe shutdown procedure:</strong></p><ol><li>Activate emergency stop if an immediate hazard exists.</li><li>Stop microwave power, heating and process gas supply using the approved shutdown sequence, if safe.</li><li>Isolate electrical supply before maintenance.</li><li>Apply lockout/tagout to prevent accidental restart.</li><li>Allow pump to cool before inspection.</li><li>Follow approved purge and exhaust procedures before opening a chamber that may contain hazardous process gases.</li></ol>
-          <p>Do not open the reactor chamber or loosen vacuum fittings while under vacuum. Do not restart until the fault is identified and the system is verified safe. For fire, electrical danger or hazardous gas release, evacuate and follow the site's emergency response procedure.</p>
-          <h3>10. How Vacuum Pump Problems Affect CVD Diamond Machines</h3>
-          <p>Vacuum-system faults may cause difficulty achieving required chamber pressure, increased pump-down time, unstable pressure, changes in gas composition or process conditions, equipment alarms, unexpected shutdown and reduced process stability or interruption of diamond growth. The actual effect depends on reactor design, process requirements, pump type and operating parameters.</p>
-          <h3>11. Frequently Asked Questions</h3>
-          <h4>Why does my vacuum pump run but not create vacuum?</h4><p>Possible causes include vacuum leakage, low or contaminated oil, blocked filters, worn internal components or excessive gas load. Inspect the system and compare pump performance with its specified pressure.</p>
-          <h4>Why does vacuum pressure increase after reaching the target?</h4><p>Possible causes include leakage, process-gas flow changes, valve problems, pressure-sensor faults or insufficient pumping capacity.</p>
-          <h4>Can a vacuum pump problem damage a CVD machine?</h4><p>A vacuum-system fault can interrupt the process and, depending on reactor design and safety controls, may create unsafe operating conditions. Follow machine alarm and shutdown procedures.</p>
-          <h4>Should I replace the pump immediately if vacuum is low?</h4><p>No. First investigate chamber leakage, piping restrictions, filters, oil condition, valves and pressure measurement. Consider pump replacement after proper diagnosis.</p>
-          <h4>How can vacuum pump problems be prevented?</h4><p>Regular inspection, correct oil and filter maintenance, leak testing, pressure monitoring and following manufacturer operating limits can help prevent many common faults.</p>
-          <div class="defect-note danger"><strong>Important Safety Precautions:</strong> Follow the machine manufacturer's shutdown and maintenance procedures. Isolate electrical power and process gases before maintenance; account for stored energy, high voltage, microwave systems and hot surfaces. Do not open the chamber or loosen vacuum fittings under vacuum. Purge and exhaust hazardous process gases using the approved site procedure. Electrical systems and internal pump components must be serviced by qualified personnel.</div>
-        </div>
-      </details>
+        
 
       </div>
     </section>
