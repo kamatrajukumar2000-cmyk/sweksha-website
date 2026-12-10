@@ -79,7 +79,7 @@ async function load(){
   $('freshness').textContent='Period: '+data.startDate+' to '+data.endDate+' · Retrieved: '+new Date(data.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
   $('status').textContent='Report loaded successfully · '+data.source;
   render();
- }catch(e){$('status').textContent='Could not load report: '+(e.message||'Check Search Console access and Supabase function deployment.');}
+ }catch(e){let detail=e?.message||'Check Search Console access and Supabase function deployment.';try{const ctx=e?.context;if(ctx&&typeof ctx.clone==='function'){const payload=await ctx.clone().json();if(payload?.error)detail=payload.error;}}catch{}$('status').textContent='Could not load report: '+detail;}
  finally{$('load').disabled=false}
 }
 function render(){
