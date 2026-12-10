@@ -548,6 +548,34 @@
 </style>
 
 <!-- GitHub Pages deployment refresh: homepage plant background -->
+
+  <style id="sweksha-home-hero-photo-layout">
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#102b43 url("./images/homepage-cvd-mpcvd-plant.webp") center/cover no-repeat;color:#102a43}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,24,38,.12);pointer-events:none}
+    .hero-mobile-photo{display:none}
+    .hero-slide{display:block;grid-area:auto;position:relative;padding:54px 0 58px;background:transparent!important;opacity:1;visibility:visible;transition:none}
+    .hero-slide>.container{min-height:0!important}
+    .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:22px;align-items:center}
+    .hero-copy{padding:24px 26px;border-radius:18px;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.82);box-shadow:0 12px 34px rgba(0,0,0,.16);text-shadow:none}
+    .hero-copy h1,.hero-copy p{color:#102a43!important;text-shadow:none!important}
+    .hero-copy .eyebrow{color:#087e78}
+    .hero-card{max-width:390px;justify-self:end;align-self:center;background:rgba(255,255,255,.92)!important;border:1px solid rgba(255,255,255,.82)!important;color:#17364f!important;box-shadow:0 12px 34px rgba(0,0,0,.16)!important}
+    .hero-card h3{color:#123653!important}
+    .hero-card .check{color:#25445d!important}
+    .hero-card>p{color:#087e78!important}
+    .hero-controls{display:none!important}
+    @media(max-width:768px){
+      .hero{background:#fff}
+      .hero::before{display:none}
+      .hero-mobile-photo{display:block;width:100%;margin:0;padding:0;line-height:0;background:#fff}
+      .hero-mobile-photo img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+      .hero-slide{padding:16px 0 24px;background:#fff!important}
+      .hero-grid{display:grid;grid-template-columns:1fr;gap:14px;padding:0 14px!important}
+      .hero-copy{padding:18px 16px;border-radius:14px;background:#fff;border:1px solid #dce5ed;box-shadow:0 5px 18px rgba(16,42,67,.09)}
+      .hero-card{justify-self:stretch;max-width:none;padding:18px!important;background:#fff!important;border:1px solid #dce5ed!important;box-shadow:0 5px 18px rgba(16,42,67,.09)!important}
+    }
+  </style>
+
 </head>
   
 <body>
@@ -594,6 +622,7 @@
 
   <main id="home">
     <section class="hero" aria-label="SWEKSHA global CVD and MPCVD diamond technology">
+      <div class="hero-mobile-photo" aria-hidden="true"><img src="./images/homepage-cvd-mpcvd-plant.webp" alt="" loading="eager" decoding="async"></div>
       <div class="hero-slide is-active">
         <div class="container hero-grid" style="max-width:1180px;padding-top:58px;padding-bottom:62px;min-height:410px">
           <div class="hero-copy">
@@ -622,8 +651,7 @@
       </div>
     </section>
 
-    <!-- Restored original single static homepage plant photograph; no image slider/roller. -->
-    <section class="cvd-plant-visual-band" aria-label="CVD machine plant photograph"><img src="./images/homepage-cvd-mpcvd-plant.webp" alt="CVD diamond-growing plant photograph" loading="eager" decoding="async"></section>
+    <!-- Plant photograph is used as the hero background on desktop and as the top image on mobile. -->
 
 <dialog id="demoBookingDialog" aria-labelledby="demoBookingTitle" style="width:min(680px,94vw);max-width:none;max-height:92vh;padding:0;border:1px solid #cbd8e5;border-radius:18px;box-shadow:0 24px 80px #0008;color:#182333">
   <div style="background:#07111f;color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><p style="color:#8be7dc;font-size:12px;font-weight:800;letter-spacing:1px">SWEKSHA · DEMO REQUEST</p><h2 id="demoBookingTitle" style="font-size:25px;margin:4px 0 0">Book a CVD / MPCVD Demo</h2></div><button type="button" id="closeDemoBooking" aria-label="Close form" style="background:#ffffff20;color:#fff;border:1px solid #ffffff55;border-radius:50%;width:40px;height:40px;font-size:22px">×</button></div>
