@@ -76,6 +76,19 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report details / channel split</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="8" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">Comparison is calculated only when the GA4 property identity matches. Missing metrics remain blank (—), never converted to zero. Report summaries, channel splits and data limitations are shown from the saved private snapshot. Use Refresh daily history after a report is saved.</p>
 </div>
+<div class="card" id="dailyGrowthTargets" style="background:#f5f8ff;border:1px solid #c8d7ef;margin-top:14px">
+ <div class="row" style="justify-content:space-between;align-items:center"><div><h3 style="margin:0">Daily Growth Targets · SWEKSHA</h3><p class="muted" style="margin:4px 0">Real tracked activity for today (India time) · refreshes on demand</p></div><button id="refreshGrowthTargets" type="button">Refresh targets</button></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Target · tracked visitor sessions</span><strong>500 / day</strong><span class="muted">Unique sessions with a recorded page view</span></div>
+  <div class="stat"><span class="muted">Target · submitted enquiries</span><strong>300 / day</strong><span class="muted">Saved enquiry records, not button clicks</span></div>
+  <div class="stat"><span class="muted">Tracked visitors today</span><strong id="growthVisitorsToday">—</strong><span class="muted" id="growthVisitorsGap">Loading</span></div>
+  <div class="stat"><span class="muted">Submitted enquiries today</span><strong id="growthEnquiriesToday">—</strong><span class="muted" id="growthEnquiriesGap">Loading</span></div>
+ </div>
+ <div style="margin:12px 0"><div class="row" style="justify-content:space-between"><strong>Visitor target progress</strong><span id="growthVisitorsPct">—</span></div><div style="height:10px;background:#e4eaf3;border-radius:20px;overflow:hidden"><div id="growthVisitorsBar" style="height:100%;width:0;background:#247c69;border-radius:20px"></div></div></div>
+ <div style="margin:12px 0"><div class="row" style="justify-content:space-between"><strong>Enquiry target progress</strong><span id="growthEnquiriesPct">—</span></div><div style="height:10px;background:#e4eaf3;border-radius:20px;overflow:hidden"><div id="growthEnquiriesBar" style="height:100%;width:0;background:#416fb4;border-radius:20px"></div></div></div>
+ <p id="growthTargetsStatus" class="muted" role="status" aria-live="polite">Sign in to load today's first-party counts. Visitor sessions estimate traffic, not deduplicated people.</p>
+ <p class="muted" style="margin-bottom:0">These are stretch targets, not guaranteed results. A page view, WhatsApp click or form opening is not counted as a saved enquiry. Review lead quality and spam separately.</p>
+</div>
 <div class="card" id="liveSiteActivity" style="background:#f4fbf8;border:1px solid #b8dfcc;margin-top:14px">
  <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Live Website Activity</h3><p class="muted" style="margin:4px 0">First-party website events · auto-refresh every 60 seconds while this dashboard is open</p></div><div class="row"><span id="liveActivityPulse" class="muted">● Connecting…</span><button id="refreshLiveActivity" type="button">Refresh now</button></div></div>
  <div class="stats">
@@ -369,6 +382,7 @@ async function signIn(){
   await loadContactButtonAnalytics();
   await loadDailyAnalyticsHistory();
   await loadOperationsOverview();
+  await loadDailyGrowthTargets();
   startLiveActivityPolling();
   startServerSecurityPolling();
   loadGa4Realtime();
@@ -650,6 +664,40 @@ function startServerSecurityPolling(){
  if(securityMonitorTimer)clearInterval(securityMonitorTimer);
  loadServerSecurityEvents();
  securityMonitorTimer=setInterval(loadServerSecurityEvents,60000);
+}
+async function loadDailyGrowthTargets(){
+ if(!db)return;
+ const status=$('growthTargetsStatus');
+ status.textContent='Checking today\'s tracked page-view sessions and saved enquiries…';
+ try{
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const dayStart=new Date(today+'T00:00:00+05:30').toISOString();
+  const [enquiriesResult,visitorSessions]=await Promise.all([
+   db.from('enquiries').select('id',{count:'exact',head:true}).gte('created_at',dayStart),
+   (async()=>{
+    const sessions=new Set();
+    for(let offset=0;;offset+=1000){
+     const {data,error}=await db.from('site_activity_events').select('session_id').eq('event_type','page_view').gte('created_at',dayStart).range(offset,offset+999);
+     if(error)throw error;
+     (data||[]).forEach(row=>{if(row.session_id)sessions.add(row.session_id)});
+     if(!data||data.length<1000)break;
+    }
+    return sessions.size;
+   })()
+  ]);
+  if(enquiriesResult.error)throw enquiriesResult.error;
+  const visitors=visitorSessions,enquiries=Number(enquiriesResult.count||0);
+  const visitorPct=Math.min(100,visitors/500*100),enquiryPct=Math.min(100,enquiries/300*100);
+  $('growthVisitorsToday').textContent=visitors.toLocaleString('en-IN');
+  $('growthEnquiriesToday').textContent=enquiries.toLocaleString('en-IN');
+  $('growthVisitorsGap').textContent=Math.max(0,500-visitors).toLocaleString('en-IN')+' sessions to target';
+  $('growthEnquiriesGap').textContent=Math.max(0,300-enquiries).toLocaleString('en-IN')+' saved enquiries to target';
+  $('growthVisitorsPct').textContent=visitorPct.toFixed(1)+'%';
+  $('growthEnquiriesPct').textContent=enquiryPct.toFixed(1)+'%';
+  $('growthVisitorsBar').style.width=visitorPct+'%';
+  $('growthEnquiriesBar').style.width=enquiryPct+'%';
+  status.textContent='Updated '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST · '+today+' · visitors = distinct page-view sessions; enquiries = saved database rows.';
+ }catch(e){status.textContent='Growth target counts unavailable: '+(e.message||'Check administrator access and activity-table permissions.')}
 }
 async function loadLiveSiteActivity(){
  if(!db||liveActivityBusy)return;
@@ -992,6 +1040,7 @@ $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
+$('refreshGrowthTargets').addEventListener('click',loadDailyGrowthTargets);
 $('logout').addEventListener('click',async()=>{manualSignOut=true;stopDashboardPolling();if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}if(db)await db.auth.signOut({scope:'local'});db=null;manualSignOut=false;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginMsg').textContent='You have signed out.';$('password').value=''});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load()}));
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)update(b.dataset.save)});
