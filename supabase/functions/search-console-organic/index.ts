@@ -19,12 +19,12 @@ function pemBytes(pem: string) {
   const binary = atob(body);
   return Uint8Array.from(binary, c => c.charCodeAt(0));
 }
-async function googleAccessToken(service: { client_email: string; private_key: string }) {
+async function googleAccessToken(service: { client_email: string; private_key: string }, scope = "https://www.googleapis.com/auth/webmasters.readonly") {
   const now = Math.floor(Date.now() / 1000);
   const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claim = b64url(JSON.stringify({
     iss: service.client_email,
-    scope: "https://www.googleapis.com/auth/webmasters.readonly",
+    scope,
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600,
@@ -133,6 +133,56 @@ Deno.serve(async (req: Request) => {
       query(["country"], 25),
       query(["device"], 10),
     ]);
+    let ga4: any = { configured: false, error: "GA4 report is not available." };
+    try {
+      const gaToken = await googleAccessToken(service as { client_email: string; private_key: string }, "https://www.googleapis.com/auth/analytics.readonly");
+      async function gaReport(dimensions: string[], limit: number) {
+        const response = await fetch("https://analyticsdata.googleapis.com/v1beta/properties/550291270:runReport", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + gaToken, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            dateRanges: [{ startDate, endDate }],
+            dimensions: dimensions.map(name => ({ name })),
+            metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "keyEvents" }],
+            dimensionFilter: {
+              filter: {
+                fieldName: "sessionDefaultChannelGroup",
+                stringFilter: { matchType: "EXACT", value: "Organic Search" },
+              },
+            },
+            orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+            limit,
+          }),
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error?.message || "GA4 Data API returned " + response.status);
+        return payload;
+      }
+      const [overview, landing] = await Promise.all([
+        gaReport([], 1),
+        gaReport(["landingPagePlusQueryString"], 25),
+      ]);
+      const values = overview.rows?.[0]?.metricValues || [];
+      ga4 = {
+        configured: true,
+        source: "Google Analytics 4 Data API",
+        propertyId: "550291270",
+        summary: {
+          sessions: Number(values[0]?.value || 0),
+          activeUsers: Number(values[1]?.value || 0),
+          keyEvents: Number(values[2]?.value || 0),
+        },
+        landingPages: (landing.rows || []).map((row: any) => ({
+          path: row.dimensionValues?.[0]?.value || "(not set)",
+          sessions: Number(row.metricValues?.[0]?.value || 0),
+          activeUsers: Number(row.metricValues?.[1]?.value || 0),
+          keyEvents: Number(row.metricValues?.[2]?.value || 0),
+        })),
+      };
+    } catch (gaError) {
+      ga4 = { configured: false, error: gaError instanceof Error ? gaError.message.slice(0, 500) : "GA4 report unavailable." };
+    }
+
     return respond({
       configured: true,
       source: "Google Search Console Search Analytics API",
@@ -141,7 +191,7 @@ Deno.serve(async (req: Request) => {
       fetchedAt: new Date().toISOString(),
       note: "Search Console clicks are search-result clicks, not GA4 sessions or confirmed enquiries. Recent dates may be incomplete.",
       summary: summary[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 },
-      queries, pages, countries, devices,
+      queries, pages, countries, devices, ga4,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 700) : "Unexpected Search Console error.";
