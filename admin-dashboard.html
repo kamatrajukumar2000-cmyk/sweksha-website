@@ -33,7 +33,7 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="organic-growth.html">Organic Growth · Search Console</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="jobs-admin.html">Jobs & Hiring Admin</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="organic-growth.html">Organic Growth · Search Console</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a></div>
 
 <section class="card" id="operationsOverview" aria-labelledby="operationsOverviewTitle">
 <h2 id="operationsOverviewTitle">SWEKSHA · All Reports & Customer Overview</h2>
@@ -41,15 +41,13 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 <div class="stats">
 <div class="stat"><span class="muted">Saved daily GA4 reports</span><strong id="opsDailyReports">—</strong></div>
 <div class="stat"><span class="muted">Website activity events</span><strong id="opsSiteEvents">—</strong></div>
-<div class="stat"><span class="muted">Service enquiries</span><strong id="opsEnquiries">—</strong></div>
+<div class="stat"><span class="muted">Request &amp; Support enquiries</span><strong id="opsEnquiries">—</strong></div>
 <div class="stat"><span class="muted">Enquiries with WhatsApp</span><strong id="opsWhatsappContacts">—</strong></div>
 <div class="stat"><span class="muted">Media outreach contacts</span><strong id="opsMediaContacts">—</strong></div>
 <div class="stat"><span class="muted">Private R&amp;D reports</span><strong id="opsResearch">—</strong></div>
 <div class="stat"><span class="muted">Machine sale listings</span><strong id="opsMachineSales">—</strong></div>
 <div class="stat"><span class="muted">Machine parts listings</span><strong id="opsParts">—</strong></div>
 <div class="stat"><span class="muted">Legacy marketplace table · restricted</span><strong id="opsMarketplace">—</strong></div>
-<div class="stat"><span class="muted">Job applications</span><strong id="opsJobApplications">—</strong></div>
-<div class="stat"><span class="muted">Candidate profiles · restricted</span><strong id="opsCandidates">—</strong></div>
 </div>
 <div class="row" style="justify-content:space-between"><h3>Saved customer WhatsApp / enquiry contacts</h3><button id="refreshOperationsOverview" type="button">Refresh all report counts</button></div>
 <p id="opsOverviewStatus" class="muted" role="status" aria-live="polite">Sign in to load the saved database reports.</p>
@@ -848,10 +846,9 @@ async function loadOperationsOverview(){
  if(!db)return;
  const status=$('opsOverviewStatus'),body=$('opsContactRows');
  status.textContent='Refreshing saved SWEKSHA report counts and enquiry contacts…';
- // These two legacy tables are intentionally denied to browser roles by RLS.
+ // The legacy marketplace table is intentionally denied to browser roles by RLS.
  // Do not weaken those protections merely to populate dashboard counters.
  $('opsMarketplace').textContent='Restricted';
- $('opsCandidates').textContent='Restricted';
  const specs=[
   ['opsDailyReports','daily_analytics_reports'],
   ['opsSiteEvents','site_activity_events'],
@@ -859,8 +856,7 @@ async function loadOperationsOverview(){
   ['opsMediaContacts','media_outreach'],
   ['opsResearch','market_rnd_research'],
   ['opsMachineSales','machine_sales_listings'],
-  ['opsParts','machine_part_listings'],
-  ['opsJobApplications','job_applications']
+  ['opsParts','machine_part_listings']
  ];
  try{
   const results=await Promise.all(specs.map(async([id,table])=>{
