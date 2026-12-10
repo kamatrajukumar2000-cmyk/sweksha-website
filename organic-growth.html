@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SWEKSHA · Organic Search Reports</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172536;font:15px/1.5 Arial,sans-serif}header{background:#07111f;color:#fff;padding:16px}main{max-width:1100px;margin:auto;padding:18px}.card{background:#fff;border:1px solid #dce5ed;border-radius:12px;padding:16px;margin:12px 0}.muted{color:#657184;font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}input,button{font:inherit;padding:9px;border:1px solid #cbd6e0;border-radius:8px}button{background:#07111f;color:white;border:0;cursor:pointer}input{max-width:100%}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f3f6fa;border:1px solid #dce5ed;border-radius:9px;padding:12px}.stat strong{display:block;font-size:25px}table{width:100%;border-collapse:collapse;text-align:left;min-width:500px}th,td{padding:9px;border-bottom:1px solid #e3e9ef;overflow-wrap:anywhere}.scroll{overflow-x:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:#e7edf4;color:#172536}.tabs button.active{background:#07111f;color:#fff}.hidden{display:none}
+</style>
+</head>
+<body>
+<header><strong>SWEKSHA · Organic Search Reports</strong> <span class="muted">Private administrator area</span></header>
+<main>
+<section class="card" id="login">
+<h1>Administrator sign in</h1><label>Email <input id="email" type="email" autocomplete="username"></label>
+<label>Password <input id="password" type="password" autocomplete="current-password"></label>
+<button id="signin">Sign in</button><p class="muted" id="loginStatus" role="status"></p>
+</section>
+<section id="app" class="hidden">
+<div class="card row"><div><h1>Google Search Console · Organic Performance</h1><p class="muted">Search-result clicks and impressions. These are not GA4 sessions or confirmed enquiries.</p></div><a href="admin-dashboard.html">← Admin Dashboard</a><button id="logout">Sign out</button></div>
+<div class="card">
+<div class="row"><label>From <input id="startDate" type="date"></label><label>To <input id="endDate" type="date"></label><button id="load">Load report</button></div>
+<p id="status" class="muted" role="status" aria-live="polite">Choose a date range and load the report.</p>
+<div class="stats"><div class="stat"><span class="muted">Search clicks</span><strong id="clicks">—</strong></div><div class="stat"><span class="muted">Impressions</span><strong id="impressions">—</strong></div><div class="stat"><span class="muted">CTR</span><strong id="ctr">—</strong></div><div class="stat"><span class="muted">Average position</span><strong id="position">—</strong></div></div>
+<p class="muted" id="freshness"></p>
+<div class="card">
+<h2>GA4 · Organic Search</h2>
+<p class="muted">Organic Search sessions and users are GA4 measurements, separate from Search Console clicks. Key events are GA4 events, not automatically confirmed enquiries.</p>
+<div class="stats"><div class="stat"><span class="muted">Organic sessions</span><strong id="gaSessions">—</strong></div><div class="stat"><span class="muted">Organic active users</span><strong id="gaUsers">—</strong></div><div class="stat"><span class="muted">Organic key events</span><strong id="gaKeyEvents">—</strong></div></div>
+<p class="muted" id="gaStatus">GA4 report not loaded.</p>
+<h3>Organic landing pages</h3><div class="scroll"><table><thead><tr><th>Landing page</th><th>Sessions</th><th>Active users</th><th>Key events</th></tr></thead><tbody id="gaLandingRows"><tr><td colspan="4" class="muted">No GA4 report loaded.</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="card"><div class="tabs" id="tabs"><button class="active" data-tab="queries">Search queries</button><button data-tab="pages">Pages</button><button data-tab="countries">Countries</button><button data-tab="devices">Devices</button></div><h2 id="tableTitle">Top search queries</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="muted">No report loaded.</td></tr></tbody></table></div></div>
+<p class="muted">Source: Google Search Console API · Domain property sc-domain:swekshacvd.com. Recent dates may be incomplete. Missing rows are not proof of zero demand. Reports are available only after administrator sign-in.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{'use strict';
+const URL='https://xotqafgkubodqpirfpfb.supabase.co';
+const KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
+const ADMIN='kamatrajukumar2000@gmail.com';
+const $=id=>document.getElementById(id);
+const db=window.supabase.createClient(URL,KEY);
+let report=null,tab='queries';
+const fmt=n=>Number(n||0).toLocaleString('en-IN');
+function day(d){return d.toISOString().slice(0,10)}
+function setDefaultDates(){const end=new Date();end.setDate(end.getDate()-3);const start=new Date(end);start.setDate(start.getDate()-27);$('startDate').value=day(start);$('endDate').value=day(end)}
+async function showSession(){
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user||(data.user.email||'').toLowerCase()!==ADMIN){$('app').classList.add('hidden');$('login').classList.remove('hidden');return false}
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');return true
+}
+async function signIn(){ $('loginStatus').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}if((data.user?.email||'').toLowerCase()!==ADMIN){await db.auth.signOut();$('loginStatus').textContent='Administrator access required.';return}await showSession();load()}
+async function load(){
+ if(!await showSession())return;
+ const startDate=$('startDate').value,endDate=$('endDate').value;
+ $('status').textContent='Fetching Search Console report…';
+ $('load').disabled=true;
+ try{
+  const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError||!session)throw new Error('Please sign in again.');
+  const {data,error}=await db.functions.invoke('search-console-organic',{body:{startDate,endDate}});
+  if(error)throw error;if(!data?.configured)throw new Error(data?.error||'Search Console is not configured.');
+  report=data;
+  if(data.ga4?.configured){
+    $('gaSessions').textContent=fmt(data.ga4.summary.sessions);
+    $('gaUsers').textContent=fmt(data.ga4.summary.activeUsers);
+    $('gaKeyEvents').textContent=fmt(data.ga4.summary.keyEvents);
+    $('gaStatus').textContent='Source: GA4 Data API · Organic Search channel · '+startDate+' to '+endDate;
+    $('gaLandingRows').innerHTML=data.ga4.landingPages.length?data.ga4.landingPages.map(r=>'<tr><td>'+String(r.path).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td>'+fmt(r.sessions)+'</td><td>'+fmt(r.activeUsers)+'</td><td>'+fmt(r.keyEvents)+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">No organic landing pages returned.</td></tr>';
+  }else{
+    $('gaStatus').textContent='GA4 report unavailable: '+(data.ga4?.error||'not configured');
+    $('gaLandingRows').innerHTML='<tr><td colspan="4" class="muted">GA4 landing pages unavailable.</td></tr>';
+  }
+  $('clicks').textContent=fmt(data.summary.clicks);$('impressions').textContent=fmt(data.summary.impressions);
+  $('ctr').textContent=(Number(data.summary.ctr||0)*100).toFixed(2)+'%';$('position').textContent=Number(data.summary.position||0).toFixed(1);
+  $('freshness').textContent='Period: '+data.startDate+' to '+data.endDate+' · Retrieved: '+new Date(data.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
+  $('status').textContent='Report loaded successfully · '+data.source;
+  render();
+ }catch(e){$('status').textContent='Could not load report: '+(e.message||'Check Search Console access and Supabase function deployment.');}
+ finally{$('load').disabled=false}
+}
+function render(){
+ if(!report)return;
+ const map={queries:{title:'Top search queries',rows:report.queries},pages:{title:'Top pages',rows:report.pages},countries:{title:'Countries',rows:report.countries},devices:{title:'Devices',rows:report.devices}};
+ const selected=map[tab];$('tableTitle').textContent=selected.title;
+ $('rows').innerHTML=selected.rows.length?selected.rows.map(r=>'<tr><td>'+String(r.keys[0]||'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td>'+fmt(r.clicks)+'</td><td>'+fmt(r.impressions)+'</td><td>'+(r.ctr*100).toFixed(2)+'%</td><td>'+r.position.toFixed(1)+'</td></tr>').join(''):'<tr><td colspan="5" class="muted">No rows returned for this period.</td></tr>';
+}
+$('signin').addEventListener('click',signIn);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
+$('load').addEventListener('click',load);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});$('app').classList.add('hidden');$('login').classList.remove('hidden');$('status').textContent='Signed out.'});
+setDefaultDates();showSession();
+})();
+</script>
+</body></html>
