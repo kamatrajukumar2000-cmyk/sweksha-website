@@ -41,6 +41,15 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.15;color:#07111f;margin:8px 0 14
 .cta{display:inline-flex;align-items:center;justify-content:center;background:#23c7b7;color:#07111f;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:8px}
 .cta.alt{background:#fff;border:1px solid #7890a8;color:#17384d}
 footer{margin-top:30px;color:#647184;font-size:14px}
+.sweksha-process-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 26px;padding:18px;border:1px solid #d8e5ed;border-radius:16px;background:linear-gradient(135deg,#f7fbff,#eefaf8)}
+.sweksha-process-step{position:relative;min-height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px 10px;text-align:center;border:1px solid #cfe0e8;border-radius:12px;background:#fff;color:#17384d;animation:sweksha-process-pulse 5.6s ease-in-out infinite}
+.sweksha-process-step:nth-child(2){animation-delay:1.4s}.sweksha-process-step:nth-child(3){animation-delay:2.8s}.sweksha-process-step:nth-child(4){animation-delay:4.2s}
+.sweksha-process-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b5260;color:#fff;font-weight:800}
+.sweksha-process-step strong{font-size:14px;line-height:1.25}.sweksha-process-step span:last-child{font-size:12px;color:#526879}
+@keyframes sweksha-process-pulse{0%,18%,100%{transform:translateY(0);border-color:#cfe0e8;box-shadow:0 3px 10px #07111f08}8%{transform:translateY(-5px);border-color:#23b9ad;box-shadow:0 10px 24px #23b9ad28}}
+@media(max-width:680px){.sweksha-process-visual{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sweksha-process-step{animation:none!important}}
+
 @media(max-width:680px){.grid{grid-template-columns:1fr}.actions .cta{width:100%}}
 </style>
 <link rel="stylesheet" href="sweksha-aura.css?v=1">
@@ -86,6 +95,12 @@ footer{margin-top:30px;color:#647184;font-size:14px}
 <p><a href="./diamond-trading.html">Open Natural &amp; Lab-Grown Diamond Trading →</a></p>
 
 <h2>How a parts enquiry is reviewed</h2>
+<div class="sweksha-process-visual" role="img" aria-label="Animated four-step machine parts enquiry process: machine details, part identification, sourcing review and supply terms.">
+  <div class="sweksha-process-step"><span class="sweksha-process-number">1</span><strong>Machine Details</strong><span>Make, model and part reference</span></div>
+  <div class="sweksha-process-step"><span class="sweksha-process-number">2</span><strong>Part Identification</strong><span>Photo and specification check</span></div>
+  <div class="sweksha-process-step"><span class="sweksha-process-number">3</span><strong>Sourcing Review</strong><span>Availability and compatibility check</span></div>
+  <div class="sweksha-process-step"><span class="sweksha-process-number">4</span><strong>Supply Terms</strong><span>Price, lead time and delivery</span></div>
+</div>
 <ol>
 <li>Submit your machine and component details through the website enquiry form or WhatsApp.</li>
 <li>We review the part reference, specifications, machine compatibility and required quantity.</li>
