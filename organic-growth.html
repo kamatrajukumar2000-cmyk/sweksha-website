@@ -24,6 +24,13 @@
 <p id="status" class="muted" role="status" aria-live="polite">Choose a date range and load the report.</p>
 <div class="stats"><div class="stat"><span class="muted">Search clicks</span><strong id="clicks">—</strong></div><div class="stat"><span class="muted">Impressions</span><strong id="impressions">—</strong></div><div class="stat"><span class="muted">CTR</span><strong id="ctr">—</strong></div><div class="stat"><span class="muted">Average position</span><strong id="position">—</strong></div></div>
 <p class="muted" id="freshness"></p>
+<div class="card">
+<h2>GA4 · Organic Search</h2>
+<p class="muted">Organic Search sessions and users are GA4 measurements, separate from Search Console clicks. Key events are GA4 events, not automatically confirmed enquiries.</p>
+<div class="stats"><div class="stat"><span class="muted">Organic sessions</span><strong id="gaSessions">—</strong></div><div class="stat"><span class="muted">Organic active users</span><strong id="gaUsers">—</strong></div><div class="stat"><span class="muted">Organic key events</span><strong id="gaKeyEvents">—</strong></div></div>
+<p class="muted" id="gaStatus">GA4 report not loaded.</p>
+<h3>Organic landing pages</h3><div class="scroll"><table><thead><tr><th>Landing page</th><th>Sessions</th><th>Active users</th><th>Key events</th></tr></thead><tbody id="gaLandingRows"><tr><td colspan="4" class="muted">No GA4 report loaded.</td></tr></tbody></table></div>
+</div>
 </div>
 <div class="card"><div class="tabs" id="tabs"><button class="active" data-tab="queries">Search queries</button><button data-tab="pages">Pages</button><button data-tab="countries">Countries</button><button data-tab="devices">Devices</button></div><h2 id="tableTitle">Top search queries</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="muted">No report loaded.</td></tr></tbody></table></div></div>
 <p class="muted">Source: Google Search Console API · Domain property sc-domain:swekshacvd.com. Recent dates may be incomplete. Missing rows are not proof of zero demand. Reports are available only after administrator sign-in.</p>
@@ -57,6 +64,16 @@ async function load(){
   const {data,error}=await db.functions.invoke('search-console-organic',{body:{startDate,endDate}});
   if(error)throw error;if(!data?.configured)throw new Error(data?.error||'Search Console is not configured.');
   report=data;
+  if(data.ga4?.configured){
+    $('gaSessions').textContent=fmt(data.ga4.summary.sessions);
+    $('gaUsers').textContent=fmt(data.ga4.summary.activeUsers);
+    $('gaKeyEvents').textContent=fmt(data.ga4.summary.keyEvents);
+    $('gaStatus').textContent='Source: GA4 Data API · Organic Search channel · '+startDate+' to '+endDate;
+    $('gaLandingRows').innerHTML=data.ga4.landingPages.length?data.ga4.landingPages.map(r=>'<tr><td>'+String(r.path).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td>'+fmt(r.sessions)+'</td><td>'+fmt(r.activeUsers)+'</td><td>'+fmt(r.keyEvents)+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">No organic landing pages returned.</td></tr>';
+  }else{
+    $('gaStatus').textContent='GA4 report unavailable: '+(data.ga4?.error||'not configured');
+    $('gaLandingRows').innerHTML='<tr><td colspan="4" class="muted">GA4 landing pages unavailable.</td></tr>';
+  }
   $('clicks').textContent=fmt(data.summary.clicks);$('impressions').textContent=fmt(data.summary.impressions);
   $('ctr').textContent=(Number(data.summary.ctr||0)*100).toFixed(2)+'%';$('position').textContent=Number(data.summary.position||0).toFixed(1);
   $('freshness').textContent='Period: '+data.startDate+' to '+data.endDate+' · Retrieved: '+new Date(data.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
