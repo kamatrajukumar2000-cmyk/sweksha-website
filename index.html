@@ -620,7 +620,6 @@
           <a href="#home">Home</a>
           <a href="#machine-market">Machine Buy &amp; Sell</a>
           <a href="supply-and-diamond-trade.html" aria-label="All-in-One Supply and Diamond Trade">Supply &amp; Trade</a>
-          <a href="jobs.html">Jobs</a>
           <details class="nav-action-menu">
             <summary aria-label="Open Request and Support menu">Request &amp; Support</summary>
             <div class="nav-action-dropdown">
@@ -1604,8 +1603,10 @@
             <input id="serviceEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com">
             <label for="serviceLocation">City / Country (optional)</label>
             <input id="serviceLocation" maxlength="120" placeholder="e.g. Surat, India">
-            <label for="machine">Machine Type / Model *</label>
-            <input id="machine" required maxlength="150" placeholder="Example: CVD machine model">
+            <div id="machineField">
+              <label for="machine">Machine Type / Model *</label>
+              <input id="machine" required maxlength="150" placeholder="Example: CVD machine model">
+            </div>
             <label for="service">Service Required *</label>
             <select id="service" required>
               <option value="">Select service</option>
@@ -1614,10 +1615,21 @@
               <option>Process Review</option>
               <option>Color Optimization Consulting</option>
               <option>Online Consultation</option>
+              <option value="Job / Hiring Support">Job / Hiring Support</option>
               <option>Other</option>
             </select>
-            <label for="problem">Symptoms / Problem / Requirement *</label>
-            <textarea id="problem" required minlength="5" maxlength="2500" placeholder="What is happening? Include error messages, pressure/power readings or when the issue started..."></textarea>
+            <div id="jobSupportFields" hidden>
+              <label for="jobIntent">I am *</label>
+              <select id="jobIntent"><option value="candidate">Looking for a job</option><option value="employer">Hiring / posting a vacancy</option></select>
+              <label for="jobRole">Job role / position *</label>
+              <input id="jobRole" maxlength="180" placeholder="e.g. CVD operator, technician, production staff">
+              <label for="jobDetails">Experience or job requirements *</label>
+              <textarea id="jobDetails" minlength="5" maxlength="2500" placeholder="Job seeker: skills and experience. Employer: responsibilities and required skills."></textarea>
+            </div>
+            <div id="problemField">
+              <label for="problem">Symptoms / Problem / Requirement *</label>
+              <textarea id="problem" required minlength="5" maxlength="2500" placeholder="What is happening? Include error messages, pressure/power readings or when the issue started..."></textarea>
+            </div>
             <label for="recentChanges">Recent Changes (optional)</label>
             <textarea id="recentChanges" maxlength="1000" placeholder="Any recent maintenance, parts replacement, settings or process changes?"></textarea>
             <label for="serviceContact">Phone / WhatsApp Number *</label>
@@ -2026,14 +2038,51 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    const serviceSelect = document.getElementById('service');
+    const jobIntentSelect = document.getElementById('jobIntent');
+    const jobSupportFields = document.getElementById('jobSupportFields');
+    const machineField = document.getElementById('machineField');
+    const problemField = document.getElementById('problemField');
+    const machineInput = document.getElementById('machine');
+    const problemInput = document.getElementById('problem');
+    const jobRoleInput = document.getElementById('jobRole');
+    const jobDetailsInput = document.getElementById('jobDetails');
+    const companyInput = document.getElementById('company');
+    const locationInput = document.getElementById('serviceLocation');
+    const serviceSubmitButton = document.querySelector('#serviceForm button[type="submit"]');
+    function updateRequestFormMode(){
+      const isJob = serviceSelect.value === 'Job / Hiring Support';
+      jobSupportFields.hidden = !isJob;
+      machineField.hidden = isJob;
+      problemField.hidden = isJob;
+      machineInput.required = !isJob;
+      problemInput.required = !isJob;
+      jobRoleInput.required = isJob;
+      jobDetailsInput.required = isJob;
+      locationInput.required = isJob;
+      companyInput.required = isJob && jobIntentSelect.value === 'employer';
+      serviceSubmitButton.textContent = isJob ? 'Submit Job / Hiring Request' : 'Submit Enquiry';
+    }
+    serviceSelect.addEventListener('change', updateRequestFormMode);
+    jobIntentSelect.addEventListener('change', updateRequestFormMode);
+    updateRequestFormMode();
+    if (new URLSearchParams(location.search).get('request') === 'job') {
+      serviceSelect.value = 'Job / Hiring Support';
+      updateRequestFormMode();
+    }
+
     document.getElementById('serviceForm').addEventListener('submit', async function(e){
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
       const company = document.getElementById('company').value.trim();
-      const machine = document.getElementById('machine').value.trim();
       const service = document.getElementById('service').value;
+      const isJobRequest = service === 'Job / Hiring Support';
+      const jobIntent = isJobRequest ? jobIntentSelect.value : '';
+      const jobRole = isJobRequest ? jobRoleInput.value.trim() : '';
+      const jobDetails = isJobRequest ? jobDetailsInput.value.trim() : '';
+      const machine = isJobRequest ? 'Not applicable — ' + jobRole : document.getElementById('machine').value.trim();
       const defectSearchValue = document.getElementById('defectSearch') ? document.getElementById('defectSearch').value.trim() : '';
-      const problem = document.getElementById('problem').value.trim();
+      const problem = isJobRequest ? jobDetails : document.getElementById('problem').value.trim();
       const recentChanges = document.getElementById('recentChanges').value.trim();
       const contact = document.getElementById('serviceContact').value.trim();
       const email = document.getElementById('serviceEmail').value.trim();
@@ -2052,21 +2101,22 @@
         name: name,
         email: email || null,
         whatsapp: contact,
-        subject: (service + ' — ' + machine + (company ? ' — ' + company : '')).slice(0, 300),
-        message: ('Problem: ' + problem +
-          '\nService required: ' + service +
-          '\nMachine type / model: ' + machine +
+        subject: ((isJobRequest ? (jobIntent === 'employer' ? 'Hiring request' : 'Job seeker enquiry') : service) + ' — ' + (isJobRequest ? jobRole : machine) + (company ? ' — ' + company : '')).slice(0, 300),
+        message: ((isJobRequest
+          ? 'Job enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') +
+            '\nJob role: ' + jobRole + '\nExperience / job requirements: ' + jobDetails
+          : 'Problem: ' + problem + '\nService required: ' + service + '\nMachine type / model: ' + machine +
+            '\nRecent changes: ' + (recentChanges || 'Not provided') +
+            '\nDefect reference: ' + (defectSearchValue || 'Not specified')) +
           '\nCompany: ' + (company || 'Not provided') +
           '\nCity / Country: ' + (locationDetails || 'Not provided') +
-          '\nEmail: ' + (email || 'Not provided') +
-          '\nRecent changes: ' + (recentChanges || 'Not provided') +
-          '\nDefect reference: ' + (defectSearchValue || 'Not specified')).slice(0, 5000),
+          '\nEmail: ' + (email || 'Not provided')).slice(0, 5000),
         status: 'new',
-        department: 'CVD Machine Service & Technical Consulting',
+        department: isJobRequest ? 'Jobs & Hiring Support' : 'CVD Machine Service & Technical Consulting',
         service_category: service,
         company: company || null,
         source_page: location.pathname,
-        enquiry_type: 'service'
+        enquiry_type: isJobRequest ? 'job' : 'service'
       };
 
       submitButton.disabled = true;
@@ -2088,24 +2138,24 @@
           throw new Error('Supabase returned HTTP ' + response.status + (detail ? ': ' + detail.slice(0, 350) : ''));
         }
 
-        trackEvent('service_request_submit', {method: 'website_form'});
-        trackEvent('generate_lead', {method: 'website_form', form_name: 'service_request', lead_type: 'cvd_mpcvd_machine_service'});
+        trackEvent('service_request_submit', {method: 'website_form', enquiry_type: isJobRequest ? 'job' : 'service'});
+        trackEvent('generate_lead', {method: 'website_form', form_name: 'request_support', lead_type: isJobRequest ? 'jobs_hiring' : 'cvd_mpcvd_machine_service'});
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'sweksha_service_enquiry_saved',
-          enquiry_type: 'service',
+          enquiry_type: isJobRequest ? 'job' : 'service',
           submission_method: 'website_form'
         });
 
-        status.textContent = 'Your enquiry is saved in the SWEKSHA database. Click below to continue to WhatsApp and send the prepared details to our team. The message will not be sent until you press Send in WhatsApp.';
+        status.textContent = isJobRequest ? 'Your Jobs & Hiring Support request is saved in the SWEKSHA database. Continue to WhatsApp to send the prepared details; it will not be sent until you press Send.' : 'Your enquiry is saved in the SWEKSHA database. Click below to continue to WhatsApp and send the prepared details to our team. The message will not be sent until you press Send in WhatsApp.';
         const whatsappMessage = [
-          'Hello SWEKSHA CVD Technology, I have submitted a CVD / MPCVD service enquiry.',
+          isJobRequest ? 'Hello SWEKSHA, I have submitted a Jobs & Hiring Support enquiry.' : 'Hello SWEKSHA CVD Technology, I have submitted a CVD / MPCVD service enquiry.',
           'Name: ' + name,
           'Company: ' + (company || 'Not provided'),
           'City / Country: ' + (locationDetails || 'Not provided'),
-          'Machine: ' + machine,
-          'Service required: ' + service,
-          'Problem: ' + problem,
+          isJobRequest ? 'Job enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') : 'Machine: ' + machine,
+          isJobRequest ? 'Job role: ' + jobRole : 'Service required: ' + service,
+          (isJobRequest ? 'Experience / job requirements: ' : 'Problem: ') + problem,
           'Recent changes: ' + (recentChanges || 'Not provided'),
           'Defect reference: ' + (defectSearchValue || 'Not specified'),
           'My WhatsApp / Phone: ' + contact,
