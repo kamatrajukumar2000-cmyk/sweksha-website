@@ -12,10 +12,10 @@ function b64url(input: Uint8Array | string) {
   const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
   let binary = "";
   for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 function pemBytes(pem: string) {
-  const body = pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\\s/g, "");
+  const body = pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g, "");
   const binary = atob(body);
   return Uint8Array.from(binary, c => c.charCodeAt(0));
 }
@@ -49,7 +49,7 @@ async function googleAccessToken(service: { client_email: string; private_key: s
   return payload.access_token as string;
 }
 function validDate(value: unknown): value is string {
-  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && !Number.isNaN(Date.parse(value + "T00:00:00Z"));
 }
 function safeRows(rows: any[] = []) {
@@ -72,7 +72,7 @@ Deno.serve(async (req: Request) => {
     const anon = Deno.env.get("SUPABASE_ANON_KEY");
     if (!url || !anon) return respond({ error: "Supabase function configuration is incomplete." }, 500);
 
-    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!token) return respond({ error: "Sign-in required." }, 401);
     const supabase = createClient(url, anon, {
       global: { headers: { Authorization: "Bearer " + token } },
