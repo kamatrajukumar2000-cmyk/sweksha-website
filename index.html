@@ -2102,15 +2102,15 @@
         email: email || null,
         whatsapp: contact,
         subject: ((isJobRequest ? (jobIntent === 'employer' ? 'Hiring request' : 'Job seeker enquiry') : service) + ' — ' + (isJobRequest ? jobRole : machine) + (company ? ' — ' + company : '')).slice(0, 300),
-        message: ('Problem: ' + problem +
-          '\nService required: ' + service +
-          '\nMachine type / model: ' + machine +
+        message: ((isJobRequest
+          ? 'Job enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') +
+            '\nJob role: ' + jobRole + '\nExperience / job requirements: ' + jobDetails
+          : 'Problem: ' + problem + '\nService required: ' + service + '\nMachine type / model: ' + machine +
+            '\nRecent changes: ' + (recentChanges || 'Not provided') +
+            '\nDefect reference: ' + (defectSearchValue || 'Not specified')) +
           '\nCompany: ' + (company || 'Not provided') +
           '\nCity / Country: ' + (locationDetails || 'Not provided') +
-          '\nEmail: ' + (email || 'Not provided') +
-          '\nRecent changes: ' + (recentChanges || 'Not provided') +
-          '\nDefect reference: ' + (defectSearchValue || 'Not specified') +
-          (isJobRequest ? '\nJob enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') + '\nJob role: ' + jobRole : '')).slice(0, 5000),
+          '\nEmail: ' + (email || 'Not provided')).slice(0, 5000),
         status: 'new',
         department: isJobRequest ? 'Jobs & Hiring Support' : 'CVD Machine Service & Technical Consulting',
         service_category: service,
@@ -2143,7 +2143,7 @@
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'sweksha_service_enquiry_saved',
-          enquiry_type: 'service',
+          enquiry_type: isJobRequest ? 'job' : 'service',
           submission_method: 'website_form'
         });
 
