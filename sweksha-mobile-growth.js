@@ -5,7 +5,7 @@
 
   var canonical = document.querySelector('link[rel="canonical"]');
   var pageUrl = canonical && canonical.href ? canonical.href : window.location.href.split('#')[0];
-  var pageTitle = document.title || 'SWEKSHA CVD Diamond Machine Service';
+  var pageTitle = document.title || 'SWEKSHA CVD / MPCVD Machine Parts & Diamond Trade';
   var installPrompt = null;
 
   var activitySupabaseUrl = 'https://xotqafgkubodqpirfpfb.supabase.co';
@@ -87,7 +87,7 @@
   }
   function sharePage() {
     track('share_click', { method: 'native_or_copy', source: 'website' });
-    var payload = { title: pageTitle, text: 'SWEKSHA CVD/MPCVD machine service, repair and technical support across India.', url: pageUrl };
+    var payload = { title: pageTitle, text: 'SWEKSHA CVD/MPCVD machine parts and components, machine deals, and natural and lab-grown diamond trade enquiries.', url: pageUrl };
     if (navigator.share) {
       navigator.share(payload).then(function () {
         track('share', { method: 'native', content_type: 'webpage', item_id: window.location.pathname });
@@ -140,12 +140,12 @@
     ctx.fillText('SWEKSHA', 450, 88);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 39px Arial';
-    ctx.fillText('CVD / MPCVD DIAMOND MACHINE', 450, 150);
-    ctx.fillText('SERVICE & CONSULTING', 450, 200);
+    ctx.fillText('CVD / MPCVD MACHINE PARTS', 450, 150);
+    ctx.fillText('SUPPLY & DIAMOND TRADE', 450, 200);
     ctx.fillStyle = '#c5d7e8';
     ctx.font = '25px Arial';
-    ctx.fillText('Machine servicing • Troubleshooting • Plant setup', 450, 255);
-    ctx.fillText('Technical support across India', 450, 292);
+    ctx.fillText('Parts sourcing • Machine deals • Diamond trade', 450, 255);
+    ctx.fillText('India-wide B2B enquiries', 450, 292);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(250, 325, 400, 400);
     ctx.imageSmoothingEnabled = false;
@@ -164,8 +164,8 @@
     ctx.font = 'bold 29px Arial';
     ctx.fillText('https://swekshacvd.com', 450, 930);
     ctx.font = '21px Arial';
-    ctx.fillText('Vacuum & Leak Testing | Power Supply & Magnetron', 450, 985);
-    ctx.fillText('Surat, Gujarat • Online consulting across India', 450, 1025);
+    ctx.fillText('CVD / MPCVD Components | Natural & Lab-Grown Diamonds', 450, 985);
+    ctx.fillText('Surat, Gujarat • India-wide enquiries', 450, 1025);
     var cardBlob = await new Promise(function(resolve,reject){
       canvas.toBlob(function(blob){ if(blob) resolve(blob); else reject(new Error('Image export failed')); }, 'image/jpeg', 0.84);
     });
@@ -211,9 +211,9 @@
   window.swekshaShareForWhatsAppChat = async function () {
     try {
       var file = await buildSwekshaQrCardFile();
-      var text = 'SWEKSHA CVD / MPCVD Diamond Machine Service & Consulting\\nWebsite: https://swekshacvd.com/';
+      var text = 'SWEKSHA CVD / MPCVD Machine Parts & Diamond Trade\\nWebsite: https://swekshacvd.com/';
       if (navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))) {
-        await navigator.share({files:[file], title:'SWEKSHA CVD Service', text:text});
+        await navigator.share({files:[file], title:'SWEKSHA Parts & Trade', text:text});
         track('qr_card_share', {method:'whatsapp_chat_native_share',outcome:'shared'});
         return;
       }
