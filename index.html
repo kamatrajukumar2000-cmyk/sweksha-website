@@ -456,9 +456,8 @@
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"WebSite","@id":"https://swekshacvd.com/#website","url":"https://swekshacvd.com/","name":"SWEKSHA","alternateName":"SWEKSHA CVD Diamond Machine Service"},
-    {"@type":"Organization","@id":"https://swekshacvd.com/#organization","name":"SWEKSHA","url":"https://swekshacvd.com/","description":"Complete diamond manufacturing solutions across CVD plant setup support, MPCVD machine engineering, installation coordination, technical services, spare parts enquiries and production support.","telephone":"+91 78274 74249","areaServed":[{"@type":"City","name":"Surat"},{"@type":"AdministrativeArea","name":"Gujarat"},{"@type":"Country","name":"India"}],"knowsAbout":["CVD diamond machine service","MPCVD machine repair","CVD machine maintenance","CVD machine installation and commissioning","Lab-grown diamond plant setup","CVD machine technical consulting"]},
-    {"@type":"ProfessionalService","@id":"https://swekshacvd.com/#service","name":"SWEKSHA CVD Diamond Machine Service","url":"https://swekshacvd.com/","provider":{"@id":"https://swekshacvd.com/#organization"},"description":"CVD and MPCVD lab-grown diamond machine servicing, troubleshooting, plant setup support and technical consulting.","telephone":"+91 78274 74249","areaServed":{"@type":"Country","name":"India"},"serviceType":["CVD / MPCVD Machine Service","Machine Repair","Plant Setup","Technical Consulting"]}
+    {"@type":"WebSite","@id":"https://swekshacvd.com/#website","url":"https://swekshacvd.com/","name":"SWEKSHA","alternateName":"SWEKSHA CVD / MPCVD Machine Parts & Diamond Trade"},
+    {"@type":"Organization","@id":"https://swekshacvd.com/#organization","name":"SWEKSHA","url":"https://swekshacvd.com/","description":"Surat-based B2B enquiry point for new CVD/MPCVD/LGD diamond-growing machine parts and components, diamond machine buying and selling, and natural and lab-grown diamond trade opportunities.","telephone":"+91 78274 74249","areaServed":[{"@type":"City","name":"Surat"},{"@type":"AdministrativeArea","name":"Gujarat"},{"@type":"Country","name":"India"}],"knowsAbout":["CVD diamond-growing machine parts","MPCVD machine components","LGD machine parts sourcing","Diamond-growing and processing machine deals","Natural diamond buying and selling","Lab-grown diamond buying and selling"]}
   ]
 }
 </script>
@@ -1533,22 +1532,22 @@
 <section id="request" class="band">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Service Request</span>
-          <h2>Tell us about your machine.</h2>
-          <p>Submit your details securely through this form. Your enquiry is saved to the SWEKSHA system for review; no WhatsApp message is required.</p>
+          <span class="eyebrow">Business Enquiry</span>
+          <h2>Tell us what you need.</h2>
+          <p>Submit your parts, machine or diamond-trade requirement securely. Your enquiry is saved to the SWEKSHA system for review.</p>
         </div>
         <div class="form-wrap">
           <div class="contact-panel">
-            <h3>Need quick support?</h3>
-            <p>Share your machine model, issue description and service requirement. Our team will review your submitted enquiry and contact you using the details you provide.</p>
+            <h3>Need a part or business connection?</h3>
+            <p>Share the machine make and model, part details, quantity, diamond information or transaction requirement. We will review the enquiry and contact you using the details provided.</p>
             <div class="contact-line"><strong>Phone</strong><br>+91 78274 74249</div>
             <div class="contact-line"><strong>Email</strong><br><span data-nosnippet>kamatrajukumar2000@gmail.com</span></div>
-            <div class="contact-line"><strong>Service Location</strong><br>Surat, Gujarat, India<br>On-site machine visits at the customer’s plant by appointment.</div>
+            <div class="contact-line"><strong>Business Location</strong><br>Surat, Gujarat, India<br>Parts sourcing and trade enquiries are reviewed individually.</div>
           </div>
 
           <form id="serviceForm">
-            <h3>Share Machine Details</h3>
-            <p class="notice">Please provide your contact details, machine information and problem description. The form sends your enquiry directly to the SWEKSHA database for review.</p>
+            <h3>Share Your Requirement</h3>
+            <p class="notice">Please provide your contact details, product or machine information, specifications and required quantity. The form sends your enquiry directly to the SWEKSHA system for review.</p>
             <label for="name">Your Name *</label>
             <input id="name" required minlength="2" maxlength="120" placeholder="Enter your name">
             <label for="company">Company / Business</label>
@@ -1558,17 +1557,17 @@
             <label for="serviceLocation">City / Country (optional)</label>
             <input id="serviceLocation" maxlength="120" placeholder="e.g. Surat, India">
             <div id="machineField">
-              <label for="machine">Machine Type / Model *</label>
-              <input id="machine" required maxlength="150" placeholder="Example: CVD machine model">
+              <label for="machine">Machine / Product Details *</label>
+              <input id="machine" required maxlength="150" placeholder="Machine brand / model, part name or diamond type">
             </div>
-            <label for="service">Service Required *</label>
+            <label for="service">Enquiry Type *</label>
             <select id="service" required>
-              <option value="">Select service</option>
-              <option>Machine Setup</option>
-              <option>Machine Troubleshooting</option>
-              <option>Process Review</option>
-              <option>Color Optimization Consulting</option>
-              <option>Online Consultation</option>
+              <option value="">Select enquiry type</option>
+              <option>New CVD / MPCVD Parts &amp; Components</option>
+              <option>CVD / MPCVD Machine Buy / Sell</option>
+              <option>Natural Diamond Trade</option>
+              <option>Lab-Grown Diamond Trade</option>
+              <option>Other Business Enquiry</option>
               <option value="Job / Hiring Support">Job / Hiring Support</option>
               <option>Other</option>
             </select>
@@ -1581,11 +1580,11 @@
               <textarea id="jobDetails" minlength="5" maxlength="2500" placeholder="Job seeker: skills and experience. Employer: responsibilities and required skills."></textarea>
             </div>
             <div id="problemField">
-              <label for="problem">Symptoms / Problem / Requirement *</label>
-              <textarea id="problem" required minlength="5" maxlength="2500" placeholder="What is happening? Include error messages, pressure/power readings or when the issue started..."></textarea>
+              <label for="problem">Requirement / Specifications / Quantity *</label>
+              <textarea id="problem" required minlength="5" maxlength="2500" placeholder="Share the part reference, specifications, required quantity, machine deal or diamond trade details..."></textarea>
             </div>
-            <label for="recentChanges">Recent Changes (optional)</label>
-            <textarea id="recentChanges" maxlength="1000" placeholder="Any recent maintenance, parts replacement, settings or process changes?"></textarea>
+            <label for="recentChanges">Additional Specifications / Notes (optional)</label>
+            <textarea id="recentChanges" maxlength="1000" placeholder="Any preferred brand, supplier details, delivery location or additional requirements?"></textarea>
             <label for="serviceContact">Phone / WhatsApp Number *</label>
             <input id="serviceContact" required minlength="7" maxlength="40" type="tel" autocomplete="tel" placeholder="+91 …">
             <button class="btn btn-primary" type="submit">Submit Enquiry</button>
@@ -2092,8 +2091,8 @@
           throw new Error('Supabase returned HTTP ' + response.status + (detail ? ': ' + detail.slice(0, 350) : ''));
         }
 
-        trackEvent('service_request_submit', {method: 'website_form', enquiry_type: isJobRequest ? 'job' : 'service'});
-        trackEvent('generate_lead', {method: 'website_form', form_name: 'request_support', lead_type: isJobRequest ? 'jobs_hiring' : 'cvd_mpcvd_machine_service'});
+        trackEvent('business_enquiry_submit', {method: 'website_form', enquiry_type: isJobRequest ? 'job' : 'parts_machine_diamond_trade'});
+        trackEvent('generate_lead', {method: 'website_form', form_name: 'business_enquiry', lead_type: isJobRequest ? 'jobs_hiring' : 'parts_machine_diamond_trade'});
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'sweksha_service_enquiry_saved',
@@ -2103,7 +2102,7 @@
 
         status.textContent = isJobRequest ? 'Your Jobs & Hiring Support request is saved in the SWEKSHA database. Continue to WhatsApp to send the prepared details; it will not be sent until you press Send.' : 'Your enquiry is saved in the SWEKSHA database. Click below to continue to WhatsApp and send the prepared details to our team. The message will not be sent until you press Send in WhatsApp.';
         const whatsappMessage = [
-          isJobRequest ? 'Hello SWEKSHA, I have submitted a Jobs & Hiring Support enquiry.' : 'Hello SWEKSHA CVD Technology, I have submitted a CVD / MPCVD service enquiry.',
+          isJobRequest ? 'Hello SWEKSHA, I have submitted a Jobs & Hiring Support enquiry.' : 'Hello SWEKSHA, I have submitted a parts / machine / diamond trade enquiry.',
           'Name: ' + name,
           'Company: ' + (company || 'Not provided'),
           'City / Country: ' + (locationDetails || 'Not provided'),
