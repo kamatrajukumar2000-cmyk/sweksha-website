@@ -700,7 +700,7 @@
   const phone=v.whatsapp.trim();
   if(!/^[+0-9() .-]{7,40}$/.test(phone)){status.textContent='Please enter a valid WhatsApp number including country code.';return}
   const detail='Technology: '+v.machine+'\nPreferred demo date: '+v.demo_date+'\nDemo preference: '+v.demo_mode+'\nCountry: '+(v.country||'Not provided')+'\nCustomer requirement: '+(v.message||'Not provided');
-  const record={name:v.name.trim(),email:v.email.trim()||null,whatsapp:phone,subject:'CVD / MPCVD Demo Booking — '+v.machine,message:(detail+'\nCompany: '+(v.company||'Not provided')).slice(0,5000),status:'new',department:'CVD Machine Service & Technical Consulting',service_category:'Demo Booking',company:v.company.trim()||null,country:v.country.trim()||null,source_page:location.pathname,enquiry_type:'demo_booking'};
+  const record={name:v.name.trim(),email:v.email.trim()||null,whatsapp:phone,subject:'CVD / MPCVD Demo Booking — '+v.machine,message:(detail+'\nCompany: '+(v.company||'Not provided')).slice(0,5000),status:'new',department:'SWEKSHA Business Enquiries',service_category:'Demo Booking',company:v.company.trim()||null,country:v.country.trim()||null,source_page:location.pathname,enquiry_type:'demo_booking'};
   const waMessage='Hello SWEKSHA, I have submitted a CVD / MPCVD demo request.\nName: '+v.name+'\nCompany: '+(v.company||'Not provided')+'\nWhatsApp: '+phone+'\nEmail: '+(v.email||'Not provided')+'\nTechnology: '+v.machine+'\nPreferred date: '+v.demo_date+'\nPreference: '+v.demo_mode+'\nCountry: '+(v.country||'Not provided')+'\nRequirement: '+(v.message||'Not provided');
   const waUrl='https://wa.me/917827474249?text='+encodeURIComponent(waMessage);
   const waWindow=window.open('about:blank','_blank');
@@ -2058,8 +2058,8 @@
         message: ((isJobRequest
           ? 'Job enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') +
             '\nJob role: ' + jobRole + '\nExperience / job requirements: ' + jobDetails
-          : 'Problem: ' + problem + '\nService required: ' + service + '\nMachine type / model: ' + machine +
-            '\nRecent changes: ' + (recentChanges || 'Not provided') +
+          : 'Requirement: ' + problem + '\nEnquiry type: ' + service + '\nMachine / product details: ' + machine +
+            '\nAdditional specifications: ' + (recentChanges || 'Not provided') +
             '\nDefect reference: ' + (defectSearchValue || 'Not specified')) +
           '\nCompany: ' + (company || 'Not provided') +
           '\nCity / Country: ' + (locationDetails || 'Not provided') +
@@ -2107,9 +2107,9 @@
           'Company: ' + (company || 'Not provided'),
           'City / Country: ' + (locationDetails || 'Not provided'),
           isJobRequest ? 'Job enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') : 'Machine: ' + machine,
-          isJobRequest ? 'Job role: ' + jobRole : 'Service required: ' + service,
-          (isJobRequest ? 'Experience / job requirements: ' : 'Problem: ') + problem,
-          'Recent changes: ' + (recentChanges || 'Not provided'),
+          isJobRequest ? 'Job role: ' + jobRole : 'Enquiry type: ' + service,
+          (isJobRequest ? 'Experience / job requirements: ' : 'Requirement: ') + problem,
+          'Additional specifications: ' + (recentChanges || 'Not provided'),
           'Defect reference: ' + (defectSearchValue || 'Not specified'),
           'My WhatsApp / Phone: ' + contact,
           'Email: ' + (email || 'Not provided')
