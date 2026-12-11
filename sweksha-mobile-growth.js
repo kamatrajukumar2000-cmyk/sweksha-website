@@ -306,6 +306,8 @@
     return el;
   }
   function addActions() {
+    var homePath = (window.location.pathname || '/').replace(/\\/+$/, '') || '/';
+    if (homePath === '/' || homePath.toLowerCase() === '/index.html') return;
     if (!document.body || document.getElementById('sweksha-share-link')) return;
     var install = makeButton('button', 'sweksha-install-quick-link', 'Install SWEKSHA App', 'Install SWEKSHA App', 'S');
     install.classList.add('sx-install-quick-action');
