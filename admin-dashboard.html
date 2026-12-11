@@ -69,7 +69,22 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">GA4 report status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Website tracker · separate</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="4" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">Each row shows that day's active users. Missing reports stay blank and are never treated as zero. Daily counts are not added together because that would not represent unique users across the month.</p>
 </section>
-<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
+<section class="card" id="monthlyMovementArchive" style="background:#f7fbf8;border:1px solid #b8dfcc;margin-top:14px">
+ <div class="row" style="justify-content:space-between;align-items:center"><div><h3 style="margin:0">Monthly Website Movement · 30-Day Archive</h3><p class="muted" style="margin:4px 0">Daily first-party records · India time · automatic archive at 00:15 IST</p></div><button id="refreshMonthlyMovement" type="button">Refresh 30-day report</button></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Unique tracked sessions</span><strong id="movementSessions">—</strong></div>
+  <div class="stat"><span class="muted">Page views</span><strong id="movementPageViews">—</strong></div>
+  <div class="stat"><span class="muted">Recorded visitor actions</span><strong id="movementActions">—</strong></div>
+  <div class="stat"><span class="muted">Contact-button actions</span><strong id="movementContacts">—</strong></div>
+  <div class="stat"><span class="muted">Days archived</span><strong id="movementDays">—</strong></div>
+ </div>
+ <p id="monthlyMovementStatus" class="muted" role="status" aria-live="polite">Loading the 30-day movement archive…</p>
+ <h4>Day-by-day movement</h4>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Unique sessions</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Actions</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Contact actions</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Top pages</th></tr></thead><tbody id="monthlyMovementRows"><tr><td colspan="6" class="muted" style="padding:12px">Waiting for archive…</td></tr></tbody></table></div>
+ <div class="row" style="gap:20px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h4>Top pages · 30 days</h4><div id="movementTopPages" class="muted">—</div></div><div style="flex:1;min-width:220px"><h4>Traffic sources · 30 days</h4><div id="movementSources" class="muted">—</div></div><div style="flex:1;min-width:220px"><h4>Devices · 30 days</h4><div id="movementDevices" class="muted">—</div></div></div>
+ <p class="muted" style="margin-bottom:0">This archive is based on first-party website tracking, not GA4. Unique sessions are a session-based visitor estimate, not GA4 Active Users or cross-device unique people. Raw visitor activity and customer enquiries are not deleted by this archive. Technical service-worker noise is excluded from the movement summary; real page views, app actions, QR/share and contact-button actions remain.</p>
+</section>
+\n<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
  <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><div class="row" style="gap:8px"><button id="saveDec11DailyReport" type="button">Save 11 Dec report</button><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div></div>
  <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
  <div id="dailyAnalyticsComparison" class="stats"></div>
@@ -380,7 +395,7 @@ async function signIn(){
   await loadOutreach();
   await loadRnd();
   await loadContactButtonAnalytics();
-  await saveDec11DailyReport();
+  await loadMonthlyMovementArchive();
   await loadOperationsOverview();
   await loadDailyGrowthTargets();
   startLiveActivityPolling();
@@ -788,7 +803,44 @@ function renderActiveUsersProfile(reports,trackerByDate=new Map()){
  status.textContent=saved.length+' of 30 GA4 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved GA4 reports in this period')+'. First-party tracker counts are shown separately.';
 }
 
-async function saveDec11DailyReport(){
+async function loadMonthlyMovementArchive(){
+ if(!db)return;
+ const status=$('monthlyMovementStatus'),body=$('monthlyMovementRows');
+ status.textContent='Loading the last 30 India-time daily movement records…';
+ try{
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const start=new Date(today+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-29);
+  const startDate=start.toISOString().slice(0,10);
+  const {data,error}=await db.from('daily_site_movement_rollups').select('report_date,unique_sessions,page_views,total_actions,contact_actions,top_pages,traffic_sources,devices').gte('report_date',startDate).lte('report_date',today).order('report_date',{ascending:false});
+  if(error)throw error;
+  const rows=data||[],fmt=n=>Number(n||0).toLocaleString('en-IN');
+  const sum=key=>rows.reduce((total,r)=>total+Number(r[key]||0),0);
+  $('movementSessions').textContent=fmt(sum('unique_sessions'));
+  $('movementPageViews').textContent=fmt(sum('page_views'));
+  $('movementActions').textContent=fmt(sum('total_actions'));
+  $('movementContacts').textContent=fmt(sum('contact_actions'));
+  $('movementDays').textContent=rows.length+' / 30';
+  const pageTotals=new Map(),sourceTotals=new Map(),deviceTotals=new Map();
+  rows.forEach(r=>{
+   (Array.isArray(r.top_pages)?r.top_pages:[]).forEach(x=>pageTotals.set(x.page_path,(pageTotals.get(x.page_path)||0)+Number(x.views||0)));
+   (Array.isArray(r.traffic_sources)?r.traffic_sources:[]).forEach(x=>sourceTotals.set(x.source,(sourceTotals.get(x.source)||0)+Number(x.events||0)));
+   (Array.isArray(r.devices)?r.devices:[]).forEach(x=>deviceTotals.set(x.device,(deviceTotals.get(x.device)||0)+Number(x.sessions||0)));
+  });
+  const renderPairs=(map)=>[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>'<div style="padding:4px 0;border-bottom:1px solid #e3e9ef">'+esc(k||'Unknown')+' <strong style="float:right">'+fmt(v)+'</strong></div>').join('')||'No recorded data';
+  $('movementTopPages').innerHTML=renderPairs(pageTotals);
+  $('movementSources').innerHTML=renderPairs(sourceTotals);
+  $('movementDevices').innerHTML=renderPairs(deviceTotals);
+  body.innerHTML=Array.from({length:30},(_,i)=>{
+   const d=new Date(today+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10);
+  }).map(date=>{
+   const r=rows.find(x=>x.report_date===date),label=new Date(date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+   const pages=(r?.top_pages||[]).slice(0,3).map(x=>esc(x.page_path)+' ('+fmt(x.views)+')').join('<br>')||'—';
+   return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+label+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.unique_sessions):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.page_views):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.total_actions):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.contact_actions):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+pages+'</td></tr>';
+  }).join('');
+  status.textContent=rows.length+' of 30 daily movement summaries available · '+(rows.length?'latest archive date '+rows[0].report_date:'no daily summaries yet')+'. Missing dates are shown as —, not zero.';
+ }catch(e){status.textContent='Monthly movement archive unavailable: '+(e.message||'Check the daily_site_movement_rollups table and admin read policy. Run the migration SQL first.');}
+}
+\nasync function saveDec11DailyReport(){
  if(!db){$('dailyAnalyticsStatus').textContent='Sign in as the authorised SWEKSHA administrator before saving.';return;}
  const button=$('saveDec11DailyReport'),status=$('dailyAnalyticsStatus');
  button.disabled=true;button.textContent='Saving report…';
@@ -1111,7 +1163,7 @@ $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics)
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
 $('saveDec11DailyReport').addEventListener('click',saveDec11DailyReport);
-$('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
+$('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);\n$('refreshMonthlyMovement').addEventListener('click',loadMonthlyMovementArchive);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshGrowthTargets').addEventListener('click',loadDailyGrowthTargets);
 $('logout').addEventListener('click',async()=>{manualSignOut=true;stopDashboardPolling();if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}if(db)await db.auth.signOut({scope:'local'});db=null;manualSignOut=false;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginMsg').textContent='You have signed out.';$('password').value=''});
