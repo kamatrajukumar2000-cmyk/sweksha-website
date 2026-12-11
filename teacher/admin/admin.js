@@ -157,3 +157,39 @@ supabase.auth.onAuthStateChange((event,session)=>{
 const {data:{session}}=await supabase.auth.getSession();
 if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL){showApp(session.user);await loadEnquiries();}
 else showLogin();
+
+const jewelleryAdmin={view:null,listings:[],inquiries:[]};
+async function loadJewelleryAdmin(){
+ $("jewelleryAdminLoading").classList.remove("hidden");$("jewelleryAdminError").classList.add("hidden");
+ const table=jewelleryAdmin.view==="inquiries"?"jewellery_inquiries":"jewellery_listings";
+ const {data,error}=await supabase.from(table).select("*").order("created_at",{ascending:false}).limit(500);
+ $("jewelleryAdminLoading").classList.add("hidden");
+ if(error){$("jewelleryAdminError").textContent="Could not load jewellery records: "+error.message;$("jewelleryAdminError").classList.remove("hidden");return;}
+ if(table==="jewellery_listings")jewelleryAdmin.listings=data||[];else jewelleryAdmin.inquiries=data||[];renderJewelleryAdmin();
+}
+function renderJewelleryAdmin(){
+ const isInq=jewelleryAdmin.view==="inquiries",all=isInq?jewelleryAdmin.inquiries:jewelleryAdmin.listings,q=$("jewelleryAdminSearch").value.trim().toLowerCase(),status=$("jewelleryAdminStatus").value;
+ const rows=all.filter(r=>(status==="all"||r.status===status)&&JSON.stringify(r).toLowerCase().includes(q));
+ $("jewelleryAdminTitle").textContent=isInq?"Jewellery Buyer Enquiries":"Jewellery Seller Listings";
+ $("jewelleryAdminHead").innerHTML=isInq?"<tr><th>BUYER</th><th>SELECTED ITEM</th><th>REQUIREMENT / PHOTO</th><th>RECEIVED</th><th>STATUS</th><th>ACTION</th></tr>":"<tr><th>PHOTO</th><th>COLLECTION</th><th>SELLER</th><th>DETAILS / PRICE</th><th>SUBMITTED</th><th>STATUS / ACTION</th></tr>";
+ $("jewelleryAdminRows").innerHTML=rows.map(r=>{
+  if(isInq){const photo=r.reference_image_url?"<a href='"+escapeHtml(r.reference_image_url)+"' target='_blank' rel='noopener'>View buyer photo</a>":"No photo",item=r.listing_title?escapeHtml(r.listing_title)+"<small class='admin-record-note'>Listing #"+escapeHtml(r.listing_id||"Reference")+"</small>":"Custom requirement";
+   return "<tr><td><strong>"+escapeHtml(r.buyer_name)+"</strong><small class='admin-record-note'>"+escapeHtml(r.buyer_phone)+"</small>"+(r.buyer_email?"<small class='admin-record-note'>"+escapeHtml(r.buyer_email)+"</small>":"")+"</td><td>"+item+"</td><td><span class='admin-record-note'>"+escapeHtml(r.requirement)+"</span>"+photo+"</td><td>"+dateText(r.created_at)+"</td><td><span class='status-pill "+escapeHtml(r.status)+"'>"+escapeHtml(prettyStatus(r.status))+"</span></td><td><div class='admin-actions'><select data-inquiry-status='"+r.id+"'><option value='new'>New</option><option value='contacted'>Contacted</option><option value='in_progress'>In progress</option><option value='completed'>Completed</option><option value='closed'>Closed</option><option value='rejected'>Rejected</option></select><button data-save-inquiry='"+r.id+"'>Save</button><a href='https://wa.me/"+escapeHtml(String(r.buyer_phone).replace(/[^0-9]/g,""))+"' target='_blank' rel='noopener'>WhatsApp</a></div></td></tr>";
+  }
+  const image=(r.image_urls||[]).map((u,i)=>"<a href='"+escapeHtml(u)+"' target='_blank' rel='noopener'><img class='admin-thumb' src='"+escapeHtml(u)+"' alt='Jewellery photo "+(i+1)+"'></a>").join(""),price=r.price!=null?"₹"+Number(r.price).toLocaleString("en-IN"):"Not provided",detail=[r.category,r.material,r.diamond_type,r.metal_purity,r.weight,r.size_details].filter(Boolean).map(escapeHtml).join(" · ");
+  return "<tr><td>"+image+(r.image_urls?.length>1?"<small class='admin-record-note'>+"+(r.image_urls.length-1)+" more photos</small>":"")+"</td><td><strong>"+escapeHtml(r.title)+"</strong><small class='admin-record-note'>"+escapeHtml(r.description||"")+"</small></td><td>"+escapeHtml(r.seller_name)+"<small class='admin-record-note'>"+escapeHtml(r.seller_phone)+"</small><small class='admin-record-note'>"+escapeHtml(r.seller_email||"")+"</small><small class='admin-record-note'>"+escapeHtml(r.city||"")+"</small></td><td>"+price+(r.negotiable?" · Negotiable":"")+"<small class='admin-record-note'>"+detail+"</small></td><td>"+dateText(r.created_at)+"</td><td><span class='status-pill "+escapeHtml(r.status)+"'>"+escapeHtml(r.status)+"</span><div class='admin-actions'>"+(r.status==="pending"?"<button data-approve-jewel='"+r.id+"'>Approve</button><button class='reject' data-reject-jewel='"+r.id+"'>Reject</button>":"")+"<select data-listing-status='"+r.id+"'><option value='pending'>Pending</option><option value='approved'>Approved</option><option value='rejected'>Rejected</option><option value='sold'>Sold</option></select><button data-save-listing='"+r.id+"'>Save</button></div></td></tr>";
+ }).join("");
+ rows.forEach(r=>{const sel=document.querySelector("[data-inquiry-status='"+r.id+"']")||document.querySelector("[data-listing-status='"+r.id+"']");if(sel)sel.value=r.status;});
+ $("jewelleryAdminCount").textContent=rows.length+" records";
+}
+async function saveJewelleryStatus(table,id,status){
+ const changes={status,updated_at:new Date().toISOString()};if(table==="jewellery_listings"&&status==="approved")changes.approved_at=new Date().toISOString();
+ const {error}=await supabase.from(table).update(changes).eq("id",id);if(error){$("jewelleryAdminError").textContent="Update failed: "+error.message;$("jewelleryAdminError").classList.remove("hidden");return;}await loadJewelleryAdmin();
+}
+document.querySelectorAll("[data-jewellery-view]").forEach(btn=>btn.addEventListener("click",()=>{
+ jewelleryAdmin.view=btn.dataset.jewelleryView;document.querySelectorAll("[data-jewellery-view]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+ document.querySelector(".main .panel").classList.add("hidden");$("jewelleryAdminPanel").classList.remove("hidden");$("pageTitle").textContent=btn.dataset.jewelleryView==="inquiries"?"Jewellery Buyer Enquiries":"Jewellery Listings";$("jewelleryAdminStatus").value="all";$("jewelleryAdminSearch").value="";loadJewelleryAdmin();
+}));
+document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{$("jewelleryAdminPanel").classList.add("hidden");document.querySelector(".main .panel").classList.remove("hidden");document.querySelectorAll("[data-jewellery-view]").forEach(b=>b.classList.remove("active"));}));
+$("jewelleryAdminRefresh").addEventListener("click",loadJewelleryAdmin);$("jewelleryAdminSearch").addEventListener("input",renderJewelleryAdmin);$("jewelleryAdminStatus").addEventListener("change",renderJewelleryAdmin);
+$("jewelleryAdminRows").addEventListener("click",e=>{const a=e.target.closest("[data-approve-jewel]"),r=e.target.closest("[data-reject-jewel]"),i=e.target.closest("[data-save-inquiry]"),l=e.target.closest("[data-save-listing]");if(a)saveJewelleryStatus("jewellery_listings",Number(a.dataset.approveJewel),"approved");if(r)saveJewelleryStatus("jewellery_listings",Number(r.dataset.rejectJewel),"rejected");if(i){const id=Number(i.dataset.saveInquiry);saveJewelleryStatus("jewellery_inquiries",id,document.querySelector("[data-inquiry-status='"+id+"']").value);}if(l){const id=Number(l.dataset.saveListing);saveJewelleryStatus("jewellery_listings",id,document.querySelector("[data-listing-status='"+id+"']").value);}});
