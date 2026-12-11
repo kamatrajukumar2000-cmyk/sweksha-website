@@ -69,8 +69,23 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">GA4 report status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Website tracker · separate</th></tr></thead><tbody id="activeUsersMonthlyRows"><tr><td colspan="4" class="muted" style="padding:12px">Sign in to load the monthly profile.</td></tr></tbody></table></div>
  <p class="muted" style="margin-bottom:0">Each row shows that day's active users. Missing reports stay blank and are never treated as zero. Daily counts are not added together because that would not represent unique users across the month.</p>
 </section>
-<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
- <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><div class="row" style="gap:8px"><button id="saveDec11DailyReport" type="button">Save 11 Dec report</button><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div></div>
+<section class="card" id="monthlyMovementArchive" style="background:#f7fbf8;border:1px solid #b8dfcc;margin-top:14px">
+ <div class="row" style="justify-content:space-between;align-items:center"><div><h3 style="margin:0">Monthly Website Movement · 30-Day Archive</h3><p class="muted" style="margin:4px 0">Daily first-party records · India time · automatic archive at 00:15 IST</p></div><button id="refreshMonthlyMovement" type="button">Refresh 30-day report</button></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Unique tracked sessions</span><strong id="movementSessions">—</strong></div>
+  <div class="stat"><span class="muted">Page views</span><strong id="movementPageViews">—</strong></div>
+  <div class="stat"><span class="muted">Recorded visitor actions</span><strong id="movementActions">—</strong></div>
+  <div class="stat"><span class="muted">Share actions</span><strong id="movementContacts">—</strong></div>
+  <div class="stat"><span class="muted">Days archived</span><strong id="movementDays">—</strong></div>
+ </div>
+ <p id="monthlyMovementStatus" class="muted" role="status" aria-live="polite">Loading the 30-day movement archive…</p>
+ <h4>Day-by-day movement</h4>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Unique sessions</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Actions</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Contact actions</th><th style="padding:8px;border-bottom:1px solid #dce5ed">Top pages</th></tr></thead><tbody id="monthlyMovementRows"><tr><td colspan="6" class="muted" style="padding:12px">Waiting for archive…</td></tr></tbody></table></div>
+ <div class="row" style="gap:20px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h4>Top pages · 30 days</h4><div id="movementTopPages" class="muted">—</div></div><div style="flex:1;min-width:220px"><h4>Traffic sources · 30 days</h4><div id="movementSources" class="muted">—</div></div><div style="flex:1;min-width:220px"><h4>Devices · 30 days</h4><div id="movementDevices" class="muted">—</div></div></div>
+ <p class="muted" style="margin-bottom:0">This archive is based on first-party website tracking, not GA4. Unique sessions are a session-based visitor estimate, not GA4 Active Users or cross-device unique people. Raw visitor activity and customer enquiries are not deleted by this archive. Technical service-worker noise is excluded from the movement summary; real page views, app actions, QR/share and contact-button actions remain.</p>
+</section>
+\n<div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
+ <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><div class="row" style="gap:8px"><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div></div>
  <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
  <div id="dailyAnalyticsComparison" class="stats"></div>
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report details / channel split</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="8" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
@@ -144,18 +159,6 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 <strong>Historical reports are shown once above.</strong>
 <p class="muted">The duplicate hard-coded 2 Dec and 3 Dec snapshot cards have been removed because those dates are already in the saved Daily Visitors table. The 30 Nov snapshot is retained below because it is not present in the saved daily-report archive. Live Website Activity remains separate first-party tracker data.</p>
 <p class="muted">GA4 property ID: 550291270 · Measurement ID: G-BS07RECY42 · Time zone: Asia/Kolkata. Missing or unverified property identity is not compared.</p>
-</div>
-<div class="card" id="ga4LegacyNov30Snapshot" style="background:#f8fbff;border:1px solid #cbdced;margin-top:14px">
-<h3 style="margin-top:0">Legacy historical snapshot · 30 November 2026</h3>
-<p class="muted">Retained as a one-off historical record; this date is not present in the saved daily-report archive. Use the source status with caution when comparing it to newer reports.</p>
-<div class="stats">
-<div class="stat"><span class="muted">Active Users</span><strong>59</strong></div>
-<div class="stat"><span class="muted">Sessions</span><strong>118</strong></div>
-<div class="stat"><span class="muted">Page Views</span><strong>323</strong></div>
-</div>
-<p><strong>Compared with 29 November:</strong> 20 Active Users · 40 Sessions · 290 Page Views. Active Users increased by 39 (+195%) day over day.</p>
-<p class="muted">Traffic sources · Sessions: Cross-network 85 · Organic Search 15 · Unassigned 13 · Direct 7 · AI Assistant 4 · Paid Search 3 · Organic Social 2.</p>
-<p class="muted">Contact and engagement events: WhatsApp Click 9 · Video Call Click 12 · Voice Call Click 3 · First Visits 105 · Scroll Events 47. Click events are not confirmed enquiries or completed conversations.</p>
 </div>
 <div class="record-actions">
 <a href="https://analytics.google.com/analytics/web/#/p550291270/reports/intelligenthome" target="_blank" rel="noopener noreferrer">Open GA4 Overview ↗</a>
@@ -380,7 +383,7 @@ async function signIn(){
   await loadOutreach();
   await loadRnd();
   await loadContactButtonAnalytics();
-  await saveDec11DailyReport();
+  await loadMonthlyMovementArchive();
   await loadOperationsOverview();
   await loadDailyGrowthTargets();
   startLiveActivityPolling();
@@ -788,79 +791,44 @@ function renderActiveUsersProfile(reports,trackerByDate=new Map()){
  status.textContent=saved.length+' of 30 GA4 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved GA4 reports in this period')+'. First-party tracker counts are shown separately.';
 }
 
-async function saveDec11DailyReport(){
- if(!db){$('dailyAnalyticsStatus').textContent='Sign in as the authorised SWEKSHA administrator before saving.';return;}
- const button=$('saveDec11DailyReport'),status=$('dailyAnalyticsStatus');
- button.disabled=true;button.textContent='Saving report…';
+async function loadMonthlyMovementArchive(){
+ if(!db)return;
+ const status=$('monthlyMovementStatus'),body=$('monthlyMovementRows');
+ status.textContent='Loading the last 30 India-time daily movement records…';
  try{
-  const reportDate='2026-12-11';
-  const {data:existing,error:checkError}=await db.from('daily_analytics_reports')
-   .select('report_date,generated_at').eq('report_date',reportDate).eq('report_type','daily')
-   .order('generated_at',{ascending:false}).limit(1);
-  if(checkError)throw checkError;
-  if(existing&&existing.length){
-   status.textContent='11 Dec 2026 already has a saved daily snapshot. Refreshing history without creating a duplicate.';
-   await loadDailyAnalyticsHistory();return;
-  }
-  const payload={
-   report_date:reportDate,
-   report_type:'daily',
-   generated_at:new Date().toISOString(),
-   source_status:'cached',
-   summary:'Cached GA4 snapshot for 11 Dec 2026 (IST): 9 active users, 6 new users, 24 sessions, 15 engaged sessions, 111 page views and 241 total events. Average engagement was about 3m 54s per active user; bounce rate 37.5%. This is a cached report, not a verified live close-of-day export.',
-   report_data:{
-    property_id:'550291270',
-    measurement_id:'G-BS07RECY42',
-    active_users:9,new_users:6,sessions:24,engaged_sessions:15,
-    page_views:111,total_events:241,engagement_time_sec:2106,
-    bounce_rate:37.5,key_events:0,conversions:0,
-    device_breakdown:[
-     {device:'desktop',active_users:6,sessions:16},
-     {device:'mobile',active_users:3,sessions:8}
-    ],
-    country_breakdown:[
-     {country:'India',active_users:4,sessions:19},
-     {country:'United States',active_users:4,sessions:4},
-     {country:'Unknown / not set',active_users:1,sessions:1}
-    ],
-    top_pages:[
-     {page_path:'/',views:71},
-     {page_path:'/?utm_source=chatgpt.com',views:23},
-     {page_path:'/supply-diamond-trade.html',views:7},
-     {page_path:'/diamond-trading.html',views:3},
-     {page_path:'Other homepage tracking URLs',views:4},
-     {page_path:'SWEKSHA Service Card',views:1}
-    ],
-    event_breakdown:[
-     {event:'page_view',count:111},{event:'user_engagement',count:45},
-     {event:'pwa_service_worker_registered',count:28},{event:'session_start',count:22},
-     {event:'scroll',count:15},{event:'first_visit',count:6},
-     {event:'share_click',count:4},{event:'diamond_trade_open',count:2},
-     {event:'click',count:2},{event:'whatsapp_click',count:1},
-     {event:'email_click',count:1},{event:'parts_enquiry_open',count:1},
-     {event:'install_cta_click',count:1},{event:'install_prompt_result',count:1},
-     {event:'qr_card_open',count:1}
-    ],
-    limitations:[
-     'Source was a cached GA4 connector response; not a verified live close-of-day export.',
-     'Channel category breakdown did not reconcile to the 24-session total and is intentionally omitted.',
-     'Zero key events/conversions means none were reported in this GA4 result; it does not prove there were no enquiries.',
-     'Event list above contains reported highlights and is not an exhaustive list of every event.'
-    ]
-   }
-  };
-  const {error:insertError}=await db.from('daily_analytics_reports').insert(payload);
-  if(insertError)throw insertError;
-  status.textContent='11 Dec 2026 cached GA4 snapshot saved to the private archive.';
-  await loadDailyAnalyticsHistory();
- }catch(e){
-  status.textContent='Could not save 11 Dec report: '+(e.message||'Check administrator session and daily_analytics_reports INSERT policy.');
- }finally{
-  button.disabled=false;button.textContent='Save 11 Dec report';
- }
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const start=new Date(today+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-29);
+  const startDate=start.toISOString().slice(0,10);
+  const {data,error}=await db.from('daily_site_movement_rollups').select('report_date,unique_sessions,page_views,total_actions,share_actions,top_pages,traffic_sources,devices,event_breakdown').gte('report_date',startDate).lte('report_date',today).order('report_date',{ascending:false});
+  if(error)throw error;
+  const rows=data||[],fmt=n=>Number(n||0).toLocaleString('en-IN');
+  const sum=key=>rows.reduce((total,r)=>total+Number(r[key]||0),0);
+  $('movementSessions').textContent=fmt(sum('unique_sessions'));
+  $('movementPageViews').textContent=fmt(sum('page_views'));
+  $('movementActions').textContent=fmt(sum('total_actions'));
+  $('movementContacts').textContent=fmt(sum('share_actions'));
+  $('movementDays').textContent=rows.length+' / 30';
+  const pageTotals=new Map(),sourceTotals=new Map(),deviceTotals=new Map();
+  rows.forEach(r=>{
+   (Array.isArray(r.top_pages)?r.top_pages:[]).forEach(x=>pageTotals.set(x.page_path,(pageTotals.get(x.page_path)||0)+Number(x.views||0)));
+   (Array.isArray(r.traffic_sources)?r.traffic_sources:[]).forEach(x=>sourceTotals.set(x.source,(sourceTotals.get(x.source)||0)+Number(x.events||0)));
+   (Array.isArray(r.devices)?r.devices:[]).forEach(x=>deviceTotals.set(x.device,(deviceTotals.get(x.device)||0)+Number(x.sessions||0)));
+  });
+  const renderPairs=(map)=>[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>'<div style="padding:4px 0;border-bottom:1px solid #e3e9ef">'+esc(k||'Unknown')+' <strong style="float:right">'+fmt(v)+'</strong></div>').join('')||'No recorded data';
+  $('movementTopPages').innerHTML=renderPairs(pageTotals);
+  $('movementSources').innerHTML=renderPairs(sourceTotals);
+  $('movementDevices').innerHTML=renderPairs(deviceTotals);
+  body.innerHTML=Array.from({length:30},(_,i)=>{
+   const d=new Date(today+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10);
+  }).map(date=>{
+   const r=rows.find(x=>x.report_date===date),label=new Date(date+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+   const pages=(r?.top_pages||[]).slice(0,3).map(x=>esc(x.page_path)+' ('+fmt(x.views)+')').join('<br>')||'—';
+   return '<tr><td style="padding:8px;border-top:1px solid #e3e9ef;white-space:nowrap">'+label+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.unique_sessions):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.page_views):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.total_actions):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+(r?fmt(r.contact_actions):'—')+'</td><td style="padding:8px;border-top:1px solid #e3e9ef">'+pages+'</td></tr>';
+  }).join('');
+  status.textContent=rows.length+' of 30 daily movement summaries available · '+(rows.length?'latest archive date '+rows[0].report_date:'no daily summaries yet')+'. Missing dates are shown as —, not zero.';
+ }catch(e){status.textContent='Monthly movement archive unavailable: '+(e.message||'Check the daily_site_movement_rollups table and admin read policy. Run the migration SQL first.');}
 }
-
-async function loadDailyAnalyticsHistory(){
+\nasync function loadDailyAnalyticsHistory(){
  if(!db)return;
  const status=$('dailyAnalyticsStatus'),comparison=$('dailyAnalyticsComparison'),body=$('dailyAnalyticsRows');
  status.textContent='Loading saved daily GA4 reports from the private archive…';
@@ -1110,8 +1078,9 @@ $('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreac
 $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
-$('saveDec11DailyReport').addEventListener('click',saveDec11DailyReport);
+
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
+$('refreshMonthlyMovement').addEventListener('click',loadMonthlyMovementArchive);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshGrowthTargets').addEventListener('click',loadDailyGrowthTargets);
 $('logout').addEventListener('click',async()=>{manualSignOut=true;stopDashboardPolling();if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}if(db)await db.auth.signOut({scope:'local'});db=null;manualSignOut=false;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginMsg').textContent='You have signed out.';$('password').value=''});
