@@ -1079,7 +1079,8 @@ $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics)
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
 
-$('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);\n$('refreshMonthlyMovement').addEventListener('click',loadMonthlyMovementArchive);
+$('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
+$('refreshMonthlyMovement').addEventListener('click',loadMonthlyMovementArchive);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshGrowthTargets').addEventListener('click',loadDailyGrowthTargets);
 $('logout').addEventListener('click',async()=>{manualSignOut=true;stopDashboardPolling();if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}if(db)await db.auth.signOut({scope:'local'});db=null;manualSignOut=false;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginMsg').textContent='You have signed out.';$('password').value=''});
