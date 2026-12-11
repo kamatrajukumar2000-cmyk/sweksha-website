@@ -1950,8 +1950,17 @@
       const submitButton = this.querySelector('button[type="submit"]');
       const originalButtonText = submitButton.textContent;
 
-      if (!/^[+0-9() .-]{7,40}$/.test(contact)) {
-        status.textContent = 'Please enter a valid phone / WhatsApp number including country code.';
+      // Match the public enquiries INSERT policy before sending data to Supabase.
+      if (name.length < 2 || name.length > 120) {
+        status.textContent = 'Please enter a name between 2 and 120 characters.';
+        return;
+      }
+      if (email.length > 254) {
+        status.textContent = 'Please use an email address of 254 characters or fewer.';
+        return;
+      }
+      if (contact.length < 5 || contact.length > 50 || !/^[+0-9() .-]{7,40}$/.test(contact)) {
+        status.textContent = 'Please enter a valid phone / WhatsApp number including country code (7–40 characters).';
         return;
       }
 
