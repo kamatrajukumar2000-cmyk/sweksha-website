@@ -57,7 +57,11 @@
       <div id="noResults" class="empty hidden">No enquiries found for this filter.</div>
       <div class="table-foot"><span id="resultCount">0 records</span><span>Showing latest 500 records</span></div>
     </section>
-<section class="panel hidden" id="jewelleryAdminPanel"><div class="panel-head"><div><h2 id="jewelleryAdminTitle">Jewellery Listings</h2><p>Review seller submissions, approve public collections and follow up with interested buyers.</p></div><div class="filters"><input id="j"><div><p class="eyebrow">ENQUIRY DETAILS</p><h2 id="detailTitle">Enquiry</h2></div><button id="closeModal" class="close" aria-label="Close">×</button></div>
+    <footer>© Sweksha Fondation Club · Teacher Connect Admin <span>Phase 1 · Enquiries</span></footer>
+  </main>
+</div>
+<div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+ <div class="modal-card"><div class="modal-head"><div><p class="eyebrow">ENQUIRY DETAILS</p><h2 id="detailTitle">Enquiry</h2></div><button id="closeModal" class="close" aria-label="Close">×</button></div>
  <div id="detailContent" class="detail-content"></div>
  <div class="edit-fields"><label for="recordStatus">Update status</label><select id="recordStatus"><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select><label for="adminNotes">Private admin notes</label><textarea id="adminNotes" rows="4" placeholder="Call back, fee discussion, follow-up date…"></textarea><button id="saveRecord" class="primary full">Save changes</button><p id="saveMessage" class="message" role="status"></p></div>
  </div>
