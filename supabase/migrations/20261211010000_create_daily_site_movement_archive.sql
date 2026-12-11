@@ -30,7 +30,7 @@ set search_path = public, pg_temp
 as $$
 begin
   insert into public.daily_site_movement_rollups (
-    report_date, timezone, unique_sessions, page_views, total_actions, contact_actions,
+    report_date, timezone, unique_sessions, page_views, total_actions, share_actions,
     top_pages, traffic_sources, devices, event_breakdown, generated_at
   )
   select
@@ -62,7 +62,7 @@ begin
   where (created_at at time zone 'Asia/Kolkata')::date = p_report_date
   on conflict (report_date) do update set
     unique_sessions=excluded.unique_sessions, page_views=excluded.page_views,
-    total_actions=excluded.total_actions, contact_actions=excluded.contact_actions,
+    total_actions=excluded.total_actions, share_actions=excluded.share_actions,
     top_pages=excluded.top_pages, traffic_sources=excluded.traffic_sources,
     devices=excluded.devices, event_breakdown=excluded.event_breakdown,
     generated_at=excluded.generated_at;
