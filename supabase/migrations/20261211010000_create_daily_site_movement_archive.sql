@@ -6,7 +6,7 @@ create table if not exists public.daily_site_movement_rollups (
   unique_sessions bigint not null default 0,
   page_views bigint not null default 0,
   total_actions bigint not null default 0,
-  contact_actions bigint not null default 0,
+  share_actions bigint not null default 0,
   top_pages jsonb not null default '[]'::jsonb,
   traffic_sources jsonb not null default '[]'::jsonb,
   devices jsonb not null default '[]'::jsonb,
@@ -20,7 +20,7 @@ grant select on public.daily_site_movement_rollups to authenticated;
 drop policy if exists "SWEKSHA admin reads daily movement rollups" on public.daily_site_movement_rollups;
 create policy "SWEKSHA admin reads daily movement rollups"
 on public.daily_site_movement_rollups for select to authenticated
-using ((select auth.uid()) = 'bbe8d756-2a26-49a9-9733-40537d6c2b45'::uuid);
+using (lower(coalesce((select auth.jwt() ->> 'email'), '')) = 'kamatrajukumar2000@gmail.com');
 
 create or replace function public.capture_sweksha_daily_movement(p_report_date date default ((now() at time zone 'Asia/Kolkata')::date - 1))
 returns void
@@ -39,7 +39,7 @@ begin
     count(distinct session_id),
     count(*) filter (where event_type = 'page_view'),
     count(*),
-    count(*) filter (where event_type = 'share_click' and coalesce(method,'') like 'contact_button_%'),
+    count(*) filter (where event_type = 'share_click'),
     coalesce((select jsonb_agg(jsonb_build_object('page_path',q.page_path,'views',q.views) order by q.views desc)
       from (select page_path,count(*) as views from public.site_activity_events
         where (created_at at time zone 'Asia/Kolkata')::date = p_report_date and event_type='page_view'
