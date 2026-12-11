@@ -29,15 +29,6 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 <label for="password">Password / Passcode</label>
 <input id="password" type="password" autocomplete="current-password" placeholder="Enter your passcode" required>
 <button id="signin" type="button">Login to Dashboard</button>
-<button id="forgotPassword" type="button" style="margin-left:8px;background:#e7edf4;color:#172536">Forgot password?</button>
-<div id="passwordResetPanel" class="hidden" style="margin-top:14px;padding:14px;background:#f6f8fb;border:1px solid #dce5ed;border-radius:10px">
- <p class="muted">Enter your administrator email above. We will send a secure password-reset link if the account is registered.</p>
- <button id="sendReset" type="button">Send password reset email</button>
- <div id="newPasswordPanel" class="hidden" style="margin-top:14px">
-  <label for="newAdminPassword">New password</label><input id="newAdminPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
-  <button id="saveNewPassword" type="button">Save new password</button>
- </div>
-</div>
 <p id="loginMsg" class="muted" role="status" aria-live="polite"></p>
 </section>
 <section id="app" class="hidden">
@@ -350,11 +341,6 @@ function requireAdminReauthentication(reason){
 function watchAdminAuthState(){
  if(authStateSubscription){authStateSubscription.unsubscribe();authStateSubscription=null;}
  const {data:{subscription}}=db.auth.onAuthStateChange((event)=>{
-  if(event==='PASSWORD_RECOVERY'){
-   $('login').classList.remove('hidden');$('app').classList.add('hidden');
-   $('passwordResetPanel').classList.remove('hidden');$('newPasswordPanel').classList.remove('hidden');
-   $('loginMsg').textContent='Secure recovery link verified. Set a new administrator password below.';
-  }
   if(event==='SIGNED_OUT'&&!manualSignOut&&!$('app').classList.contains('hidden')){
    requireAdminReauthentication('Your administrator session expired or was signed out. Please sign in again to continue using the private dashboard.');
   }
@@ -383,7 +369,7 @@ async function signIn(){
  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
  if(!email||!password){$('loginMsg').textContent='Enter your email and passcode.';return}
  if(!window.supabase){$('loginMsg').textContent='Supabase library did not load. Refresh and try again.';return}
- if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
  watchAdminAuthState();
  $('signin').disabled=true;$('loginMsg').textContent='Signing in…';
  try{
@@ -1086,41 +1072,8 @@ function configureGoogleSheet(){
  apply();
 }
 
-if(window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);watchAdminAuthState();}
 $('signin').addEventListener('click',signIn);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('forgotPassword').addEventListener('click',()=>{
- $('passwordResetPanel').classList.toggle('hidden');
- $('loginMsg').textContent='Use the administrator email address above to request a secure reset link.';
-});
-$('sendReset').addEventListener('click',async()=>{
- const email=$('email').value.trim().toLowerCase();
- if(email!==ADMIN){$('loginMsg').textContent='Enter the authorised administrator email address first.';return}
- if(!window.supabase){$('loginMsg').textContent='Supabase library did not load. Refresh and try again.';return}
- if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
- $('sendReset').disabled=true;$('loginMsg').textContent='Requesting secure password reset…';
- try{
-  const redirectTo=window.location.origin+window.location.pathname;
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
-  if(error)throw error;
-  $('loginMsg').textContent='If this administrator account is registered and email delivery is enabled, a password-reset link has been sent. Check inbox and spam.';
- }catch(e){$('loginMsg').textContent=e.message||'Could not request password reset.'}
- finally{$('sendReset').disabled=false}
-});
-$('saveNewPassword').addEventListener('click',async()=>{
- const password=$('newAdminPassword').value;
- if(password.length<8){$('loginMsg').textContent='Use at least 8 characters for the new password.';return}
- if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
- $('saveNewPassword').disabled=true;
- try{
-  const {data,error}=await db.auth.updateUser({password});
-  if(error)throw error;
-  if((data.user?.email||'').toLowerCase()!==ADMIN)throw new Error('This recovery link is not for the authorised administrator account.');
-  $('newAdminPassword').value='';$('passwordResetPanel').classList.add('hidden');
-  $('loginMsg').textContent='Password updated. Sign in with your new password.';
- }catch(e){$('loginMsg').textContent=e.message||'Password could not be updated.'}
- finally{$('saveNewPassword').disabled=false}
-});
 $('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory();loadOperationsOverview()});
 $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
