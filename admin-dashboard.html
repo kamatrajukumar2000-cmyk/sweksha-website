@@ -70,7 +70,7 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
  <p class="muted" style="margin-bottom:0">Each row shows that day's active users. Missing reports stay blank and are never treated as zero. Daily counts are not added together because that would not represent unique users across the month.</p>
 </section>
 <div class="card" id="dailyAnalyticsHistory" style="background:#f8fbff;border:1px solid #bfd6ed;margin-top:14px">
- <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div>
+ <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h3 style="margin:0">Daily Visitors · Day-by-Day Comparison</h3><p class="muted" style="margin:4px 0">Private saved GA4 snapshots · IST</p></div><div class="row" style="gap:8px"><button id="saveDec11DailyReport" type="button">Save 11 Dec report</button><button id="refreshDailyAnalytics" type="button">Refresh daily history</button></div></div>
  <div id="dailyAnalyticsStatus" class="muted" role="status" aria-live="polite">Loading saved daily reports…</div>
  <div id="dailyAnalyticsComparison" class="stats"></div>
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:9px;border-bottom:1px solid #dce5ed">Date</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Active users</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Sessions</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Page views</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Events</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Avg. engagement / user</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Data status</th><th style="padding:9px;border-bottom:1px solid #dce5ed">Report details / channel split</th></tr></thead><tbody id="dailyAnalyticsRows"><tr><td colspan="8" class="muted" style="padding:12px">Sign in to load reports.</td></tr></tbody></table></div>
@@ -788,6 +788,78 @@ function renderActiveUsersProfile(reports,trackerByDate=new Map()){
  status.textContent=saved.length+' of 30 GA4 daily reports available · '+(saved.length?'latest saved report: '+saved[0]:'no saved GA4 reports in this period')+'. First-party tracker counts are shown separately.';
 }
 
+async function saveDec11DailyReport(){
+ if(!db){$('dailyAnalyticsStatus').textContent='Sign in as the authorised SWEKSHA administrator before saving.';return;}
+ const button=$('saveDec11DailyReport'),status=$('dailyAnalyticsStatus');
+ button.disabled=true;button.textContent='Saving report…';
+ try{
+  const reportDate='2026-12-11';
+  const {data:existing,error:checkError}=await db.from('daily_analytics_reports')
+   .select('report_date,generated_at').eq('report_date',reportDate).eq('report_type','daily')
+   .order('generated_at',{ascending:false}).limit(1);
+  if(checkError)throw checkError;
+  if(existing&&existing.length){
+   status.textContent='11 Dec 2026 already has a saved daily snapshot. Refreshing history without creating a duplicate.';
+   await loadDailyAnalyticsHistory();return;
+  }
+  const payload={
+   report_date:reportDate,
+   report_type:'daily',
+   generated_at:new Date().toISOString(),
+   source_status:'cached',
+   summary:'Cached GA4 snapshot for 11 Dec 2026 (IST): 9 active users, 6 new users, 24 sessions, 15 engaged sessions, 111 page views and 241 total events. Average engagement was about 3m 54s per active user; bounce rate 37.5%. This is a cached report, not a verified live close-of-day export.',
+   report_data:{
+    property_id:'550291270',
+    measurement_id:'G-BS07RECY42',
+    active_users:9,new_users:6,sessions:24,engaged_sessions:15,
+    page_views:111,total_events:241,engagement_time_sec:2106,
+    bounce_rate:37.5,key_events:0,conversions:0,
+    device_breakdown:[
+     {device:'desktop',active_users:6,sessions:16},
+     {device:'mobile',active_users:3,sessions:8}
+    ],
+    country_breakdown:[
+     {country:'India',active_users:4,sessions:19},
+     {country:'United States',active_users:4,sessions:4},
+     {country:'Unknown / not set',active_users:1,sessions:1}
+    ],
+    top_pages:[
+     {page_path:'/',views:71},
+     {page_path:'/?utm_source=chatgpt.com',views:23},
+     {page_path:'/supply-diamond-trade.html',views:7},
+     {page_path:'/diamond-trading.html',views:3},
+     {page_path:'Other homepage tracking URLs',views:4},
+     {page_path:'SWEKSHA Service Card',views:1}
+    ],
+    event_breakdown:[
+     {event:'page_view',count:111},{event:'user_engagement',count:45},
+     {event:'pwa_service_worker_registered',count:28},{event:'session_start',count:22},
+     {event:'scroll',count:15},{event:'first_visit',count:6},
+     {event:'share_click',count:4},{event:'diamond_trade_open',count:2},
+     {event:'click',count:2},{event:'whatsapp_click',count:1},
+     {event:'email_click',count:1},{event:'parts_enquiry_open',count:1},
+     {event:'install_cta_click',count:1},{event:'install_prompt_result',count:1},
+     {event:'qr_card_open',count:1}
+    ],
+    limitations:[
+     'Source was a cached GA4 connector response; not a verified live close-of-day export.',
+     'Channel category breakdown did not reconcile to the 24-session total and is intentionally omitted.',
+     'Zero key events/conversions means none were reported in this GA4 result; it does not prove there were no enquiries.',
+     'Event list above contains reported highlights and is not an exhaustive list of every event.'
+    ]
+   }
+  };
+  const {error:insertError}=await db.from('daily_analytics_reports').insert(payload);
+  if(insertError)throw insertError;
+  status.textContent='11 Dec 2026 cached GA4 snapshot saved to the private archive.';
+  await loadDailyAnalyticsHistory();
+ }catch(e){
+  status.textContent='Could not save 11 Dec report: '+(e.message||'Check administrator session and daily_analytics_reports INSERT policy.');
+ }finally{
+  button.disabled=false;button.textContent='Save 11 Dec report';
+ }
+}
+
 async function loadDailyAnalyticsHistory(){
  if(!db)return;
  const status=$('dailyAnalyticsStatus'),comparison=$('dailyAnalyticsComparison'),body=$('dailyAnalyticsRows');
@@ -1038,6 +1110,7 @@ $('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreac
 $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
+$('saveDec11DailyReport').addEventListener('click',saveDec11DailyReport);
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
 $('refreshLiveActivity').addEventListener('click',loadLiveSiteActivity);
 $('refreshGrowthTargets').addEventListener('click',loadDailyGrowthTargets);
