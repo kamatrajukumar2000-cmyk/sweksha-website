@@ -75,7 +75,7 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
   <div class="stat"><span class="muted">Unique tracked sessions</span><strong id="movementSessions">—</strong></div>
   <div class="stat"><span class="muted">Page views</span><strong id="movementPageViews">—</strong></div>
   <div class="stat"><span class="muted">Recorded visitor actions</span><strong id="movementActions">—</strong></div>
-  <div class="stat"><span class="muted">Contact-button actions</span><strong id="movementContacts">—</strong></div>
+  <div class="stat"><span class="muted">Share actions</span><strong id="movementContacts">—</strong></div>
   <div class="stat"><span class="muted">Days archived</span><strong id="movementDays">—</strong></div>
  </div>
  <p id="monthlyMovementStatus" class="muted" role="status" aria-live="polite">Loading the 30-day movement archive…</p>
@@ -799,14 +799,14 @@ async function loadMonthlyMovementArchive(){
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const start=new Date(today+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-29);
   const startDate=start.toISOString().slice(0,10);
-  const {data,error}=await db.from('daily_site_movement_rollups').select('report_date,unique_sessions,page_views,total_actions,contact_actions,top_pages,traffic_sources,devices').gte('report_date',startDate).lte('report_date',today).order('report_date',{ascending:false});
+  const {data,error}=await db.from('daily_site_movement_rollups').select('report_date,unique_sessions,page_views,total_actions,share_actions,top_pages,traffic_sources,devices,event_breakdown').gte('report_date',startDate).lte('report_date',today).order('report_date',{ascending:false});
   if(error)throw error;
   const rows=data||[],fmt=n=>Number(n||0).toLocaleString('en-IN');
   const sum=key=>rows.reduce((total,r)=>total+Number(r[key]||0),0);
   $('movementSessions').textContent=fmt(sum('unique_sessions'));
   $('movementPageViews').textContent=fmt(sum('page_views'));
   $('movementActions').textContent=fmt(sum('total_actions'));
-  $('movementContacts').textContent=fmt(sum('contact_actions'));
+  $('movementContacts').textContent=fmt(sum('share_actions'));
   $('movementDays').textContent=rows.length+' / 30';
   const pageTotals=new Map(),sourceTotals=new Map(),deviceTotals=new Map();
   rows.forEach(r=>{
