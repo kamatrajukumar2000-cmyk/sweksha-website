@@ -54,6 +54,12 @@
 <div id="diamondAdminMessage" class="message" role="status">Loading diamond trading submissions…</div>
 <div class="tablewrap"><table style="min-width:980px"><thead><tr><th>Diamond / Product</th><th>Type &amp; Details</th><th>Contact</th><th>Location / Price / Qty</th><th>Photo / Date</th><th>Review action</th></tr></thead><tbody id="diamondAdminRows"><tr><td colspan="6" class="empty">Loading diamond listings…</td></tr></tbody></table></div>
 </div>
+
+<div class="panel" id="jewelleryCollectionPanel">
+<div class="headrow"><div><h2 style="margin:0">Jewellery Collection</h2><div class="muted small">Review seller collections and buyer enquiries from the Jewellery Marketplace.</div></div><div class="actions"><button id="jewelleryViewListings" class="btn teal" type="button">Seller Listings</button><button id="jewelleryViewInquiries" class="btn light" type="button">Buyer Enquiries</button><button id="jewelleryRefresh" class="btn light" type="button">↻ Refresh</button></div></div>
+<div id="jewelleryMessage" class="message" role="status">Loading jewellery records…</div>
+<div class="tablewrap"><table style="min-width:980px"><thead><tr id="jewelleryHead"><th>Photo</th><th>Collection</th><th>Seller</th><th>Details / Price</th><th>Submitted</th><th>Status / Action</th></tr></thead><tbody id="jewelleryRows"><tr><td colspan="6" class="empty">Loading jewellery records…</td></tr></tbody></table></div>
+</div>
 <div class="panel" id="privateAdminTools" aria-labelledby="privateAdminToolsTitle">
 <div class="headrow"><div><h2 id="privateAdminToolsTitle" style="margin:0">Private Admin Tools</h2><div class="muted small">Authorised administrator only · Open the separate confidential analytics and core-profiles dashboard.</div></div><a class="btn" href="admin-dashboard.html" target="_blank" rel="noopener noreferrer">Open Private Website Analytics ↗</a></div>
 <p class="muted small" style="margin:0">This opens the protected SWEKSHA admin dashboard in a new tab. Sign in there if requested. Public website visitors cannot see this shortcut.</p>
@@ -85,7 +91,7 @@ function connect(){
 async function showDashboard(user){
  const email=String(user&&user.email||'').toLowerCase();
  if(email!==ADMIN_EMAIL){await client.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');say('loginMessage','Access denied. This page is restricted to the authorized Sweksha admin email.');return}
- $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInEmail').textContent='Signed in: '+email;$('topRight').textContent='Authenticated admin session';await loadEnquiries();await loadMachineListings();await loadPartsListings();await loadDiamondTradeListings();await loadPartsListings();await loadDiamondTradeListings();
+ $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInEmail').textContent='Signed in: '+email;$('topRight').textContent='Authenticated admin session';await loadEnquiries();await loadMachineListings();await loadPartsListings();await loadDiamondTradeListings();await loadJewelleryRecords();
 }
 async function loadMachineListings(){
  if(!client){say('machineListingMessage','Supabase is not connected.');return}
@@ -208,6 +214,48 @@ async function updateDiamondTradeListing(id,status){
   say('diamondAdminMessage','Diamond listing status updated: '+status+'.');
  }catch(e){say('diamondAdminMessage','Could not update diamond listing: '+(e.message||'Check admin update policy.'))}
 }
+
+let jewelleryView='listings',jewelleryRows=[];
+async function loadJewelleryRecords(){
+ if(!client){say('jewelleryMessage','Supabase is not connected.');return}
+ say('jewelleryMessage','Loading jewellery '+jewelleryView+'…');
+ const table=jewelleryView==='inquiries'?'jewellery_inquiries':'jewellery_listings';
+ try{const {data,error}=await client.from(table).select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;jewelleryRows=Array.isArray(data)?data:[];renderJewelleryRecords();say('jewelleryMessage',jewelleryRows.length?'Loaded '+jewelleryRows.length+' record(s).':'No records found yet.')}
+ catch(e){jewelleryRows=[];renderJewelleryRecords();say('jewelleryMessage','Could not load jewellery records: '+(e.message||'Unknown error')+'. Check jewellery tables and admin access.')}
+}
+function renderJewelleryRecords(){
+ const inquiry=jewelleryView==='inquiries';
+ $('jewelleryHead').innerHTML=inquiry?'<th>Buyer</th><th>Selected Item</th><th>Requirement / Photo</th><th>Received</th><th>Status</th><th>Action</th>':'<th>Photo</th><th>Collection</th><th>Seller</th><th>Details / Price</th><th>Submitted</th><th>Status / Action</th>';
+ if(!jewelleryRows.length){$('jewelleryRows').innerHTML='<tr><td colspan="6" class="empty">No records found.</td></tr>';return}
+ $('jewelleryRows').innerHTML=jewelleryRows.map(r=>{
+ const date=esc(r.created_at?new Date(r.created_at).toLocaleString():'—');
+ if(inquiry){
+ const phone=String(r.buyer_phone||'').replace(/[^0-9]/g,'');
+ const photo=r.reference_image_url?'<a href="'+esc(r.reference_image_url)+'" target="_blank" rel="noopener">View buyer photo</a>':'—';
+ const action='<div class="actions"><select data-jewel-inquiry-status="'+esc(r.id)+'"><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select><button class="btn light" type="button" data-jewel-save-inquiry="'+esc(r.id)+'">Save</button>'+(phone?'<a href="https://wa.me/'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>';
+ return '<tr><td><div class="name">'+esc(r.buyer_name||'—')+'</div><div class="sub">'+esc(r.buyer_phone||'')+'</div><div class="sub">'+esc(r.buyer_email||'')+'</div></td><td>'+esc(r.listing_title||'Custom requirement')+'<div class="sub">Listing ID: '+esc(r.listing_id||'—')+'</div></td><td>'+esc(r.requirement||'')+'<div class="sub">'+photo+'</div></td><td>'+date+'</td><td><span class="pill">'+esc(r.status||'new')+'</span></td><td>'+action+'</td></tr>';
+ }
+ const imgs=Array.isArray(r.image_urls)?r.image_urls:[];
+ const photos=imgs.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="Jewellery photo '+(i+1)+'" style="width:64px;height:58px;object-fit:cover;border-radius:7px;margin:3px"></a>').join('');
+ const price=r.price!=null?'₹'+Number(r.price).toLocaleString('en-IN'):'Not provided';
+ const details=[r.category,r.material,r.diamond_type,r.metal_purity,r.weight,r.size_details].filter(Boolean).map(esc).join(' · ');
+ let action='';
+ if(r.status==='pending')action='<div class="actions"><button class="btn teal" type="button" data-jewel-status="approved" data-jewel-id="'+esc(r.id)+'">Approve</button><button class="btn red" type="button" data-jewel-status="rejected" data-jewel-id="'+esc(r.id)+'">Reject</button></div>';
+ else action='<div class="actions"><select data-jewel-listing-status="'+esc(r.id)+'"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="sold">Sold</option></select><button class="btn light" type="button" data-jewel-save-listing="'+esc(r.id)+'">Save</button></div>';
+ return '<tr><td>'+photos+'</td><td><div class="name">'+esc(r.title||'—')+'</div><div class="sub">'+esc(r.description||'')+'</div></td><td>'+esc(r.seller_name||'—')+'<div class="sub">'+esc(r.seller_phone||'')+'</div><div class="sub">'+esc(r.seller_email||'')+'</div><div class="sub">'+esc(r.city||'')+'</div></td><td>'+price+(r.negotiable?' · Negotiable':'')+'<div class="sub">'+details+'</div></td><td>'+date+'</td><td><span class="pill">'+esc(r.status||'pending')+'</span>'+action+'</td></tr>';
+ }).join('');
+ jewelleryRows.forEach(r=>{const s=document.querySelector('[data-jewel-inquiry-status="'+r.id+'"]')||document.querySelector('[data-jewel-listing-status="'+r.id+'"]');if(s)s.value=r.status||(jewelleryView==='inquiries'?'new':'pending')});
+}
+async function saveJewelleryRecord(table,id,status){
+ if(!confirm('Change this jewellery record status to '+status.toUpperCase()+'?'))return;
+ const changes={status,updated_at:new Date().toISOString()};if(table==='jewellery_listings'&&status==='approved')changes.approved_at=new Date().toISOString();
+ const {error}=await client.from(table).update(changes).eq('id',id);if(error){say('jewelleryMessage','Update failed: '+error.message);return}await loadJewelleryRecords();
+}
+$('jewelleryViewListings').addEventListener('click',()=>{jewelleryView='listings';$('jewelleryViewListings').className='btn teal';$('jewelleryViewInquiries').className='btn light';loadJewelleryRecords()});
+$('jewelleryViewInquiries').addEventListener('click',()=>{jewelleryView='inquiries';$('jewelleryViewInquiries').className='btn teal';$('jewelleryViewListings').className='btn light';loadJewelleryRecords()});
+$('jewelleryRefresh').addEventListener('click',loadJewelleryRecords);
+$('jewelleryRows').addEventListener('click',e=>{const b=e.target.closest('[data-jewel-status]'),i=e.target.closest('[data-jewel-save-inquiry]'),l=e.target.closest('[data-jewel-save-listing]');if(b)saveJewelleryRecord('jewellery_listings',b.dataset.jewelId,b.dataset.jewelStatus);if(i){const id=i.dataset.jewelSaveInquiry;saveJewelleryRecord('jewellery_inquiries',id,document.querySelector('[data-jewel-inquiry-status="'+id+'"]').value)}if(l){const id=l.dataset.jewelSaveListing;saveJewelleryRecord('jewellery_listings',id,document.querySelector('[data-jewel-listing-status="'+id+'"]').value)}});
+
 async function loadEnquiries(){
  if(!client){say('dataMessage','Supabase is not connected.');return}
  say('dataMessage','Loading enquiries…');$('refreshButton').disabled=true;
