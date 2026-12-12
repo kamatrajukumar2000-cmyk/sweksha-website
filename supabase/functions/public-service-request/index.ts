@@ -56,8 +56,17 @@ Deno.serve(async (req: Request) => {
       `Email: ${email || "Not provided"}`,
     ].join("\n");
     const { data, error } = await supabase.from("enquiries").insert({
-      enquiry_type: "general", name: company ? `${name} · ${company}` : name,
-      contact_details: phone, message,
+      enquiry_type: "service",
+      department: "CVD/MPCVD Machine Service",
+      service_category: "Machine Service",
+      source_page: "service-operations.html",
+      name,
+      company: company || null,
+      email: email || null,
+      whatsapp: phone,
+      subject: `CVD/MPCVD Service Request · ${machineType}`,
+      message,
+      status: "new",
     }).select("id").single();
     if (error) throw error;
     return Response.json({ ok: true, reference: String(data.id).slice(0, 8).toUpperCase() }, { headers });
