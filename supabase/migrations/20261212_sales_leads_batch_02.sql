@@ -1,0 +1,10 @@
+-- Additional researched CVD/MPCVD prospects (batch 2).
+-- Prospects only; current service need and plant ownership must be confirmed before outreach.
+insert into public.sales_leads
+(company_name,city,state,company_type,website_url,source_url,priority,verification_status,notes,public_contact_phone,public_contact_email,contact_person)
+values
+('Liberty Technologies','Surat','Gujarat','MPCVD grower','https://www.libertytechnologies.in/','https://www.libertytechnologies.in/ContactUs','A','company_activity_publicly_verified','Official company page describes 200+ MPCVD reactors and Type IIa diamond production at Surat. Strong prospect; verify plant location, technical decision maker and service requirement.','+91 70698 06310','info@libertytechnologies.in',null),
+('Gemlight LLP','Surat','Gujarat','CVD/LGD grower','https://www.gemlight.in/','https://startupmahakumbh.org/exhibitor_directory/SM_2025_Exhibitor_Directory.pdf','B','directory_profile_verified','Startup Mahakumbh 2025 exhibitor directory describes Gemlight as a Surat CVD grower and lists public business email gemlight.surat@gmail.com. Verify current operating plant and service need.','+91 98251 12222','gemlight.surat@gmail.com','Mr. Ashish Borda'),
+('Vala Brothers','Surat','Gujarat','CVD/LGD grower','https://www.valabrothers.in/','https://www.valabrothers.in/','C','company_activity_publicly_verified','Company lists CVD Type IIa lab-grown diamonds and identifies owner Jivan Vala; reactor ownership is not confirmed, so qualify before sales outreach.','+91 7942957039',null,'Jivan Vala'),
+('DNK Excel System LLP','Surat','Gujarat','Machine manufacturer / partner','https://dnkexcel.com/','https://dnkexcel.com/contact-us','B','company_activity_publicly_verified','Official website describes MPCVD reactor design and deployment of around 100 reactors. Treat as potential technical partner or ecosystem contact, not automatically a repair customer.','+91 91044 99899','sales@dnkexcel.com',null)
+on conflict do nothing;
