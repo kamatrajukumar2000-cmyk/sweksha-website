@@ -568,6 +568,36 @@
     }
   </style>
 
+
+<style id="sweksha-service-mobile-fix">
+  #sweksha-machine-service{overflow:hidden}
+  #sweksha-machine-service .sweksha-service-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:center}
+  #sweksha-machine-service .sweksha-service-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px;letter-spacing:.8px}
+  #sweksha-machine-service .sweksha-service-brand strong{display:inline-block;white-space:nowrap}
+  #sweksha-machine-service .sweksha-service-brand span{font-size:11px;letter-spacing:.5px}
+  #sweksha-machine-service .sweksha-service-title{font-size:clamp(29px,4vw,43px);line-height:1.12;color:#fff;margin:8px 0 14px;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+  #sweksha-machine-service .sweksha-service-capabilities{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 22px}
+  #sweksha-machine-service .sweksha-service-capabilities span{padding:7px 11px;border:1px solid rgba(139,231,220,.35);border-radius:30px;color:#bdf8ed;font-size:12px}
+  #sweksha-machine-service .sweksha-service-actions{display:flex;flex-wrap:wrap;gap:10px}
+  #sweksha-machine-service .sweksha-service-process{min-width:0;padding:24px;border:1px solid rgba(139,231,220,.28);border-radius:18px;background:linear-gradient(145deg,rgba(16,48,73,.95),rgba(7,27,47,.98));box-shadow:0 18px 42px rgba(0,0,0,.24)}
+  @media(max-width:760px){
+    #sweksha-machine-service{padding:48px 0!important}
+    #sweksha-machine-service .sweksha-service-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+    #sweksha-machine-service .sweksha-service-brand{font-size:11px;line-height:1.35;gap:4px 9px}
+    #sweksha-machine-service .sweksha-service-title{font-size:clamp(27px,7vw,34px);line-height:1.14;margin:8px 0 12px}
+    #sweksha-machine-service .sweksha-service-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 18px}
+    #sweksha-machine-service .sweksha-service-capabilities span{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:7px 8px;text-align:center;line-height:1.3;font-size:11px}
+    #sweksha-machine-service .sweksha-service-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #sweksha-machine-service .sweksha-service-actions .btn{min-width:0;min-height:44px;padding:9px 8px;font-size:12px;line-height:1.25;text-align:center;white-space:normal}
+    #sweksha-machine-service .sweksha-service-process{padding:17px}
+    #sweksha-machine-service .sweksha-service-process ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+  }
+  @media(max-width:360px){
+    #sweksha-machine-service .sweksha-service-actions{grid-template-columns:1fr}
+    #sweksha-machine-service .sweksha-service-brand strong{white-space:normal}
+  }
+</style>
+
 </head>
   
 <body>
@@ -824,23 +854,23 @@
 </div></div><p class="sweksha-network-footnote">SWEKSHA facilitates enquiries and coordination. Product details, seller identity, ownership, authenticity, availability, compliance and commercial terms must be independently confirmed before a transaction.</p></div></section>
 
   <section id="sweksha-machine-service" aria-labelledby="sweksha-machine-service-title" style="padding:76px 0;background:radial-gradient(ellipse at 85% 20%,rgba(35,199,183,.18),transparent 38%),linear-gradient(135deg,#061426,#0d2b46 58%,#061426);border-top:1px solid rgba(139,231,220,.2);border-bottom:1px solid rgba(139,231,220,.2)">
-    <div class="container" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:center">
+    <div class="container sweksha-service-layout">
       <div>
-        <span class="eyebrow">SWEKSHA CVD TECHNOLOGY · SURAT · INDIA-WIDE SUPPORT</span>
-        <h2 id="sweksha-machine-service-title" style="font-size:clamp(29px,4vw,43px);line-height:1.12;color:#fff;margin:8px 0 14px">CVD / MPCVD Machine Service &amp; Technical Support</h2>
+        <span class="eyebrow sweksha-service-brand"><strong>SWEKSHA CVD TECHNOLOGY</strong><span>Surat · India-wide support</span></span>
+        <h2 id="sweksha-machine-service-title" class="sweksha-service-title">CVD / MPCVD Machine Service &amp; Technical Support</h2>
         <p style="max-width:720px;color:#d2e4f2;font-size:16px">Machine installation, commissioning, troubleshooting, repair and preventive maintenance. On-site technical support is available at customer plants across India after scheduling.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 22px">
+        <div class="sweksha-service-capabilities">
           <span style="padding:7px 11px;border:1px solid rgba(139,231,220,.35);border-radius:30px;color:#bdf8ed;font-size:12px">Vacuum Pump &amp; Leak Testing</span>
           <span style="padding:7px 11px;border:1px solid rgba(139,231,220,.35);border-radius:30px;color:#bdf8ed;font-size:12px">MFC &amp; Gas Flow</span>
           <span style="padding:7px 11px;border:1px solid rgba(139,231,220,.35);border-radius:30px;color:#bdf8ed;font-size:12px">RF / Microwave &amp; Plasma</span>
           <span style="padding:7px 11px;border:1px solid rgba(139,231,220,.35);border-radius:30px;color:#bdf8ed;font-size:12px">PLC / HMI &amp; Pressure</span>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <div class="sweksha-service-actions">
           <a class="btn btn-primary" href="service-operations.html">View Service Operations</a>
           <a class="btn btn-outline" href="service-operations.html#request">Request Machine Service</a>
         </div>
       </div>
-      <div style="padding:24px;border:1px solid rgba(139,231,220,.28);border-radius:18px;background:linear-gradient(145deg,rgba(16,48,73,.95),rgba(7,27,47,.98));box-shadow:0 18px 42px rgba(0,0,0,.24)">
+      <div class="sweksha-service-process">
         <div style="font-size:12px;letter-spacing:1.3px;color:#8be7dc;font-weight:850;margin-bottom:12px">SERVICE PROCESS</div>
         <ol style="padding-left:20px;color:#e2eff8;display:grid;gap:9px">
           <li>Share machine details and the fault</li>
