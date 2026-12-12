@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWEKSHA Sales Operations · Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="sweksha-aura.css?v=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172536;font:15px/1.55 Arial,sans-serif}header{background:#07111f;color:#fff;padding:18px}.wrap{max-width:1200px;margin:auto;padding:20px 14px}.card{background:#fff;border:1px solid #dce5ed;border-radius:13px;padding:17px;margin:13px 0}.hidden{display:none}.muted{color:#657184;font-size:13px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #cbd6e0;border-radius:8px}input,select,textarea{width:100%;margin:5px 0 10px;background:#fff}textarea{min-height:75px}button{cursor:pointer;background:#07111f;color:#fff;border:0}button.secondary{background:#e7edf4;color:#172536}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:#f3f6fa;border:1px solid #dce5ed;border-radius:10px;padding:12px}.stat strong{display:block;font-size:24px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,220px) auto auto;gap:8px;align-items:center}.toolbar input,.toolbar select{margin:0}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:920px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e3e9ef;vertical-align:top}th{font-size:13px;color:#536174;background:#f7f9fb}td small{display:block;color:#657184;overflow-wrap:anywhere}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#eef2f6;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:13px}.status{font-weight:700}a{color:#1257a6}@media(max-width:650px){.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}}
+</style>
+</head>
+<body data-sweksha-static-ui>
+<header><strong>SWEKSHA FOUNDATION CLUB · Sales Operations</strong></header>
+<main class="wrap">
+<section id="login" class="card">
+<h1>Sales Operations Login</h1>
+<p class="muted">Private customer database. Sign in with the authorised SWEKSHA administrator account.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" value="kamatrajukumar2000@gmail.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password">
+<button id="signin" type="button">Sign in</button> <a href="admin-dashboard.html">Back to Admin Dashboard</a>
+<p id="loginMsg" class="muted" role="status"></p>
+</section>
+<section id="app" class="hidden">
+<div class="card">
+<div class="actions" style="justify-content:space-between"><div><h1 style="margin:0">CVD / MPCVD Customer Leads</h1><p id="who" class="muted"></p></div><div><button id="refresh" type="button">Refresh</button> <button id="export" class="secondary" type="button">Export CSV</button> <button id="logout" class="secondary" type="button">Sign out</button></div></div>
+<div class="grid">
+<div class="stat">Total Companies<strong id="total">—</strong></div>
+<div class="stat">Ready to Contact<strong id="ready">—</strong></div>
+<div class="stat">In Conversation<strong id="active">—</strong></div>
+<div class="stat">Inspection Booked<strong id="inspection">—</strong></div>
+<div class="stat">Orders Won<strong id="won">—</strong></div>
+<div class="stat">Pipeline Value<strong id="pipeline">₹—</strong></div>
+</div>
+<p id="status" class="muted" role="status">Loading sales records…</p>
+</div>
+<section class="card">
+<h2>Add a Company Lead</h2>
+<p class="muted">Enter only publicly verified business details. Do not guess a person's email or phone number.</p>
+<div class="formgrid">
+<div><label>Company name *</label><input id="company" maxlength="180" placeholder="Company name"></div>
+<div><label>City</label><input id="city" maxlength="100" placeholder="City"></div>
+<div><label>State</label><input id="state" maxlength="100" placeholder="State"></div>
+<div><label>Website</label><input id="website" type="url" placeholder="https://"></div>
+<div><label>Public business phone</label><input id="phone" maxlength="40" placeholder="Only if publicly listed"></div>
+<div><label>Contact person</label><input id="contactPerson" maxlength="140" placeholder="Verified person only"></div>
+<div><label>Contact role</label><input id="contactRole" maxlength="140" placeholder="Owner / Plant Manager / Maintenance"></div>
+<div><label>Public business email</label><input id="businessEmail" type="email" maxlength="254" placeholder="Only if publicly listed"></div>
+<div><label>Company type</label><select id="companyType"><option value="CVD/LGD grower">CVD/LGD grower</option><option value="MPCVD grower">MPCVD grower</option><option value="CVD materials manufacturer">CVD materials manufacturer</option><option value="Machine manufacturer / partner">Machine manufacturer / partner</option><option value="Other diamond manufacturer">Other diamond manufacturer</option></select></div>
+<div><label>Priority</label><select id="priority"><option value="A">A · High</option><option value="B" selected>B · Medium</option><option value="C">C · Research</option></select></div>
+<div><label>Lead status</label><select id="leadStatus"><option value="research">Research</option><option value="ready_to_contact">Ready to Contact</option></select></div>
+<div><label>Lead source URL</label><input id="sourceUrl" type="url" placeholder="Public source link"></div>
+<div><label>Estimated opportunity value (₹)</label><input id="estimatedValue" type="number" min="0" step="1000" placeholder="Optional estimate"></div>
+</div>
+<label>Service interest / research notes</label><textarea id="notes" placeholder="Evidence of CVD/MPCVD activity, location, possible service relevance. No assumption of current need."></textarea>
+<button id="addLead" type="button">Save Company Lead</button>
+</section>
+<section class="card">
+<h2>Lead Register</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search company, city, contact, notes">
+<select id="filterStatus"><option value="all">All statuses</option><option value="research">Research</option><option value="ready_to_contact">Ready to Contact</option><option value="contacted">Contacted</option><option value="replied">Replied</option><option value="qualified">Qualified</option><option value="inspection_offered">Inspection Offered</option><option value="inspection_booked">Inspection Booked</option><option value="quotation_sent">Quotation Sent</option><option value="won">Won</option><option value="lost">Lost</option><option value="nurture">Nurture</option></select>
+<button id="clear" class="secondary" type="button">Clear</button>
+<a href="admin-dashboard.html">Admin Dashboard</a>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Company / Source</th><th>Location / Type</th><th>Contact</th><th>Lead Status</th><th>Next Follow-up</th><th>Notes / Actions</th></tr></thead><tbody id="rows"><tr><td colspan="6">Sign in to load leads.</td></tr></tbody></table></div>
+</section>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{'use strict';
+const SUPABASE_URL='https://xotqafgkubodqpirfpfb.supabase.co';
+const KEY='sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
+const ADMIN='kamatrajukumar2000@gmail.com';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,leads=[];
+function say(v){$('status').textContent=v}
+function showApp(user){if(!user||String(user.email||'').toLowerCase()!==ADMIN){$('login').classList.remove('hidden');$('app').classList.add('hidden');return false}$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent='Signed in as '+user.email;return true}
+async function init(){if(!window.supabase){$('loginMsg').textContent='Supabase library failed to load. Refresh and try again.';return}db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data:{session}}=await db.auth.getSession();if(session&&showApp(session.user))await load()}
+async function load(){if(!db)return;say('Loading customer leads…');$('refresh').disabled=true;try{const {data,error}=await db.from('sales_leads').select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;leads=Array.isArray(data)?data:[];render();say('Loaded '+leads.length+' company lead(s). Target: 150 researched companies.')}catch(e){say('Could not load leads: '+(e.message||'Check sales_operations_setup.sql and administrator RLS policy.'));leads=[];render()}finally{$('refresh').disabled=false}}
+function filtered(){const q=$('search').value.trim().toLowerCase(),s=$('filterStatus').value;return leads.filter(r=>(s==='all'||r.lead_status===s)&&(!q||[r.company_name,r.city,r.state,r.contact_person,r.public_contact_email,r.public_contact_phone,r.notes].join(' ').toLowerCase().includes(q)))}
+function render(){const rows=filtered();$('total').textContent=leads.length;$('ready').textContent=leads.filter(x=>x.lead_status==='ready_to_contact').length;$('active').textContent=leads.filter(x=>['contacted','replied','qualified','inspection_offered','quotation_sent'].includes(x.lead_status)).length;$('inspection').textContent=leads.filter(x=>x.lead_status==='inspection_booked').length;$('won').textContent=leads.filter(x=>x.lead_status==='won').length;const value=leads.filter(x=>!['won','lost'].includes(x.lead_status)).reduce((a,x)=>a+Number(x.estimated_value||0),0);$('pipeline').textContent='₹'+value.toLocaleString('en-IN');if(!rows.length){$('rows').innerHTML='<tr><td colspan="6">No matching company leads.</td></tr>';return}$('rows').innerHTML=rows.map(r=>{const contact=[r.contact_person,r.contact_role,r.public_contact_phone,r.public_contact_email].filter(Boolean).map(esc).join('<br>')||'Not verified';const source=r.source_url?'<a href="'+esc(r.source_url)+'" target="_blank" rel="noopener noreferrer">Source</a>':'No source';const web=r.website_url?'<a href="'+esc(r.website_url)+'" target="_blank" rel="noopener noreferrer">Website</a>':'';const follow=r.next_follow_up_at?new Date(r.next_follow_up_at).toLocaleDateString('en-IN'):'Not set';return '<tr><td><strong>'+esc(r.company_name)+'</strong><small>'+source+' · '+web+'</small><small>Priority '+esc(r.priority)+'</small></td><td>'+esc([r.city,r.state].filter(Boolean).join(', ')||'—')+'<small>'+esc(r.company_type||'—')+'</small></td><td>'+contact+'</td><td><select data-status="'+esc(r.id)+'">'+['research','ready_to_contact','contacted','replied','qualified','inspection_offered','inspection_booked','quotation_sent','won','lost','nurture'].map(s=>'<option value="'+s+'" '+(r.lead_status===s?'selected':'')+'>'+s.replaceAll('_',' ')+'</option>').join('')+'</select><small>'+esc(r.verification_status||'needs_contact_verification')+'</small></td><td><input type="date" data-follow="'+esc(r.id)+'" value="'+(r.next_follow_up_at?new Date(r.next_follow_up_at).toISOString().slice(0,10):'')+'"><button class="secondary" data-save-follow="'+esc(r.id)+'" type="button">Save date</button></td><td>'+esc(r.notes||'')+'<small>Last contact: '+(r.last_contacted_at?new Date(r.last_contacted_at).toLocaleDateString('en-IN'):'Not contacted')+'</small></td></tr>'}).join('')}
+async function addLead(){const name=$('company').value.trim();if(name.length<2){say('Enter a valid company name.');return}const row={company_name:name,city:$('city').value.trim()||null,state:$('state').value.trim()||null,website_url:$('website').value.trim()||null,public_contact_phone:$('phone').value.trim()||null,public_contact_email:$('businessEmail').value.trim()||null,contact_person:$('contactPerson').value.trim()||null,contact_role:$('contactRole').value.trim()||null,estimated_value:$('estimatedValue').value?Number($('estimatedValue').value):null,company_type:$('companyType').value,priority:$('priority').value,lead_status:$('leadStatus').value,source_url:$('sourceUrl').value.trim()||null,notes:$('notes').value.trim()||null,verification_status:'needs_contact_verification'};$('addLead').disabled=true;say('Saving company lead…');try{const {error}=await db.from('sales_leads').insert(row);if(error)throw error;['company','city','state','website','phone','contactPerson','contactRole','businessEmail','sourceUrl','estimatedValue','notes'].forEach(id=>$(id).value='');await load();say('Company lead saved.')}catch(e){say('Could not save lead: '+(e.message||'Check duplicate company or administrator permissions.'))}finally{$('addLead').disabled=false}}
+async function updateStatus(id,status){const row=leads.find(x=>String(x.id)===String(id));if(!row)return;const patch={lead_status:status,updated_at:new Date().toISOString()};if(status==='contacted')patch.last_contacted_at=new Date().toISOString();const {error}=await db.from('sales_leads').update(patch).eq('id',id);if(error){say('Status update failed: '+error.message);return}Object.assign(row,patch);render();say('Lead status updated.')}
+async function updateFollow(id){const input=document.querySelector('[data-follow="'+CSS.escape(String(id))+'"]');const date=input&&input.value;const patch={next_follow_up_at:date?new Date(date+'T12:00:00').toISOString():null,updated_at:new Date().toISOString()};const {error}=await db.from('sales_leads').update(patch).eq('id',id);if(error){say('Follow-up date update failed: '+error.message);return}const row=leads.find(x=>String(x.id)===String(id));if(row)Object.assign(row,patch);say('Follow-up date saved.')}
+function exportCsv(){const rows=filtered();if(!rows.length){say('No leads to export.');return}const cols=['company_name','city','state','company_type','website_url','public_contact_phone','public_contact_email','contact_person','contact_role','priority','lead_status','verification_status','source_url','last_contacted_at','next_follow_up_at','estimated_value','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...rows.map(r=>cols.map(k=>q(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='sweksha-sales-leads-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url)}
+$('signin').addEventListener('click',async()=>{if(!db)return;const email=$('email').value.trim();$('signin').disabled=true;$('loginMsg').textContent='Signing in…';try{const {data,error}=await db.auth.signInWithPassword({email,password:$('password').value});if(error)throw error;if(showApp(data.user))await load()}catch(e){$('loginMsg').textContent=e.message||'Sign in failed.'}finally{$('signin').disabled=false}});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
+$('refresh').addEventListener('click',load);$('addLead').addEventListener('click',addLead);$('search').addEventListener('input',render);$('filterStatus').addEventListener('change',render);$('export').addEventListener('click',exportCsv);$('clear').addEventListener('click',()=>{$('search').value='';$('filterStatus').value='all';render()});
+$('rows').addEventListener('change',e=>{const s=e.target.closest('[data-status]');if(s)updateStatus(s.dataset.status,s.value)});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-save-follow]');if(b)updateFollow(b.dataset.saveFollow)});
+init();
+})();
+</script>
+</body>
+</html>
