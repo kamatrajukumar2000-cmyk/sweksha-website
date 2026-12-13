@@ -2117,6 +2117,10 @@
         return;
       }
 
+      // Reserve the WhatsApp tab during the user's single Submit click.
+      // It will be navigated only after Supabase confirms the enquiry was saved.
+      const whatsappWindow = window.open('about:blank', '_blank');
+
       const publicKey = 'sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf';
       const record = {
         name: name,
@@ -2168,7 +2172,6 @@
           submission_method: 'website_form'
         });
 
-        status.textContent = isJobRequest ? 'Your Jobs & Hiring Support request is saved in the SWEKSHA database. Continue to WhatsApp to send the prepared details; it will not be sent until you press Send.' : 'Your enquiry is saved in the SWEKSHA database. Click below to continue to WhatsApp and send the prepared details to our team. The message will not be sent until you press Send in WhatsApp.';
         const whatsappMessage = [
           isJobRequest ? 'Hello SWEKSHA, I have submitted a Jobs & Hiring Support enquiry.' : 'Hello SWEKSHA, I have submitted a parts / machine / diamond trade enquiry.',
           'Name: ' + name,
@@ -2182,22 +2185,28 @@
           'My WhatsApp / Phone: ' + contact,
           'Email: ' + (email || 'Not provided')
         ].join('\\n');
-        const whatsappLink = document.createElement('a');
-        whatsappLink.href = 'https://wa.me/917827474249?text=' + encodeURIComponent(whatsappMessage);
-        whatsappLink.target = '_blank';
-        whatsappLink.rel = 'noopener noreferrer';
-        whatsappLink.className = 'btn btn-outline';
-        whatsappLink.style.cssText = 'display:inline-flex;margin-top:10px;color:#087f73;border-color:#087f73';
-        whatsappLink.textContent = 'Continue to WhatsApp with Enquiry Details ↗';
-        whatsappLink.addEventListener('click', function () {
-          // Mark this click so the delegated contact tracker does not count it twice.
-          whatsappLink.dataset.swekshaWhatsappEventTracked = 'true';
+        const whatsappUrl = 'https://wa.me/917827474249?text=' + encodeURIComponent(whatsappMessage);
+        status.textContent = 'Your enquiry is saved in the SWEKSHA database. WhatsApp is opening with the same details. Press Send in WhatsApp to send the message.';
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.location.href = whatsappUrl;
           trackEvent('whatsapp_click', {method:'whatsapp',placement:'service_form',lead_status:'database_saved'});
-        });
-        status.appendChild(document.createElement('br'));
-        status.appendChild(whatsappLink);
+        } else {
+          const whatsappLink = document.createElement('a');
+          whatsappLink.href = whatsappUrl;
+          whatsappLink.target = '_blank';
+          whatsappLink.rel = 'noopener noreferrer';
+          whatsappLink.className = 'btn btn-outline';
+          whatsappLink.style.cssText = 'display:inline-flex;margin-top:10px;color:#087f73;border-color:#087f73';
+          whatsappLink.textContent = 'Open WhatsApp with Enquiry Details ↗';
+          whatsappLink.addEventListener('click', function () {
+            trackEvent('whatsapp_click', {method:'whatsapp',placement:'service_form',lead_status:'database_saved'});
+          });
+          status.appendChild(document.createElement('br'));
+          status.appendChild(whatsappLink);
+        }
         submitButton.textContent = 'Enquiry Saved ✓';
       } catch (error) {
+        if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
         status.textContent = 'Database save failed. Your enquiry was NOT saved. ' + error.message + ' Please retry or contact SWEKSHA by phone.';
         submitButton.disabled = false;
         submitButton.textContent = originalButtonText;
