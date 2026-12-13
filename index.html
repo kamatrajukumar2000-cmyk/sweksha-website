@@ -2172,19 +2172,51 @@
           submission_method: 'website_form'
         });
 
-        const whatsappMessage = [
-          isJobRequest ? 'Hello SWEKSHA, I have submitted a Jobs & Hiring Support enquiry.' : 'Hello SWEKSHA, I have submitted a parts / machine / diamond trade enquiry.',
-          'Name: ' + name,
-          'Company: ' + (company || 'Not provided'),
-          'City / Country: ' + (locationDetails || 'Not provided'),
-          isJobRequest ? 'Job enquiry type: ' + (jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker') : 'Machine: ' + machine,
-          isJobRequest ? 'Job role: ' + jobRole : 'Enquiry type: ' + service,
-          (isJobRequest ? 'Experience / job requirements: ' : 'Requirement: ') + problem,
-          'Additional specifications: ' + (recentChanges || 'Not provided'),
-          'Defect reference: ' + (defectSearchValue || 'Not specified'),
-          'My WhatsApp / Phone: ' + contact,
-          'Email: ' + (email || 'Not provided')
-        ].join('\\n');
+        const optionalLine = (label, value) => value && String(value).trim()
+          ? label + ': ' + String(value).trim()
+          : '';
+        const whatsappLines = isJobRequest ? [
+          '*SWEKSHA | NEW JOBS & HIRING ENQUIRY*',
+          '━━━━━━━━━━━━━━━━━━━━',
+          '*CONTACT DETAILS*',
+          optionalLine('Name', name),
+          optionalLine('Company', company),
+          optionalLine('Location', locationDetails),
+          '',
+          '*JOB REQUIREMENT*',
+          optionalLine('Enquiry type', jobIntent === 'employer' ? 'Employer / Hiring' : 'Candidate / Job seeker'),
+          optionalLine('Job role', jobRole),
+          optionalLine('Experience / requirements', jobDetails),
+          '',
+          '*CONTACT & FOLLOW-UP*',
+          optionalLine('WhatsApp / Phone', contact),
+          optionalLine('Email', email),
+          '━━━━━━━━━━━━━━━━━━━━',
+          'Submitted through: swekshacvd.com'
+        ] : [
+          '*SWEKSHA | NEW BUSINESS ENQUIRY*',
+          '━━━━━━━━━━━━━━━━━━━━',
+          '*CUSTOMER DETAILS*',
+          optionalLine('Name', name),
+          optionalLine('Company', company),
+          optionalLine('City / Country', locationDetails),
+          '',
+          '*ENQUIRY DETAILS*',
+          optionalLine('Machine / Product', machine),
+          optionalLine('Enquiry category', service),
+          optionalLine('Requirement', problem),
+          optionalLine('Additional specifications', recentChanges),
+          optionalLine('Defect reference', defectSearchValue),
+          '',
+          '*CONTACT FOR FOLLOW-UP*',
+          optionalLine('WhatsApp / Phone', contact),
+          optionalLine('Email', email),
+          '━━━━━━━━━━━━━━━━━━━━',
+          'Submitted through: swekshacvd.com'
+        ];
+        const whatsappMessage = whatsappLines.filter((line, index, lines) =>
+          line !== '' || (index > 0 && index < lines.length - 1 && lines[index - 1] !== '')
+        ).join('\\n');
         const whatsappUrl = 'https://wa.me/917827474249?text=' + encodeURIComponent(whatsappMessage);
         status.textContent = 'Your enquiry is saved in the SWEKSHA database. WhatsApp is opening with the same details. Press Send in WhatsApp to send the message.';
         if (whatsappWindow && !whatsappWindow.closed) {
