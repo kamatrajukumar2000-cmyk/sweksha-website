@@ -17,6 +17,10 @@
     anonymize_ip: true
   });
 
+  // Load the Google Ads base tag on pages using this shared analytics file.
+  // Do not send Ads conversions until the exact conversion action/label is verified.
+  window.gtag('config', 'AW-18556971008');
+
   var script = document.createElement('script');
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
