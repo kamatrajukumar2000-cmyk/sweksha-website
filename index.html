@@ -2742,5 +2742,26 @@ main section:not(.hero) > .container { position:relative; z-index:1; }
 
 
 
+
+<style id="hero-cta-visibility-fix">
+  /* Keep the compact Call and Enquiry actions readable on the pale hero background. */
+  .hero-primary-actions .hero-support-action{
+    display:inline-flex!important;align-items:center;justify-content:center;
+    min-width:104px;min-height:42px;padding:10px 16px!important;
+    background:#ffffff!important;color:#102a43!important;
+    border:2px solid #315675!important;border-radius:9px;
+    font-size:14px!important;font-weight:800!important;line-height:1.2;
+    opacity:1!important;text-shadow:none!important;
+  }
+  .hero-primary-actions .hero-support-action:hover,
+  .hero-primary-actions .hero-support-action:focus-visible{
+    background:#e3f4f7!important;color:#071f35!important;border-color:#087f8c!important;
+    outline:2px solid #087f8c;outline-offset:2px;
+  }
+  @media(max-width:560px){
+    .hero-primary-actions .hero-primary-action{flex:1 1 100%!important;width:100%!important;min-height:44px!important;font-size:15px!important}
+    .hero-primary-actions .hero-support-action{flex:1 1 calc(50% - 4px)!important;min-width:0!important;min-height:44px!important;padding:10px 12px!important;font-size:14px!important}
+  }
+</style>
 </body>
 </html>
