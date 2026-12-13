@@ -2842,29 +2842,51 @@ body.sweksha-enquiry-popup-open{overflow:hidden}
  const closeButton=document.getElementById('closeBusinessEnquiry');
  if(!modal||!closeButton)return;
  let lastFocus=null;
+ let previousOverflow='';
+ function isEnquiryTrigger(target){
+   if(!target||typeof target.closest!=='function')return false;
+   const trigger=target.closest('a[href],button,[role="button"]');
+   if(!trigger)return false;
+   const href=trigger.getAttribute('href')||'';
+   let pointsToForm=href==='#request'||href.endsWith('/#request')||href.endsWith('#request');
+   if(!pointsToForm&&href){
+     try{pointsToForm=new URL(href,window.location.href).hash==='#request'&&new URL(href,window.location.href).pathname===window.location.pathname;}
+     catch(_error){}
+   }
+   return pointsToForm||trigger.matches('[data-open-enquiry],.hero-support-action[data-enquiry],.business-enquiry-trigger');
+ }
  function openModal(event){
-   if(event){event.preventDefault();event.stopPropagation();}
+   if(event){event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();}
    lastFocus=document.activeElement;
+   previousOverflow=document.body.style.overflow;
    modal.classList.add('is-popup-open');
    modal.setAttribute('aria-hidden','false');
    document.body.classList.add('sweksha-enquiry-popup-open');
+   document.body.style.overflow='hidden';
    const first=modal.querySelector('#name');
-   if(first)window.setTimeout(()=>first.focus(),40);
+   if(first)window.requestAnimationFrame(()=>first.focus({preventScroll:true}));
  }
  function closeModal(){
    modal.classList.remove('is-popup-open');
    modal.setAttribute('aria-hidden','true');
    document.body.classList.remove('sweksha-enquiry-popup-open');
-   if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+   document.body.style.overflow=previousOverflow;
+   if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus({preventScroll:true});
  }
  document.addEventListener('click',function(event){
-   const trigger=event.target.closest('a[href="#request"]');
-   if(trigger)openModal(event);
+   if(isEnquiryTrigger(event.target))openModal(event);
  },true);
  closeButton.addEventListener('click',closeModal);
  modal.addEventListener('click',function(event){if(event.target===modal)closeModal();});
  document.addEventListener('keydown',function(event){
    if(event.key==='Escape'&&modal.classList.contains('is-popup-open'))closeModal();
+   if(event.key==='Tab'&&modal.classList.contains('is-popup-open')){
+     const focusable=Array.from(modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>el.offsetParent!==null);
+     if(!focusable.length)return;
+     const first=focusable[0],last=focusable[focusable.length-1];
+     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+   }
  });
 })();
 </script>
