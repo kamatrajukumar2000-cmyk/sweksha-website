@@ -2216,7 +2216,7 @@
         ];
         const whatsappMessage = whatsappLines.filter((line, index, lines) =>
           line !== '' || (index > 0 && index < lines.length - 1 && lines[index - 1] !== '')
-        ).join('\\n');
+        ).join('\n');
         const whatsappUrl = 'https://wa.me/917827474249?text=' + encodeURIComponent(whatsappMessage);
         status.textContent = 'Your enquiry is saved in the SWEKSHA database. WhatsApp is opening with the same details. Press Send in WhatsApp to send the message.';
         if (whatsappWindow && !whatsappWindow.closed) {
