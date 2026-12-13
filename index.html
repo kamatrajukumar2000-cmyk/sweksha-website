@@ -477,6 +477,24 @@
   function trackEvent(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
+
+  // Measure real contact-intent clicks on the homepage.
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    var link = target.closest('a[href]');
+    if (!link) return;
+    var href = (link.getAttribute('href') || '').trim().toLowerCase();
+    var eventName = '';
+    if (/wa\\.me\\/|api\\.whatsapp\\.com\\//.test(href)) eventName = 'whatsapp_click';
+    else if (href.indexOf('tel:') === 0) eventName = 'phone_click';
+    else if (href.indexOf('mailto:') === 0) eventName = 'email_click';
+    if (eventName) trackEvent(eventName, {
+      link_url: link.href || href,
+      link_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 120),
+      page_path: window.location.pathname
+    });
+  }, true);
 </script>
 
 
