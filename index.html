@@ -1620,11 +1620,12 @@
       </div>
     </section>
 
-<section id="request" class="band">
+<section id="request" class="band" role="dialog" aria-modal="true" aria-labelledby="request-popup-title" aria-hidden="true">
       <div class="container">
+        <button type="button" id="closeBusinessEnquiry" aria-label="Close business enquiry" style="position:sticky;top:0;float:right;z-index:2;width:42px;height:42px;border:1px solid #8db4cc;border-radius:50%;background:#102b43;color:#fff;font-size:26px;line-height:1;cursor:pointer">×</button>
         <div class="section-head">
           <span class="eyebrow">Business Enquiry</span>
-          <h2>Tell us what you need.</h2>
+          <h2 id="request-popup-title">Tell us what you need.</h2>
           <p>Submit your parts, machine or diamond-trade requirement securely. Your enquiry is saved to the SWEKSHA system for review.</p>
         </div>
         <div class="form-wrap">
@@ -2804,5 +2805,69 @@ main section:not(.hero) > .container { position:relative; z-index:1; }
     .hero-primary-actions .hero-support-action{flex:1 1 calc(50% - 4px)!important;min-width:0!important;min-height:44px!important;padding:10px 12px!important;font-size:14px!important}
   }
 </style>
+
+<style id="sweksha-enquiry-popup">
+/* Open the existing homepage enquiry form as a focused modal; preserve its original form and submit logic. */
+#request{display:none}
+#request.is-popup-open{
+ display:flex!important;position:fixed!important;inset:0!important;z-index:10050!important;
+ align-items:center!important;justify-content:center!important;overflow-y:auto!important;
+ padding:18px!important;margin:0!important;background:rgba(2,9,18,.84)!important;
+ backdrop-filter:blur(7px);scroll-margin:0!important;
+}
+#request.is-popup-open>.container{
+ position:relative;width:min(1120px,96%)!important;max-height:calc(100vh - 36px);
+ overflow-y:auto;padding:22px 26px 26px;border:1px solid rgba(139,231,220,.3);
+ border-radius:18px;background:linear-gradient(145deg,#0c2945,#071a2e);
+ box-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+#request.is-popup-open .section-head{padding-right:48px;margin-bottom:20px}
+#request.is-popup-open .section-head h2{font-size:clamp(25px,3.5vw,36px)}
+#request.is-popup-open .form-wrap{gap:20px}
+#request.is-popup-open .contact-panel{padding:22px}
+#request.is-popup-open form{padding:22px;background:#0b2037}
+body.sweksha-enquiry-popup-open{overflow:hidden}
+@media(max-width:760px){
+ #request.is-popup-open{align-items:flex-start;padding:10px!important}
+ #request.is-popup-open>.container{width:100%!important;max-height:calc(100vh - 20px);padding:16px 14px 20px}
+ #request.is-popup-open .form-wrap{grid-template-columns:1fr}
+ #request.is-popup-open .contact-panel{display:none}
+ #request.is-popup-open form{padding:16px}
+}
+</style>
+<script id="sweksha-enquiry-popup">
+(function(){
+ 'use strict';
+ const modal=document.getElementById('request');
+ const closeButton=document.getElementById('closeBusinessEnquiry');
+ if(!modal||!closeButton)return;
+ let lastFocus=null;
+ function openModal(event){
+   if(event){event.preventDefault();event.stopPropagation();}
+   lastFocus=document.activeElement;
+   modal.classList.add('is-popup-open');
+   modal.setAttribute('aria-hidden','false');
+   document.body.classList.add('sweksha-enquiry-popup-open');
+   const first=modal.querySelector('#name');
+   if(first)window.setTimeout(()=>first.focus(),40);
+ }
+ function closeModal(){
+   modal.classList.remove('is-popup-open');
+   modal.setAttribute('aria-hidden','true');
+   document.body.classList.remove('sweksha-enquiry-popup-open');
+   if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+ }
+ document.addEventListener('click',function(event){
+   const trigger=event.target.closest('a[href="#request"]');
+   if(trigger)openModal(event);
+ },true);
+ closeButton.addEventListener('click',closeModal);
+ modal.addEventListener('click',function(event){if(event.target===modal)closeModal();});
+ document.addEventListener('keydown',function(event){
+   if(event.key==='Escape'&&modal.classList.contains('is-popup-open'))closeModal();
+ });
+})();
+</script>
+
 </body>
 </html>
