@@ -233,3 +233,32 @@ body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap){
     radial-gradient(ellipse at 92% 18%,rgba(231,218,190,.24),transparent 32%),
     linear-gradient(135deg,#fffdf8 0%,#f7f0df 56%,#fffaf0 100%)!important;
 }
+
+
+/* FINAL SITEWIDE DARK-SURFACE AUDIT — backgrounds only; preserve image assets and text/content. */
+:root{color-scheme:light;--dark:#fffaf0!important;--dark2:#f3e7cf!important}
+body{background-color:#fffdf8!important}
+body :where(.about-box,.rating-box,.cvd-seed-details,.cvd-seed-preview,.sweksha-parts-motion,#sweksha-app-promo){
+  background-color:#fff8e9!important;
+  background-image:linear-gradient(135deg,#fffdf8 0%,#f6ecd8 58%,#fffaf0 100%)!important;
+  color:#34465a!important;
+  border-color:#ead9b8!important;
+  box-shadow:0 12px 30px rgba(112,82,35,.09)!important;
+}
+body :where(.about-box,.rating-box,.cvd-seed-details,.sweksha-parts-motion,#sweksha-app-promo) :where(h1,h2,h3,h4,p,li,span,strong,b,a){
+  color:#4d402b!important;
+}
+body :where(.about-box,.rating-box,.cvd-seed-details,.sweksha-parts-motion,#sweksha-app-promo) :where(.eyebrow,.app-kicker){
+  color:#98702e!important;
+}
+/* Preserve the services photo layer while lightening only its fallback surface. */
+#services{background-color:#fff8e9!important;color:#34465a!important}
+#services::before{ /* existing background artwork remains in place */ }
+#sweksha-app-promo .app-device{background:linear-gradient(145deg,#fffefa,#ead9b5)!important}
+#sweksha-app-promo .app-screen{background:linear-gradient(155deg,#fffdf8,#f0e4ca)!important;border-color:#d9bd83!important}
+#sweksha-app-promo .app-screen :where(strong,small){color:#59451f!important}
+#sweksha-app-promo .app-features span{background:#fffaf0!important;color:#59451f!important;border-color:#ead7ad!important}
+#sweksha-app-promo .app-qr-btn{color:#59451f!important;border-color:#d9bd83!important}
+#demoBookingDialog>div:first-child{background:linear-gradient(110deg,#fffaf0,#f3e5c7)!important;color:#493819!important}
+#demoBookingDialog>div:first-child :where(p,h2,button){color:#493819!important}
+#demoBookingDialog>div:first-child button{background:#fffefa!important;border-color:#d9bd83!important}
