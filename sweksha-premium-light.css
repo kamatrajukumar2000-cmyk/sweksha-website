@@ -196,3 +196,60 @@ html body main :is(.card,.sweksha-home-jewel-tile,.sweksha-jewellery-business-ca
 .job-card,.defect-note,.diag-step,.guide-card,.search-card) :is(p,li,small,label,figcaption) {
   line-height: 1.55;
 }
+
+
+/* FINAL CARD SURFACE + CONTRAST REPAIR — December 2026.
+   The six business-category cards were still inheriting the old dark navy
+   surface while their headings/body text had been recoloured dark. */
+html body main #business-categories .grid3 > .card,
+html body main :is(.card,.listing,.listing-card,.solution-card,.category-card,.industry-card,
+.sweksha-process-step,.sweksha-home-jewel-tile,.sweksha-jewellery-business-card,
+.sweksha-lifecycle-card,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.review-card,.about-profile-card,.contact-panel,.faq-item,.step,
+.panel,.guide,.choice-card,.feature-card,.service-card,.knowledge-card,.service-item,
+.step-card,.info-card,.white-card,.machine-card,.job-card,.defect-note,.diag-step,
+.guide-card,.search-card) {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(145deg,#ffffff 0%,#f5f9fc 100%) !important;
+  color: #29465b !important;
+  border: 1px solid #d8e5ee !important;
+  box-shadow: 0 10px 28px rgba(26,65,94,.09), 0 1px 0 rgba(255,255,255,.95) inset !important;
+}
+html body main #business-categories .grid3 > .card :is(h1,h2,h3,h4,h5,strong,b),
+html body main :is(.card,.listing,.listing-card,.solution-card,.category-card,.industry-card,
+.sweksha-process-step,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.review-card,.about-profile-card,.contact-panel,.faq-item,.step,
+.panel,.guide,.choice-card,.feature-card,.service-card,.knowledge-card,.service-item,
+.step-card,.info-card,.white-card,.machine-card,.job-card,.defect-note,.diag-step,
+.guide-card,.search-card) :is(h1,h2,h3,h4,h5,strong,b) {
+  color: #123b5d !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+html body main #business-categories .grid3 > .card :is(p,li,small,label),
+html body main :is(.card,.listing,.listing-card,.solution-card,.category-card,.industry-card,
+.sweksha-process-step,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.review-card,.about-profile-card,.contact-panel,.faq-item,.step,
+.panel,.guide,.choice-card,.feature-card,.service-card,.knowledge-card,.service-item,
+.step-card,.info-card,.white-card,.machine-card,.job-card,.defect-note,.diag-step,
+.guide-card,.search-card) :is(p,li,small,label) {
+  color: #526a7c !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  line-height: 1.6 !important;
+}
+html body main #business-categories .grid3 > .card .icon {
+  background: #e3f6f4 !important;
+  color: #087f78 !important;
+  border: 1px solid #c5eae5 !important;
+}
+html body main #business-categories .grid3 > .card:hover {
+  transform: translateY(-4px);
+  border-color: #9bded6 !important;
+  box-shadow: 0 16px 34px rgba(26,65,94,.13) !important;
+}
+@media (max-width:760px) {
+  html body main #business-categories .grid3 { grid-template-columns: 1fr !important; }
+  html body main #business-categories .grid3 > .card { padding: 22px !important; }
+}
