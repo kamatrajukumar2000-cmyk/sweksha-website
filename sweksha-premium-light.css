@@ -124,3 +124,73 @@ body :where(td){border-color:#e1eaf3!important}
 :where(footer){color:#34516c!important;background:linear-gradient(135deg,#edf5fd,#f8fbff)!important}
 :where(footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#34516c!important}
 
+
+
+/* WARM LIGHT-GOLD FINISH — remove remaining dark UI surfaces without touching photo assets. */
+:root{
+  --navy:#fff8e9!important;
+  --navy2:#f4e6c8!important;
+  --teal:#a87925!important;
+  --sx-gold:#b88735;
+  --sx-gold-soft:#fff5df;
+  --sx-gold-border:#ead7ad;
+}
+body{color:#29435b!important}
+body :where(header,.site-header,.main-header,.topbar,.site-topbar){
+  color:#29435b!important;
+  background:linear-gradient(110deg,#fffaf0,#f7edd8)!important;
+  border-color:#eadbbd!important;
+  box-shadow:0 5px 22px rgba(112,82,35,.08)!important;
+}
+body :where(header a,.site-header a,.main-header a,.topbar a,nav a,.site-nav-links a,.navlinks a){color:#59451f!important}
+body :where(header a:hover,nav a:hover,.site-nav-links a:hover){color:#9b6a19!important}
+body :where(.hero,.hero-section,.page-hero,.banner,.title-banner){
+  color:#29435b!important;
+  background-color:#fff3d9!important;
+  background-blend-mode:normal;
+}
+body :where(.hero h1,.hero h2,.hero h3,.hero p,.hero-section h1,.hero-section h2,.hero-section p,.page-hero h1,.page-hero h2,.page-hero p,.eyebrow){color:#493819!important}
+body :where(.hero .eyebrow,.eyebrow){color:#95691f!important}
+body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card,.choice-card,.review-card,.notice,.record){
+  color:#29435b!important;
+  background:linear-gradient(145deg,#fffefa,#fff5e2)!important;
+  border-color:#eadbbd!important;
+  box-shadow:0 10px 28px rgba(112,82,35,.075)!important;
+}
+body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card,.choice-card,.review-card) :where(h1,h2,h3,h4,strong,b){color:#493819!important}
+body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card,.choice-card,.review-card) :where(p,li,span,label){color:#66583f!important}
+body :where(.section,.band,.section-alt,.light-section,.content-section,main){background-color:transparent}
+body :where(button,.btn,.button,.btn-primary,.primary-btn,.cta-button,.nav-cta){
+  background:linear-gradient(115deg,#b88735,#d6ad62)!important;
+  color:#fff!important;border-color:#c99c4c!important;
+}
+body :where(.btn-outline,.secondary-btn){background:#fffaf0!important;color:#78551d!important;border-color:#d9bd83!important}
+body :where(input,select,textarea){background:#fffefa!important;color:#29435b!important;border-color:#dfcfad!important}
+body :where(table){background:#fffefa!important;color:#4c422f!important}
+body :where(th){background:#f8edda!important;color:#493819!important}
+body :where(td){border-color:#eadfc9!important}
+body :where(footer,.site-footer,.main-footer){
+  color:#4c422f!important;background:linear-gradient(120deg,#fff8e9,#f5ead4)!important;border-color:#eadbbd!important;
+}
+body :where(footer,.site-footer,.main-footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#59451f!important}
+
+/* Inner informational and marketplace pages used navy gradients; warm them while leaving homepage hero artwork untouched. */
+body:has(main.wrap) :where(.hero,.page-hero,.title-banner){
+  background:linear-gradient(125deg,#fff8e9 0%,#f5e7c9 58%,#fffdf7 100%)!important;
+  color:#493819!important;
+}
+body:has(main.wrap) :where(.hero h1,.hero h2,.hero p,.hero .eyebrow){color:#493819!important}
+body:has(main.wrap) :where(header){background:linear-gradient(110deg,#fffaf0,#f7edd8)!important;color:#493819!important}
+body:has(main.wrap) :where(header a,.site-nav-links a,.navlinks a){color:#59451f!important}
+
+/* Homepage floating quick actions and mobile contact rail: light gold, readable contrast. */
+:where(.sx-mobile-actions){
+  background:rgba(255,250,240,.97)!important;border:1px solid #ead7ad!important;
+  box-shadow:0 10px 28px rgba(112,82,35,.16)!important;
+}
+:where(.sx-mobile-actions a,.sx-mobile-actions button,.sx-growth-quick-action,.sx-home-quick-action){
+  background:linear-gradient(135deg,#fff4dc,#e9d3a5)!important;color:#594018!important;
+  border:1px solid #d8bd83!important;box-shadow:0 6px 18px rgba(112,82,35,.15)!important;
+}
+:where(.sx-mobile-actions .sx-wa){background:linear-gradient(135deg,#b88735,#d6ad62)!important;color:#fff!important}
+:where(.sx-mobile-toast){background:#fffaf0!important;color:#493819!important;border-color:#ead7ad!important}
