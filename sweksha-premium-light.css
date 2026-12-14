@@ -65,3 +65,62 @@ body :where(th){background:#eaf3fc!important;color:#173653!important}
 body :where(td){border-color:#e1eaf3!important}
 @media(max-width:700px){body{background-attachment:scroll!important}}
 @media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Site-wide light-surface finishing pass, including homepage sections.
+   Preserve all existing img elements, gallery assets and background-image artwork. */
+:where(.topbar,.site-topbar){
+  color:#34516c!important;
+  background:linear-gradient(100deg,#edf5fd,#f8fbff)!important;
+  border-bottom:1px solid #dce7f2!important;
+}
+:where(.about-box,.contact-panel,.rating-box){
+  color:#23435f!important;
+  background:linear-gradient(135deg,#ffffff 0%,#eaf4ff 55%,#eaf8f4 100%)!important;
+  border:1px solid #d9e5f1!important;
+  box-shadow:0 12px 32px rgba(38,73,115,.075)!important;
+}
+:where(.about-box,.contact-panel,.rating-box) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
+:where(.about-box,.contact-panel,.rating-box) :where(p,li,span,label){color:#526a82!important}
+:where(.about-profile-card){background:linear-gradient(145deg,#fff,#f0f6ff)!important;color:#173653!important}
+:where(.about-profile-card) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
+:where(.about-profile-card) :where(p,li,span){color:#526a82!important}
+#defects,#diamond-defects{
+  color:#23435f!important;
+  background:linear-gradient(145deg,#f5f9ff 0%,#eaf4ff 52%,#eff9f6 100%)!important;
+}
+#defects :where(h1,h2,h3,h4,.section-head p),
+#diamond-defects :where(h1,h2,h3,h4,.section-head p){color:#173653!important}
+#defects :where(a),#diamond-defects :where(a){color:#087f91!important}
+:where(.defect-search){
+  color:#173653!important;background:#fff!important;border-color:#cbd9e8!important;
+}
+:where(.defect-filter){
+  color:#34516c!important;background:#fff!important;border-color:#cbd9e8!important;
+}
+:where(.defect-filter.active,.defect-filter:hover){
+  color:#075e68!important;background:#dff4f1!important;border-color:#8bcfc5!important;
+}
+:where(.defect-card,.diag-step){
+  color:#23435f!important;
+  background:linear-gradient(145deg,#fff,#f0f6ff)!important;
+  border:1px solid #d9e5f1!important;
+  box-shadow:0 10px 26px rgba(38,73,115,.07)!important;
+}
+:where(.defect-card) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
+:where(.defect-card) :where(p,li,span){color:#526a82!important}
+:where(.defect-tag){color:#087f91!important}
+:where(.defect-table-wrap){border-color:#d9e5f1!important}
+:where(.defect-table){color:#34516c!important;background:#fff!important}
+:where(.defect-table th){color:#173653!important;background:#eaf3fc!important}
+:where(.defect-table td){color:#526a82!important;border-color:#e1eaf3!important}
+:where(.defect-note){
+  color:#5b4a2c!important;background:#fff8e9!important;border-color:#e9cf91!important;
+}
+:where(.defect-note.danger){
+  color:#743d3d!important;background:#fff0f0!important;border-color:#e9aaaa!important;
+}
+:where(.diag-step .n){color:#087f91!important;background:#e1f3f2!important}
+:where(.step:before){color:#fff!important;background:#087f91!important}
+:where(footer){color:#34516c!important;background:linear-gradient(135deg,#edf5fd,#f8fbff)!important}
+:where(footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#34516c!important}
+
