@@ -157,3 +157,42 @@ body :where(footer, .site-footer, .main-footer, .footer) :where(a,p,li,h1,h2,h3,
   body { background-attachment: scroll !important; }
   body :where(header, .site-header, .main-header) { backdrop-filter: blur(12px); }
 }
+
+
+/* CARD CONTENT VISIBILITY AUDIT — readable contrast on light card surfaces.
+   Keep media, layouts, links and controls intact; correct text only. */
+html body main :is(.card,.sweksha-home-jewel-tile,.sweksha-jewellery-business-card,
+.sweksha-lifecycle-card,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.app-features,.review-card,.about-profile-card,.contact-panel,
+.faq-item,.step,.panel,.guide,.choice-card,.feature-card,.service-card,
+.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,
+.job-card,.defect-note,.diag-step,.guide-card,.search-card) :is(h1,h2,h3,h4,h5,p,li,small,strong,em,label,figcaption,blockquote) {
+  color: #29465b !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+html body main :is(.card,.sweksha-home-jewel-tile,.sweksha-jewellery-business-card,
+.sweksha-lifecycle-card,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.app-features,.review-card,.about-profile-card,.contact-panel,
+.faq-item,.step,.panel,.guide,.choice-card,.feature-card,.service-card,
+.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,
+.job-card,.defect-note,.diag-step,.guide-card,.search-card) :is(h1,h2,h3,h4,h5,strong) {
+  color: #123b5d !important;
+}
+html body main :is(.card,.sweksha-home-jewel-tile,.sweksha-jewellery-business-card,
+.sweksha-lifecycle-card,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.app-features,.review-card,.about-profile-card,.contact-panel,
+.faq-item,.step,.panel,.guide,.choice-card,.feature-card,.service-card,
+.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,
+.job-card,.defect-note,.diag-step,.guide-card,.search-card) :is(a:not(.btn),.link) {
+  color: #087f78 !important;
+}
+html body main :is(.card,.sweksha-home-jewel-tile,.sweksha-jewellery-business-card,
+.sweksha-lifecycle-card,.defect-card,.cvd-learning-card,.machine-market-card,
+.rating-box,.app-features,.review-card,.about-profile-card,.contact-panel,
+.faq-item,.step,.panel,.guide,.choice-card,.feature-card,.service-card,
+.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,
+.job-card,.defect-note,.diag-step,.guide-card,.search-card) :is(p,li,small,label,figcaption) {
+  line-height: 1.55;
+}
