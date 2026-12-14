@@ -24,6 +24,48 @@ footer{background:var(--navy);color:#d3e0e9;padding:24px 0;font-size:14px}
 </style>
 <script defer src="/sweksha-analytics.js?v=20261203"></script>
   <link rel="stylesheet" href="/sweksha-premium-light.css?v=5">
+<style id="jewellery-light-contrast-fix">
+  /* Jewellery page: restore readable contrast after the shared light-theme override. */
+  html body { background:#fff !important; color:#183247 !important; }
+  html body header { background:#fff !important; color:#183247 !important; border-bottom:1px solid #dce6ee !important; }
+  html body header a, html body header .brand { color:#123b5d !important; }
+  html body .hero {
+    background:linear-gradient(135deg,#f4f9fc 0%,#e8f3f8 55%,#e8f7f4 100%) !important;
+    color:#183247 !important; border-bottom:1px solid #dce8ef;
+  }
+  html body .hero .eyebrow { color:#087f78 !important; }
+  html body .hero h1 { color:#123b5d !important; }
+  html body .hero p { color:#435b6e !important; }
+  html body .hero .btn.alt { color:#123b5d !important; border-color:#8aa5b8 !important; background:#fff !important; }
+  html body main { background:#fff !important; color:#183247 !important; }
+  html body main .section-head h2, html body main .panel h2 { color:#123b5d !important; }
+  html body main .section-head p, html body main .panel > p,
+  html body main .jewel-card p, html body main .hint { color:#526a7c !important; }
+  html body main .eyebrow { color:#087f78 !important; }
+  html body main .jewel-card, html body main .panel {
+    background:#fff !important; color:#29465b !important;
+    border-color:#d8e5ee !important;
+    box-shadow:0 8px 24px rgba(18,59,93,.08) !important;
+  }
+  html body main .jewel-card h3, html body main .field label { color:#123b5d !important; }
+  html body main .brand-price { color:#173d53 !important; }
+  html body main .brand-reference-note { color:#526a7c !important; }
+  html body main .field input, html body main .field select,
+  html body main .field textarea {
+    color:#183247 !important; background:#fff !important; border-color:#cbd6df !important;
+  }
+  html body main .field input::placeholder, html body main .field textarea::placeholder { color:#788a98 !important; }
+  html body main .status { color:#526a7c !important; }
+  html body main .status.error { color:#b42318 !important; }
+  html body main .status.success { color:#087f6e !important; }
+  html body footer { background:#123b5d !important; color:#eef7fc !important; }
+  html body footer a { color:#fff !important; }
+  @media(max-width:680px) {
+    html body .hero { padding:36px 0 !important; }
+    html body main { padding-top:26px !important; }
+    html body .actions .btn { min-height:44px; }
+  }
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">SWEKSHA</a><a href="/supply-and-diamond-trade.html">Supply &amp; Trade</a></div></header>
