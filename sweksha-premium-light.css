@@ -42,3 +42,118 @@ body :where(header, .site-header, .main-header, .topbar, .site-topbar) :where(a,
 @media (max-width: 700px) {
   body { background-attachment: scroll !important; }
 }
+
+
+/* SWEKSHA visual refresh — calm diamond-industry palette.
+   Light page canvas, softened navy accents, teal CTAs. Existing media and content remain intact. */
+:root {
+  color-scheme: light;
+  --sx-page: #ffffff;
+  --sx-soft: #f4f8fb;
+  --sx-navy: #123b5d;
+  --sx-navy-deep: #0d2d49;
+  --sx-teal: #23c7b7;
+  --sx-ink: #183247;
+  --sx-muted: #5d7182;
+  --sx-line: #dce6ee;
+}
+html, body {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: var(--sx-ink) !important;
+}
+body {
+  background-image: none !important;
+  background-attachment: scroll !important;
+}
+/* Softer top bar and a clean white navigation header. */
+body :where(.topbar, .site-topbar) {
+  background: #123b5d !important;
+  color: #eef7fc !important;
+  border-color: #123b5d !important;
+}
+body :where(header, .site-header, .main-header) {
+  background: rgba(255,255,255,.97) !important;
+  background-color: #ffffff !important;
+  color: #183247 !important;
+  border-bottom: 1px solid #dce6ee !important;
+  box-shadow: 0 5px 22px rgba(18,59,93,.07) !important;
+}
+body :where(header, .site-header, .main-header) :where(a, nav a, .header-support) {
+  color: #24465f !important;
+}
+body :where(header, .site-header, .main-header) :where(.brand, .header-service, .navlinks a:hover) {
+  color: #087f78 !important;
+}
+body :where(header, .site-header, .main-header) .navlinks a.nav-cta,
+body :where(header, .site-header, .main-header) .nav-action-menu > summary {
+  background: #23c7b7 !important;
+  color: #082c35 !important;
+  border-color: #23c7b7 !important;
+}
+body :where(header, .site-header, .main-header) .navlinks a.nav-login {
+  color: #087f78 !important;
+  border-color: #23c7b7 !important;
+}
+/* White main canvas with very light blue-grey alternate bands. */
+html body main { background: #ffffff !important; color: #183247 !important; }
+html body main section:not(.hero):not(#services) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #183247 !important;
+}
+html body main section.band:not(.hero):not(#services) {
+  background-color: #f4f8fb !important;
+  background-image: none !important;
+}
+html body main :where(.page-hero, .title-banner) {
+  background-color: #edf4f8 !important;
+  color: #183247 !important;
+}
+/* Retain the exact homepage hero photo; soften only the services photo overlay. */
+html body .hero { color: #183247; }
+html body #services::after {
+  background: linear-gradient(105deg, rgba(10,39,63,.58), rgba(15,61,83,.38) 52%, rgba(10,39,63,.56)),
+              radial-gradient(ellipse at 50% 45%, rgba(35,199,183,.10), transparent 68%) !important;
+}
+/* Consistent, readable section typography. */
+html body main section:not(#services) :where(h1,h2,h3,h4) { color: #123b5d !important; }
+html body main section:not(#services) :where(p,li,label) { color: #435b6e !important; }
+html body main section:not(#services) :where(.eyebrow) { color: #087f78 !important; }
+/* Bring legacy dark card surfaces into the same clean light system. */
+html body main :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card,.tile,.feature-card,.service-card,.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,.job-card,.defect-note,.diag-step,.guide-card,.search-card) {
+  color: #183247 !important;
+  background: linear-gradient(145deg,#ffffff,#f8fbfd) !important;
+  border-color: #dce6ee !important;
+  box-shadow: 0 8px 26px rgba(18,59,93,.075) !important;
+}
+html body main :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card,.tile,.feature-card,.service-card,.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,.job-card,.defect-note,.diag-step,.guide-card,.search-card) :where(h1,h2,h3,h4,strong) {
+  color: #123b5d !important;
+}
+html body main :where(.card,.panel,.guide,.choice-card,.defect-card,.faq-item,.about-profile-card,.contact-panel,.cvd-learning-card,.machine-market-card,.review-card,.tile,.feature-card,.service-card,.knowledge-card,.service-item,.step-card,.info-card,.white-card,.machine-card,.job-card,.defect-note,.diag-step,.guide-card,.search-card) :where(p,li,small,label) {
+  color: #526a7c !important;
+}
+/* Keep primary actions unmistakably teal and secondary actions calm. */
+html body main :where(.btn-primary,.nav-cta,[type="submit"]) {
+  background: #23c7b7 !important;
+  color: #082c35 !important;
+  border-color: #23c7b7 !important;
+}
+html body main :where(.btn-outline) {
+  border-color: #8aa5b8 !important;
+  color: #123b5d !important;
+}
+/* Navy is an accent, not a full-page background: use it only for the footer. */
+body :where(footer, .site-footer, .main-footer, .footer) {
+  background: #123b5d !important;
+  background-color: #123b5d !important;
+  color: #eef7fc !important;
+  border-color: #234f70 !important;
+}
+body :where(footer, .site-footer, .main-footer, .footer) :where(a,p,li,h1,h2,h3,h4,small,strong) {
+  color: #eef7fc !important;
+}
+@media (max-width: 700px) {
+  body { background-attachment: scroll !important; }
+  body :where(header, .site-header, .main-header) { backdrop-filter: blur(12px); }
+}
