@@ -262,3 +262,22 @@ body :where(.about-box,.rating-box,.cvd-seed-details,.sweksha-parts-motion,#swek
 #demoBookingDialog>div:first-child{background:linear-gradient(110deg,#fffaf0,#f3e5c7)!important;color:#493819!important}
 #demoBookingDialog>div:first-child :where(p,h2,button){color:#493819!important}
 #demoBookingDialog>div:first-child button{background:#fffefa!important;border-color:#d9bd83!important}
+
+
+/* Final correction for legacy dark surfaces and the old animated plasma section layer. */
+main section:not(.hero){
+  background-color:#fffaf0!important;
+  background-image:linear-gradient(135deg,#fffdf8 0%,#f7efdf 58%,#fffaf0 100%)!important;
+}
+main section:not(.hero)::after{
+  background:radial-gradient(circle,rgba(211,174,105,.12),rgba(211,174,105,.025) 42%,transparent 70%)!important;
+}
+body :where(.sweksha-jewellery-section,.sweksha-jewellery-card,.sweksha-jewellery-modal-panel,.sweksha-jewellery-close){
+  background-color:#fffaf0!important;
+  background-image:linear-gradient(135deg,#fffdf8,#f3e7cf)!important;
+  color:#493819!important;border-color:#ead7ad!important;
+}
+body :where(.sweksha-jewellery-section,.sweksha-jewellery-card,.sweksha-jewellery-modal-panel) :where(h1,h2,h3,h4,p,span,strong,a){color:#59451f!important}
+body :where(.sweksha-jewellery-hint,.sweksha-jewellery-disclaimer){color:#786746!important}
+body :where(.sweksha-jewellery-arrow,.sweksha-jewellery-zoom){background:#fff8e9!important;color:#59451f!important;border-color:#d9bd83!important}
+body :where(.sweksha-jewellery-modal){background:rgba(255,250,240,.94)!important}
