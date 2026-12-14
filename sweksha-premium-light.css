@@ -375,3 +375,58 @@ html body #manufacturing-lifecycle .sweksha-global-note strong {
   -webkit-text-fill-color: #123b5d !important;
   font-weight: 850 !important;
 }
+
+/* CVD growth-step labels: fix legacy dark inline styles on light-theme page. */
+html body main .sweksha-parts-motion {
+  background: linear-gradient(135deg,#f3f8fb 0%,#eaf4f6 55%,#f7fbfc 100%) !important;
+  color: #29465b !important;
+}
+html body main .sweksha-parts-motion .motion-visual {
+  background: linear-gradient(145deg,#ffffff,#eef6f8) !important;
+  border: 1px solid #d5e5eb !important;
+  box-shadow: 0 12px 30px rgba(18,59,93,.09) !important;
+}
+html body main .sweksha-parts-motion .eyebrow {
+  color: #087f78 !important;
+  -webkit-text-fill-color: #087f78 !important;
+  opacity: 1 !important;
+}
+html body main .sweksha-parts-motion h2 {
+  color: #123b5d !important;
+  -webkit-text-fill-color: #123b5d !important;
+  text-shadow: none !important;
+}
+html body main .sweksha-parts-motion p {
+  color: #496276 !important;
+  -webkit-text-fill-color: #496276 !important;
+  opacity: 1 !important;
+  line-height: 1.7 !important;
+}
+html body main .sweksha-parts-motion .motion-tag {
+  display: flex !important;
+  align-items: flex-start !important;
+  min-height: 54px !important;
+  padding: 12px 13px !important;
+  border: 1px solid #cfe3e8 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #23465a !important;
+  -webkit-text-fill-color: #23465a !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 4px 12px rgba(18,59,93,.055) !important;
+}
+html body main .sweksha-parts-motion .motion-tag:before {
+  flex: 0 0 7px !important;
+  margin-top: 5px !important;
+  background: #087f78 !important;
+  box-shadow: none !important;
+}
+@media(max-width:760px) {
+  html body main .sweksha-parts-motion .motion-tags {
+    grid-template-columns: 1fr !important;
+  }
+}
