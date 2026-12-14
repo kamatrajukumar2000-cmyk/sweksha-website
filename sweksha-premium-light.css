@@ -194,3 +194,42 @@ body:has(main.wrap) :where(header a,.site-nav-links a,.navlinks a){color:#59451f
 }
 :where(.sx-mobile-actions .sx-wa){background:linear-gradient(135deg,#b88735,#d6ad62)!important;color:#fff!important}
 :where(.sx-mobile-toast){background:#fffaf0!important;color:#493819!important;border-color:#ead7ad!important}
+
+
+/* BACKGROUND-ONLY REFINEMENT: warm pearl + champagne gold.
+   Keep page copy, images, galleries, logos, video and all functional elements intact.
+   The main homepage hero/photo artwork is deliberately excluded. */
+html,body{
+  background-color:#fbf8f0!important;
+}
+body{
+  background-image:
+    radial-gradient(ellipse at 8% 5%,rgba(250,231,190,.28),transparent 36%),
+    radial-gradient(ellipse at 92% 18%,rgba(231,218,190,.24),transparent 34%),
+    linear-gradient(145deg,#fffdf8 0%,#f8f3e8 52%,#fffdf8 100%)!important;
+  background-attachment:fixed!important;
+}
+/* Lighten dark section surfaces; never target the homepage hero or elements carrying inline photo URLs. */
+body :where(section,main,article,aside,.band,.section,.section-alt,.content-section,.sweksha-network-section,.sweksha-parts-motion):not(.hero):not([style*="url("]){
+  background-color:#fbf7ed!important;
+}
+body :where(.band,.section,.section-alt,.content-section,.sweksha-network-section,.sweksha-parts-motion):not([style*="url("]){
+  background-image:linear-gradient(135deg,#fffdf8 0%,#f7f0df 58%,#fffaf0 100%)!important;
+}
+/* Explicitly warm the homepage's dark service band and other dark section backgrounds. */
+#sweksha-machine-service{
+  background:linear-gradient(135deg,#fffaf0 0%,#f2e5c9 56%,#fffdf8 100%)!important;
+  border-top-color:#eadbbd!important;border-bottom-color:#eadbbd!important;
+}
+#services,#process,#defect-troubleshooting,#diagnostic-process,#reviews,#cvd-troubleshooting-guides,#service-faq,#common-cvd-searches,#machine-market,#contact{
+  background-color:#fbf7ed!important;
+  background-image:linear-gradient(135deg,#fffdf8 0%,#f7f0df 58%,#fffaf0 100%)!important;
+}
+/* Light background for full-page wrappers on standalone pages, including pages with dark body gradients. */
+body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap){
+  background-color:#fbf8f0!important;
+  background-image:
+    radial-gradient(ellipse at 8% 8%,rgba(250,231,190,.28),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(231,218,190,.24),transparent 32%),
+    linear-gradient(135deg,#fffdf8 0%,#f7f0df 56%,#fffaf0 100%)!important;
+}
