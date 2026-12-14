@@ -31,7 +31,7 @@ body :where(nav,.navbar,.navigation,.navlinks){background:transparent!important}
 body :where(.hero,.hero-section,.page-hero,.banner,.title-banner){
   color:#173653!important;
   background-color:#eaf4ff!important;
-  background-image:linear-gradient(125deg,rgba(255,255,255,.96),rgba(229,242,255,.93) 58%,rgba(233,248,246,.95))!important;
+  /* Preserve each page's original hero photo/background image. */
 }
 body :where(.hero h1,.hero h2,.hero p,.hero-section h1,.hero-section h2,.hero-section p,.page-hero h1,.page-hero h2,.page-hero p){color:#173653!important}
 body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card){
