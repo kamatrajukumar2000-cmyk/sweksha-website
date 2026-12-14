@@ -18,7 +18,8 @@ body :where(header, .site-header, .main-header, .topbar, .site-topbar, footer, .
 }
 /* Large page-level layout surfaces, including inner-page banners and sections.
    Cards are div-based components and are not selected by these rules. */
-body :where(main, section, .hero, .page-hero, .title-banner, .band, .hero-slide, .hero-slide-setup, .hero-slide-troubleshooting, .hero-slide-process) {
+/* Do not flatten the homepage hero: its original plant photograph is set in index.html. */
+body :where(main, section:not(.hero), .page-hero, .title-banner, .band:not(.hero), .hero-slide, .hero-slide-setup, .hero-slide-troubleshooting, .hero-slide-process) {
   background-color: #ffffff !important;
   background-image: none !important;
 }
