@@ -1,283 +1,47 @@
-/* SWEKSHA Premium Light Theme — visual-only layer. Content, links, forms and tracking remain unchanged. */
-:root{
-  color-scheme:light;
-  --sx-light-ink:#17324d;
-  --sx-light-muted:#5d7187;
-  --sx-light-blue:#eaf4ff;
-  --sx-light-border:#d9e5f1;
-  --sx-light-accent:#087f91;
+/* SWEKSHA site-wide LIGHT BACKGROUNDS ONLY.
+   Deliberately does not style cards, text/content, buttons, images, galleries, logos or media. */
+:root { color-scheme: light; }
+html, body {
+  background-color: #fffdf8 !important;
 }
-html{background:#f7faff!important}
-body{
-  color:var(--sx-light-ink)!important;
-  background:
-    radial-gradient(ellipse at 8% 4%,rgba(219,235,255,.62),transparent 36%),
-    radial-gradient(ellipse at 92% 20%,rgba(226,244,241,.58),transparent 34%),
-    linear-gradient(145deg,#fbfdff 0%,#f1f7ff 52%,#f8fbff 100%)!important;
-  background-attachment:fixed!important;
+body {
+  background-image: linear-gradient(145deg, #fffdf8 0%, #faf6ed 52%, #fffdf8 100%) !important;
+  background-attachment: fixed !important;
 }
-body :where(h1,h2,h3,h4,h5,h6){color:#173653}
-body :where(p,li,label,small,.muted,.description,.subtitle){color:var(--sx-light-muted)}
-body :where(header,.site-header,.main-header,.topbar){
-  color:#173653!important;
-  background:rgba(255,255,255,.94)!important;
-  border-color:#dce7f2!important;
-  box-shadow:0 5px 24px rgba(31,66,105,.07)!important;
-  backdrop-filter:blur(14px);
+/* Shared page chrome: lighten the large site header/topbar/footer surfaces. */
+body :where(header, .site-header, .main-header, .topbar, .site-topbar) {
+  background-color: #fffaf0 !important;
+  background-image: linear-gradient(110deg, #fffdf8 0%, #f4e8cf 100%) !important;
+  border-color: #e9dcc3 !important;
 }
-body :where(header a,.site-header a,.main-header a,.topbar a,nav a){color:#234766!important}
-body :where(header a:hover,nav a:hover){color:#087f91!important}
-body :where(nav,.navbar,.navigation,.navlinks){background:transparent!important}
-body :where(.hero,.hero-section,.page-hero,.banner,.title-banner){
-  color:#173653!important;
-  background-color:#eaf4ff!important;
-  /* Preserve each page's original hero photo/background image. */
+body :where(header, .site-header, .main-header, .topbar, .site-topbar) :where(a, nav a) {
+  color: #59451f !important;
 }
-body :where(.hero h1,.hero h2,.hero p,.hero-section h1,.hero-section h2,.hero-section p,.page-hero h1,.page-hero h2,.page-hero p){color:#173653!important}
-body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card){
-  color:#203d58!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,249,255,.96))!important;
-  border-color:rgba(153,179,208,.42)!important;
-  box-shadow:0 12px 32px rgba(38,73,115,.075),0 1px 0 rgba(255,255,255,.95) inset!important;
-  border-radius:15px;
+body :where(footer, .site-footer, .main-footer) {
+  background-color: #fffaf0 !important;
+  background-image: linear-gradient(120deg, #fffdf8 0%, #f4e8cf 100%) !important;
+  border-color: #e9dcc3 !important;
 }
-body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
-body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card) :where(p,li,span,label){color:#526a82}
-body :where(.band,.section-alt,.light-section,.content-section){background:rgba(235,244,253,.72)!important}
-body :where(footer,.site-footer,.main-footer){
-  color:#34516c!important;
-  background:linear-gradient(135deg,#edf5fd,#f8fbff)!important;
-  border-top:1px solid #dce7f2!important;
+/* Inner-page hero is a page-level surface; preserve homepage hero artwork. */
+body:has(main.wrap) :where(.hero, .page-hero, .title-banner) {
+  background-color: #fff8e9 !important;
+  background-image: linear-gradient(125deg, #fffdf8 0%, #f4e6c8 58%, #fffdf8 100%) !important;
 }
-body :where(footer,.site-footer,.main-footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#34516c!important}
-body :where(.btn-primary,.primary-btn,.cta-button,.nav-cta){
-  color:#fff!important;
-  background:linear-gradient(115deg,#087f91,#269db1)!important;
-  border-color:transparent!important;
-  box-shadow:0 7px 18px rgba(8,127,145,.18)!important;
+/* Homepage page-level dark sections only. Card components inside remain untouched. */
+#defects {
+  background-color: #fffaf0 !important;
+  background-image: linear-gradient(135deg, #fffdf8 0%, #f4ead8 58%, #fffaf0 100%) !important;
 }
-body :where(.btn-outline,.secondary-btn){color:#17617a!important;border-color:#8db9ca!important;background:rgba(255,255,255,.82)!important}
-body :where(input,select,textarea){
-  color:#173653!important;background:#fff!important;border-color:#cbd9e8!important;
+/* Keep the existing MPCVD photo; soften only its dark overlay tint. */
+#services {
+  background-color: #fffaf0 !important;
 }
-body :where(table){background:#fff!important;color:#294761}
-body :where(th){background:#eaf3fc!important;color:#173653!important}
-body :where(td){border-color:#e1eaf3!important}
-@media(max-width:700px){body{background-attachment:scroll!important}}
-@media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important}}
-
-/* Site-wide light-surface finishing pass, including homepage sections.
-   Preserve all existing img elements, gallery assets and background-image artwork. */
-:where(.topbar,.site-topbar){
-  color:#34516c!important;
-  background:linear-gradient(100deg,#edf5fd,#f8fbff)!important;
-  border-bottom:1px solid #dce7f2!important;
+#services::after {
+  background: linear-gradient(105deg, rgba(255,250,240,.34), rgba(255,250,240,.18) 52%, rgba(255,250,240,.30)), radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.10), transparent 68%) !important;
 }
-:where(.about-box,.contact-panel,.rating-box){
-  color:#23435f!important;
-  background:linear-gradient(135deg,#ffffff 0%,#eaf4ff 55%,#eaf8f4 100%)!important;
-  border:1px solid #d9e5f1!important;
-  box-shadow:0 12px 32px rgba(38,73,115,.075)!important;
+/* App promotion is a full-width page section, not an individual card. */
+#sweksha-app-promo {
+  background-color: #fffaf0 !important;
+  background-image: linear-gradient(125deg, #fffdf8 0%, #f4e6c8 58%, #fffaf0 100%) !important;
 }
-:where(.about-box,.contact-panel,.rating-box) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
-:where(.about-box,.contact-panel,.rating-box) :where(p,li,span,label){color:#526a82!important}
-:where(.about-profile-card){background:linear-gradient(145deg,#fff,#f0f6ff)!important;color:#173653!important}
-:where(.about-profile-card) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
-:where(.about-profile-card) :where(p,li,span){color:#526a82!important}
-#defects,#diamond-defects{
-  color:#23435f!important;
-  background:linear-gradient(145deg,#f5f9ff 0%,#eaf4ff 52%,#eff9f6 100%)!important;
-}
-#defects :where(h1,h2,h3,h4,.section-head p),
-#diamond-defects :where(h1,h2,h3,h4,.section-head p){color:#173653!important}
-#defects :where(a),#diamond-defects :where(a){color:#087f91!important}
-:where(.defect-search){
-  color:#173653!important;background:#fff!important;border-color:#cbd9e8!important;
-}
-:where(.defect-filter){
-  color:#34516c!important;background:#fff!important;border-color:#cbd9e8!important;
-}
-:where(.defect-filter.active,.defect-filter:hover){
-  color:#075e68!important;background:#dff4f1!important;border-color:#8bcfc5!important;
-}
-:where(.defect-card,.diag-step){
-  color:#23435f!important;
-  background:linear-gradient(145deg,#fff,#f0f6ff)!important;
-  border:1px solid #d9e5f1!important;
-  box-shadow:0 10px 26px rgba(38,73,115,.07)!important;
-}
-:where(.defect-card) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
-:where(.defect-card) :where(p,li,span){color:#526a82!important}
-:where(.defect-tag){color:#087f91!important}
-:where(.defect-table-wrap){border-color:#d9e5f1!important}
-:where(.defect-table){color:#34516c!important;background:#fff!important}
-:where(.defect-table th){color:#173653!important;background:#eaf3fc!important}
-:where(.defect-table td){color:#526a82!important;border-color:#e1eaf3!important}
-:where(.defect-note){
-  color:#5b4a2c!important;background:#fff8e9!important;border-color:#e9cf91!important;
-}
-:where(.defect-note.danger){
-  color:#743d3d!important;background:#fff0f0!important;border-color:#e9aaaa!important;
-}
-:where(.diag-step .n){color:#087f91!important;background:#e1f3f2!important}
-:where(.step:before){color:#fff!important;background:#087f91!important}
-:where(footer){color:#34516c!important;background:linear-gradient(135deg,#edf5fd,#f8fbff)!important}
-:where(footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#34516c!important}
-
-
-
-/* WARM LIGHT-GOLD FINISH — remove remaining dark UI surfaces without touching photo assets. */
-:root{
-  --navy:#fff8e9!important;
-  --navy2:#f4e6c8!important;
-  --teal:#a87925!important;
-  --sx-gold:#b88735;
-  --sx-gold-soft:#fff5df;
-  --sx-gold-border:#ead7ad;
-}
-body{color:#29435b!important}
-body :where(header,.site-header,.main-header,.topbar,.site-topbar){
-  color:#29435b!important;
-  background:linear-gradient(110deg,#fffaf0,#f7edd8)!important;
-  border-color:#eadbbd!important;
-  box-shadow:0 5px 22px rgba(112,82,35,.08)!important;
-}
-body :where(header a,.site-header a,.main-header a,.topbar a,nav a,.site-nav-links a,.navlinks a){color:#59451f!important}
-body :where(header a:hover,nav a:hover,.site-nav-links a:hover){color:#9b6a19!important}
-body :where(.hero,.hero-section,.page-hero,.banner,.title-banner){
-  color:#29435b!important;
-  background-color:#fff3d9!important;
-  background-blend-mode:normal;
-}
-body :where(.hero h1,.hero h2,.hero h3,.hero p,.hero-section h1,.hero-section h2,.hero-section p,.page-hero h1,.page-hero h2,.page-hero p,.eyebrow){color:#493819!important}
-body :where(.hero .eyebrow,.eyebrow){color:#95691f!important}
-body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card,.choice-card,.review-card,.notice,.record){
-  color:#29435b!important;
-  background:linear-gradient(145deg,#fffefa,#fff5e2)!important;
-  border-color:#eadbbd!important;
-  box-shadow:0 10px 28px rgba(112,82,35,.075)!important;
-}
-body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card,.choice-card,.review-card) :where(h1,h2,h3,h4,strong,b){color:#493819!important}
-body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card,.choice-card,.review-card) :where(p,li,span,label){color:#66583f!important}
-body :where(.section,.band,.section-alt,.light-section,.content-section,main){background-color:transparent}
-body :where(button,.btn,.button,.btn-primary,.primary-btn,.cta-button,.nav-cta){
-  background:linear-gradient(115deg,#b88735,#d6ad62)!important;
-  color:#fff!important;border-color:#c99c4c!important;
-}
-body :where(.btn-outline,.secondary-btn){background:#fffaf0!important;color:#78551d!important;border-color:#d9bd83!important}
-body :where(input,select,textarea){background:#fffefa!important;color:#29435b!important;border-color:#dfcfad!important}
-body :where(table){background:#fffefa!important;color:#4c422f!important}
-body :where(th){background:#f8edda!important;color:#493819!important}
-body :where(td){border-color:#eadfc9!important}
-body :where(footer,.site-footer,.main-footer){
-  color:#4c422f!important;background:linear-gradient(120deg,#fff8e9,#f5ead4)!important;border-color:#eadbbd!important;
-}
-body :where(footer,.site-footer,.main-footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#59451f!important}
-
-/* Inner informational and marketplace pages used navy gradients; warm them while leaving homepage hero artwork untouched. */
-body:has(main.wrap) :where(.hero,.page-hero,.title-banner){
-  background:linear-gradient(125deg,#fff8e9 0%,#f5e7c9 58%,#fffdf7 100%)!important;
-  color:#493819!important;
-}
-body:has(main.wrap) :where(.hero h1,.hero h2,.hero p,.hero .eyebrow){color:#493819!important}
-body:has(main.wrap) :where(header){background:linear-gradient(110deg,#fffaf0,#f7edd8)!important;color:#493819!important}
-body:has(main.wrap) :where(header a,.site-nav-links a,.navlinks a){color:#59451f!important}
-
-/* Homepage floating quick actions and mobile contact rail: light gold, readable contrast. */
-:where(.sx-mobile-actions){
-  background:rgba(255,250,240,.97)!important;border:1px solid #ead7ad!important;
-  box-shadow:0 10px 28px rgba(112,82,35,.16)!important;
-}
-:where(.sx-mobile-actions a,.sx-mobile-actions button,.sx-growth-quick-action,.sx-home-quick-action){
-  background:linear-gradient(135deg,#fff4dc,#e9d3a5)!important;color:#594018!important;
-  border:1px solid #d8bd83!important;box-shadow:0 6px 18px rgba(112,82,35,.15)!important;
-}
-:where(.sx-mobile-actions .sx-wa){background:linear-gradient(135deg,#b88735,#d6ad62)!important;color:#fff!important}
-:where(.sx-mobile-toast){background:#fffaf0!important;color:#493819!important;border-color:#ead7ad!important}
-
-
-/* BACKGROUND-ONLY REFINEMENT: warm pearl + champagne gold.
-   Keep page copy, images, galleries, logos, video and all functional elements intact.
-   The main homepage hero/photo artwork is deliberately excluded. */
-html,body{
-  background-color:#fbf8f0!important;
-}
-body{
-  background-image:
-    radial-gradient(ellipse at 8% 5%,rgba(250,231,190,.28),transparent 36%),
-    radial-gradient(ellipse at 92% 18%,rgba(231,218,190,.24),transparent 34%),
-    linear-gradient(145deg,#fffdf8 0%,#f8f3e8 52%,#fffdf8 100%)!important;
-  background-attachment:fixed!important;
-}
-/* Lighten dark section surfaces; never target the homepage hero or elements carrying inline photo URLs. */
-body :where(section,main,article,aside,.band,.section,.section-alt,.content-section,.sweksha-network-section,.sweksha-parts-motion):not(.hero):not([style*="url("]){
-  background-color:#fbf7ed!important;
-}
-body :where(.band,.section,.section-alt,.content-section,.sweksha-network-section,.sweksha-parts-motion):not([style*="url("]){
-  background-image:linear-gradient(135deg,#fffdf8 0%,#f7f0df 58%,#fffaf0 100%)!important;
-}
-/* Explicitly warm the homepage's dark service band and other dark section backgrounds. */
-#sweksha-machine-service{
-  background:linear-gradient(135deg,#fffaf0 0%,#f2e5c9 56%,#fffdf8 100%)!important;
-  border-top-color:#eadbbd!important;border-bottom-color:#eadbbd!important;
-}
-#services,#process,#defect-troubleshooting,#diagnostic-process,#reviews,#cvd-troubleshooting-guides,#service-faq,#common-cvd-searches,#machine-market,#contact{
-  background-color:#fbf7ed!important;
-  background-image:linear-gradient(135deg,#fffdf8 0%,#f7f0df 58%,#fffaf0 100%)!important;
-}
-/* Light background for full-page wrappers on standalone pages, including pages with dark body gradients. */
-body:has(main.wrap),body:has(main > article.panel),body:has(main > .wrap){
-  background-color:#fbf8f0!important;
-  background-image:
-    radial-gradient(ellipse at 8% 8%,rgba(250,231,190,.28),transparent 34%),
-    radial-gradient(ellipse at 92% 18%,rgba(231,218,190,.24),transparent 32%),
-    linear-gradient(135deg,#fffdf8 0%,#f7f0df 56%,#fffaf0 100%)!important;
-}
-
-
-/* FINAL SITEWIDE DARK-SURFACE AUDIT — backgrounds only; preserve image assets and text/content. */
-:root{color-scheme:light;--dark:#fffaf0!important;--dark2:#f3e7cf!important}
-body{background-color:#fffdf8!important}
-body :where(.about-box,.rating-box,.cvd-seed-details,.cvd-seed-preview,.sweksha-parts-motion,#sweksha-app-promo){
-  background-color:#fff8e9!important;
-  background-image:linear-gradient(135deg,#fffdf8 0%,#f6ecd8 58%,#fffaf0 100%)!important;
-  color:#34465a!important;
-  border-color:#ead9b8!important;
-  box-shadow:0 12px 30px rgba(112,82,35,.09)!important;
-}
-body :where(.about-box,.rating-box,.cvd-seed-details,.sweksha-parts-motion,#sweksha-app-promo) :where(h1,h2,h3,h4,p,li,span,strong,b,a){
-  color:#4d402b!important;
-}
-body :where(.about-box,.rating-box,.cvd-seed-details,.sweksha-parts-motion,#sweksha-app-promo) :where(.eyebrow,.app-kicker){
-  color:#98702e!important;
-}
-/* Preserve the services photo layer while lightening only its fallback surface. */
-#services{background-color:#fff8e9!important;color:#34465a!important}
-#services::before{ /* existing background artwork remains in place */ }
-#sweksha-app-promo .app-device{background:linear-gradient(145deg,#fffefa,#ead9b5)!important}
-#sweksha-app-promo .app-screen{background:linear-gradient(155deg,#fffdf8,#f0e4ca)!important;border-color:#d9bd83!important}
-#sweksha-app-promo .app-screen :where(strong,small){color:#59451f!important}
-#sweksha-app-promo .app-features span{background:#fffaf0!important;color:#59451f!important;border-color:#ead7ad!important}
-#sweksha-app-promo .app-qr-btn{color:#59451f!important;border-color:#d9bd83!important}
-#demoBookingDialog>div:first-child{background:linear-gradient(110deg,#fffaf0,#f3e5c7)!important;color:#493819!important}
-#demoBookingDialog>div:first-child :where(p,h2,button){color:#493819!important}
-#demoBookingDialog>div:first-child button{background:#fffefa!important;border-color:#d9bd83!important}
-
-
-/* Final correction for legacy dark surfaces and the old animated plasma section layer. */
-main section:not(.hero){
-  background-color:#fffaf0!important;
-  background-image:linear-gradient(135deg,#fffdf8 0%,#f7efdf 58%,#fffaf0 100%)!important;
-}
-main section:not(.hero)::after{
-  background:radial-gradient(circle,rgba(211,174,105,.12),rgba(211,174,105,.025) 42%,transparent 70%)!important;
-}
-body :where(.sweksha-jewellery-section,.sweksha-jewellery-card,.sweksha-jewellery-modal-panel,.sweksha-jewellery-close){
-  background-color:#fffaf0!important;
-  background-image:linear-gradient(135deg,#fffdf8,#f3e7cf)!important;
-  color:#493819!important;border-color:#ead7ad!important;
-}
-body :where(.sweksha-jewellery-section,.sweksha-jewellery-card,.sweksha-jewellery-modal-panel) :where(h1,h2,h3,h4,p,span,strong,a){color:#59451f!important}
-body :where(.sweksha-jewellery-hint,.sweksha-jewellery-disclaimer){color:#786746!important}
-body :where(.sweksha-jewellery-arrow,.sweksha-jewellery-zoom){background:#fff8e9!important;color:#59451f!important;border-color:#d9bd83!important}
-body :where(.sweksha-jewellery-modal){background:rgba(255,250,240,.94)!important}
+@media (max-width: 700px) { body { background-attachment: scroll !important; } }
