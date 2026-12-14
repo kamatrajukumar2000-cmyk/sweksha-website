@@ -1,47 +1,43 @@
-/* SWEKSHA site-wide LIGHT BACKGROUNDS ONLY.
-   Deliberately does not style cards, text/content, buttons, images, galleries, logos or media. */
+/* SWEKSHA: true white page backgrounds across every page using this shared file.
+   Only page-level surfaces are changed. Cards, content panels, text, controls,
+   logos, photos, galleries and other media are intentionally excluded. */
 :root { color-scheme: light; }
 html, body {
-  background-color: #fffdf8 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 body {
-  background-image: linear-gradient(145deg, #fffdf8 0%, #faf6ed 52%, #fffdf8 100%) !important;
-  background-attachment: fixed !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
 }
-/* Shared page chrome: lighten the large site header/topbar/footer surfaces. */
-body :where(header, .site-header, .main-header, .topbar, .site-topbar) {
-  background-color: #fffaf0 !important;
-  background-image: linear-gradient(110deg, #fffdf8 0%, #f4e8cf 100%) !important;
-  border-color: #e9dcc3 !important;
+/* Shared page chrome */
+body :where(header, .site-header, .main-header, .topbar, .site-topbar, footer, .site-footer, .main-footer, .footer) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #e5e7eb !important;
 }
-body :where(header, .site-header, .main-header, .topbar, .site-topbar) :where(a, nav a) {
-  color: #59451f !important;
+/* Large page-level layout surfaces, including inner-page banners and sections.
+   Cards are div-based components and are not selected by these rules. */
+body :where(main, section, .hero, .page-hero, .title-banner, .band, .hero-slide, .hero-slide-setup, .hero-slide-troubleshooting, .hero-slide-process) {
+  background-color: #ffffff !important;
+  background-image: none !important;
 }
-body :where(footer, .site-footer, .main-footer) {
-  background-color: #fffaf0 !important;
-  background-image: linear-gradient(120deg, #fffdf8 0%, #f4e8cf 100%) !important;
-  border-color: #e9dcc3 !important;
-}
-/* Inner-page hero is a page-level surface; preserve homepage hero artwork. */
-body:has(main.wrap) :where(.hero, .page-hero, .title-banner) {
-  background-color: #fff8e9 !important;
-  background-image: linear-gradient(125deg, #fffdf8 0%, #f4e6c8 58%, #fffdf8 100%) !important;
-}
-/* Homepage page-level dark sections only. Card components inside remain untouched. */
-#defects {
-  background-color: #fffaf0 !important;
-  background-image: linear-gradient(135deg, #fffdf8 0%, #f4ead8 58%, #fffaf0 100%) !important;
-}
-/* Keep the existing MPCVD photo; soften only its dark overlay tint. */
+/* Homepage service section retains its original photo; only its dark tint is removed. */
 #services {
-  background-color: #fffaf0 !important;
+  background-color: #ffffff !important;
 }
 #services::after {
-  background: linear-gradient(105deg, rgba(255,250,240,.34), rgba(255,250,240,.18) 52%, rgba(255,250,240,.30)), radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.10), transparent 68%) !important;
+  background: rgba(255,255,255,.08) !important;
 }
-/* App promotion is a full-width page section, not an individual card. */
-#sweksha-app-promo {
-  background-color: #fffaf0 !important;
-  background-image: linear-gradient(125deg, #fffdf8 0%, #f4e6c8 58%, #fffaf0 100%) !important;
+/* Full-width app promotion and defects sections are plain white page surfaces. */
+#defects, #sweksha-app-promo {
+  background-color: #ffffff !important;
+  background-image: none !important;
 }
-@media (max-width: 700px) { body { background-attachment: scroll !important; } }
+/* Keep header navigation readable on the new white header. */
+body :where(header, .site-header, .main-header, .topbar, .site-topbar) :where(a, nav a) {
+  color: #263445 !important;
+}
+@media (max-width: 700px) {
+  body { background-attachment: scroll !important; }
+}
