@@ -253,3 +253,44 @@ html body main #business-categories .grid3 > .card:hover {
   html body main #business-categories .grid3 { grid-template-columns: 1fr !important; }
   html body main #business-categories .grid3 > .card { padding: 22px !important; }
 }
+
+/* FAQ / accordion readability repair — December 15, 2026.
+   The summary labels were not included in earlier card text selectors, so
+   pale inherited text remained on white FAQ surfaces. */
+html body main .faq-list .faq-item,
+html body main details.faq-item {
+  background: linear-gradient(145deg,#ffffff 0%,#f3f8fb 100%) !important;
+  background-color: #ffffff !important;
+  color: #173b54 !important;
+  border: 1px solid #d6e4ed !important;
+  box-shadow: 0 8px 22px rgba(18,59,93,.075) !important;
+}
+html body main .faq-list .faq-item > summary,
+html body main details.faq-item > summary,
+html body main .faq-item summary {
+  color: #123b5d !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #123b5d !important;
+  text-shadow: none !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+}
+html body main .faq-list .faq-item > p,
+html body main details.faq-item > p,
+html body main .faq-item :is(p,li) {
+  color: #496276 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #496276 !important;
+  line-height: 1.65 !important;
+}
+html body main .faq-list .faq-item > summary::after,
+html body main .faq-item > summary::after {
+  color: #087f78 !important;
+  -webkit-text-fill-color: #087f78 !important;
+}
+html body main .faq-item:focus-within {
+  outline: 2px solid rgba(8,127,120,.24);
+  outline-offset: 2px;
+}
