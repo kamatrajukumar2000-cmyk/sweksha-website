@@ -1,0 +1,67 @@
+/* SWEKSHA Premium Light Theme — visual-only layer. Content, links, forms and tracking remain unchanged. */
+:root{
+  color-scheme:light;
+  --sx-light-ink:#17324d;
+  --sx-light-muted:#5d7187;
+  --sx-light-blue:#eaf4ff;
+  --sx-light-border:#d9e5f1;
+  --sx-light-accent:#087f91;
+}
+html{background:#f7faff!important}
+body{
+  color:var(--sx-light-ink)!important;
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(219,235,255,.62),transparent 36%),
+    radial-gradient(ellipse at 92% 20%,rgba(226,244,241,.58),transparent 34%),
+    linear-gradient(145deg,#fbfdff 0%,#f1f7ff 52%,#f8fbff 100%)!important;
+  background-attachment:fixed!important;
+}
+body :where(h1,h2,h3,h4,h5,h6){color:#173653}
+body :where(p,li,label,small,.muted,.description,.subtitle){color:var(--sx-light-muted)}
+body :where(header,.site-header,.main-header,.topbar){
+  color:#173653!important;
+  background:rgba(255,255,255,.94)!important;
+  border-color:#dce7f2!important;
+  box-shadow:0 5px 24px rgba(31,66,105,.07)!important;
+  backdrop-filter:blur(14px);
+}
+body :where(header a,.site-header a,.main-header a,.topbar a,nav a){color:#234766!important}
+body :where(header a:hover,nav a:hover){color:#087f91!important}
+body :where(nav,.navbar,.navigation,.navlinks){background:transparent!important}
+body :where(.hero,.hero-section,.page-hero,.banner,.title-banner){
+  color:#173653!important;
+  background-color:#eaf4ff!important;
+  background-image:linear-gradient(125deg,rgba(255,255,255,.96),rgba(229,242,255,.93) 58%,rgba(233,248,246,.95))!important;
+}
+body :where(.hero h1,.hero h2,.hero p,.hero-section h1,.hero-section h2,.hero-section p,.page-hero h1,.page-hero h2,.page-hero p){color:#173653!important}
+body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card){
+  color:#203d58!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,249,255,.96))!important;
+  border-color:rgba(153,179,208,.42)!important;
+  box-shadow:0 12px 32px rgba(38,73,115,.075),0 1px 0 rgba(255,255,255,.95) inset!important;
+  border-radius:15px;
+}
+body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card) :where(h1,h2,h3,h4,strong,b){color:#173653!important}
+body :where(.card,.panel,.content-card,.info-card,.service-card,.feature-card,.guide,.faq-item,.listing-card,.machine-card,.job-card,.step-card,.tile,.box,.white-card) :where(p,li,span,label){color:#526a82}
+body :where(.band,.section-alt,.light-section,.content-section){background:rgba(235,244,253,.72)!important}
+body :where(footer,.site-footer,.main-footer){
+  color:#34516c!important;
+  background:linear-gradient(135deg,#edf5fd,#f8fbff)!important;
+  border-top:1px solid #dce7f2!important;
+}
+body :where(footer,.site-footer,.main-footer) :where(h1,h2,h3,h4,p,li,span,a,strong){color:#34516c!important}
+body :where(.btn-primary,.primary-btn,.cta-button,.nav-cta){
+  color:#fff!important;
+  background:linear-gradient(115deg,#087f91,#269db1)!important;
+  border-color:transparent!important;
+  box-shadow:0 7px 18px rgba(8,127,145,.18)!important;
+}
+body :where(.btn-outline,.secondary-btn){color:#17617a!important;border-color:#8db9ca!important;background:rgba(255,255,255,.82)!important}
+body :where(input,select,textarea){
+  color:#173653!important;background:#fff!important;border-color:#cbd9e8!important;
+}
+body :where(table){background:#fff!important;color:#294761}
+body :where(th){background:#eaf3fc!important;color:#173653!important}
+body :where(td){border-color:#e1eaf3!important}
+@media(max-width:700px){body{background-attachment:scroll!important}}
+@media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important}}
