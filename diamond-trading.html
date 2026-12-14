@@ -48,6 +48,46 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
   <link rel="stylesheet" href="sweksha-aura.css?v=1">
   <script defer src="/sweksha-analytics.js?v=20261203"></script>
   <link rel="stylesheet" href="/sweksha-premium-light.css?v=5">
+  <style id="diamond-trading-light-theme-fix">
+    /* Page-specific contrast repair: keep the diamond-trading hero light and readable. */
+    html body .hero {
+      background: linear-gradient(135deg, #f4f9fc 0%, #e8f3f8 52%, #e8f7f4 100%) !important;
+      color: #123b5d !important;
+      border-bottom: 1px solid #dce8ef;
+    }
+    html body .hero h1 { color: #123b5d !important; }
+    html body .hero .eyebrow { color: #087f78 !important; }
+    html body .hero p { color: #435b6e !important; }
+    html body main { color: #183247 !important; }
+    html body main .notice {
+      background: #fff8e9 !important;
+      color: #684b18 !important;
+      border: 1px solid #f1d7a8 !important;
+      line-height: 1.65;
+    }
+    html body main .listing-heading h2,
+    html body main .card h2 { color: #123b5d !important; }
+    html body main .listing-heading .eyebrow { color: #087f78 !important; }
+    html body main .listing-heading .muted,
+    html body main .card .muted { color: #526a7c !important; }
+    html body main .listing-filters {
+      background: #f3f8fb !important;
+      border-color: #d8e5ee !important;
+    }
+    html body main .listing-filters label,
+    html body main .card label { color: #29465b !important; }
+    html body main .listing-card {
+      background: #fff !important;
+      color: #29465b !important;
+      border-color: #d8e5ee !important;
+    }
+    html body main .listing-card h3 { color: #123b5d !important; }
+    html body main .listing-card p { color: #526a7c !important; }
+    @media (max-width: 700px) {
+      html body .hero { padding: 38px 0 !important; }
+      html body main { padding-top: 26px !important; }
+    }
+  </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Sweksha <span>Diamond Trading</span></a><nav class="site-nav-links" aria-label="Related SWEKSHA pages"><a href="index.html">Home</a><a href="machine-service-details.html">Machine Parts &amp; Components</a><a href="marketplace.html">Parts Marketplace</a><a href="machine-listing.html">Machine Buy / Sell</a><a href="supply-and-diamond-trade.html">All Supply &amp; Trade</a></nav></div></header>
