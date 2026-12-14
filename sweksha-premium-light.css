@@ -294,3 +294,62 @@ html body main .faq-item:focus-within {
   outline: 2px solid rgba(8,127,120,.24);
   outline-offset: 2px;
 }
+
+/* HOME APP PROMO — restore readable feature chips on the light theme. */
+html body main #sweksha-app-promo {
+  background: linear-gradient(135deg,#eef7fb 0%,#f8fbfd 52%,#e7f6f3 100%) !important;
+  color: #183247 !important;
+  border-top: 1px solid #dce9ef !important;
+  border-bottom: 1px solid #dce9ef !important;
+}
+html body main #sweksha-app-promo .app-kicker {
+  color: #087f78 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #087f78 !important;
+}
+html body main #sweksha-app-promo h2 {
+  color: #123b5d !important;
+  -webkit-text-fill-color: #123b5d !important;
+}
+html body main #sweksha-app-promo p:not(.app-install-note) {
+  color: #496276 !important;
+  -webkit-text-fill-color: #496276 !important;
+}
+html body main #sweksha-app-promo .app-features {
+  display: flex !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  background: transparent !important;
+  color: #29465b !important;
+  box-shadow: none !important;
+}
+html body main #sweksha-app-promo .app-features span {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 38px !important;
+  padding: 9px 13px !important;
+  border: 1px solid #c8e6e1 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #23465a !important;
+  -webkit-text-fill-color: #23465a !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  line-height: 1.4 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 4px 12px rgba(18,59,93,.06) !important;
+}
+html body main #sweksha-app-promo .app-install-note {
+  color: #526a7c !important;
+  -webkit-text-fill-color: #526a7c !important;
+}
+html body main #sweksha-app-promo .app-qr-btn {
+  color: #123b5d !important;
+  border-color: #8ba9ba !important;
+}
+@media(max-width:700px) {
+  html body main #sweksha-app-promo .app-features span {
+    flex: 1 1 100% !important;
+  }
+}
