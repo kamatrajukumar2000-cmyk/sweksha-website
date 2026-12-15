@@ -343,19 +343,39 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  }
  try{
   if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
-  const response=await fetch('/assets/jewellery/collection-03/SWEKSHA_Jewellery_Collection_03.zip');
-  if(!response.ok)throw new Error('Collection 03 archive could not be loaded.');
-  const zip=await JSZip.loadAsync(await response.arrayBuffer());
+  status.textContent='Connecting to the Collection 03 image archive…';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  let response;
+  try{
+   response=await fetch('/assets/jewellery/collection-03/SWEKSHA_Jewellery_Collection_03.zip?v=2',{signal:controller.signal,cache:'no-store'});
+  }finally{clearTimeout(timeout);}
+  if(!response.ok)throw new Error('Image archive request failed (HTTP '+response.status+').');
+  status.textContent='Downloading Collection 03 archive…';
+  const archive=await response.arrayBuffer();
+  if(!archive.byteLength)throw new Error('The Collection 03 archive is empty.');
+  status.textContent='Opening archive and preparing 100 designs…';
+  const zip=await JSZip.loadAsync(archive);
   const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-  for(const entry of entries){
-   const details=info(entry.name.split('/').pop());if(!details)continue;
-   const blob=await entry.async('blob'),url=URL.createObjectURL(blob);urls.push(url);designs.push({...details,url});
-  }
-  if(designs.length!==100)throw new Error('Expected 100 images but found '+designs.length+'.');
+  const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
+  if(selected.length!==100)throw new Error('Expected 100 images but found '+selected.length+' in the archive.');
+  let completed=0;
+  status.textContent='Extracting images: 0 of '+selected.length+'…';
+  const loaded=await Promise.all(selected.map(async item=>{
+   const blob=await item.entry.async('blob');
+   const url=URL.createObjectURL(blob);
+   completed++;
+   status.textContent='Extracting images: '+completed+' of '+selected.length+'…';
+   return {...item.details,url};
+  }));
+  designs=loaded;urls=loaded.map(d=>d.url);
   render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
   status.textContent='100 Collection 03 designs ready. Product images remain unchanged.';
- }catch(err){root.innerHTML='<div class="empty">'+String(err.message||'Collection 03 could not be loaded.')+'</div>';count.textContent='Collection unavailable';status.textContent='Please contact SWEKSHA if the designs do not load.';}
- window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
+ }catch(err){
+  const message=err.name==='AbortError'?'The image archive took too long to respond. Please refresh and try again.':String(err.message||'Collection 03 could not be loaded.');
+  root.innerHTML='<div class="empty">'+message.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';
+  count.textContent='Collection unavailable';status.textContent='Collection 03 loading failed: '+message;
+ }
 })();
 </script>
 
