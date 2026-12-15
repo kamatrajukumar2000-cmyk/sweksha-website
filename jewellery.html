@@ -457,7 +457,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   const zip=await JSZip.loadAsync(archive);
   const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
-  if(selected.length!==101)throw new Error('Expected 100 images but found '+selected.length+' in the archive.');
+  if(selected.length!==101)throw new Error('The archive must contain exactly 101 JPG designs; found '+selected.length+'.');
   let completed=0;
   status.textContent='Extracting images: 0 of '+selected.length+'…';
   const loaded=await Promise.all(selected.map(async item=>{
@@ -471,9 +471,15 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
   status.textContent='101 Collection 04 designs ready. Product images remain unchanged.';
  }catch(err){
-  const message=err.name==='AbortError'?'The image archive took too long to respond. Please refresh and try again.':String(err.message||'Collection 04 could not be loaded.');
-  root.innerHTML='<div class="empty">'+message.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';
-  count.textContent='Collection unavailable';status.textContent='Collection 04 loading failed: '+message;
+  const isMissing=err.message==='Image archive request failed (HTTP 404).';
+  const message=err.name==='AbortError'
+   ?'The Collection 04 image archive is taking too long to respond. Please try again shortly.'
+   :isMissing
+    ?'The Collection 04 photo archive has not been published yet. The 101 original designs will appear as soon as the archive is added.'
+    :String(err.message||'Collection 04 could not be loaded. Please try again later.');
+  root.innerHTML='<div class="empty" style="padding:28px;text-align:center"><strong style="display:block;color:#102b43;font-size:17px;margin-bottom:6px">Collection 04 images are being prepared</strong><span>'+message.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span><p style="margin:14px 0 0"><a class="btn gold" href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, please share the Collection 04 jewellery designs when available.')+'" target="_blank" rel="noopener">Ask for Collection 04 on WhatsApp</a></p></div>';
+  count.textContent=isMissing?'101 designs · preparing':'Collection temporarily unavailable';
+  status.textContent=isMissing?'Collection 04 is listed, but its original image archive still needs to be added to the website.':'Collection 04 could not load: '+message;
  }
 })();
 </script>
