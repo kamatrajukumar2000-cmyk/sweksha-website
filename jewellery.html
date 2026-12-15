@@ -320,7 +320,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  if(!root)return;
  let designs=[],urls=[];
  function info(file){
-  const n=Number((file.match(/_(\\d{3})\\.jpg$/i)||[])[1]||0);
+  const n=Number((file.match(/_(\d{3})\.jpg$/i)||[])[1]||0);
   if(n>=1&&n<=40)return {category:'Rings',title:'Rose Gold Diamond Ring — Design '+String(n).padStart(2,'0')};
   if(n>=41&&n<=50)return {category:'Necklaces',title:'Diamond Necklace — Design '+String(n-40).padStart(2,'0')};
   if(n>=51&&n<=64)return {category:'Diamond Bands',title:'Diamond Band — Design '+String(n-50).padStart(2,'0')};
@@ -338,7 +338,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   const response=await fetch('/assets/jewellery/collection-03/SWEKSHA_Jewellery_Collection_03.zip');
   if(!response.ok)throw new Error('Collection 03 archive could not be loaded.');
   const zip=await JSZip.loadAsync(await response.arrayBuffer());
-  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   for(const entry of entries){
    const details=info(entry.name.split('/').pop());if(!details)continue;
    const blob=await entry.async('blob'),url=URL.createObjectURL(blob);urls.push(url);designs.push({...details,url});
