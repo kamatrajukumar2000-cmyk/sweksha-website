@@ -289,10 +289,13 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   <p>Explore all 100 designs from our third collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
   <span class="count" id="collection03Count">Loading 100 designs…</span>
  </div>
- <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) minmax(150px,.8fr)">
+ <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
   <input id="collection03Search" type="search" placeholder="Search Collection 03 designs…" aria-label="Search Collection 03">
   <select id="collection03Category" aria-label="Filter Collection 03 by category">
    <option value="">All categories</option><option>Rings</option><option>Necklaces</option><option>Diamond Bands</option><option>Earrings</option>
+  </select>
+  <select id="collection03Sort" aria-label="Sort Collection 03 designs">
+   <option value="default">Default order</option><option value="name-asc">Design name: A to Z</option><option value="name-desc">Design name: Z to A</option>
   </select>
  </div>
  <div class="static-jewellery-gallery" id="collection03Gallery"><div class="empty">Loading Collection 03 images…</div></div>
@@ -309,7 +312,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 <script>
 (async function(){
  const root=document.getElementById('collection03Gallery'),count=document.getElementById('collection03Count');
- const search=document.getElementById('collection03Search'),filter=document.getElementById('collection03Category'),status=document.getElementById('collection03Status');
+ const search=document.getElementById('collection03Search'),filter=document.getElementById('collection03Category'),sort=document.getElementById('collection03Sort'),status=document.getElementById('collection03Status');
  if(!root)return;
  let designs=[],urls=[];
  function info(file){
@@ -322,7 +325,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  }
  function render(){
   const q=search.value.trim().toLowerCase(),cat=filter.value;
-  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));
+  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));\n  if(sort.value==='name-asc')shown.sort((a,b)=>a.title.localeCompare(b.title));\n  else if(sort.value==='name-desc')shown.sort((a,b)=>b.title.localeCompare(a.title));
   root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="'+d.url+'" data-name="'+d.title+'" aria-label="Open '+d.title+'"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 03</p><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 03. Please share details and availability.')+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>').join(''):'<div class="empty">No designs match this search.</div>';
   root.querySelectorAll('[data-static-jewel-open]').forEach(btn=>btn.addEventListener('click',()=>{
    const title=btn.dataset.name||'Jewellery Design';
@@ -347,7 +350,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
    const blob=await entry.async('blob'),url=URL.createObjectURL(blob);urls.push(url);designs.push({...details,url});
   }
   if(designs.length!==100)throw new Error('Expected 100 images but found '+designs.length+'.');
-  render();search.addEventListener('input',render);filter.addEventListener('change',render);
+  render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
   status.textContent='100 Collection 03 designs ready. Product images remain unchanged.';
  }catch(err){root.innerHTML='<div class="empty">'+String(err.message||'Collection 03 could not be loaded.')+'</div>';count.textContent='Collection unavailable';status.textContent='Please contact SWEKSHA if the designs do not load.';}
  window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
