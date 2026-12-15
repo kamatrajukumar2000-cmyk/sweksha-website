@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.public-service-request]
 verify_jwt = false
+
+[functions.public-machine-buyer-enquiry]
+verify_jwt = false
