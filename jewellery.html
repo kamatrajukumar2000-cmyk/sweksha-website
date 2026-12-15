@@ -283,13 +283,6 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 </section>
 <div class="static-jewel-modal" id="staticJewelModal" hidden role="dialog" aria-modal="true" aria-label="Jewellery design preview"><button class="static-jewel-modal-close" id="staticJewelClose" aria-label="Close">×</button><div class="static-jewel-modal-box"><div class="static-jewel-modal-photo"><img id="staticJewelPhoto" alt="Selected jewellery design"></div><div class="static-jewel-modal-details"><span class="eyebrow">SWEKSHA JEWELLERY</span><h2 id="staticJewelName"></h2><p>Contact SWEKSHA to request details and availability.</p><a class="btn gold" id="staticJewelEnquire" href="https://wa.me/917827474249" target="_blank" rel="noopener">Enquire about this design</a></div></div></div>
 
-<section class="section" id="collection">
-<div class="section-head"><div><span class="eyebrow">THE SWEKSHA COLLECTIONS</span><h2>Jewellery Collection & Explore Designs</h2><p>Choose a collection or browse every available design. Select any item to see its photo and send a direct enquiry.</p></div><span class="count" id="countLabel">Loading collections…</span></div>
-<div class="collections" id="collections"><div class="empty">Loading curated collections…</div></div>
-<div class="toolbar"><input id="searchDesigns" type="search" placeholder="Search designs…" aria-label="Search jewellery designs"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Rings</option><option>Earrings</option><option>Pendants & Motifs</option></select><select id="collectionFilter" aria-label="Filter by collection"><option value="">All collections</option></select></div>
-<div class="gallery" id="gallery"><div class="empty">Your jewellery designs will appear here.</div></div>
-</section>
-
 <section class="section" id="collection-03">
  <div class="section-head">
   <div><span class="eyebrow">SWEKSHA · COLLECTION 03</span><h2>Collection 03 — Fine Diamond Jewellery</h2>
@@ -330,7 +323,17 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  function render(){
   const q=search.value.trim().toLowerCase(),cat=filter.value;
   const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));
-  root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 03. Please share details and availability.')+'" target="_blank" rel="noopener" style="display:block"><div style="height:230px;padding:10px;background:#fbfaf8"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain"></div><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 03</p><span class="tag">ENQUIRE ON WHATSAPP</span></div></a></article>').join(''):'<div class="empty">No designs match this search.</div>';
+  root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="'+d.url+'" data-name="'+d.title+'" aria-label="Open '+d.title+'"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 03</p><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 03. Please share details and availability.')+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>').join(''):'<div class="empty">No designs match this search.</div>';
+  root.querySelectorAll('[data-static-jewel-open]').forEach(btn=>btn.addEventListener('click',()=>{
+   const title=btn.dataset.name||'Jewellery Design';
+   const modal=document.getElementById('staticJewelModal');
+   document.getElementById('staticJewelPhoto').src=btn.dataset.image;
+   document.getElementById('staticJewelPhoto').alt=title;
+   document.getElementById('staticJewelName').textContent=title;
+   document.getElementById('staticJewelEnquire').href='https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+title+' from Collection 03. Please share the details.');
+   modal.hidden=false;
+   document.getElementById('staticJewelClose').focus();
+  }));
   count.textContent=shown.length+' of 100 designs';
  }
  try{
@@ -350,6 +353,13 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
 })();
 </script>
+
+<section class="section" id="collection">
+<div class="section-head"><div><span class="eyebrow">THE SWEKSHA COLLECTIONS</span><h2>Jewellery Collection & Explore Designs</h2><p>Choose a collection or browse every available design. Select any item to see its photo and send a direct enquiry.</p></div><span class="count" id="countLabel">Loading collections…</span></div>
+<div class="collections" id="collections"><div class="empty">Loading curated collections…</div></div>
+<div class="toolbar"><input id="searchDesigns" type="search" placeholder="Search designs…" aria-label="Search jewellery designs"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Rings</option><option>Earrings</option><option>Pendants & Motifs</option></select><select id="collectionFilter" aria-label="Filter by collection"><option value="">All collections</option></select></div>
+<div class="gallery" id="gallery"><div class="empty">Your jewellery designs will appear here.</div></div>
+</section>
 
 <div class="panels">
 <section class="panel" id="sell"><span class="eyebrow">FOR SELLERS</span><h2>Submit Your Collection</h2><p>Jewellery sellers can share photos and details for review. Listings appear publicly only after SWEKSHA admin approval.</p>
