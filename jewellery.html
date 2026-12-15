@@ -360,7 +360,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   const zip=await JSZip.loadAsync(archive);
   const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
-  if(selected.length!==100)throw new Error('Expected 100 images but found '+selected.length+' in the archive.');
+  if(selected.length!==100)throw new Error('Expected 101 images but found '+selected.length+' in the archive.');
   let completed=0;
   status.textContent='Extracting images: 0 of '+selected.length+'…';
   const loaded=await Promise.all(selected.map(async item=>{
@@ -383,8 +383,8 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 
 <section class="section" id="collection-04">
  <div class="section-head">
-  <div><span class="eyebrow">SWEKSHA · COLLECTION 03</span><h2>Collection 04 — Fine Diamond Jewellery</h2>
-  <p>Explore all 101 designs from our third collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
+  <div><span class="eyebrow">SWEKSHA · COLLECTION 04</span><h2>Collection 04 — Fine Diamond Jewellery</h2>
+  <p>Explore all 101 designs from our fourth collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
   <span class="count" id="collection04Count">Loading 101 designs…</span>
  </div>
  <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
