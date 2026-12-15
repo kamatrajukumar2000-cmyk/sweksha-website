@@ -289,6 +289,68 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 <div class="toolbar"><input id="searchDesigns" type="search" placeholder="Search designs…" aria-label="Search jewellery designs"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Rings</option><option>Earrings</option><option>Pendants & Motifs</option></select><select id="collectionFilter" aria-label="Filter by collection"><option value="">All collections</option></select></div>
 <div class="gallery" id="gallery"><div class="empty">Your jewellery designs will appear here.</div></div>
 </section>
+
+<section class="section" id="collection-03">
+ <div class="section-head">
+  <div><span class="eyebrow">SWEKSHA · COLLECTION 03</span><h2>Collection 03 — Fine Diamond Jewellery</h2>
+  <p>Explore all 100 designs from our third collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
+  <span class="count" id="collection03Count">Loading 100 designs…</span>
+ </div>
+ <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) minmax(150px,.8fr)">
+  <input id="collection03Search" type="search" placeholder="Search Collection 03 designs…" aria-label="Search Collection 03">
+  <select id="collection03Category" aria-label="Filter Collection 03 by category">
+   <option value="">All categories</option><option>Rings</option><option>Necklaces</option><option>Diamond Bands</option><option>Earrings</option>
+  </select>
+ </div>
+ <div class="static-jewellery-gallery" id="collection03Gallery"><div class="empty">Loading Collection 03 images…</div></div>
+ <p class="hint" id="collection03Status" role="status">All product images are loaded from the Collection 03 archive.</p>
+</section>
+<style>
+#collection-03 .static-jewellery-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+#collection-03 .static-jewel-card button{height:230px}
+#collection-03 .static-jewel-info .tag{margin-top:5px}
+@media(max-width:950px){#collection-03 .static-jewellery-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){#collection-03 .static-jewellery-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#collection-03 .static-jewel-card button{height:180px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(async function(){
+ const root=document.getElementById('collection03Gallery'),count=document.getElementById('collection03Count');
+ const search=document.getElementById('collection03Search'),filter=document.getElementById('collection03Category'),status=document.getElementById('collection03Status');
+ if(!root)return;
+ let designs=[],urls=[];
+ function info(file){
+  const n=Number((file.match(/_(\d{3})\.jpg$/i)||[])[1]||0);
+  if(n>=1&&n<=40)return {category:'Rings',title:'Rose Gold Diamond Ring — Design '+String(n).padStart(2,'0')};
+  if(n>=41&&n<=50)return {category:'Necklaces',title:'Diamond Necklace — Design '+String(n-40).padStart(2,'0')};
+  if(n>=51&&n<=64)return {category:'Diamond Bands',title:'Diamond Band — Design '+String(n-50).padStart(2,'0')};
+  if(n>=65&&n<=100)return {category:'Earrings',title:'Diamond Earrings — Design '+String(n-64).padStart(2,'0')};
+  return null;
+ }
+ function render(){
+  const q=search.value.trim().toLowerCase(),cat=filter.value;
+  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));
+  root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 03. Please share details and availability.')+'" target="_blank" rel="noopener" style="display:block"><div style="height:230px;padding:10px;background:#fbfaf8"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain"></div><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 03</p><span class="tag">ENQUIRE ON WHATSAPP</span></div></a></article>').join(''):'<div class="empty">No designs match this search.</div>';
+  count.textContent=shown.length+' of 100 designs';
+ }
+ try{
+  if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
+  const response=await fetch('/assets/jewellery/collection-03/SWEKSHA_Jewellery_Collection_03.zip');
+  if(!response.ok)throw new Error('Collection 03 archive could not be loaded.');
+  const zip=await JSZip.loadAsync(await response.arrayBuffer());
+  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  for(const entry of entries){
+   const details=info(entry.name.split('/').pop());if(!details)continue;
+   const blob=await entry.async('blob'),url=URL.createObjectURL(blob);urls.push(url);designs.push({...details,url});
+  }
+  if(designs.length!==100)throw new Error('Expected 100 images but found '+designs.length+'.');
+  render();search.addEventListener('input',render);filter.addEventListener('change',render);
+  status.textContent='100 Collection 03 designs ready. Product images remain unchanged.';
+ }catch(err){root.innerHTML='<div class="empty">'+String(err.message||'Collection 03 could not be loaded.')+'</div>';count.textContent='Collection unavailable';status.textContent='Please contact SWEKSHA if the designs do not load.';}
+ window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
+})();
+</script>
+
 <div class="panels">
 <section class="panel" id="sell"><span class="eyebrow">FOR SELLERS</span><h2>Submit Your Collection</h2><p>Jewellery sellers can share photos and details for review. Listings appear publicly only after SWEKSHA admin approval.</p>
 <form id="sellerForm">
