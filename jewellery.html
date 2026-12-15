@@ -478,6 +478,33 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 })();
 </script>
 
+<section class="section" id="collection-05">
+ <div class="section-head">
+  <div><span class="eyebrow">SWEKSHA · COLLECTION 04</span><h2>Collection 05 — Fine Diamond Jewellery</h2>
+  <p>Explore all 100 designs from our fifth collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
+  <span class="count" id="collection05Count">Loading 100 designs…</span>
+ </div>
+ <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
+  <input id="collection05Search" type="search" placeholder="Search Collection 05 designs…" aria-label="Search Collection 05">
+  <select id="collection05Category" aria-label="Filter Collection 05 by category">
+   <option value="">All categories</option><option>Rings</option>
+  </select>
+  <select id="collection05Sort" aria-label="Sort Collection 05 designs">
+   <option value="default">Default order</option><option value="name-asc">Design name: A to Z</option><option value="name-desc">Design name: Z to A</option>
+  </select>
+ </div>
+ <div class="static-jewellery-gallery" id="collection05Gallery"><div class="empty">Loading Collection 05 images…</div></div>
+ <p class="hint" id="collection05Status" role="status">All product images are loaded from the Collection 05 archive.</p>
+</section>
+<style>
+#collection-05 .static-jewellery-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+#collection-05 .static-jewel-card button{height:230px}
+#collection-05 .static-jewel-info .tag{margin-top:5px}
+@media(max-width:950px){#collection-05 .static-jewellery-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){#collection-05 .static-jewellery-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#collection-05 .static-jewel-card button{height:180px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
 <section class="section" id="collection">
 <div class="section-head"><div><span class="eyebrow">THE SWEKSHA COLLECTIONS</span><h2>Jewellery Collection & Explore Designs</h2><p>Choose a collection or browse every available design. Select any item to see its photo and send a direct enquiry.</p></div><span class="count" id="countLabel">Loading collections…</span></div>
 <div class="collections" id="collections"><div class="empty">Loading curated collections…</div></div>
@@ -558,7 +585,7 @@ loadCatalog();
 (function(){
  const host=document.getElementById('collectionNavigatorButtons');
  if(!host)return;
- const targets={1:'collection',2:'collection-02',3:'collection-03',4:'collection-04'};
+ const targets={1:'collection',2:'collection-02',3:'collection-03',4:'collection-04',5:'collection-05'};
  for(let n=1;n<=41;n++){
   const label='Collection '+String(n).padStart(2,'0');
   const targetId=targets[n]||('collection-'+String(n).padStart(2,'0'));
