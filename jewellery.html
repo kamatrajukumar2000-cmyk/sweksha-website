@@ -538,7 +538,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  try{
   if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
   status.textContent='Downloading the Collection 05 image archive…';
-  const response=await fetch('/assets/jewellery/collection-05/SWEKSHA_Jewellery_Collection_04.zip?v=2',{cache:'no-store'});
+  const response=await fetch('/assets/jewellery/collection-05/SWEKSHA_Jewellery_Collection_05.zip?v=1',{cache:'no-store'});
   if(!response.ok)throw new Error('Collection 05 image archive could not be loaded (HTTP '+response.status+').');
   const archive=await response.arrayBuffer();
   if(!archive.byteLength)throw new Error('The Collection 05 archive is empty.');
