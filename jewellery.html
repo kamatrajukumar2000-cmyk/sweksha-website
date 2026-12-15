@@ -480,7 +480,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 
 <section class="section" id="collection-05">
  <div class="section-head">
-  <div><span class="eyebrow">SWEKSHA · COLLECTION 04</span><h2>Collection 05 — Fine Diamond Jewellery</h2>
+  <div><span class="eyebrow">SWEKSHA · COLLECTION 05</span><h2>Collection 05 — Fine Diamond Jewellery</h2>
   <p>Explore all 100 designs from our fifth collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
   <span class="count" id="collection05Count">Loading 100 designs…</span>
  </div>
@@ -504,6 +504,74 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 @media(max-width:680px){#collection-05 .static-jewellery-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#collection-05 .static-jewel-card button{height:180px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(async function(){
+ const root=document.getElementById('collection05Gallery'),count=document.getElementById('collection05Count');
+ const search=document.getElementById('collection05Search'),filter=document.getElementById('collection05Category'),sort=document.getElementById('collection05Sort'),status=document.getElementById('collection05Status');
+ if(!root)return;
+ let designs=[],urls=[];
+ function info(file){
+  const match=file.match(/^(rings)_(\d{3})\.jpg$/i);
+  if(!match)return null;
+  const category=match[1].toLowerCase(),n=Number(match[2]);
+  if(category==='rings'&&n>=1&&n<=100)return {category:'Rings',title:'Diamond Ring — Design '+String(n).padStart(3,'0')};
+  return null;
+ }
+ function render(){
+  const q=search.value.trim().toLowerCase(),cat=filter.value;
+  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));
+  if(sort.value==='name-asc')shown.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort.value==='name-desc')shown.sort((a,b)=>b.title.localeCompare(a.title));
+  root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="'+d.url+'" data-name="'+d.title+'" aria-label="Open '+d.title+'"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 05</p><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 05. Please share details and availability.')+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>').join(''):'<div class="empty">No designs match this search.</div>';
+  root.querySelectorAll('[data-static-jewel-open]').forEach(btn=>btn.addEventListener('click',()=>{
+   const title=btn.dataset.name||'Jewellery Design';
+   const modal=document.getElementById('staticJewelModal');
+   document.getElementById('staticJewelPhoto').src=btn.dataset.image;
+   document.getElementById('staticJewelPhoto').alt=title;
+   document.getElementById('staticJewelName').textContent=title;
+   document.getElementById('staticJewelEnquire').href='https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+title+' from Collection 05. Please share the details.');
+   modal.hidden=false;
+   document.getElementById('staticJewelClose').focus();
+  }));
+  count.textContent=shown.length+' of 100 designs';
+ }
+ try{
+  if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
+  status.textContent='Downloading the Collection 05 image archive…';
+  const response=await fetch('/assets/jewellery/collection-05/SWEKSHA_Jewellery_Collection_04.zip?v=2',{cache:'no-store'});
+  if(!response.ok)throw new Error('Collection 05 image archive could not be loaded (HTTP '+response.status+').');
+  const archive=await response.arrayBuffer();
+  if(!archive.byteLength)throw new Error('The Collection 05 archive is empty.');
+  status.textContent='Opening archive and preparing 100 designs…';
+  const zip=await JSZip.loadAsync(archive);
+  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
+  if(selected.length!==100)throw new Error('The archive must contain exactly 100 JPG designs; found '+selected.length+'.');
+  let completed=0;
+  status.textContent='Extracting images: 0 of 100…';
+  const loaded=await Promise.all(selected.map(async item=>{
+   const blob=await item.entry.async('blob');
+   const url=URL.createObjectURL(blob);
+   completed++;
+   if(completed%10===0||completed===100)status.textContent='Extracting images: '+completed+' of 100…';
+   return {...item.details,url};
+  }));
+  designs=loaded;urls=loaded.map(d=>d.url);
+  render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
+  status.textContent='All 100 Collection 05 designs are ready. Search, category filter, sorting, large image view and WhatsApp enquiries are enabled.';
+ }catch(err){
+  const isMissing=err.message==='Image archive request failed (HTTP 404).';
+  const message=err.name==='AbortError'
+   ?'The Collection 05 image archive is taking too long to respond. Please try again shortly.'
+   :isMissing
+    ?'The Collection 05 photo archive has not been published yet. The 100 original designs will appear as soon as the archive is added.'
+    :String(err.message||'Collection 05 could not be loaded. Please try again later.');
+  root.innerHTML='<div class="empty" style="padding:28px;text-align:center"><strong style="display:block;color:#102b43;font-size:17px;margin-bottom:6px">Collection 05 images are being prepared</strong><span>'+message.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span><p style="margin:14px 0 0"><a class="btn gold" href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, please share the Collection 05 jewellery designs when available.')+'" target="_blank" rel="noopener">Ask for Collection 05 on WhatsApp</a></p></div>';
+  count.textContent=isMissing?'100 designs · preparing':'Collection temporarily unavailable';
+  status.textContent=isMissing?'Collection 05 is listed, but its original image archive still needs to be added to the website.':'Collection 05 could not load: '+message;
+ }
+})();
+</script>
 
 <section class="section" id="collection">
 <div class="section-head"><div><span class="eyebrow">THE SWEKSHA COLLECTIONS</span><h2>Jewellery Collection & Explore Designs</h2><p>Choose a collection or browse every available design. Select any item to see its photo and send a direct enquiry.</p></div><span class="count" id="countLabel">Loading collections…</span></div>
