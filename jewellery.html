@@ -441,36 +441,24 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   count.textContent=shown.length+' of 101 designs';
  }
  try{
-  if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
-  status.textContent='Connecting to the Collection 04 image archive…';
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),30000);
-  let response;
-  try{
-   response=await fetch('/assets/jewellery/collection-04/SWEKSHA_Jewellery_Collection_04.zip?v=1',{signal:controller.signal,cache:'no-store'});
-  }finally{clearTimeout(timeout);}
-  if(!response.ok)throw new Error('Image archive request failed (HTTP '+response.status+').');
-  status.textContent='Downloading Collection 04 archive…';
-  const archive=await response.arrayBuffer();
-  if(!archive.byteLength)throw new Error('The Collection 04 archive is empty.');
-  status.textContent='Opening archive and preparing 101 designs…';
-  const zip=await JSZip.loadAsync(archive);
-  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-  const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
-  if(selected.length!==101)throw new Error('The archive must contain exactly 101 JPG designs; found '+selected.length+'.');
+  status.textContent='Checking the 101 individual Collection 04 image files…';
+  const files=[];
+  for(let n=1;n<=59;n++)files.push('bracelets_'+String(n).padStart(3,'0')+'.jpg');
+  for(let n=1;n<=4;n++)files.push('earrings_'+String(n).padStart(3,'0')+'.jpg');
+  for(let n=1;n<=38;n++)files.push('necklaces_'+String(n).padStart(3,'0')+'.jpg');
   let completed=0;
-  status.textContent='Extracting images: 0 of '+selected.length+'…';
-  const loaded=await Promise.all(selected.map(async item=>{
-   const blob=await item.entry.async('blob');
-   const url=URL.createObjectURL(blob);
+  const loaded=await Promise.all(files.map(async file=>{
+   const details=info(file),url='/assets/jewellery/collection-04/'+file;
+   const response=await fetch(url,{method:'HEAD',cache:'no-store'});
    completed++;
-   status.textContent='Extracting images: '+completed+' of '+selected.length+'…';
-   return {...item.details,url};
+   if(completed%10===0||completed===101)status.textContent='Checking images: '+completed+' of 101…';
+   if(!response.ok)throw new Error('Missing image file: '+file+' (HTTP '+response.status+'). Upload all 101 images using the exact filenames.');
+   return {...details,url};
   }));
-  designs=loaded;urls=loaded.map(d=>d.url);
+  designs=loaded;
   render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
-  status.textContent='101 Collection 04 designs ready. Product images remain unchanged.';
- }catch(err){
+  status.textContent='All 101 Collection 04 designs are ready. Search, category filter, sorting, large image view and WhatsApp enquiries are enabled.';
+ }}catch(err){
   const isMissing=err.message==='Image archive request failed (HTTP 404).';
   const message=err.name==='AbortError'
    ?'The Collection 04 image archive is taking too long to respond. Please try again shortly.'
