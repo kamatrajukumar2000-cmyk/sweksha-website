@@ -360,7 +360,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   const zip=await JSZip.loadAsync(archive);
   const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
-  if(selected.length!==100)throw new Error('Expected 100 images but found '+selected.length+' in the archive.');
+  if(selected.length!==100)throw new Error('Expected 101 images but found '+selected.length+' in the archive.');
   let completed=0;
   status.textContent='Extracting images: 0 of '+selected.length+'…';
   const loaded=await Promise.all(selected.map(async item=>{
@@ -377,6 +377,103 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   const message=err.name==='AbortError'?'The image archive took too long to respond. Please refresh and try again.':String(err.message||'Collection 03 could not be loaded.');
   root.innerHTML='<div class="empty">'+message.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';
   count.textContent='Collection unavailable';status.textContent='Collection 03 loading failed: '+message;
+ }
+})();
+</script>
+
+<section class="section" id="collection-04">
+ <div class="section-head">
+  <div><span class="eyebrow">SWEKSHA · COLLECTION 04</span><h2>Collection 04 — Fine Diamond Jewellery</h2>
+  <p>Explore all 101 designs from our fourth collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
+  <span class="count" id="collection04Count">Loading 101 designs…</span>
+ </div>
+ <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
+  <input id="collection04Search" type="search" placeholder="Search Collection 04 designs…" aria-label="Search Collection 04">
+  <select id="collection04Category" aria-label="Filter Collection 04 by category">
+   <option value="">All categories</option><option>Bracelets</option><option>Necklaces</option><option>Earrings</option>
+  </select>
+  <select id="collection04Sort" aria-label="Sort Collection 04 designs">
+   <option value="default">Default order</option><option value="name-asc">Design name: A to Z</option><option value="name-desc">Design name: Z to A</option>
+  </select>
+ </div>
+ <div class="static-jewellery-gallery" id="collection04Gallery"><div class="empty">Loading Collection 04 images…</div></div>
+ <p class="hint" id="collection04Status" role="status">All product images are loaded from the Collection 04 archive.</p>
+</section>
+<style>
+#collection-04 .static-jewellery-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+#collection-04 .static-jewel-card button{height:230px}
+#collection-04 .static-jewel-info .tag{margin-top:5px}
+@media(max-width:950px){#collection-04 .static-jewellery-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){#collection-04 .static-jewellery-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#collection-04 .static-jewel-card button{height:180px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(async function(){
+ const root=document.getElementById('collection04Gallery'),count=document.getElementById('collection04Count');
+ const search=document.getElementById('collection04Search'),filter=document.getElementById('collection04Category'),sort=document.getElementById('collection04Sort'),status=document.getElementById('collection04Status');
+ if(!root)return;
+ let designs=[],urls=[];
+ function info(file){
+  const match=file.match(/^(bracelets|earrings|necklaces)_(\d{3})\.jpg$/i);
+  if(!match)return null;
+  const category=match[1].toLowerCase(),n=Number(match[2]);
+  if(category==='bracelets'&&n>=1&&n<=59)return {category:'Bracelets',title:'Rose Gold Diamond Bracelet — Design '+String(n).padStart(2,'0')};
+  if(category==='earrings'&&n>=1&&n<=4)return {category:'Earrings',title:'Diamond Earrings — Design '+String(n).padStart(2,'0')};
+  if(category==='necklaces'&&n>=1&&n<=38)return {category:'Necklaces',title:'Diamond Necklace — Design '+String(n).padStart(2,'0')};
+  return null;
+ }
+ function render(){
+  const q=search.value.trim().toLowerCase(),cat=filter.value;
+  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));
+  if(sort.value==='name-asc')shown.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort.value==='name-desc')shown.sort((a,b)=>b.title.localeCompare(a.title));
+  root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="'+d.url+'" data-name="'+d.title+'" aria-label="Open '+d.title+'"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 04</p><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 04. Please share details and availability.')+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>').join(''):'<div class="empty">No designs match this search.</div>';
+  root.querySelectorAll('[data-static-jewel-open]').forEach(btn=>btn.addEventListener('click',()=>{
+   const title=btn.dataset.name||'Jewellery Design';
+   const modal=document.getElementById('staticJewelModal');
+   document.getElementById('staticJewelPhoto').src=btn.dataset.image;
+   document.getElementById('staticJewelPhoto').alt=title;
+   document.getElementById('staticJewelName').textContent=title;
+   document.getElementById('staticJewelEnquire').href='https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+title+' from Collection 04. Please share the details.');
+   modal.hidden=false;
+   document.getElementById('staticJewelClose').focus();
+  }));
+  count.textContent=shown.length+' of 101 designs';
+ }
+ try{
+  if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
+  status.textContent='Connecting to the Collection 04 image archive…';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  let response;
+  try{
+   response=await fetch('/assets/jewellery/collection-04/SWEKSHA_Jewellery_Collection_04.zip?v=1',{signal:controller.signal,cache:'no-store'});
+  }finally{clearTimeout(timeout);}
+  if(!response.ok)throw new Error('Image archive request failed (HTTP '+response.status+').');
+  status.textContent='Downloading Collection 04 archive…';
+  const archive=await response.arrayBuffer();
+  if(!archive.byteLength)throw new Error('The Collection 04 archive is empty.');
+  status.textContent='Opening archive and preparing 101 designs…';
+  const zip=await JSZip.loadAsync(archive);
+  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.jpg$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const selected=entries.map(entry=>({entry,details:info(entry.name.split('/').pop())})).filter(x=>x.details);
+  if(selected.length!==101)throw new Error('Expected 100 images but found '+selected.length+' in the archive.');
+  let completed=0;
+  status.textContent='Extracting images: 0 of '+selected.length+'…';
+  const loaded=await Promise.all(selected.map(async item=>{
+   const blob=await item.entry.async('blob');
+   const url=URL.createObjectURL(blob);
+   completed++;
+   status.textContent='Extracting images: '+completed+' of '+selected.length+'…';
+   return {...item.details,url};
+  }));
+  designs=loaded;urls=loaded.map(d=>d.url);
+  render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
+  status.textContent='101 Collection 04 designs ready. Product images remain unchanged.';
+ }catch(err){
+  const message=err.name==='AbortError'?'The image archive took too long to respond. Please refresh and try again.':String(err.message||'Collection 04 could not be loaded.');
+  root.innerHTML='<div class="empty">'+message.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';
+  count.textContent='Collection unavailable';status.textContent='Collection 04 loading failed: '+message;
  }
 })();
 </script>
@@ -461,7 +558,7 @@ loadCatalog();
 (function(){
  const host=document.getElementById('collectionNavigatorButtons');
  if(!host)return;
- const targets={1:'collection',2:'collection-02',3:'collection-03'};
+ const targets={1:'collection',2:'collection-02',3:'collection-03',4:'collection-04'};
  for(let n=1;n<=41;n++){
   const label='Collection '+String(n).padStart(2,'0');
   const targetId=targets[n]||('collection-'+String(n).padStart(2,'0'));
