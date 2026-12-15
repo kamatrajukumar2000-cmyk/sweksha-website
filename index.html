@@ -3000,7 +3000,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
 const db=createClient("https://xotqafgkubodqpirfpfb.supabase.co","sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 (async()=>{try{
- const {data,error}=await db.from("jewellery_listings").select("title,category,image_urls").eq("status","approved").order("created_at",{ascending:false}).limit(24);
+ const {data,error}=await db.from("jewellery_listings").select("title,category,image_urls").eq("status","approved").order("created_at",{ascending:false}).limit(100);
  if(error||!data?.length)return;
  const items=data.filter(x=>x.image_urls?.[0]);
  const tile=(it,i)=>'<a class="sweksha-home-jewel-tile" href="jewellery.html#collection" aria-label="Explore '+esc(it.title||it.category||"Jewellery design")+'"><img src="'+esc(it.image_urls[0])+'" alt="'+esc(it.title||it.category||"SWEKSHA jewellery design")+'" loading="lazy" decoding="async"></a>';
