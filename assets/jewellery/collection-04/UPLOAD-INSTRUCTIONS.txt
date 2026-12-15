@@ -1,0 +1,6 @@
+Collection 04 image upload folder.
+Upload the 101 original JPG images here using these exact filenames:
+bracelets_001.jpg through bracelets_059.jpg (59 files)
+earrings_001.jpg through earrings_004.jpg (4 files)
+necklaces_001.jpg through necklaces_038.jpg (38 files)
+Do not rename the files or upload the ZIP into this folder. The Collection 04 page will be updated to load these individual image files directly.
