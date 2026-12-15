@@ -325,7 +325,9 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  }
  function render(){
   const q=search.value.trim().toLowerCase(),cat=filter.value;
-  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));\n  if(sort.value==='name-asc')shown.sort((a,b)=>a.title.localeCompare(b.title));\n  else if(sort.value==='name-desc')shown.sort((a,b)=>b.title.localeCompare(a.title));
+  const shown=designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.title+' '+d.category).toLowerCase().includes(q)));
+  if(sort.value==='name-asc')shown.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort.value==='name-desc')shown.sort((a,b)=>b.title.localeCompare(a.title));
   root.innerHTML=shown.length?shown.map(d=>'<article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="'+d.url+'" data-name="'+d.title+'" aria-label="Open '+d.title+'"><img src="'+d.url+'" alt="'+d.title+'" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>'+d.title+'</h3><p>'+d.category+' · Collection 03</p><a href="https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+d.title+' from Collection 03. Please share details and availability.')+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>').join(''):'<div class="empty">No designs match this search.</div>';
   root.querySelectorAll('[data-static-jewel-open]').forEach(btn=>btn.addEventListener('click',()=>{
    const title=btn.dataset.name||'Jewellery Design';
