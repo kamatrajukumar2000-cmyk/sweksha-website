@@ -26,6 +26,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Standalone SWEKSHA jewellery gallery */
+.collection-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;background:#fff;border:1px solid #e8e1d5;border-radius:12px}.collection-nav-label{font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--muted);white-space:nowrap}.collection-nav-buttons{display:flex;flex-wrap:wrap;gap:6px}.collection-nav-button{min-width:34px;height:30px;padding:0 9px;border:1px solid #d9dfe5;border-radius:7px;background:#fff;color:var(--navy);font-size:11px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.collection-nav-button:hover,.collection-nav-button[aria-current="location"]{background:var(--navy);border-color:var(--navy);color:#fff}.collection-nav-button:disabled{background:#f7f7f5;color:#aeb6bd;border-style:dashed;cursor:not-allowed}.static-jewellery-section[id],#collection-02,#collection-03{scroll-margin-top:84px}@media(max-width:680px){.collection-nav{align-items:flex-start;gap:8px;padding:10px}.collection-nav-buttons{gap:5px}.collection-nav-button{min-width:32px;height:29px;padding:0 7px}}
 .static-jewellery-section{margin:0 0 48px}
 .static-jewellery-section .section-head h2{font-family:Georgia,serif;font-weight:500}
 .static-jewellery-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -58,6 +59,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 <main class="wrap">
 <section class="section static-jewellery-section" id="collection">
 <div class="section-head"><div><span class="eyebrow">THE SWEKSHA JEWELLERY COLLECTION</span><h2>Jewellery Collection &amp; Explore Designs</h2><p>Browse all available designs. Select any photo to view it larger and send an enquiry for that design.</p></div><span class="count">115 designs</span></div>
+<nav class="collection-nav" id="collectionNavigator" aria-label="Jump to jewellery collections"><span class="collection-nav-label">JUMP TO COLLECTION</span><div class="collection-nav-buttons" id="collectionNavigatorButtons"></div></nav>
 <div class="static-jewellery-gallery">
 <article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="https://images.pexels.com/photos/14466167/pexels-photo-14466167.jpeg?auto=compress&cs=tinysrgb&w=1600" data-name="Diamond ring design" aria-label="View Diamond ring design"><img src="https://images.pexels.com/photos/14466167/pexels-photo-14466167.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Diamond ring design" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>01 · Diamond ring design</h3><p>Design reference · Enquiry only</p><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20ring%20design.%20Please%20share%20the%20details." target="_blank" rel="noopener">Enquire about this design →</a></div></article>
 <article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="https://images.pexels.com/photos/5362404/pexels-photo-5362404.jpeg?auto=compress&cs=tinysrgb&w=1600" data-name="Diamond necklace design" aria-label="View Diamond necklace design"><img src="https://images.pexels.com/photos/5362404/pexels-photo-5362404.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Diamond necklace design" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>02 · Diamond necklace design</h3><p>Design reference · Enquiry only</p><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20necklace%20design.%20Please%20share%20the%20details." target="_blank" rel="noopener">Enquire about this design →</a></div></article>
@@ -455,4 +457,21 @@ loadCatalog();
 })();
 </script>
 
+<script>
+(function(){
+ const host=document.getElementById('collectionNavigatorButtons');
+ if(!host)return;
+ const targets={1:'collection',2:'collection-02',3:'collection-03'};
+ for(let n=1;n<=41;n++){
+  const label='Collection '+String(n).padStart(2,'0');
+  const targetId=targets[n]||('collection-'+String(n).padStart(2,'0'));
+  const target=document.getElementById(targetId);
+  if(target){
+   const link=document.createElement('a');link.className='collection-nav-button';link.href='#'+targetId;link.textContent=String(n).padStart(2,'0');link.setAttribute('aria-label','Go to '+label);link.title=label;host.appendChild(link);
+  }else{
+   const button=document.createElement('button');button.type='button';button.className='collection-nav-button';button.disabled=true;button.textContent=String(n).padStart(2,'0');button.setAttribute('aria-label',label+' will be added later');button.title=label+' — coming soon';host.appendChild(button);
+  }
+ }
+})();
+</script>
 </body></html>
