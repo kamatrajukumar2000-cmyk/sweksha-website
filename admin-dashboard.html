@@ -411,8 +411,8 @@ async function beginAdminMfa(){
  $('mfaQrWrap').classList.remove('hidden');showMfaGate();
 }
 async function verifyAdminMfa(){
- const code=$('mfaCode').value.replace(/\\D/g,'');
- if(!/^\\d{6}$/.test(code)){$('mfaMsg').textContent='Enter all 6 digits from your authenticator app.';return}
+ const code=$('mfaCode').value.replace(/\D/g,'');
+ if(!/^\d{6}$/.test(code)){$('mfaMsg').textContent='Enter all 6 digits from your authenticator app.';return}
  $('mfaVerify').disabled=true;$('mfaMsg').textContent='Verifying authenticator code…';
  try{
   const {data:challenge,error:challengeError}=await db.auth.mfa.challenge({factorId:adminMfaFactorId});
