@@ -24,6 +24,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Extract Collection 06 gallery assets
+        run: |
+          unzip -o assets/jewellery/collection-06/SWEKSHA-Collection-06-Designs.zip -d assets/jewellery/collection-06
+          test "$(find assets/jewellery/collection-06 -maxdepth 1 -name 'design-*.jpeg' | wc -l)" -eq 99
+          test -f assets/jewellery/collection-06/collection-06-model-hero.png
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
