@@ -465,7 +465,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
   status.textContent='All 101 Collection 04 designs are ready. Search, category filter, sorting, large image view and WhatsApp enquiries are enabled.';
  }catch(err){
-  const isMissing=err.message==='Image archive request failed (HTTP 404).';
+  const isMissing=/HTTP 404/.test(String(err.message||''));
   const message=err.name==='AbortError'
    ?'The Collection 04 image archive is taking too long to respond. Please try again shortly.'
    :isMissing
