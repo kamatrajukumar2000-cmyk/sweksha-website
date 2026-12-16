@@ -501,44 +501,63 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 </section>
 
 <style>
-/* Collection 06 only — leaves Collections 01–05 styling untouched */
-#collection-06{scroll-margin-top:84px}
-#collection-06 .collection06-hero{min-height:260px;border-radius:16px;overflow:hidden;display:flex;align-items:end;padding:26px;margin:18px 0 22px;background:linear-gradient(90deg,rgba(10,24,38,.82),rgba(10,24,38,.08)),url('/assets/jewellery/collection-06/collection-06-model-hero.png') center 38%/cover no-repeat;color:#fff}
-#collection-06 .collection06-hero h3{font:500 clamp(25px,4vw,40px)/1.1 Georgia,serif;margin:0 0 7px}
-#collection-06 .collection06-hero p{margin:0;max-width:540px;color:#fff}
-#collection-06 .collection06-tools{display:grid;grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr));gap:10px;margin:18px 0}
-#collection-06 .collection06-tools input,#collection-06 .collection06-tools select{width:100%;border:1px solid #d7dee5;border-radius:7px;background:#fff;padding:11px 12px;color:var(--ink)}
-#collection-06 .collection06-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-#collection-06 .collection06-card{background:#fff;border:1px solid #e9e5dd;border-radius:12px;overflow:hidden;box-shadow:0 7px 22px #102b4309}
-#collection-06 .collection06-card button{display:block;width:100%;height:230px;border:0;padding:10px;background:#fbfaf8;cursor:zoom-in}
+/* Collection 06 mirrors Collection 05's premium layout and controls */
+#collection-06{position:relative;isolation:isolate;overflow:hidden;scroll-margin-top:90px;border:1px solid rgba(181,145,83,.24);border-radius:28px;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 8% 4%,rgba(244,222,178,.72),transparent 38%),radial-gradient(ellipse at 94% 18%,rgba(214,226,234,.72),transparent 36%),linear-gradient(135deg,#fffdf8 0%,#f7f1e7 48%,#f4f7f8 100%);box-shadow:0 18px 48px rgba(39,53,67,.08)}
+#collection-06:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(115deg,rgba(255,255,255,.72),rgba(255,255,255,.12)),url('/assets/jewellery/campaign-model.webp');background-size:cover;background-position:center 32%;opacity:.10}
+#collection-06 .section-head h2{color:#142d42}
+#collection-06 .collection06-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);align-items:center;gap:24px;min-height:330px;margin:18px 0 22px;padding:22px 26px;border:1px solid rgba(176,143,92,.2);border-radius:18px;background:linear-gradient(120deg,rgba(255,253,248,.96),rgba(247,241,231,.82));}
+#collection-06 .collection06-hero-copy h3{font:500 clamp(25px,4vw,40px)/1.1 Georgia,serif;margin:8px 0;color:#142d42}
+#collection-06 .collection06-hero-copy p{margin:0;max-width:540px;color:#56697a}
+#collection-06 .collection06-model-button{display:block;width:100%;height:310px;padding:8px;border:1px solid rgba(176,143,92,.22);border-radius:15px;background:linear-gradient(145deg,#fffdf8,#f1e8d8);cursor:zoom-in}
+#collection-06 .collection06-model-button img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
+#collection-06 .collection06-tools{display:grid;grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr));gap:10px;margin:20px 0}
+#collection-06 .collection06-tools input,#collection-06 .collection06-tools select{width:100%;border:1px solid rgba(159,127,75,.28);border-radius:12px;background:rgba(255,255,255,.94);padding:11px 12px;color:var(--ink);outline:none}
+#collection-06 .collection06-tools input:focus,#collection-06 .collection06-tools select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b88a4818}
+#collection-06 .collection06-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#collection-06 .collection06-card{border:1px solid rgba(176,143,92,.2);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(32,45,57,.07);transition:transform .22s ease,box-shadow .22s ease}
+#collection-06 .collection06-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(32,45,57,.13)}
+#collection-06 .collection06-card button{display:block;width:100%;height:230px;border:0;padding:10px;background:linear-gradient(145deg,#fffdf8,#f1e8d8);cursor:zoom-in}
 #collection-06 .collection06-card img{width:100%;height:100%;object-fit:contain;display:block}
-#collection-06 .collection06-info{padding:11px 13px 14px}
-#collection-06 .collection06-info h3{font:500 17px Georgia,serif;margin:0;color:var(--navy)}
-#collection-06 .collection06-info a{display:inline-block;margin-top:7px;color:var(--teal);font-size:12px;font-weight:850}
+#collection-06 .collection06-info{padding:14px}
+#collection-06 .collection06-info h3{font:500 17px Georgia,serif;margin:0;color:#172f43}
+#collection-06 .collection06-info a{display:inline-block;margin-top:7px;color:#926d32;font-size:12px;font-weight:700}
+#collection-06 .collection06-status{display:block;margin-top:14px}
 @media(max-width:950px){#collection-06 .collection06-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:680px){#collection-06 .collection06-hero{min-height:210px;padding:18px;background-position:58% center}#collection-06 .collection06-tools{grid-template-columns:1fr 1fr}#collection-06 .collection06-tools input{grid-column:1/-1}#collection-06 .collection06-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#collection-06 .collection06-card button{height:175px;padding:7px}#collection-06 .collection06-info{padding:9px}#collection-06 .collection06-info h3{font-size:15px}}
+@media(max-width:680px){#collection-06 .collection06-hero{grid-template-columns:1fr;gap:12px;padding:15px;min-height:0}#collection-06 .collection06-model-button{height:290px}#collection-06 .collection06-tools{grid-template-columns:1fr 1fr}#collection-06 .collection06-tools input{grid-column:1/-1}#collection-06 .collection06-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#collection-06 .collection06-card button{height:180px;padding:7px}#collection-06 .collection06-info{padding:10px}#collection-06 .collection06-info h3{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#collection-06 .collection06-card{transition:none}}
 </style>
 <section class="section" id="collection-06">
- <div class="section-head"><div><span class="eyebrow">SWEKSHA · COLLECTION 06</span><h2>Collection 06 — Fine Jewellery Designs</h2><p>Explore 99 original designs. Open any design for a larger view and send your enquiry directly to SWEKSHA.</p></div><span class="count" id="collection06Count">99 designs</span></div>
- <div class="collection06-hero"><div><span class="eyebrow" style="color:#f0d8a9">THE SWEKSHA EDIT</span><h3>Elegance in Every Detail</h3><p>A curated showcase of 99 jewellery designs from SWEKSHA Collection 06.</p></div></div>
- <div class="collection06-tools"><input id="collection06Search" type="search" placeholder="Search design number…" aria-label="Search Collection 06 designs"><select id="collection06Category" aria-label="Filter Collection 06 by design range"><option value="">All design ranges</option><option value="1">Designs 01–25</option><option value="2">Designs 26–50</option><option value="3">Designs 51–75</option><option value="4">Designs 76–99</option></select><select id="collection06Sort" aria-label="Sort Collection 06 designs"><option value="asc">Design number: A to Z</option><option value="desc">Design number: Z to A</option></select></div>
- <div class="collection06-gallery" id="collection06Gallery" aria-live="polite"></div>
+ <div class="section-head"><div><span class="eyebrow">SWEKSHA · COLLECTION 06</span><h2>Collection 06 — Fine Jewellery Designs</h2><p>Explore all 99 designs. Search, filter, sort, open a full-size preview and enquire directly with SWEKSHA.</p></div><span class="count" id="collection06Count">Loading 99 designs…</span></div>
+ <div class="collection06-hero">
+  <div class="collection06-hero-copy"><span class="eyebrow">THE SWEKSHA EDIT</span><h3>Elegance in Every Detail</h3><p>A curated showcase of 99 jewellery designs from SWEKSHA Collection 06. Select the model photograph to view the complete image in a large preview.</p></div>
+  <button class="collection06-model-button" type="button" id="collection06ModelOpen" aria-label="View the complete Collection 06 model photograph"><img src="/assets/jewellery/collection-06/collection-06-model-hero.png" alt="SWEKSHA Collection 06 model photograph — full view" loading="eager" decoding="async"></button>
+ </div>
+ <div class="collection06-tools">
+  <input id="collection06Search" type="search" placeholder="Search Collection 06 designs…" aria-label="Search Collection 06">
+  <select id="collection06Category" aria-label="Filter Collection 06 by design range"><option value="">All design ranges</option><option value="1">Designs 01–25</option><option value="2">Designs 26–50</option><option value="3">Designs 51–75</option><option value="4">Designs 76–99</option></select>
+  <select id="collection06Sort" aria-label="Sort Collection 06 designs"><option value="default">Default order</option><option value="name-asc">Design number: A to Z</option><option value="name-desc">Design number: Z to A</option></select>
+ </div>
+ <div class="collection06-gallery" id="collection06Gallery" aria-live="polite"><div class="empty">Loading Collection 06 designs…</div></div>
+ <p class="hint collection06-status" id="collection06Status" role="status">All 99 product images are loaded from the Collection 06 archive.</p>
 </section>
 <script>
 (function(){
  const root=document.getElementById('collection06Gallery');if(!root)return;
- const search=document.getElementById('collection06Search'),category=document.getElementById('collection06Category'),sort=document.getElementById('collection06Sort'),count=document.getElementById('collection06Count');
- const wa='917827474249',all=Array.from({length:99},(_,i)=>i+1);
+ const search=document.getElementById('collection06Search'),category=document.getElementById('collection06Category'),sort=document.getElementById('collection06Sort'),count=document.getElementById('collection06Count'),status=document.getElementById('collection06Status');
+ const wa='917827474249',all=Array.from({length:99},(_,i)=>i+1),model='/assets/jewellery/collection-06/collection-06-model-hero.png';
  function range(n){return n<=25?1:n<=50?2:n<=75?3:4}
+ function openPreview(photo,title,message){const modal=document.getElementById('staticJewelModal');if(!modal)return;const image=document.getElementById('staticJewelPhoto');image.src=photo;image.alt=title;document.getElementById('staticJewelName').textContent=title;document.getElementById('staticJewelEnquire').href='https://wa.me/'+wa+'?text='+encodeURIComponent(message);modal.hidden=false;document.getElementById('staticJewelClose').focus()}
  function draw(){
   const q=search.value.trim().toLowerCase(),r=category.value;
   let shown=all.filter(n=>(!r||String(range(n))===r)&&(!q||('design '+String(n).padStart(3,'0')+' '+n).includes(q)));
-  shown.sort((a,b)=>sort.value==='desc'?b-a:a-b);
-  root.innerHTML=shown.map(n=>{const num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num,msg='Hello SWEKSHA, I am interested in Collection 06, Design '+num+'. Please share the details and availability.';return '<article class="collection06-card"><button type="button" data-c06="'+n+'" aria-label="View Collection 06 Design '+num+'"><img src="/assets/jewellery/collection-06/design-'+num+'.jpeg" alt="SWEKSHA Collection 06 jewellery design '+num+'" loading="lazy" decoding="async"></button><div class="collection06-info"><h3>Design '+num+'</h3><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire on WhatsApp →</a></div></article>'}).join('')||'<p class="empty">No designs match your search.</p>';
+  if(sort.value==='name-asc')shown.sort((a,b)=>a-b);else if(sort.value==='name-desc')shown.sort((a,b)=>b-a);
+  root.innerHTML=shown.length?shown.map(n=>{const num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num,msg='Hello SWEKSHA, I am interested in Collection 06, Design '+num+'. Please share the details and availability.';return '<article class="collection06-card"><button type="button" data-c06="'+n+'" aria-label="View Collection 06 Design '+num+'"><img src="/assets/jewellery/collection-06/design-'+num+'.jpeg" alt="SWEKSHA Collection 06 jewellery design '+num+'" loading="lazy" decoding="async"></button><div class="collection06-info"><h3>Design '+num+'</h3><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>'}).join(''):'<p class="empty">No designs match your search.</p>';
   count.textContent=shown.length+' of 99 designs';
-  root.querySelectorAll('[data-c06]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c06),num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num,photo='/assets/jewellery/collection-06/design-'+num+'.jpeg',modal=document.getElementById('staticJewelModal');if(!modal)return;document.getElementById('staticJewelPhoto').src=photo;document.getElementById('staticJewelPhoto').alt=title;document.getElementById('staticJewelName').textContent=title;document.getElementById('staticJewelEnquire').href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.');modal.hidden=false;document.getElementById('staticJewelClose').focus()}));
+  root.querySelectorAll('[data-c06]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c06),num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num;openPreview('/assets/jewellery/collection-06/design-'+num+'.jpeg',title,'Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.')}));
  }
- [search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));draw();
+ document.getElementById('collection06ModelOpen').addEventListener('click',()=>openPreview(model,'SWEKSHA Collection 06 — Model Photograph','Hello SWEKSHA, I am enquiring about the model photograph in Collection 06. Please share the details.'));
+ [search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));
+ draw();status.textContent='All 99 Collection 06 designs are ready. Search, design-range filter, sorting, full-size image preview and WhatsApp enquiries are enabled.';
 })();
 </script>
 
