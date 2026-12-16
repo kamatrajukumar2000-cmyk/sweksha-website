@@ -497,6 +497,16 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  <p class="hint" id="collection05Status" role="status">All product images are loaded from the Collection 05 archive.</p>
 </section>
 <style>
+#collection-05{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(181,145,83,.24);border-radius:28px;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 8% 4%,rgba(244,222,178,.72),transparent 38%),radial-gradient(ellipse at 94% 18%,rgba(214,226,234,.72),transparent 36%),linear-gradient(135deg,#fffdf8 0%,#f7f1e7 48%,#f4f7f8 100%);box-shadow:0 18px 48px rgba(39,53,67,.08)}
+#collection-05:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(115deg,rgba(255,255,255,.72),rgba(255,255,255,.12)),url('/assets/jewellery/campaign-model.webp');background-size:cover;background-position:center 32%;opacity:.10}
+#collection-05 .section-head h2{color:#142d42}
+#collection-05 .toolbar input,#collection-05 .toolbar select{background:rgba(255,255,255,.92);border-color:rgba(159,127,75,.28)}
+#collection-05 .static-jewel-card{border:1px solid rgba(176,143,92,.2);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(32,45,57,.07);transition:transform .22s ease,box-shadow .22s ease}
+#collection-05 .static-jewel-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(32,45,57,.13)}
+#collection-05 .static-jewel-card button{background:linear-gradient(145deg,#fffdf8,#f1e8d8)}
+#collection-05 .static-jewel-info{padding:14px}
+#collection-05 .static-jewel-info h3{color:#172f43}
+#collection-05 .static-jewel-info a{color:#926d32;font-weight:700}
 #collection-05 .static-jewellery-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
 #collection-05 .static-jewel-card button{height:230px}
 #collection-05 .static-jewel-info .tag{margin-top:5px}
@@ -538,7 +548,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  try{
   if(!window.JSZip)throw new Error('Image archive reader did not load. Please refresh the page.');
   status.textContent='Downloading the Collection 05 image archive…';
-  const response=await fetch('/assets/jewellery/collection-05/SWEKSHA_Jewellery_Collection_05.zip?v=1',{cache:'no-store'});
+  const response=await fetch('/assets/jewellery/collection-05/SWEKSHA_Jewellery_Collection_05_Optimized.zip?v=2',{cache:'no-store'});
   if(!response.ok)throw new Error('Collection 05 image archive could not be loaded (HTTP '+response.status+').');
   const archive=await response.arrayBuffer();
   if(!archive.byteLength)throw new Error('The Collection 05 archive is empty.');
@@ -560,7 +570,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   render();search.addEventListener('input',render);filter.addEventListener('change',render);sort.addEventListener('change',render);
   status.textContent='All 100 Collection 05 designs are ready. Search, category filter, sorting, large image view and WhatsApp enquiries are enabled.';
  }catch(err){
-  const isMissing=err.message==='Image archive request failed (HTTP 404).';
+  const isMissing=/HTTP 404/.test(String(err.message||''));
   const message=err.name==='AbortError'
    ?'The Collection 05 image archive is taking too long to respond. Please try again shortly.'
    :isMissing
