@@ -497,6 +497,53 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  <p class="hint" id="collection05Status" role="status">All product images are loaded from the Collection 05 archive.</p>
 </section>
 <style>
+/* Shared premium champagne theme for Collections 01–04, matched to Collection 05 */
+#collection,#collection-02,#collection-03,#collection-04{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(181,145,83,.24);border-radius:28px;
+ padding:clamp(18px,3vw,34px);
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(244,222,178,.72),transparent 38%),
+  radial-gradient(ellipse at 94% 18%,rgba(214,226,234,.72),transparent 36%),
+  linear-gradient(135deg,#fffdf8 0%,#f7f1e7 48%,#f4f7f8 100%);
+ box-shadow:0 18px 48px rgba(39,53,67,.08);
+}
+#collection:before,#collection-02:before,#collection-03:before,#collection-04:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(115deg,rgba(255,255,255,.78),rgba(255,255,255,.18)),url('/assets/jewellery/campaign-model.webp');
+ background-size:cover;background-position:center 32%;opacity:.10;
+}
+#collection .section-head h2,#collection-02 .section-head h2,#collection-03 .section-head h2,#collection-04 .section-head h2{color:#142d42}
+#collection .toolbar input,#collection .toolbar select,
+#collection-02 .toolbar input,#collection-02 .toolbar select,
+#collection-03 .toolbar input,#collection-03 .toolbar select,
+#collection-04 .toolbar input,#collection-04 .toolbar select{
+ background:rgba(255,255,255,.94);border-color:rgba(159,127,75,.28);border-radius:12px;
+}
+#collection .static-jewel-card,#collection-02 .static-jewel-card,
+#collection-03 .static-jewel-card,#collection-04 .static-jewel-card{
+ border:1px solid rgba(176,143,92,.2);border-radius:18px;overflow:hidden;
+ background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(32,45,57,.07);
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+#collection .static-jewel-card:hover,#collection-02 .static-jewel-card:hover,
+#collection-03 .static-jewel-card:hover,#collection-04 .static-jewel-card:hover{
+ transform:translateY(-4px);box-shadow:0 16px 34px rgba(32,45,57,.13);
+}
+#collection .static-jewel-card button,#collection-02 .static-jewel-card button,
+#collection-03 .static-jewel-card button,#collection-04 .static-jewel-card button{
+ background:linear-gradient(145deg,#fffdf8,#f1e8d8);
+}
+#collection .static-jewel-info,#collection-02 .static-jewel-info,
+#collection-03 .static-jewel-info,#collection-04 .static-jewel-info{padding:14px}
+#collection .static-jewel-info h3,#collection-02 .static-jewel-info h3,
+#collection-03 .static-jewel-info h3,#collection-04 .static-jewel-info h3{color:#172f43}
+#collection .static-jewel-info a,#collection-02 .static-jewel-info a,
+#collection-03 .static-jewel-info a,#collection-04 .static-jewel-info a{color:#926d32;font-weight:700}
+#collection,#collection-02,#collection-03,#collection-04{scroll-margin-top:90px}
+@media(prefers-reduced-motion:reduce){
+ #collection .static-jewel-card,#collection-02 .static-jewel-card,#collection-03 .static-jewel-card,#collection-04 .static-jewel-card{transition:none}
+}
 #collection-05{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(181,145,83,.24);border-radius:28px;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 8% 4%,rgba(244,222,178,.72),transparent 38%),radial-gradient(ellipse at 94% 18%,rgba(214,226,234,.72),transparent 36%),linear-gradient(135deg,#fffdf8 0%,#f7f1e7 48%,#f4f7f8 100%);box-shadow:0 18px 48px rgba(39,53,67,.08)}
 #collection-05:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(115deg,rgba(255,255,255,.72),rgba(255,255,255,.12)),url('/assets/jewellery/campaign-model.webp');background-size:cover;background-position:center 32%;opacity:.10}
 #collection-05 .section-head h2{color:#142d42}
