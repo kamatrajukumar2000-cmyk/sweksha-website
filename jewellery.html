@@ -58,8 +58,31 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 <div class="hero-model-wrap"><img class="hero-model" id="collectionHeroImage" src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA jewellery campaign model" loading="eager" decoding="async"></div>
 </div></section>
 <main class="wrap">
+
+<style>
+/* Shared premium model presentation for Collections 01–05, matching Collection 06 */
+#collection,#collection-02,#collection-03,#collection-04,#collection-05{position:relative;isolation:isolate;overflow:hidden;scroll-margin-top:90px;border:1px solid rgba(181,145,83,.24);border-radius:28px;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 8% 4%,rgba(244,222,178,.58),transparent 38%),radial-gradient(ellipse at 94% 18%,rgba(214,226,234,.55),transparent 36%),linear-gradient(135deg,#fffdf8 0%,#f7f1e7 48%,#f4f7f8 100%);box-shadow:0 18px 48px rgba(39,53,67,.08);margin-bottom:28px}
+#collection .collection-model-hero,#collection-02 .collection-model-hero,#collection-03 .collection-model-hero,#collection-04 .collection-model-hero,#collection-05 .collection-model-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);align-items:center;gap:24px;min-height:320px;margin:18px 0 22px;padding:22px 26px;border:1px solid rgba(176,143,92,.2);border-radius:18px;background:linear-gradient(120deg,rgba(255,253,248,.96),rgba(247,241,231,.84))}
+.collection-model-copy h3{font:500 clamp(25px,4vw,40px)/1.1 Georgia,serif;margin:8px 0;color:#142d42}
+.collection-model-copy p{margin:0;max-width:540px;color:#56697a}
+.collection-model-photo{display:block;width:100%;height:300px;padding:8px;border:1px solid rgba(176,143,92,.22);border-radius:15px;background:linear-gradient(145deg,#fffdf8,#f1e8d8);cursor:zoom-in}
+.collection-model-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
+#collection .static-jewel-card button,#collection-02 .static-jewel-card button,#collection-03 .static-jewel-card button,#collection-04 .static-jewel-card button,#collection-05 .static-jewel-card button{background:linear-gradient(145deg,#fffdf8,#f1e8d8);cursor:zoom-in}
+#collection .static-jewel-card button img,#collection-02 .static-jewel-card button img,#collection-03 .static-jewel-card button img,#collection-04 .static-jewel-card button img,#collection-05 .static-jewel-card button img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fffdf8}
+#collection .static-jewel-card,#collection-02 .static-jewel-card,#collection-03 .static-jewel-card,#collection-04 .static-jewel-card,#collection-05 .static-jewel-card{border:1px solid rgba(176,143,92,.2);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(32,45,57,.07);transition:transform .22s ease,box-shadow .22s ease}
+#collection .static-jewel-card:hover,#collection-02 .static-jewel-card:hover,#collection-03 .static-jewel-card:hover,#collection-04 .static-jewel-card:hover,#collection-05 .static-jewel-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(32,45,57,.13)}
+#collection .static-jewel-info h3,#collection-02 .static-jewel-info h3,#collection-03 .static-jewel-info h3,#collection-04 .static-jewel-info h3,#collection-05 .static-jewel-info h3{color:#172f43}
+#collection .static-jewel-info a,#collection-02 .static-jewel-info a,#collection-03 .static-jewel-info a,#collection-04 .static-jewel-info a,#collection-05 .static-jewel-info a{color:#926d32;font-weight:700}
+@media(max-width:680px){#collection .collection-model-hero,#collection-02 .collection-model-hero,#collection-03 .collection-model-hero,#collection-04 .collection-model-hero,#collection-05 .collection-model-hero{grid-template-columns:1fr;gap:12px;padding:15px;min-height:0}.collection-model-photo{height:290px}#collection,#collection-02,#collection-03,#collection-04,#collection-05{padding:14px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){#collection .static-jewel-card,#collection-02 .static-jewel-card,#collection-03 .static-jewel-card,#collection-04 .static-jewel-card,#collection-05 .static-jewel-card{transition:none}}
+</style>
+
 <section class="section static-jewellery-section" id="collection">
 <div class="section-head"><div><span class="eyebrow">THE SWEKSHA JEWELLERY COLLECTION</span><h2>Jewellery Collection &amp; Explore Designs</h2><p>Browse all available designs. Select any photo to view it larger and send an enquiry for that design.</p></div><span class="count">115 designs</span></div>
+ <div class="collection-model-hero">
+  <div class="collection-model-copy"><span class="eyebrow">THE SWEKSHA EDIT · COLLECTION 01</span><h3>Elegance in Every Detail</h3><p>A premium model presentation for Collection 01. Select the photograph to view the complete image, then explore the jewellery designs below.</p></div>
+  <button class="collection-model-photo" type="button" data-static-jewel-open data-image="/assets/jewellery/campaign-model.webp" data-name="SWEKSHA Collection 01 Model Photograph" aria-label="View the complete Collection 01 model photograph"><img src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA Collection 01 model photograph — full view" loading="lazy" decoding="async"></button>
+ </div>
 <div class="toolbar collection-static-toolbar" data-static-toolbar="01" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))"><input type="search" data-static-search placeholder="Search Collection 01 designs…" aria-label="Search Collection 01"><select data-static-category aria-label="Filter Collection 01 by category"><option value="">All categories</option></select><select data-static-sort aria-label="Sort Collection 01 designs"><option value="default">Default order</option><option value="name-asc">Design name: A to Z</option><option value="name-desc">Design name: Z to A</option></select></div>
 <nav class="collection-nav" id="collectionNavigator" aria-label="Jump to jewellery collections"><span class="collection-nav-label">JUMP TO COLLECTION</span><div class="collection-nav-buttons" id="collectionNavigatorButtons"></div></nav>
 <div class="static-jewellery-gallery">
@@ -182,6 +205,10 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 
 <section class="section static-jewellery-section" id="collection-02">
 <div class="section-head"><div><span class="eyebrow">THE SWEKSHA JEWELLERY COLLECTION 02</span><h2>Rose Gold Diamond Ring Collection</h2><p>Explore the second curated collection. Each design has its own reference name; select a photo to view it larger or enquire directly on WhatsApp.</p></div><span class="count">100 designs · Full collection</span></div>
+ <div class="collection-model-hero">
+  <div class="collection-model-copy"><span class="eyebrow">THE SWEKSHA EDIT · COLLECTION 02</span><h3>Elegance in Every Detail</h3><p>A premium model presentation for Collection 02. Select the photograph to view the complete image, then explore the jewellery designs below.</p></div>
+  <button class="collection-model-photo" type="button" data-static-jewel-open data-image="/assets/jewellery/campaign-model.webp" data-name="SWEKSHA Collection 02 Model Photograph" aria-label="View the complete Collection 02 model photograph"><img src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA Collection 02 model photograph — full view" loading="lazy" decoding="async"></button>
+ </div>
 <div class="toolbar collection-static-toolbar" data-static-toolbar="02" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))"><input type="search" data-static-search placeholder="Search Collection 02 designs…" aria-label="Search Collection 02"><select data-static-category aria-label="Filter Collection 02 by category"><option value="">All categories</option></select><select data-static-sort aria-label="Sort Collection 02 designs"><option value="default">Default order</option><option value="name-asc">Design name: A to Z</option><option value="name-desc">Design name: Z to A</option></select></div>
 <div class="static-jewellery-gallery">
 <article class="static-jewel-card"><button type="button" data-static-jewel-open data-image="/assets/jewellery/design-001.webp" data-name="Twisted Vine Round Solitaire Ring" aria-label="View Twisted Vine Round Solitaire Ring"><img src="/assets/jewellery/design-001.webp" alt="Twisted Vine Round Solitaire Ring" loading="lazy" decoding="async"></button><div class="static-jewel-info"><h3>001 · Twisted Vine Round Solitaire Ring</h3><p>Collection 02 · Enquiry only</p><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Twisted%20Vine%20Round%20Solitaire%20Ring.%20Please%20share%20the%20details." target="_blank" rel="noopener">Enquire about this design →</a></div></article>
@@ -294,6 +321,10 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   <p>Explore all 100 designs from our third collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
   <span class="count" id="collection03Count">Loading 100 designs…</span>
  </div>
+ <div class="collection-model-hero">
+  <div class="collection-model-copy"><span class="eyebrow">THE SWEKSHA EDIT · COLLECTION 03</span><h3>Elegance in Every Detail</h3><p>A premium model presentation for Collection 03. Select the photograph to view the complete image, then explore the jewellery designs below.</p></div>
+  <button class="collection-model-photo" type="button" data-static-jewel-open data-image="/assets/jewellery/campaign-model.webp" data-name="SWEKSHA Collection 03 Model Photograph" aria-label="View the complete Collection 03 model photograph"><img src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA Collection 03 model photograph — full view" loading="lazy" decoding="async"></button>
+ </div>
  <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
   <input id="collection03Search" type="search" placeholder="Search Collection 03 designs…" aria-label="Search Collection 03">
   <select id="collection03Category" aria-label="Filter Collection 03 by category">
@@ -389,6 +420,10 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   <div><span class="eyebrow">SWEKSHA · COLLECTION 04</span><h2>Collection 04 — Fine Diamond Jewellery</h2>
   <p>Explore all 101 designs from our fourth collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
   <span class="count" id="collection04Count">Loading 101 designs…</span>
+ </div>
+ <div class="collection-model-hero">
+  <div class="collection-model-copy"><span class="eyebrow">THE SWEKSHA EDIT · COLLECTION 04</span><h3>Elegance in Every Detail</h3><p>A premium model presentation for Collection 04. Select the photograph to view the complete image, then explore the jewellery designs below.</p></div>
+  <button class="collection-model-photo" type="button" data-static-jewel-open data-image="/assets/jewellery/campaign-model.webp" data-name="SWEKSHA Collection 04 Model Photograph" aria-label="View the complete Collection 04 model photograph"><img src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA Collection 04 model photograph — full view" loading="lazy" decoding="async"></button>
  </div>
  <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
   <input id="collection04Search" type="search" placeholder="Search Collection 04 designs…" aria-label="Search Collection 04">
@@ -486,6 +521,10 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   <div><span class="eyebrow">SWEKSHA · COLLECTION 05</span><h2>Collection 05 — Fine Diamond Jewellery</h2>
   <p>Explore all 100 designs from our fifth collection. Each design has its own name and category. Select a design to enquire on WhatsApp.</p></div>
   <span class="count" id="collection05Count">Loading 100 designs…</span>
+ </div>
+ <div class="collection-model-hero">
+  <div class="collection-model-copy"><span class="eyebrow">THE SWEKSHA EDIT · COLLECTION 05</span><h3>Elegance in Every Detail</h3><p>A premium model presentation for Collection 05. Select the photograph to view the complete image, then explore the jewellery designs below.</p></div>
+  <button class="collection-model-photo" type="button" data-static-jewel-open data-image="/assets/jewellery/campaign-model.webp" data-name="SWEKSHA Collection 05 Model Photograph" aria-label="View the complete Collection 05 model photograph"><img src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA Collection 05 model photograph — full view" loading="lazy" decoding="async"></button>
  </div>
  <div class="toolbar" style="grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr))">
   <input id="collection05Search" type="search" placeholder="Search Collection 05 designs…" aria-label="Search Collection 05">
