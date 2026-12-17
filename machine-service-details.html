@@ -41,8 +41,8 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.15;color:#07111f;margin:8px 0 14
 .cta{display:inline-flex;align-items:center;justify-content:center;background:#23c7b7;color:#07111f;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:8px}
 .cta.alt{background:#fff;border:1px solid #7890a8;color:#17384d}
 footer{margin-top:30px;color:#647184;font-size:14px}
-.sweksha-process-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 26px;padding:18px;border:1px solid #d8e5ed;border-radius:16px;background:linear-gradient(135deg,#f7fbff,#eefaf8)}
-.sweksha-process-step{position:relative;min-height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px 10px;text-align:center;border:1px solid #cfe0e8;border-radius:12px;background:#fff;color:#17384d;animation:sweksha-process-pulse 5.6s ease-in-out infinite}
+.sweksha-process-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 26px;padding:18px;border:1px solid #d8e5ed;border-radius:16px;background:linear-gradient(135deg,#f7fbff,#eefaf8);list-style:none;counter-reset:process-step}
+.sweksha-process-step{position:relative;min-width:0;min-height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px 10px;text-align:center;border:1px solid #cfe0e8;border-radius:12px;background:#fff;color:#17384d;animation:sweksha-process-pulse 5.6s ease-in-out infinite}
 .sweksha-process-step:nth-child(2){animation-delay:1.4s}.sweksha-process-step:nth-child(3){animation-delay:2.8s}.sweksha-process-step:nth-child(4){animation-delay:4.2s}
 .sweksha-process-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b5260;color:#fff;font-weight:800}
 .sweksha-process-step strong{font-size:14px;line-height:1.25}.sweksha-process-step span:last-child{font-size:12px;color:#526879}
@@ -96,18 +96,13 @@ footer{margin-top:30px;color:#647184;font-size:14px}
 <p><a href="./diamond-trading.html">Open Natural &amp; Lab-Grown Diamond Trading →</a></p>
 
 <h2>How a parts enquiry is reviewed</h2>
-<div class="sweksha-process-visual" role="img" aria-label="Animated four-step machine parts enquiry process: machine details, part identification, sourcing review and supply terms.">
-  <div class="sweksha-process-step"><span class="sweksha-process-number">1</span><strong>Machine Details</strong><span>Make, model and part reference</span></div>
-  <div class="sweksha-process-step"><span class="sweksha-process-number">2</span><strong>Part Identification</strong><span>Photo and specification check</span></div>
-  <div class="sweksha-process-step"><span class="sweksha-process-number">3</span><strong>Sourcing Review</strong><span>Availability and compatibility check</span></div>
-  <div class="sweksha-process-step"><span class="sweksha-process-number">4</span><strong>Supply Terms</strong><span>Price, lead time and delivery</span></div>
-</div>
-<ol>
-<li>Submit your machine and component details through the website enquiry form or WhatsApp.</li>
-<li>We review the part reference, specifications, machine compatibility and required quantity.</li>
-<li>Where a suitable sourcing option is available, details such as availability, price, lead time and delivery terms are discussed.</li>
-<li>Proceed only after the product, seller, specifications, commercial terms and payment arrangements are independently confirmed.</li>
+<ol class="sweksha-process-visual" aria-label="Four steps for reviewing a machine parts enquiry">
+  <li class="sweksha-process-step"><span class="sweksha-process-number" aria-hidden="true">1</span><strong>Machine Details</strong><span>Make, model and part reference</span></li>
+  <li class="sweksha-process-step"><span class="sweksha-process-number" aria-hidden="true">2</span><strong>Part Identification</strong><span>Photo and specification check</span></li>
+  <li class="sweksha-process-step"><span class="sweksha-process-number" aria-hidden="true">3</span><strong>Sourcing Review</strong><span>Availability and compatibility check</span></li>
+  <li class="sweksha-process-step"><span class="sweksha-process-number" aria-hidden="true">4</span><strong>Supply Terms</strong><span>Price, lead time and delivery</span></li>
 </ol>
+<p>Submit your details through the website enquiry form or WhatsApp. SWEKSHA reviews the part reference, specifications, machine compatibility and quantity. If a suitable sourcing option is available, availability, price, lead time and delivery terms are discussed. Proceed only after the product, seller, specifications, commercial terms and payment arrangements are independently confirmed.</p>
 <div class="note"><strong>Important:</strong> SWEKSHA coordinates sourcing and business enquiries. Product availability, compatibility, condition, ownership, authenticity, pricing, shipping and transaction terms are confirmed individually. SWEKSHA does not claim to manufacture machines or represent a machine OEM.</div>
 
 <h2>Technical reference guides</h2>
