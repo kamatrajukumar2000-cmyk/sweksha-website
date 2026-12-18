@@ -30,6 +30,12 @@ jobs:
           test "$(find assets/jewellery/collection-06 -maxdepth 1 -name 'design-*.jpeg' | wc -l)" -eq 99
           test -f assets/jewellery/collection-06/collection-06-model-hero.png
 
+      - name: Extract Collection 07 gallery assets
+        run: |
+          unzip -o assets/jewellery/collection-07/SWEKSHA-Collection-07-Designs.zip -d assets/jewellery/collection-07
+          test "$(find assets/jewellery/collection-07 -maxdepth 1 -name 'design-*.jpeg' | wc -l)" -eq 99
+          test -f assets/jewellery/collection-07/collection-07-model-hero.webp
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
