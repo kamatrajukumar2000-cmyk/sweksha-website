@@ -33,9 +33,11 @@
 <script src="/sweksha-aura.js?v=2" defer></script>
 <script>
 (function(){
-const files=[1,2,3,4,5].map(n=>'/assets/seed-photo-'+n+'.webp');
+// Add each verified, uploaded seed photo here as the collection grows.
+const files=['/assets/cvd-seed-samples.jpg'];
 const main=document.getElementById('seed-main'), thumbs=document.getElementById('seed-thumbs'), count=document.getElementById('seed-count');
 let current=0;
+if(files.length<2){document.querySelector('.seed-controls').hidden=true;thumbs.hidden=true;}
 function show(n){current=(n+files.length)%files.length;main.src=files[current];main.alt='CVD diamond seed photo '+(current+1);count.textContent=(current+1)+' / '+files.length;Array.from(thumbs.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));}
 const fallback='/assets/cvd-seed-samples.jpg'; main.addEventListener('error',()=>{if(main.getAttribute('src')!==fallback){main.src=fallback;thumbs.hidden=true;document.querySelector('.seed-controls').hidden=true;}});
 files.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show seed photo '+(i+1));const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';b.appendChild(img);b.addEventListener('click',()=>show(i));thumbs.appendChild(b);});
