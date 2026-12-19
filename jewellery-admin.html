@@ -7,6 +7,7 @@
 <section class="card" id="loginCard"><h1>Admin sign in</h1><p class="muted">Sign in with the authorised SWEKSHA admin account to import a collection ZIP. Only the authorised admin can publish designs.</p><form id="loginForm"><div class="field"><label for="email">Admin email</label><input id="email" type="email" value="kamatrajukumar2000@gmail.com" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn" id="loginBtn" type="submit">Sign in</button><p class="status" id="loginStatus" role="status"></p></form></section>
 <section class="card hidden" id="importCard"><h1>Import a Jewellery Collection</h1><p class="muted">Upload the SWEKSHA collection ZIP prepared from your PDF. It contains the product photos and a manifest. The importer uploads each photo to the existing public jewellery-media bucket and creates the collection and design records.</p><p class="note">Use a ZIP with manifest.json and individual WEBP files. Re-importing the same collection code updates its designs instead of creating duplicates. Public prices remain hidden; all designs are enquiry-only.</p>
 <form id="importForm"><div class="field"><label for="zipFile">Collection ZIP file</label><input id="zipFile" type="file" accept=".zip,application/zip" required></div><button class="btn" id="importBtn" type="submit">Upload & Publish Collection</button><div class="progress"><span id="progressBar"></span></div><p class="status" id="importStatus" role="status"></p></form>
+<section class="card"><h2>Jewellery Enquiries</h2><p>Saved buyer enquiries from the marketplace.</p><button class="btn" id="refreshInquiries" type="button">Refresh enquiries</button><div id="inquiryList" role="status"></div></section>
 <button class="btn" id="signOut" type="button">Sign out</button> <a href="/jewellery.html" style="margin-left:12px;color:#087f78;font-weight:800">View Jewellery Marketplace</a></section>
 </main>
 <script type="module">
@@ -25,4 +26,16 @@ const {error:collectionError}=await supabase.from("jewellery_collections").upser
 for(let i=0;i<rows.length;i+=50){const {error}=await supabase.from("jewellery_listings").upsert(rows.slice(i,i+50),{onConflict:"collection_design_id"});if(error)throw error;$("progressBar").style.width=(55+Math.round(Math.min(i+50,rows.length)/rows.length*45))+"%"}
 $("progressBar").style.width="100%";status("importStatus","Success! "+rows.length+" designs are now published in "+code+". The homepage collection strip and Jewellery Marketplace will display them automatically.","success");$("zipFile").value="";
 }catch(err){status("importStatus",err.message||"Import failed. Please try again.","error")}finally{btn.disabled=false}});
+
+async function loadInquiries(){
+ const root=$("inquiryList");root.textContent="Loading enquiries…";
+ const {data,error}=await supabase.from("jewellery_inquiries").select("id,listing_title,buyer_name,buyer_phone,buyer_email,requirement,status,created_at").order("created_at",{ascending:false}).limit(100);
+ root.replaceChildren();
+ if(error){root.textContent="Could not load enquiries: "+error.message;return}
+ if(!data?.length){root.textContent="No enquiries found.";return}
+ for(const row of data){const box=document.createElement("div");box.className="card";const title=document.createElement("strong");title.textContent=row.listing_title||"General jewellery enquiry";box.append(title);
+ for(const value of [row.buyer_name,row.buyer_phone,row.buyer_email,row.requirement,row.status,row.created_at]){if(!value)continue;const p=document.createElement("p");p.textContent=value;box.append(p)}root.append(box)}
+}
+$("refreshInquiries").addEventListener("click",loadInquiries);
+$("loginForm").addEventListener("submit",()=>{setTimeout(()=>{if(!$("importCard").classList.contains("hidden"))loadInquiries()},1200)});
 </script></body></html>
