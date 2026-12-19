@@ -93,7 +93,7 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
     .seed-intro{margin:0 0 34px;padding:34px 30px;border:1px solid #d7e7ed;border-radius:18px;background:linear-gradient(135deg,#f1f8fb 0%,#e8f7f4 100%);box-shadow:0 12px 30px #123b5d0b}
     .seed-intro .seed-kicker{color:#087f78;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
     .seed-intro h2{margin:8px 0 4px;color:#123b5d;font-size:clamp(25px,3vw,34px);line-height:1.2}
-    .seed-intro .seed-tagline{margin:0 0 12px;color:#087f78;font-weight:800}
+    .seed-intro .seed-tagline{margin:0 0 12px;color:#087f78;font-weight:800}.seed-intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.seed-intro-actions .btn{margin-top:0}.seed-intro-secondary{background:#fff;color:#123b5d;border:1px solid #b9cbd4}
     .seed-intro p{max-width:820px;color:#435b6e;margin:8px 0}
     .seed-intro ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;padding-left:20px;color:#29465b}
     .seed-intro .btn{margin-top:8px}
@@ -144,7 +144,7 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
     .seed-collection-section{margin:26px 0 30px;padding:clamp(16px,3vw,28px);border:1px solid #d8e7ec;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f4f9fb 58%,#edf7f5 100%);box-shadow:0 12px 30px #123b5d0b}
     .seed-collection-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:16px}.seed-collection-heading h3{margin:6px 0;color:#123b5d;font-size:clamp(24px,3vw,34px)}.seed-collection-heading p{margin:0;color:#526a7c;max-width:720px}.seed-collection-count{white-space:nowrap;padding:7px 12px;border:1px solid #cfe0e6;border-radius:30px;background:#fff;color:#087f78;font-size:12px;font-weight:850}
     .seed-collection-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0;padding:11px 13px;border:1px solid #e0eaee;border-radius:11px;background:#fff}.seed-collection-nav span{margin-right:5px;color:#607487;font-size:10px;font-weight:900;letter-spacing:1px}.seed-collection-nav a{display:grid;place-items:center;width:34px;height:30px;border:1px solid #d5e2e8;border-radius:7px;color:#123b5d;font-size:12px;font-weight:850}.seed-collection-nav a:hover{background:#123b5d;color:#fff}
-    .seed-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.seed-collection-card{min-width:0;overflow:hidden;border:1px solid #dce7ec;border-radius:15px;background:#fff;box-shadow:0 7px 22px #123b5d0b;transition:transform .2s ease,box-shadow .2s ease}.seed-collection-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #123b5d16}
+    .seed-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.seed-collection-card{min-width:0;overflow:hidden;border:1px solid #dce7ec;border-radius:15px;background:#fff;box-shadow:0 7px 22px #123b5d0b;transition:transform .2s ease,box-shadow .2s ease}.seed-collection-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #123b5d16}
     .seed-collection-photo{position:relative;display:block;width:100%;height:230px;padding:10px;border:0;background:linear-gradient(145deg,#fff,#edf5f8);cursor:zoom-in}.seed-collection-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;background:#fff}.seed-zoom-hint{position:absolute;right:16px;bottom:16px;padding:5px 9px;border-radius:20px;background:#102b43d9;color:#fff;font-size:10px;font-weight:800}
     .seed-collection-info{padding:13px 15px 15px}.seed-collection-number{color:#087f78;font-size:10px;font-weight:900;letter-spacing:1.3px}.seed-collection-info h4{margin:4px 0;color:#123b5d;font-size:17px}.seed-collection-info p{margin:0 0 12px;color:#607487;font-size:12px}.seed-collection-actions{display:flex;gap:8px;flex-wrap:wrap}.seed-collection-actions a,.seed-lightbox-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border-radius:7px;font-size:11px;font-weight:850}.seed-wa-link,.seed-lightbox-actions a:first-child{background:#087f78;color:#fff}.seed-form-link,.seed-lightbox-actions a:last-child{border:1px solid #b9cbd4;background:#fff;color:#123b5d}
     .seed-collection-lightbox[aria-hidden="true"]{display:none}.seed-collection-lightbox{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:20px;background:#061421ed}.seed-lightbox-content{width:min(1000px,100%);max-height:94vh;overflow:auto;padding:16px;border-radius:15px;background:#fff;text-align:center}.seed-lightbox-content img{display:block;width:100%;max-height:72vh;object-fit:contain;background:#f7fafb;border-radius:9px}.seed-lightbox-caption{padding:12px;color:#123b5d;font-size:15px;font-weight:850}.seed-lightbox-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.seed-lightbox-close{position:fixed;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#123b5d;font-size:28px;cursor:pointer}
@@ -158,16 +158,13 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
 <section class="hero"><div class="wrap"><span class="eyebrow">Natural &amp; Lab-Grown Diamond Enquiries</span><h1>SWEKSHA Natural &amp; Lab-Grown Diamond Trade</h1><p>Connect with buyers and sellers of Natural Polished Diamonds, CVD and other Lab-Grown Diamonds, Diamond Seeds, and Rough Diamonds. Submit your buying requirement or prepare a seller listing for review. Sweksha helps introduce business enquiries; transactions remain subject to verification and mutually agreed terms.</p></div></section>
 
 <section class="wrap seed-intro" id="sweksha-seed-intro" aria-labelledby="swekshaSeedTitle">
-  <span class="seed-kicker">CVD Diamond Seed Collection</span>
-  <h2 id="swekshaSeedTitle">SWEKSHA CVD Diamond Seeds</h2>
-  <p class="seed-tagline">Quality Seeds. Reliable Sourcing. Trusted Trade.</p>
-  <p>Explore CVD Diamond Seeds through SWEKSHA. We bring buyers and sellers together with a dedicated platform for seed enquiries, sourcing and diamond trade.</p>
-  <ul>
-    <li>Original CVD Diamond Seed Photos</li>
-    <li>Seed Size &amp; Thickness Enquiries</li>
-    <li>Buyer and Seller Connections</li>
-    <li>Direct Business Enquiries</li>
-  </ul>
+  <span class="seed-kicker">CVD Diamond Seeds · B2B Enquiries</span>
+  <h2 id="swekshaSeedTitle">Discover SWEKSHA CVD Seeds</h2>
+  <p>Explore original CVD diamond seed collections. Select a photo to view it in detail and enquire directly with SWEKSHA.</p>
+  <div class="seed-intro-actions">
+    <a class="btn" href="#seed-collections">Open Seed Marketplace</a>
+    <a class="btn seed-intro-secondary" href="#buyer">Submit Your Seed Enquiry</a>
+  </div>
 
   <section class="seed-collection-section" id="seed-collections" aria-labelledby="seedCollectionsTitle">
     <div class="seed-collection-heading">
