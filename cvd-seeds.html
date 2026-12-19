@@ -24,12 +24,55 @@
 <body>
 <header class="hero"><div class="wrap"><span class="eyebrow">SWEKSHA CVD · Product Collection</span><h1>CVD Diamond Seeds Collection</h1><p>Browse the seed plate collection and contact SWEKSHA to confirm current availability, specifications and pricing before purchase.</p><a class="back" href="/#home">← Back to SWEKSHA Homepage</a></div></header>
 <main class="wrap main">
+<section class="panel" id="seed-filter"><h2>Filter seed collection</h2>
+<p>Filter by confirmed product details. Contact us for specifications not yet listed.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+<label>Size <select id="filter-size"><option value="">All sizes</option><option value="unknown">Not specified</option></select></label>
+<label>Thickness <select id="filter-thickness"><option value="">All thicknesses</option><option value="unknown">Not specified</option></select></label>
+<button type="button" id="filter-reset">Clear filters</button></div>
+<p id="filter-result" role="status">1 collection entry</p></section>
+<script>
+(function(){
+const size=document.getElementById('filter-size'), thickness=document.getElementById('filter-thickness'), result=document.getElementById('filter-result');
+// Current sample has no verified dimensions. Add confirmed metadata when adding products.
+const metadata={size:'unknown',thickness:'unknown'};
+function apply(){const match=(!size.value||size.value===metadata.size)&&(!thickness.value||thickness.value===metadata.thickness);document.querySelector('article.product').style.display=match?'':'none';result.textContent=match?'1 collection entry':'No matching entries';}
+size.addEventListener('change',apply);thickness.addEventListener('change',apply);
+document.getElementById('filter-reset').addEventListener('click',()=>{size.value='';thickness.value='';apply();});
+})();
+</script>
 <article class="product">
 <div class="seed-gallery" aria-label="Seed photo gallery"><img id="seed-main" class="photo" src="/assets/cvd-seed-samples.jpg" width="900" height="650" alt="Diamond seed samples" loading="eager" decoding="async"><div class="seed-controls"><button type="button" id="seed-prev" aria-label="Previous photo">‹</button><span id="seed-count" aria-live="polite">1 / 5</span><button type="button" id="seed-next" aria-label="Next photo">›</button></div><div class="seed-thumbs" id="seed-thumbs"></div></div>
-<div class="product-copy"><span class="eyebrow" style="color:#087f73">Seed Product 01</span><h2>Diamond Seed Plates</h2><p>Interested in purchasing CVD diamond seeds? Send your requirement to SWEKSHA. We will confirm the available seed type, dimensions, thickness, surface condition, quantity and price before an order is finalized.</p><div class="tags"><span>Product enquiry</span><span>Specifications on request</span><span>Availability confirmation</span></div><div class="actions"><a class="primary" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20want%20to%20enquire%20about%20CVD%20diamond%20seed%20plates.%20Please%20share%20available%20sizes%2C%20thickness%2C%20specifications%20and%20price." target="_blank" rel="noopener">Enquire / Order on WhatsApp</a><a class="secondary" href="mailto:kamatrajukumar2000@gmail.com?subject=CVD%20Diamond%20Seed%20Enquiry">Email Enquiry</a></div></div>
+<div class="product-copy"><span class="eyebrow" style="color:#087f73">Seed Product 01</span><h2>Diamond Seed Plates</h2><p>Interested in purchasing CVD diamond seeds? Send your requirement to SWEKSHA. We will confirm the available seed type, dimensions, thickness, surface condition, quantity and price before an order is finalized.</p><div class="tags"><span>Product enquiry</span><span>Specifications on request</span><span>Availability confirmation</span></div><div class="actions"><a class="primary" href="#seed-enquiry">Buy / Sell Enquiry Form</a><a class="primary" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20want%20to%20enquire%20about%20CVD%20diamond%20seed%20plates.%20Please%20share%20available%20sizes%2C%20thickness%2C%20specifications%20and%20price." target="_blank" rel="noopener">Enquire / Order on WhatsApp</a><a class="secondary" href="mailto:kamatrajukumar2000@gmail.com?subject=CVD%20Diamond%20Seed%20Enquiry">Email Enquiry</a></div></div>
 </article>
 <section class="panel"><h2>What to include in your enquiry</h2><p>Please mention the required quantity and any known size, thickness, orientation or surface-finish requirements. If you are unsure about the specification, send your application details and ask us to confirm suitable available options.</p></section>
 <section class="panel"><h2>Product information and availability</h2><p>Product specifications and stock status are confirmed individually. The photograph is for product identification; exact material grade, crystal orientation, dimensions, tolerances and surface finish must be confirmed before purchase.</p><div class="notice"><strong>Important:</strong> No fixed price or technical specification is published until the actual stock and supplier details are verified. An enquiry does not reserve stock or confirm an order.</div></section>
+<section class="panel" id="seed-enquiry"><h2>Buy / Sell CVD Diamond Seeds</h2>
+<p>Send a buying requirement or offer seeds for sale. Our team will contact you to confirm details.</p>
+<form id="seed-enquiry-form" style="display:grid;gap:12px;margin-top:16px">
+<label>Enquiry type <select name="intent" required><option value="">Select Buy or Sell</option><option value="Buy">Buy seeds</option><option value="Sell">Sell seeds</option></select></label>
+<label>Full name <input name="name" required maxlength="120" autocomplete="name"></label>
+<label>Company <input name="company" maxlength="160" autocomplete="organization"></label>
+<label>WhatsApp number with country code <input name="phone" type="tel" required pattern="[+0-9() .-]{7,40}" autocomplete="tel"></label>
+<label>City <input name="city" maxlength="120" required></label>
+<label>Email (optional) <input name="email" type="email" maxlength="200" autocomplete="email"></label>
+<label>Seed size (mm, if known) <input name="size" placeholder="e.g. 10 x 10" maxlength="80"></label>
+<label>Thickness (micron, if known) <input name="thickness" maxlength="80"></label>
+<label>Quantity (if known) <input name="quantity" maxlength="80"></label>
+<label>Additional requirements / specifications <textarea name="details" rows="4" required maxlength="2500"></textarea></label>
+<button class="primary" type="submit" style="border:0;border-radius:9px;padding:13px;color:white;cursor:pointer">Submit enquiry</button>
+<p id="seed-form-status" role="status" aria-live="polite"></p>
+</form></section>
+<style>#seed-enquiry label{display:grid;gap:4px;font-weight:600;color:#123653}#seed-enquiry input,#seed-enquiry select,#seed-enquiry textarea{width:100%;font:inherit;border:1px solid #b8cbd5;border-radius:8px;padding:9px;background:white;color:#182333}#seed-enquiry button:disabled{opacity:.6}</style>
+<script>
+document.getElementById('seed-enquiry-form').addEventListener('submit',async function(e){
+e.preventDefault();const f=this, d=Object.fromEntries(new FormData(f)), b=f.querySelector('button'), status=document.getElementById('seed-form-status');
+b.disabled=true;status.textContent='Saving enquiry…';
+const record={name:d.name,email:d.email||null,whatsapp:d.phone,subject:'CVD seed '+d.intent+' enquiry',message:'Intent: '+d.intent+'\nCity: '+d.city+'\nSize: '+(d.size||'Not specified')+'\nThickness: '+(d.thickness||'Not specified')+'\nQuantity: '+(d.quantity||'Not specified')+'\nDetails: '+d.details,status:'new',department:'SWEKSHA Business Enquiries',service_category:'CVD Diamond Seeds',company:d.company||null,source_page:location.pathname,enquiry_type:'service'};
+try{const res=await fetch('https://xotqafgkubodqpirfpfb.supabase.co/rest/v1/enquiries',{method:'POST',headers:{apikey:'sb_publishable_BDsby1luWPSrviDTYNT83g_Y6eMqLpf','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(record)});if(!res.ok)throw Error('save failed');status.textContent='Your enquiry has been saved. SWEKSHA will contact you.';f.reset();if(window.dataLayer)window.dataLayer.push({event:'sweksha_seed_enquiry_saved'});}
+catch(err){status.textContent='Enquiry could not be saved. Please retry or use WhatsApp above.';}finally{b.disabled=false;}
+});
+</script>
 </main>
 <script src="/sweksha-aura.js?v=2" defer></script>
 <script>
