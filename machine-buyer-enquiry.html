@@ -50,18 +50,52 @@ form.addEventListener('submit',async function(event){
  event.preventDefault();status.textContent='';
  if(!form.reportValidity())return;
  if(!document.getElementById('consent').checked){status.textContent='Please confirm the consent checkbox.';return;}
- button.disabled=true;button.textContent='Submitting securely…';
  const value=id=>document.getElementById(id).value.trim();
  const payload={name:value('name'),phone:value('phone'),company:value('company'),location:value('location'),email:value('email'),business:value('business'),owns_machine:value('owns_machine'),machine_type:value('machine_type'),quantity:value('quantity'),budget:value('budget'),timeline:value('timeline'),details:value('details'),website:form.elements.website.value};
+ // Open the WhatsApp tab during the user gesture so browser popup blockers do not suppress it.
+ const whatsappTab=window.open('about:blank','_blank');
+ button.disabled=true;button.textContent='Submitting securely…';
  try{
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'Submission could not be completed. Please try again.');
-  form.reset();status.textContent='Thank you. Your buyer enquiry has been submitted successfully. SWEKSHA will review your details and contact you if the requirement is suitable. Reference: '+result.reference;
+  const reference=result.reference||'Pending reference';
+  const whatsappMessage=[
+   'NEW CVD / MPCVD MACHINE BUYER ENQUIRY',
+   'SWEKSHA FOUNDATION CLUB',
+   '',
+   'Reference: '+reference,
+   'Name: '+payload.name,
+   'Mobile / WhatsApp: '+payload.phone,
+   'Company: '+(payload.company||'Not provided'),
+   'Location: '+payload.location,
+   'Email: '+(payload.email||'Not provided'),
+   'Business type: '+payload.business,
+   'Currently owns machine: '+payload.owns_machine,
+   'Machine interest: '+payload.machine_type,
+   'Quantity: '+(payload.quantity||'Not provided'),
+   'Investment range: '+(payload.budget||'Not provided'),
+   'Purchase timeline: '+payload.timeline,
+   'Additional requirements: '+(payload.details||'Not provided')
+  ].join('\\n');
+  const whatsappUrl='https://wa.me/917827474249?text='+encodeURIComponent(whatsappMessage);
+  if(whatsappTab&&!whatsappTab.closed){whatsappTab.location.href=whatsappUrl;}
+  else{
+   const link=document.createElement('a');
+   link.href=whatsappUrl;link.target='_blank';link.rel='noopener';link.textContent='Open WhatsApp and send this enquiry';
+   link.style.cssText='display:inline-flex;margin-top:10px;padding:10px 14px;border-radius:8px;background:#19a66a;color:#fff;font-weight:800;text-decoration:none';
+   status.appendChild(document.createTextNode('Your enquiry is saved. Please open WhatsApp to send it: '));
+   status.appendChild(link);
+  }
+  form.reset();
+  status.insertBefore(document.createTextNode('Thank you. Your buyer enquiry has been saved successfully. Reference: '+reference+'. WhatsApp is ready with the enquiry details; tap Send in WhatsApp to deliver it.'),status.firstChild);
   status.style.color='#12675e';
- }catch(error){status.textContent=error.message||'Unable to submit right now. Please contact SWEKSHA on WhatsApp at +91 78274 74249.';status.style.color='#a12a2a';}
- finally{button.disabled=false;button.textContent='Submit Buyer Enquiry';}
-});
+ }catch(error){
+  if(whatsappTab&&!whatsappTab.closed)whatsappTab.close();
+  status.textContent=error.message||'Unable to submit right now. Please contact SWEKSHA on WhatsApp at +91 78274 74249.';
+  status.style.color='#a12a2a';
+ }finally{button.disabled=false;button.textContent='Submit Buyer Enquiry';}
+});;
 })();
 </script>
 </body></html>
