@@ -24,6 +24,23 @@
 <body>
 <header class="hero"><div class="wrap"><span class="eyebrow">SWEKSHA CVD · Product Collection</span><h1>CVD Diamond Seeds Collection</h1><p>Browse the seed plate collection and contact SWEKSHA to confirm current availability, specifications and pricing before purchase.</p><a class="back" href="/#home">← Back to SWEKSHA Homepage</a></div></header>
 <main class="wrap main">
+<section class="panel" id="seed-filter"><h2>Filter seed collection</h2>
+<p>Filter by confirmed product details. Contact us for specifications not yet listed.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+<label>Size <select id="filter-size"><option value="">All sizes</option><option value="unknown">Not specified</option></select></label>
+<label>Thickness <select id="filter-thickness"><option value="">All thicknesses</option><option value="unknown">Not specified</option></select></label>
+<button type="button" id="filter-reset">Clear filters</button></div>
+<p id="filter-result" role="status">1 collection entry</p></section>
+<script>
+(function(){
+const product=document.querySelector('article.product'), size=document.getElementById('filter-size'), thickness=document.getElementById('filter-thickness'), result=document.getElementById('filter-result');
+// Current sample has no verified dimensions. Add confirmed metadata when adding products.
+const metadata={size:'unknown',thickness:'unknown'};
+function apply(){const match=(!size.value||size.value===metadata.size)&&(!thickness.value||thickness.value===metadata.thickness);product.hidden=!match;result.textContent=match?'1 collection entry':'No matching entries';}
+size.addEventListener('change',apply);thickness.addEventListener('change',apply);
+document.getElementById('filter-reset').addEventListener('click',()=>{size.value='';thickness.value='';apply();});
+})();
+</script>
 <article class="product">
 <div class="seed-gallery" aria-label="Seed photo gallery"><img id="seed-main" class="photo" src="/assets/cvd-seed-samples.jpg" width="900" height="650" alt="Diamond seed samples" loading="eager" decoding="async"><div class="seed-controls"><button type="button" id="seed-prev" aria-label="Previous photo">‹</button><span id="seed-count" aria-live="polite">1 / 5</span><button type="button" id="seed-next" aria-label="Next photo">›</button></div><div class="seed-thumbs" id="seed-thumbs"></div></div>
 <div class="product-copy"><span class="eyebrow" style="color:#087f73">Seed Product 01</span><h2>Diamond Seed Plates</h2><p>Interested in purchasing CVD diamond seeds? Send your requirement to SWEKSHA. We will confirm the available seed type, dimensions, thickness, surface condition, quantity and price before an order is finalized.</p><div class="tags"><span>Product enquiry</span><span>Specifications on request</span><span>Availability confirmation</span></div><div class="actions"><a class="primary" href="#seed-enquiry">Buy / Sell Enquiry Form</a><a class="primary" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20want%20to%20enquire%20about%20CVD%20diamond%20seed%20plates.%20Please%20share%20available%20sizes%2C%20thickness%2C%20specifications%20and%20price." target="_blank" rel="noopener">Enquire / Order on WhatsApp</a><a class="secondary" href="mailto:kamatrajukumar2000@gmail.com?subject=CVD%20Diamond%20Seed%20Enquiry">Email Enquiry</a></div></div>
