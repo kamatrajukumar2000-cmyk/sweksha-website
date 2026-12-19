@@ -3111,5 +3111,94 @@ body.sweksha-enquiry-popup-open{overflow:hidden}
 
 
 
+
+<style id="sweksha-mobile-touch-carousels">
+/* Mobile: keep the jewellery marquee moving, while allowing finger-driven horizontal browsing. */
+@media(max-width:760px){
+  .sweksha-home-jewellery-viewport{
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+    scrollbar-width:none;overscroll-behavior-x:contain;
+  }
+  .sweksha-home-jewellery-viewport::-webkit-scrollbar{display:none}
+  .sweksha-home-jewellery-track{width:max-content!important}
+  .sweksha-home-jewellery.is-touch-browsing .sweksha-home-jewellery-track{
+    animation-play-state:paused!important;
+  }
+}
+/* Seed images use one shared auto/manual slide state on desktop and mobile. */
+.sweksha-seed-slideshow{touch-action:pan-y;cursor:grab}
+.sweksha-seed-slideshow:active{cursor:grabbing}
+.sweksha-seed-slideshow img{animation:none!important;opacity:0!important;transition:opacity .55s ease}
+.sweksha-seed-slideshow img.is-active{opacity:1!important;z-index:1}
+.sweksha-seed-slideshow:after{display:none!important;content:none!important}
+@media(prefers-reduced-motion:reduce){
+ .sweksha-seed-slideshow img{transition:none!important}
+}
+</style>
+<script id="sweksha-mobile-touch-carousel-behavior">
+(function(){
+ 'use strict';
+ // Jewellery strip: native touch scrolling pauses the continuous desktop-style marquee.
+ document.querySelectorAll('.sweksha-home-jewellery').forEach(function(section){
+   var viewport=section.querySelector('.sweksha-home-jewellery-viewport');
+   if(!viewport)return;
+   var resumeTimer;
+   function pause(){
+     section.classList.add('is-touch-browsing');
+     window.clearTimeout(resumeTimer);
+   }
+   function resume(){
+     window.clearTimeout(resumeTimer);
+     resumeTimer=window.setTimeout(function(){section.classList.remove('is-touch-browsing')},2200);
+   }
+   viewport.addEventListener('touchstart',pause,{passive:true});
+   viewport.addEventListener('touchmove',pause,{passive:true});
+   viewport.addEventListener('touchend',resume,{passive:true});
+   viewport.addEventListener('touchcancel',resume,{passive:true});
+ });
+ // Seed slideshow: autoplay plus left/right swipe; a normal tap still opens the marketplace.
+ document.querySelectorAll('.sweksha-seed-slideshow').forEach(function(slider){
+   var slides=Array.from(slider.querySelectorAll('img'));
+   if(slides.length<2)return;
+   var index=0,startX=0,startY=0,swiped=false,timer;
+   function show(next){
+     index=(next+slides.length)%slides.length;
+     slides.forEach(function(img,i){
+       img.classList.toggle('is-active',i===index);
+       img.setAttribute('aria-hidden',i===index?'false':'true');
+     });
+   }
+   function restart(){
+     window.clearInterval(timer);
+     timer=window.setInterval(function(){show(index+1)},5000);
+   }
+   slider.setAttribute('role','group');
+   slider.setAttribute('aria-roledescription','carousel');
+   slider.setAttribute('aria-label','SWEKSHA CVD diamond seed photos. Swipe left or right to browse; tap to open the marketplace.');
+   slides.forEach(function(img){img.draggable=false});
+   show(0);restart();
+   slider.addEventListener('pointerdown',function(event){
+     if(event.pointerType==='mouse'&&event.button!==0)return;
+     startX=event.clientX;startY=event.clientY;swiped=false;
+   },{passive:true});
+   slider.addEventListener('pointerup',function(event){
+     var dx=event.clientX-startX,dy=event.clientY-startY;
+     if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2){
+       swiped=true;show(index+(dx<0?1:-1));restart();
+       window.setTimeout(function(){swiped=false},450);
+     }
+   },{passive:true});
+   slider.addEventListener('click',function(event){
+     if(swiped){event.preventDefault();event.stopPropagation();swiped=false;}
+   },true);
+   slider.addEventListener('mouseenter',function(){window.clearInterval(timer)});
+   slider.addEventListener('mouseleave',restart);
+   slider.addEventListener('focusin',function(){window.clearInterval(timer)});
+   slider.addEventListener('focusout',restart);
+ });
+})();
+</script>
+
 </body>
 </html>
