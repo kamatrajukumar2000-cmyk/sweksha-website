@@ -188,7 +188,11 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
 @media(max-width:1050px){.seed-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.seed-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
-</head>
+<style>
+.seed-collection-photo{display:block!important;position:relative;overflow:hidden}
+.seed-collection-photo img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important;width:100%!important;height:100%!important}
+@media(max-width:650px){.seed-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.seed-collection-photo{height:160px!important}.seed-collection-actions a{width:100%;text-align:center}.seed-collection-info{min-width:0}}
+</style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Sweksha <span>Diamond Trading</span></a><nav class="site-nav-links" aria-label="Related SWEKSHA pages"><a href="index.html">Home</a><a href="machine-service-details.html">Machine Parts &amp; Components</a><a href="marketplace.html">Parts Marketplace</a><a href="machine-listing.html">Machine Buy / Sell</a><a href="supply-and-diamond-trade.html">All Supply &amp; Trade</a></nav></div></header>
 <section class="hero"><div class="wrap"><span class="eyebrow">Natural &amp; Lab-Grown Diamond Enquiries</span><h1>SWEKSHA Natural &amp; Lab-Grown Diamond Trade</h1><p>Connect with buyers and sellers of Natural Polished Diamonds, CVD and other Lab-Grown Diamonds, Diamond Seeds, and Rough Diamonds. Submit your buying requirement or prepare a seller listing for review. Sweksha helps introduce business enquiries; transactions remain subject to verification and mutually agreed terms.</p></div></section>
@@ -568,112 +572,62 @@ sellerForm.addEventListener('submit', async e => {
 </script>
   <script src="sweksha-aura.js?v=2" defer></script>
 
-<script id="sweksha-seed-marketplace-carousel">
-(() => {
-  const root=document.getElementById('seedMotionShowcase');
-  if(!root)return;
-  const slides=[...root.querySelectorAll('.seed-motion-slide')];
-  const dots=[...root.querySelectorAll('.seed-motion-dots button')];
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let active=0,timer=null;
-  function show(index){
-    active=(index+slides.length)%slides.length;
-    slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===active);slide.setAttribute('aria-hidden',i===active?'false':'true')});
-    dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===active);dot.setAttribute('aria-pressed',i===active?'true':'false')});
-  }
-  function stop(){if(timer){clearInterval(timer);timer=null}}
-  function start(){stop();if(!reduced)timer=setInterval(()=>show(active+1),4200)}
-  root.querySelector('.seed-motion-prev').addEventListener('click',()=>{show(active-1);start()});
-  root.querySelector('.seed-motion-next').addEventListener('click',()=>{show(active+1);start()});
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));
-  root.addEventLiconst image=document.getElementById('seedLightboxImage');
-  const caption=document.getElementById('seedLightboxCaption');
-  const wa=document.getElementById('seedLightboxWhatsApp');
-  const form=document.getElementById('seedLightboxForm');
-  let last=null;
-  function close(){root.setAttribute('aria-hidden','true');image.removeAttribute('src');if(last)last.focus();}
-  document.querySelectorAll('[data-seed-zoom]').forEach(button=>button.addEventListener('click',()=>{
-    last=button;const title=button.dataset.title;const src=button.dataset.image;
-    image.src=src;image.alt=title;caption.textContent=title;
-    wa.href='https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.');
-    form.dataset.seedEnquiry=title;form.href='#buyer';
-    root.setAttribute('aria-hidden','false');root.querySelector('.seed-lightbox-close').focus();
-  }));
-  root.querySelector('.seed-lightbox-close').addEventListener('click',close);
-  root.addEventListener('click',e=>{if(e.target===root)close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.getAttribute('aria-hidden')==='false')close();});
-  form.addEventListener('click',()=>{const select=document.getElementById('kind'),spec=document.getElementById('spec');if(select)select.value='Diamond Seed';if(spec)spec.value='Enquiry type: '+form.dataset.seedEnquiry+'\nRequired size: \nThickness: \nQuantity: ';});
-lue+'\\nLocation: '+$('sloc').value+'\\nSeller/company: '+$('sname').value+'\\nContact: '+$('scontact').value+'\\nPhoto: '+(photoUrl||'I will attach the photo in WhatsApp.');
-  const waUrl = 'https://wa.me/917827474249?text='+encodeURIComponent(message);
-  if (waTab) waTab.location.href = waUrl; else window.location.href = waUrl;
-  if (uploadError) {
-    sellerStatus.textContent = 'WhatsApp opened. Photo/database upload failed: '+uploadError.message+'. Please attach the photo in WhatsApp.';
-  } else if (dbError) {
-    sellerStatus.textContent = 'Photo uploaded, but database save failed: '+dbError.message+'. WhatsApp opened; please send the message.';
-  } else {
-    sellerStatus.textContent = 'Listing and photo submitted to database for admin review. WhatsApp opened; please send the message too.';
-    sellerForm.reset(); $('preview').style.display = 'none'; $('preview').removeAttribute('src');
-  }
-  button.disabled = false; button.textContent = 'Send Listing for Review';
-});
-})();
-</script>
-  <script src="sweksha-aura.js?v=2" defer></script>
-
-<script id="sweksha-seed-marketplace-carousel">
-(() => {
-  const root=document.getElementById('seedMotionShowcase');
-  if(!root)return;
-  const slides=[...root.querySelectorAll('.seed-motion-slide')];
-  const dots=[...root.querySelectorAll('.seed-motion-dots button')];
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let active=0,timer=null;
-  function show(index){
-    active=(index+slides.length)%slides.length;
-    slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===active);slide.setAttribute('aria-hidden',i===active?'false':'true')});
-    dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===active);dot.setAttribute('aria-pressed',i===active?'true':'false')});
-  }
-  function stop(){if(timer){clearInterval(timer);timer=null}}
-  function start(){stop();if(!reduced)timer=setInterval(()=>show(active+1),4200)}
-  root.querySelector('.seed-motion-prev').addEventListener('click',()=>{show(active-1);start()});
-  root.querySelector('.seed-motion-next').addEventListener('click',()=>{show(active+1);start()});
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));
-  root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
-  root.addEventListener('focusin',stop);root.addEventListener('focusout',start);
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
-  root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(active-1);start()}if(e.key==='ArrowRight'){show(active+1);start()}});
-  show(0);start();
-})();
-document.querySelectorAll('[data-seed-enquiry]').forEach(link=>{
-  link.addEventListener('click',()=>{
-    const select=document.getElementById('kind');
-    if(select){select.value='Diamond Seed';select.dispatchEvent(new Event('change',{bubbles:true}))}
-    const spec=document.getElementById('spec');
-    if(spec&&!spec.value)spec.value='Enquiry type: '+link.dataset.seedEnquiry+'\nRequired size: \nThickness: \nQuantity: ';
-  });
-});
-</script>
-
-
 <script id="sweksha-seed-collection-interactions">
 (() => {
   const root=document.getElementById('seedCollectionLightbox');
-  if(!root)return;
   const image=document.getElementById('seedLightboxImage');
   const caption=document.getElementById('seedLightboxCaption');
   const wa=document.getElementById('seedLightboxWhatsApp');
-  let last=null;
-  function close(){root.setAttribute('aria-hidden','true');image.removeAttribute('src');if(last)last.focus();}
-  document.querySelectorAll('[data-seed-zoom]').forEach(button=>button.addEventListener('click',()=>{
-    last=button;const title=button.dataset.title;const src=button.dataset.image;
-    image.src=src;image.alt=title;caption.textContent=title;
-    wa.href='https://wa.me/917827474249?text='+encodeURIComponent('Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.');
-    root.setAttribute('aria-hidden','false');root.querySelector('.seed-lightbox-close').focus();
-  }));
-  root.querySelector('.seed-lightbox-close').addEventListener('click',close);
+  const form=document.getElementById('seedLightboxForm');
+  const buyer=document.getElementById('buyerForm');
+  const kind=document.getElementById('kind');
+  const spec=document.getElementById('spec');
+  let last=null, selected=null;
+  function close(restore=true){root.setAttribute('aria-hidden','true');image.removeAttribute('src');if(restore&&last)last.focus();}
+  function choose(title,src){
+    selected={title,src};
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab==='buyer'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='buyer'));
+    kind.value='Diamond Seed';
+    spec.value='Selected: '+title+'\nPhoto: '+src+'\nRequired size: \nThickness: \nAdditional requirements: ';
+    let banner=document.getElementById('seedSelectedPreview');
+    if(!banner){banner=document.createElement('div');banner.id='seedSelectedPreview';banner.style.cssText='display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #d7e5eb;border-radius:10px;margin:12px 0';buyer.prepend(banner);}
+    banner.replaceChildren();
+    const img=document.createElement('img');img.src=src;img.alt=title;img.style.cssText='width:76px;height:76px;object-fit:contain;background:white';
+    const label=document.createElement('strong');label.textContent=title+' · Enquiry';
+    banner.append(img,label);banner.hidden=false;banner.style.display='flex';
+    close(false);
+    document.getElementById('buyer').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('bname').focus({preventScroll:true});
+  }
+  document.querySelectorAll('.seed-collection-card').forEach(card=>{
+    const zoom=card.querySelector('[data-seed-zoom]');
+    const img=card.querySelector('img');
+    const title=zoom.dataset.title,src=new URL(zoom.dataset.image,location.href).href;
+    img.loading='eager';img.decoding='async';
+    zoom.addEventListener('click',()=>{last=zoom;image.src=src;image.alt=title;caption.textContent=title;root.setAttribute('aria-hidden','false');root.querySelector('.seed-lightbox-close').focus();});
+    card.querySelectorAll('.seed-collection-actions a').forEach(link=>{
+      link.removeAttribute('target');link.href='#buyer';link.textContent='Enquire · Form + WhatsApp';
+      link.addEventListener('click',e=>{e.preventDefault();choose(title,src);});
+    });
+    const links=card.querySelectorAll('.seed-collection-actions a');
+    if(links.length>1)links[1].remove();
+  });
+  wa.removeAttribute('target');wa.href='#buyer';wa.textContent='Enquire · Form + WhatsApp';
+  form.remove();
+  wa.addEventListener('click',e=>{e.preventDefault();if(last)choose(last.dataset.title,new URL(last.dataset.image,location.href).href);});
+  root.querySelector('.seed-lightbox-close').addEventListener('click',()=>close());
   root.addEventListener('click',e=>{if(e.target===root)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.getAttribute('aria-hidden')==='false')close();});
-  form.addEventListener('click',()=>{const select=document.getElementById('kind'),spec=document.getElementById('spec');if(select)select.value='Diamond Seed';if(spec)spec.value='Enquiry type: '+form.dataset.seedEnquiry+'\nRequired size: \nThickness: \nQuantity: ';});
+  document.querySelectorAll('.seed-market-cards [data-seed-enquiry]').forEach(link=>{
+    if(link.getAttribute('href')==='#buyer')link.addEventListener('click',e=>{e.preventDefault();choose(link.dataset.seedEnquiry,'');});
+  });
+  kind.addEventListener('change',()=>{if(kind.value!=='Diamond Seed'){selected=null;const b=document.getElementById('seedSelectedPreview');if(b)b.style.display='none';}});
+  buyer.addEventListener('submit',()=>{
+    if(selected&&kind.value==='Diamond Seed'&&!spec.value.includes(selected.title)){
+      spec.value='Selected: '+selected.title+'\nPhoto: '+selected.src+'\n'+spec.value;
+    }
+  },true);
 })();
 </script>
 </body></html>
