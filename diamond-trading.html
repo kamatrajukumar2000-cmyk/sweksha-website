@@ -101,6 +101,37 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
   </style>
 
 
+ 
+  <style id="sweksha-seed-marketplace-motion">
+    .seed-motion-showcase{position:relative;display:flex;align-items:center;justify-content:center;height:340px;margin:24px 0 20px;padding:14px 56px 48px;border:1px solid #d5e5ec;border-radius:18px;background:radial-gradient(circle at 50% 45%,#fff 0,#f3f9fc 62%,#e9f5f5 100%);overflow:hidden;box-shadow:0 15px 36px #123b5d12}
+    .seed-motion-track{position:relative;width:100%;height:100%;max-width:650px}
+    .seed-motion-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(24px) scale(.97);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+    .seed-motion-slide.is-active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+    .seed-motion-slide img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;border:1px solid #e2ebef;border-radius:12px;padding:12px}
+    .seed-motion-control{position:absolute;z-index:2;top:45%;width:38px;height:38px;border:1px solid #c9dce4;border-radius:50%;background:#fff;color:#123b5d;font-size:18px;cursor:pointer;box-shadow:0 4px 14px #123b5d18}
+    .seed-motion-prev{left:12px}.seed-motion-next{right:12px}
+    .seed-motion-dots{position:absolute;bottom:35px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+    .seed-motion-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b9cbd4;cursor:pointer}
+    .seed-motion-dots button.is-active{width:25px;border-radius:99px;background:#087f78}
+    .seed-motion-caption{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3px;color:#526a7c}
+    .seed-market-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+    .seed-market-cards a{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:128px;padding:16px;border:1px solid #d9e7ec;border-radius:13px;background:#fff;box-shadow:0 7px 20px #123b5d09;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .seed-market-cards a:hover{transform:translateY(-4px);border-color:#82cfc4;box-shadow:0 13px 25px #123b5d16}
+    .seed-market-icon{color:#087f78;font-size:24px;line-height:1.2}.seed-market-cards strong{color:#123b5d;font-size:14px}.seed-market-cards small{color:#607487;font-size:12px;line-height:1.4}
+    .seed-tech-banner{display:flex;align-items:center;gap:24px;margin:22px 0;padding:22px 26px;border-radius:16px;overflow:hidden;background:linear-gradient(115deg,#071522,#123b58 60%,#0c625e);color:#fff}
+    .seed-tech-banner h3{margin:4px 0 6px;font-size:clamp(20px,2.5vw,28px);line-height:1.2}.seed-tech-banner p{margin:0 0 6px;color:#d5e8ed;font-size:14px}.seed-tech-banner small{color:#a9c4d0;font-size:10px}.seed-tech-kicker{color:#83e4d8;font-size:10px;font-weight:850;letter-spacing:1.5px}
+    .seed-tech-orbit{position:relative;flex:0 0 112px;height:112px;border:1px solid #70d8ca;border-radius:50%;box-shadow:0 0 35px #23c7b74d,inset 0 0 25px #23c7b733;animation:seedOrbit 12s linear infinite}
+    .seed-tech-orbit:before,.seed-tech-orbit:after{content:"";position:absolute;inset:15px;border:1px solid #77d9d0;border-radius:50%;transform:rotate(55deg) scaleX(.48)}
+    .seed-tech-orbit:after{transform:rotate(-55deg) scaleX(.48)}
+    .seed-tech-orbit span{position:absolute;inset:39px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8df0e3 25%,#168c91 68%,#0b344c);box-shadow:0 0 22px #75e8da}
+    .seed-tech-orbit i,.seed-tech-orbit b{position:absolute;width:7px;height:7px;border-radius:50%;background:#c7fff4;box-shadow:0 0 12px #8df0e3;top:10px;left:50%}
+    .seed-tech-orbit b{top:auto;left:auto;right:10px;bottom:25px}
+    @keyframes seedOrbit{to{transform:rotate(360deg)}}
+    @media(max-width:760px){.seed-market-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.seed-motion-showcase{height:270px;padding:12px 42px 48px}.seed-tech-banner{gap:14px;padding:18px}.seed-tech-orbit{flex-basis:82px;height:82px}.seed-tech-orbit span{inset:29px}}
+    @media(max-width:420px){.seed-market-cards{grid-template-columns:1fr 1fr}.seed-market-cards a{padding:12px;min-height:120px}.seed-tech-orbit{display:none}}
+    @media(prefers-reduced-motion:reduce){.seed-motion-slide{transition:none}.seed-tech-orbit{animation:none}.seed-market-cards a{transition:none}}
+  </style>
+
   <style id="sweksha-seed-photo-gallery-style">
     .seed-photo-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 18px}
     .seed-photo-gallery a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:150px;padding:8px;border:1px solid #d7e5eb;border-radius:12px;background:linear-gradient(145deg,#fff,#edf5f8);overflow:hidden}
@@ -125,14 +156,32 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
     <li>Direct Business Enquiries</li>
   </ul>
 
-  <div class="seed-photo-gallery" aria-label="Five original SWEKSHA CVD diamond seed photographs">
-    <a href="assets/seed-photos/seed-photo-1.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-1.webp" alt="SWEKSHA CVD diamond seed photo 1" loading="lazy" decoding="async"></a>
-    <a href="assets/seed-photos/seed-photo-2.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-2.webp" alt="SWEKSHA CVD diamond seed photo 2" loading="lazy" decoding="async"></a>
-    <a href="assets/seed-photos/seed-photo-3.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-3.webp" alt="SWEKSHA CVD diamond seed photo 3" loading="lazy" decoding="async"></a>
-    <a href="assets/seed-photos/seed-photo-4.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-4.webp" alt="SWEKSHA CVD diamond seed photo 4" loading="lazy" decoding="async"></a>
-    <a href="assets/seed-photos/seed-photo-5.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-5.webp" alt="SWEKSHA CVD diamond seed photo 5" loading="lazy" decoding="async"></a>
+  <div class="seed-motion-showcase" id="seedMotionShowcase" aria-label="Moving gallery of original SWEKSHA CVD diamond seed photographs">
+    <button class="seed-motion-control seed-motion-prev" type="button" aria-label="Previous seed photo">&#10094;</button>
+    <div class="seed-motion-track">
+      <a class="seed-motion-slide is-active" href="assets/seed-photos/seed-photo-1.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-1.webp" alt="Original SWEKSHA CVD diamond seed photograph 1" loading="lazy" decoding="async"></a>
+      <a class="seed-motion-slide" href="assets/seed-photos/seed-photo-2.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-2.webp" alt="Original SWEKSHA CVD diamond seed photograph 2" loading="lazy" decoding="async"></a>
+      <a class="seed-motion-slide" href="assets/seed-photos/seed-photo-3.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-3.webp" alt="Original SWEKSHA CVD diamond seed photograph 3" loading="lazy" decoding="async"></a>
+      <a class="seed-motion-slide" href="assets/seed-photos/seed-photo-4.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-4.webp" alt="Original SWEKSHA CVD diamond seed photograph 4" loading="lazy" decoding="async"></a>
+      <a class="seed-motion-slide" href="assets/seed-photos/seed-photo-5.webp" target="_blank" rel="noopener"><img src="assets/seed-photos/seed-photo-5.webp" alt="Original SWEKSHA CVD diamond seed photograph 5" loading="lazy" decoding="async"></a>
+    </div>
+    <button class="seed-motion-control seed-motion-next" type="button" aria-label="Next seed photo">&#10095;</button>
+    <div class="seed-motion-dots" role="group" aria-label="Choose seed photo">
+      <button class="is-active" type="button" aria-label="Show seed photo 1"></button><button type="button" aria-label="Show seed photo 2"></button><button type="button" aria-label="Show seed photo 3"></button><button type="button" aria-label="Show seed photo 4"></button><button type="button" aria-label="Show seed photo 5"></button>
+    </div>
+    <span class="seed-motion-caption">Original SWEKSHA seed photographs · Auto-moving gallery</span>
   </div>
-  <p><strong>Looking for CVD Diamond Seeds?</strong> Share your requirements with SWEKSHA and connect with the right source.</p>
+  <div class="seed-market-cards" aria-label="CVD seed marketplace enquiry categories">
+    <a href="#buyer" data-seed-enquiry="Size requirement"><span class="seed-market-icon">▦</span><strong>Seed Size Enquiry</strong><small>Share your required dimensions</small></a>
+    <a href="#buyer" data-seed-enquiry="Thickness requirement"><span class="seed-market-icon">◫</span><strong>Thickness Enquiry</strong><small>Tell us your preferred thickness</small></a>
+    <a href="#buyer" data-seed-enquiry="Sourcing requirement"><span class="seed-market-icon">◇</span><strong>Seed Sourcing</strong><small>Ask about sourcing and availability</small></a>
+    <a href="#seller" data-seed-enquiry="Seller listing"><span class="seed-market-icon">⇧</span><strong>Buyer &amp; Seller Connect</strong><small>Submit a seed listing for review</small></a>
+  </div>
+  <div class="seed-tech-banner" aria-label="Illustrative CVD diamond growth technology graphic">
+    <div class="seed-tech-orbit"><span></span><i></i><b></b></div>
+    <div><span class="seed-tech-kicker">CVD GROWTH TECHNOLOGY</span><h3>From Seed Selection to Diamond Growth</h3><p>Explore seed requirements and connect through SWEKSHA's dedicated CVD seed enquiry marketplace.</p><small>Illustrative technology artwork · Not a product photograph</small></div>
+  </div>
+  <p><strong>Looking for CVD Diamond Seeds?</strong> Share your required size, thickness and quantity with SWEKSHA.</p>
   <a class="btn" href="#buyer">Send Seed Enquiry</a>
 </section>
 
@@ -413,4 +462,39 @@ sellerForm.addEventListener('submit', async e => {
 })();
 </script>
   <script src="sweksha-aura.js?v=2" defer></script>
+
+<script id="sweksha-seed-marketplace-carousel">
+(() => {
+  const root=document.getElementById('seedMotionShowcase');
+  if(!root)return;
+  const slides=[...root.querySelectorAll('.seed-motion-slide')];
+  const dots=[...root.querySelectorAll('.seed-motion-dots button')];
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active=0,timer=null;
+  function show(index){
+    active=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===active);slide.setAttribute('aria-hidden',i===active?'false':'true')});
+    dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===active);dot.setAttribute('aria-pressed',i===active?'true':'false')});
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  function start(){stop();if(!reduced)timer=setInterval(()=>show(active+1),4200)}
+  root.querySelector('.seed-motion-prev').addEventListener('click',()=>{show(active-1);start()});
+  root.querySelector('.seed-motion-next').addEventListener('click',()=>{show(active+1);start()});
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));
+  root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
+  root.addEventListener('focusin',stop);root.addEventListener('focusout',start);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(active-1);start()}if(e.key==='ArrowRight'){show(active+1);start()}});
+  show(0);start();
+})();
+document.querySelectorAll('[data-seed-enquiry]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const select=document.getElementById('kind');
+    if(select){select.value='Diamond Seed';select.dispatchEvent(new Event('change',{bubbles:true}))}
+    const spec=document.getElementById('spec');
+    if(spec&&!spec.value)spec.value='Enquiry type: '+link.dataset.seedEnquiry+'\nRequired size: \nThickness: \nQuantity: ';
+  });
+});
+</script>
+
 </body></html>
