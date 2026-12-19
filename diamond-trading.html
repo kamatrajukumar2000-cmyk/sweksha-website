@@ -88,10 +88,38 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
       html body main { padding-top: 26px !important; }
     }
   </style>
+
+  <style id="sweksha-seed-intro-style">
+    .seed-intro{margin:0 0 34px;padding:34px 30px;border:1px solid #d7e7ed;border-radius:18px;background:linear-gradient(135deg,#f1f8fb 0%,#e8f7f4 100%);box-shadow:0 12px 30px #123b5d0b}
+    .seed-intro .seed-kicker{color:#087f78;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+    .seed-intro h2{margin:8px 0 4px;color:#123b5d;font-size:clamp(25px,3vw,34px);line-height:1.2}
+    .seed-intro .seed-tagline{margin:0 0 12px;color:#087f78;font-weight:800}
+    .seed-intro p{max-width:820px;color:#435b6e;margin:8px 0}
+    .seed-intro ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;padding-left:20px;color:#29465b}
+    .seed-intro .btn{margin-top:8px}
+    @media(max-width:600px){.seed-intro{padding:24px 18px}.seed-intro ul{grid-template-columns:1fr}}
+  </style>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Sweksha <span>Diamond Trading</span></a><nav class="site-nav-links" aria-label="Related SWEKSHA pages"><a href="index.html">Home</a><a href="machine-service-details.html">Machine Parts &amp; Components</a><a href="marketplace.html">Parts Marketplace</a><a href="machine-listing.html">Machine Buy / Sell</a><a href="supply-and-diamond-trade.html">All Supply &amp; Trade</a></nav></div></header>
 <section class="hero"><div class="wrap"><span class="eyebrow">Natural &amp; Lab-Grown Diamond Enquiries</span><h1>SWEKSHA Natural &amp; Lab-Grown Diamond Trade</h1><p>Connect with buyers and sellers of Natural Polished Diamonds, CVD and other Lab-Grown Diamonds, Diamond Seeds, and Rough Diamonds. Submit your buying requirement or prepare a seller listing for review. Sweksha helps introduce business enquiries; transactions remain subject to verification and mutually agreed terms.</p></div></section>
+
+<section class="wrap seed-intro" id="sweksha-seed-intro" aria-labelledby="swekshaSeedTitle">
+  <span class="seed-kicker">CVD Diamond Seed Collection</span>
+  <h2 id="swekshaSeedTitle">SWEKSHA CVD Diamond Seeds</h2>
+  <p class="seed-tagline">Quality Seeds. Reliable Sourcing. Trusted Trade.</p>
+  <p>Explore CVD Diamond Seeds through SWEKSHA. We bring buyers and sellers together with a dedicated platform for seed enquiries, sourcing and diamond trade.</p>
+  <ul>
+    <li>Original CVD Diamond Seed Photos</li>
+    <li>Seed Size &amp; Thickness Enquiries</li>
+    <li>Buyer and Seller Connections</li>
+    <li>Direct Business Enquiries</li>
+  </ul>
+  <p><strong>Looking for CVD Diamond Seeds?</strong> Share your requirements with SWEKSHA and connect with the right source.</p>
+  <a class="btn" href="#buyer">Send Seed Enquiry</a>
+</section>
+
 <main class="wrap">
 <div class="notice"><strong>Marketplace:</strong> Approved seller listings appear below. New seller submissions are reviewed by Sweksha before publication. Diamond authenticity, ownership and applicable legal requirements must be verified before any transaction.</div>
 <section class="listing-section" aria-labelledby="approvedTitle"><div class="listing-heading"><div><span class="eyebrow">Verified for marketplace display</span><h2 id="approvedTitle">Approved Diamond Listings</h2><p class="muted">Only seller listings approved by Sweksha are shown here.</p></div><button class="btn refresh-listings" id="refreshListings" type="button">Refresh Listings</button></div><div class="listing-filters" aria-label="Filter approved diamond listings"><div><label for="filterSearch">Search listings</label><input id="filterSearch" type="search" placeholder="Product, size, description…"></div><div><label for="filterCategory">Product category</label><select id="filterCategory"><option value="">All categories</option><option>Natural Polished Diamond</option><option>Lab-Grown Diamond (CVD)</option><option>Diamond Seed</option><option>Rough Diamond</option><option>Other Diamond Material</option></select></div><div><label for="filterType">Listing type</label><select id="filterType"><option value="">All listing types</option><option value="for_sale">For Sale</option><option value="looking_to_buy">Looking to Buy</option></select></div><div><label for="filterLocation">Location</label><select id="filterLocation"><option value="">All locations</option></select></div><div><label for="sortListings">Sort by</label><select id="sortListings"><option value="newest">Latest first</option><option value="oldest">Oldest first</option></select></div></div><p class="filter-result" id="filterResult" aria-live="polite"></p><p class="status" id="listingStatus" role="status" aria-live="polite">Loading approved listings…</p><div class="listing-grid" id="approvedListings"></div></section>
