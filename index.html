@@ -818,54 +818,49 @@ header .header-support-info{gap:3px 10px!important}
 
 <section class="sweksha-seed-collection" aria-labelledby="sweksha-seed-title">
   <style>
-    .sweksha-seed-collection{padding:42px 0 46px!important;background:linear-gradient(115deg,rgba(7,17,31,.97),rgba(16,37,58,.93)),url('/assets/cvd-seed-samples.jpg') center/cover no-repeat!important;border-bottom:1px solid #183b56}
+    .sweksha-seed-collection{padding:46px 0 50px!important;background:linear-gradient(120deg,#071522,#12334b 58%,#071522)!important;border-bottom:1px solid #183b56}
     .sweksha-seed-wrap{width:min(1120px,92%);margin:auto}
-    .sweksha-seed-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
-    .sweksha-seed-kicker{color:#65d9ce;font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-    .sweksha-seed-head h2{font-size:clamp(24px,3vw,34px);line-height:1.15;color:#fff;margin:5px 0}
-    .sweksha-seed-head p{color:#d2e0eb;margin:0;max-width:650px;font-size:14px}
-    .sweksha-seed-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:center;padding:16px;background:#fff;border:1px solid #dce7ed;border-radius:20px;box-shadow:0 12px 32px rgba(7,17,31,.08)}
-    .sweksha-seed-photo{display:block;background:#f3f7f9;border:1px solid #e2eaf0;border-radius:14px;overflow:hidden;min-width:0}
-    .sweksha-seed-photo img{display:block;width:100%;height:290px;object-fit:contain;background:#fff;padding:12px}
-    .sweksha-seed-copy h3{font-size:clamp(21px,2.4vw,28px);line-height:1.2;color:#123653;margin:7px 0 10px}
-    .sweksha-seed-copy p{color:#526474;font-size:14px;margin:0 0 13px}
-    .sweksha-seed-points{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 18px}
-    .sweksha-seed-points span{border:1px solid #cce8e3;background:#f0faf8;color:#12675e;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:750}
+    .sweksha-seed-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:26px;background:linear-gradient(135deg,#f7fbfd,#eaf5f5);border:1px solid #dce7ed;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.16)}
+    .sweksha-seed-copy{padding:10px 8px}
+    .sweksha-seed-kicker{color:#087f73;font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .sweksha-seed-copy h2{font-size:clamp(26px,3vw,37px);line-height:1.15;color:#123653;margin:8px 0 12px}
+    .sweksha-seed-copy p{color:#526474;font-size:15px;margin:0 0 14px}
+    .sweksha-seed-points{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 20px}
+    .sweksha-seed-points span{border:1px solid #cce8e3;background:#f0faf8;color:#12675e;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:750}
     .sweksha-seed-actions{display:flex;flex-wrap:wrap;gap:9px}
     .sweksha-seed-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:10px 15px;border-radius:9px;font-size:13px;font-weight:800}
     .sweksha-seed-primary{background:#087f73;color:#fff!important}
     .sweksha-seed-secondary{border:1px solid #b8d9d4;color:#087f73!important;background:#fff}
-    @media(max-width:680px){.sweksha-seed-head{display:block}.sweksha-seed-card{grid-template-columns:1fr;gap:15px;padding:12px}.sweksha-seed-photo img{height:235px}.sweksha-seed-copy{padding:3px 5px 7px}}
-    @media(prefers-reduced-motion:reduce){.sweksha-seed-collection *{scroll-behavior:auto!important;transition:none!important}}
+    .sweksha-seed-slideshow{position:relative;display:block;min-width:0;height:340px;overflow:hidden;border:1px solid #d7e5eb;border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(18,59,83,.12)}
+    .sweksha-seed-slideshow img{position:absolute;inset:0;width:100%;height:100%;padding:15px;object-fit:contain;background:#fff;opacity:0;animation:swekshaSeedFade 25s infinite}
+    .sweksha-seed-slideshow img:nth-child(1){animation-delay:0s}
+    .sweksha-seed-slideshow img:nth-child(2){animation-delay:5s}
+    .sweksha-seed-slideshow img:nth-child(3){animation-delay:10s}
+    .sweksha-seed-slideshow img:nth-child(4){animation-delay:15s}
+    .sweksha-seed-slideshow img:nth-child(5){animation-delay:20s}
+    @keyframes swekshaSeedFade{0%,4%{opacity:0}8%,23%{opacity:1}28%,100%{opacity:0}}
+    .sweksha-seed-slideshow:after{content:"View Seed Marketplace ↗";position:absolute;right:12px;bottom:12px;padding:8px 12px;border-radius:999px;background:rgba(7,17,31,.82);color:#fff;font-size:11px;font-weight:800}
+    @media(max-width:760px){.sweksha-seed-card{grid-template-columns:1fr;gap:18px;padding:15px}.sweksha-seed-slideshow{height:260px;grid-row:1}.sweksha-seed-copy{padding:2px 3px 5px}}
+    @media(prefers-reduced-motion:reduce){.sweksha-seed-slideshow img{animation:none;opacity:0}.sweksha-seed-slideshow img:first-child{opacity:1}}
   </style>
   <div class="sweksha-seed-wrap">
-    <div class="sweksha-seed-head">
-      <div><span class="sweksha-seed-kicker">SWEKSHA CVD · New Product Category</span><h2 id="sweksha-seed-title">CVD Diamond Seeds Collection</h2><p>Explore available diamond seed plates and send a direct enquiry to SWEKSHA for specifications, sizes, availability and pricing.</p></div>
-    </div>
     <article class="sweksha-seed-card">
-      <a class="sweksha-seed-photo" href="diamond-trading.html" aria-label="View CVD diamond seed collection details"><img src="/assets/seed-photos/seed-photo-1.webp" width="900" height="650" loading="lazy" decoding="async" alt="Original SWEKSHA CVD diamond seed photograph"></a>
       <div class="sweksha-seed-copy">
-        <span class="sweksha-seed-kicker">Seed Product · Enquiry Available</span>
-        <h3>Diamond Seed Plates</h3>
-        <p>Looking for CVD diamond seeds? Contact SWEKSHA to confirm the available material, dimensions, thickness, surface condition and price before ordering.</p>
-        <div class="sweksha-seed-points"><span>Product photographs</span><span>Specification confirmation</span><span>Availability enquiry</span></div>
-        <div class="sweksha-seed-actions"><a class="sweksha-seed-primary" href="diamond-trading.html">View Full Seed Collection</a><a class="sweksha-seed-secondary" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20diamond%20seed%20plates.%20Please%20share%20available%20specifications%20and%20price." target="_blank" rel="noopener">Enquire on WhatsApp</a></div>
+        <span class="sweksha-seed-kicker">SWEKSHA CVD · Seed Product Collection</span>
+        <h2 id="sweksha-seed-title">CVD Diamond Seeds Collection</h2>
+        <p>Explore original SWEKSHA CVD diamond seed photographs. Share your required size, thickness and quantity to enquire about sourcing and availability.</p>
+        <div class="sweksha-seed-points"><span>Original seed photographs</span><span>Size &amp; thickness enquiries</span><span>Buyer &amp; seller connections</span></div>
+        <div class="sweksha-seed-actions"><a class="sweksha-seed-primary" href="diamond-trading.html#sweksha-seed-intro">Open Seed Marketplace</a><a class="sweksha-seed-secondary" href="diamond-trading.html#buyer">Send Seed Enquiry</a></div>
       </div>
+      <a class="sweksha-seed-slideshow" href="diamond-trading.html#sweksha-seed-intro" aria-label="View original SWEKSHA CVD diamond seeds in the marketplace">
+        <img src="/assets/seed-photos/seed-photo-1.webp" alt="Original SWEKSHA CVD diamond seed photograph 1" loading="lazy" decoding="async">
+        <img src="/assets/seed-photos/seed-photo-2.webp" alt="Original SWEKSHA CVD diamond seed photograph 2" loading="lazy" decoding="async">
+        <img src="/assets/seed-photos/seed-photo-3.webp" alt="Original SWEKSHA CVD diamond seed photograph 3" loading="lazy" decoding="async">
+        <img src="/assets/seed-photos/seed-photo-4.webp" alt="Original SWEKSHA CVD diamond seed photograph 4" loading="lazy" decoding="async">
+        <img src="/assets/seed-photos/seed-photo-5.webp" alt="Original SWEKSHA CVD diamond seed photograph 5" loading="lazy" decoding="async">
+      </a>
     </article>
   </div>
-<style>
-.sweksha-seed-collection{padding:20px 0!important}
-.sweksha-seed-collection .sweksha-seed-head{margin-bottom:10px}
-.sweksha-seed-collection .sweksha-seed-head p,.sweksha-seed-collection .sweksha-seed-points{display:none}
-.sweksha-seed-collection .sweksha-seed-card{grid-template-columns:minmax(110px,200px) minmax(0,1fr);gap:16px;padding:12px;max-width:720px}
-.sweksha-seed-collection .sweksha-seed-photo img{height:140px;padding:6px;animation:swekshaSeedFloat 5s ease-in-out infinite}
-.sweksha-seed-collection .sweksha-seed-copy h3{font-size:20px;margin:4px 0}
-.sweksha-seed-collection .sweksha-seed-copy p{font-size:13px;margin:4px 0 8px}
-.sweksha-seed-collection .sweksha-seed-actions a{min-height:36px;padding:7px 12px}
-@keyframes swekshaSeedFloat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@media(max-width:480px){.sweksha-seed-collection .sweksha-seed-card{grid-template-columns:110px minmax(0,1fr);gap:9px;padding:8px}.sweksha-seed-collection .sweksha-seed-photo img{height:105px}.sweksha-seed-collection .sweksha-seed-copy p{display:none}.sweksha-seed-collection .sweksha-seed-secondary{display:none}}
-@media(prefers-reduced-motion:reduce){.sweksha-seed-collection .sweksha-seed-photo img{animation:none}}
-</style>
 </section>
 
 <section class="sweksha-parts-motion" aria-labelledby="parts-motion-title">
@@ -948,27 +943,45 @@ header .header-support-info{gap:3px 10px!important}
 
     
   <section id="sweksha-jewellery-marketplace" class="band" aria-labelledby="sweksha-jewellery-marketplace-title">
+  <style>
+    .sweksha-jewellery-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:28px;border:1px solid rgba(35,199,183,.28);border-radius:22px;background:linear-gradient(135deg,#07111f,#173d53);color:#fff;overflow:hidden}
+    .sweksha-jewellery-feature-copy{padding:12px 8px}
+    .sweksha-jewellery-feature-copy .feature-kicker{color:#8be7dc;font-size:12px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+    .sweksha-jewellery-feature-copy h3{margin:10px 0;color:#fff;font-size:clamp(25px,3vw,36px);line-height:1.15}
+    .sweksha-jewellery-feature-copy p{max-width:520px;color:#d3e0e9;font-size:15px}
+    .sweksha-jewellery-feature-copy .actions{margin-top:22px}
+    .sweksha-feature-slideshow{position:relative;display:block;min-width:0;height:350px;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:17px;background:#f5eadb;box-shadow:0 18px 45px rgba(0,0,0,.25)}
+    .sweksha-feature-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:swekshaFeatureFade 20s infinite}
+    .sweksha-feature-slideshow img:nth-child(1){animation-delay:0s}
+    .sweksha-feature-slideshow img:nth-child(2){animation-delay:5s}
+    .sweksha-feature-slideshow img:nth-child(3){animation-delay:10s}
+    .sweksha-feature-slideshow img:nth-child(4){animation-delay:15s}
+    @keyframes swekshaFeatureFade{0%,4%{opacity:0}8%,23%{opacity:1}28%,100%{opacity:0}}
+    .sweksha-feature-slideshow:after{content:"Explore Jewellery Designs ↗";position:absolute;right:12px;bottom:12px;padding:8px 12px;border-radius:999px;background:rgba(7,17,31,.78);color:#fff;font-size:11px;font-weight:800;letter-spacing:.2px}
+    @media(max-width:760px){.sweksha-jewellery-feature{grid-template-columns:1fr;gap:18px;padding:16px}.sweksha-feature-slideshow{height:260px;grid-row:1}.sweksha-jewellery-feature-copy{padding:2px 3px 6px}}
+    @media(prefers-reduced-motion:reduce){.sweksha-feature-slideshow img{animation:none;opacity:0}.sweksha-feature-slideshow img:first-child{opacity:1}}
+  </style>
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">SWEKSHA Business &amp; Services</span>
       <h2 id="sweksha-jewellery-marketplace-title">SWEKSHA Jewellery Marketplace</h2>
       <p>Explore curated jewellery collections, browse individual designs, and send an enquiry for the design you select.</p>
     </div>
-    <div class="sweksha-jewellery-business-card" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:24px;align-items:center;padding:22px;border:1px solid rgba(35,199,183,.35);border-radius:18px;background:linear-gradient(135deg,#07111f,#173d53);color:#fff">
-      <div>
-        <span style="display:inline-block;color:#8be7dc;font-size:12px;font-weight:850;letter-spacing:1px;text-transform:uppercase">Jewellery Collection · B2B Enquiries</span>
-        <h3 style="margin:8px 0;color:#fff;font-size:clamp(22px,3vw,30px)">Discover SWEKSHA Jewellery</h3>
-        <p style="color:#d3e0e9">Browse curated rings, earrings, pendants and more. Select a design to view details and enquire directly with SWEKSHA.</p>
+    <article class="sweksha-jewellery-feature">
+      <div class="sweksha-jewellery-feature-copy">
+        <span class="feature-kicker">Jewellery Collection · B2B Enquiries</span>
+        <h3>Discover SWEKSHA Jewellery</h3>
+        <p>Browse curated rings, earrings, pendants and more. Select a design to view details and enquire directly with SWEKSHA.</p>
         <div class="actions"><a class="btn btn-primary" href="jewellery.html#collection">Open Jewellery Marketplace</a><a class="btn btn-outline" href="jewellery.html#sell">List Your Jewellery</a></div>
       </div>
-      <a href="jewellery.html#collection" aria-label="Explore SWEKSHA diamond jewellery collection" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px">
-        <img src="https://images.pexels.com/photos/14466167/pexels-photo-14466167.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Diamond ring design" loading="lazy" decoding="async" style="width:100%;height:150px;object-fit:cover;border-radius:11px">
-        <img src="https://images.pexels.com/photos/5362404/pexels-photo-5362404.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Diamond necklace design" loading="lazy" decoding="async" style="width:100%;height:150px;object-fit:cover;border-radius:11px">
-        <img src="https://images.pexels.com/photos/19820886/pexels-photo-19820886.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Diamond jewellery set" loading="lazy" decoding="async" style="width:100%;height:150px;object-fit:cover;border-radius:11px">
+      <a class="sweksha-feature-slideshow" href="jewellery.html#collection" aria-label="View the SWEKSHA Jewellery Marketplace">
+        <img src="/assets/jewellery/campaign-model.webp" alt="SWEKSHA jewellery campaign model" loading="lazy" decoding="async">
+        <img src="https://images.pexels.com/photos/14466167/pexels-photo-14466167.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Diamond ring design" loading="lazy" decoding="async">
+        <img src="https://images.pexels.com/photos/5362404/pexels-photo-5362404.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Diamond necklace design" loading="lazy" decoding="async">
+        <img src="https://images.pexels.com/photos/19820886/pexels-photo-19820886.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Diamond jewellery set" loading="lazy" decoding="async">
       </a>
-    </div>
+    </article>
   </div>
-  <style>@media(max-width:760px){.sweksha-jewellery-business-card{grid-template-columns:1fr!important}.sweksha-jewellery-business-card img{height:118px!important}}</style>
 </section>
 
 <section id="business-categories" class="band" aria-labelledby="business-categories-title"><div class="container"><div class="section-head"><span class="eyebrow">SWEKSHA Business Categories</span><h2 id="business-categories-title">Complete Diamond Manufacturing Solutions</h2><p>Engineering · Installation · Technology · Production Support — an integrated CVD manufacturing solutions platform and industry support network.</p></div><div class="grid3">
