@@ -33,10 +33,10 @@
 <p id="filter-result" role="status">1 collection entry</p></section>
 <script>
 (function(){
-const product=document.querySelector('article.product'), size=document.getElementById('filter-size'), thickness=document.getElementById('filter-thickness'), result=document.getElementById('filter-result');
+const size=document.getElementById('filter-size'), thickness=document.getElementById('filter-thickness'), result=document.getElementById('filter-result');
 // Current sample has no verified dimensions. Add confirmed metadata when adding products.
 const metadata={size:'unknown',thickness:'unknown'};
-function apply(){const match=(!size.value||size.value===metadata.size)&&(!thickness.value||thickness.value===metadata.thickness);product.hidden=!match;result.textContent=match?'1 collection entry':'No matching entries';}
+function apply(){const match=(!size.value||size.value===metadata.size)&&(!thickness.value||thickness.value===metadata.thickness);document.querySelector('article.product').style.display=match?'':'none';result.textContent=match?'1 collection entry':'No matching entries';}
 size.addEventListener('change',apply);thickness.addEventListener('change',apply);
 document.getElementById('filter-reset').addEventListener('click',()=>{size.value='';thickness.value='';apply();});
 })();
