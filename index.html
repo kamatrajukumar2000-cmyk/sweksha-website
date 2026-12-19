@@ -944,22 +944,23 @@ header .header-support-info{gap:3px 10px!important}
     
   <section id="sweksha-jewellery-marketplace" class="band" aria-labelledby="sweksha-jewellery-marketplace-title">
   <style>
-    .sweksha-jewellery-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:28px;border:1px solid rgba(35,199,183,.28);border-radius:22px;background:linear-gradient(135deg,#07111f,#173d53);color:#fff;overflow:hidden}
-    .sweksha-jewellery-feature-copy{padding:12px 8px}
-    .sweksha-jewellery-feature-copy .feature-kicker{color:#8be7dc;font-size:12px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
-    .sweksha-jewellery-feature-copy h3{margin:10px 0;color:#fff;font-size:clamp(25px,3vw,36px);line-height:1.15}
-    .sweksha-jewellery-feature-copy p{max-width:520px;color:#d3e0e9;font-size:15px}
+    .sweksha-jewellery-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:28px;border:1px solid rgba(35,199,183,.32);border-radius:22px;background:linear-gradient(135deg,#07111f,#173d53);color:#fff;overflow:hidden}
+    .sweksha-jewellery-feature-copy{padding:12px 8px;color:#fff!important;opacity:1!important;visibility:visible!important}
+    .sweksha-jewellery-feature-copy .feature-kicker{display:inline-block;color:#8ff5e8!important;font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+    .sweksha-jewellery-feature-copy h3{margin:10px 0;color:#fff!important;font-size:clamp(27px,3.2vw,38px);font-weight:850;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.28)}
+    .sweksha-jewellery-feature-copy p{max-width:520px;color:#f0f6fb!important;font-size:16px;line-height:1.7;font-weight:500}
     .sweksha-jewellery-feature-copy .actions{margin-top:22px}
-    .sweksha-feature-slideshow{position:relative;display:block;min-width:0;height:350px;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:17px;background:#f5eadb;box-shadow:0 18px 45px rgba(0,0,0,.25)}
-    .sweksha-feature-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:swekshaFeatureFade 20s infinite}
-    .sweksha-feature-slideshow img:nth-child(1){animation-delay:0s}
-    .sweksha-feature-slideshow img:nth-child(2){animation-delay:5s}
-    .sweksha-feature-slideshow img:nth-child(3){animation-delay:10s}
-    .sweksha-feature-slideshow img:nth-child(4){animation-delay:15s}
-    @keyframes swekshaFeatureFade{0%,4%{opacity:0}8%,23%{opacity:1}28%,100%{opacity:0}}
-    .sweksha-feature-slideshow:after{content:"Explore Jewellery Designs ↗";position:absolute;right:12px;bottom:12px;padding:8px 12px;border-radius:999px;background:rgba(7,17,31,.78);color:#fff;font-size:11px;font-weight:800;letter-spacing:.2px}
-    @media(max-width:760px){.sweksha-jewellery-feature{grid-template-columns:1fr;gap:18px;padding:16px}.sweksha-feature-slideshow{height:260px;grid-row:1}.sweksha-jewellery-feature-copy{padding:2px 3px 6px}}
-    @media(prefers-reduced-motion:reduce){.sweksha-feature-slideshow img{animation:none;opacity:0}.sweksha-feature-slideshow img:first-child{opacity:1}}
+    .sweksha-jewellery-feature-copy .btn-outline{color:#fff!important;border-color:#d4e6ef!important;background:rgba(255,255,255,.06)}
+    .sweksha-feature-slideshow{position:relative;display:grid;min-width:0;height:350px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:9px;padding:10px;overflow:hidden;border:1px solid rgba(255,255,255,.25);border-radius:17px;background:#102b3d;box-shadow:0 18px 45px rgba(0,0,0,.25)}
+    .sweksha-feature-slideshow img{position:static;display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;opacity:1!important;visibility:visible!important;animation:none!important;border-radius:10px}
+    .sweksha-feature-slideshow img:first-child{grid-column:1;grid-row:1}
+    .sweksha-feature-slideshow img:nth-child(2){grid-column:2;grid-row:1}
+    .sweksha-feature-slideshow img:nth-child(3){grid-column:1;grid-row:2}
+    .sweksha-feature-slideshow img:nth-child(4){grid-column:2;grid-row:2}
+    .sweksha-feature-slideshow:hover img{filter:brightness(1.06)}
+    .sweksha-feature-slideshow:after{content:"Explore Jewellery Designs ↗";position:absolute;right:18px;bottom:18px;padding:8px 12px;border-radius:999px;background:rgba(7,17,31,.88);color:#fff;font-size:11px;font-weight:850;letter-spacing:.2px;box-shadow:0 3px 12px rgba(0,0,0,.28)}
+    @media(max-width:760px){.sweksha-jewellery-feature{grid-template-columns:1fr;gap:18px;padding:16px}.sweksha-feature-slideshow{height:270px;grid-row:1}.sweksha-jewellery-feature-copy{padding:2px 3px 6px}.sweksha-jewellery-feature-copy h3{font-size:29px}}
+    @media(prefers-reduced-motion:reduce){.sweksha-feature-slideshow img{animation:none!important;opacity:1!important}}
   </style>
   <div class="container">
     <div class="section-head">
