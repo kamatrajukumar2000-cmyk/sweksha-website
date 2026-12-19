@@ -595,7 +595,7 @@ sellerForm.addEventListener('submit', async e => {
     banner.replaceChildren();
     const img=document.createElement('img');img.src=src;img.alt=title;img.style.cssText='width:76px;height:76px;object-fit:contain;background:white';
     const label=document.createElement('strong');label.textContent=title+' · Enquiry';
-    banner.append(img,label);banner.hidden=false;banner.style.display='flex';
+    if(src)banner.append(img);banner.append(label);banner.hidden=false;banner.style.display='flex';
     close(false);
     document.getElementById('buyer').scrollIntoView({behavior:'smooth',block:'start'});
     document.getElementById('bname').focus({preventScroll:true});
