@@ -614,6 +614,13 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
 #collection-07 .collection07-hero-note{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:8px 12px;border:1px solid #c8ad7d;border-radius:30px;background:#fffaf0;color:#80612f;font-size:11px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}
 #collection-07 .collection07-model-button{display:block;width:100%;height:315px;padding:7px;border:1px solid rgba(176,143,92,.3);border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(30,43,57,.12);cursor:zoom-in}
 #collection-07 .collection07-model-button img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:10px}
+#collection-07 .collection07-seed-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.55fr);gap:20px;align-items:center;margin:20px 0;padding:18px;border:1px solid rgba(176,143,92,.28);border-radius:18px;background:linear-gradient(120deg,#fffdf8,#f2e8d7);box-shadow:0 8px 24px rgba(32,45,57,.06)}
+#collection-07 .collection07-seed-copy h3{font:500 clamp(22px,3vw,30px)/1.12 Georgia,serif;color:#172f43;margin:7px 0}
+#collection-07 .collection07-seed-copy p{color:#58697a;margin:0 0 10px}
+#collection-07 .collection07-seed-copy a{color:#087f78;font-size:13px;font-weight:850}
+#collection-07 .collection07-seed-feature button{display:block;width:100%;height:190px;padding:8px;border:1px solid rgba(176,143,92,.28);border-radius:13px;background:#fff;cursor:zoom-in}
+#collection-07 .collection07-seed-feature button img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:680px){#collection-07 .collection07-seed-feature{grid-template-columns:1fr;padding:13px}#collection-07 .collection07-seed-feature button{height:200px}}
 #collection-07 .collection07-tools{display:grid;grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,.8fr));gap:10px;margin:20px 0}
 #collection-07 .collection07-tools input,#collection-07 .collection07-tools select{width:100%;border:1px solid rgba(159,127,75,.3);border-radius:10px;background:rgba(255,255,255,.96);padding:11px 12px;color:var(--ink);outline:none}
 #collection-07 .collection07-tools input:focus,#collection-07 .collection07-tools select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b88a4818}
@@ -635,6 +642,11 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  <div class="collection07-hero">
   <div class="collection07-hero-copy"><span class="eyebrow">THE SWEKSHA SIGNATURE EDIT · 07</span><h3>Brilliance, Crafted to Be Remembered.</h3><p>A distinctive showcase of sculptural rose-gold details, brilliant stones and expressive forms. Discover the full design series and enquire about the pieces that speak to you.</p><span class="collection07-hero-note">99 curated designs · Full-size previews · Direct enquiries</span></div>
   <button class="collection07-model-button" type="button" id="collection07ModelOpen" aria-label="View the complete Collection 07 campaign photograph"><img src="/assets/jewellery/collection-07/collection-07-model-hero.webp" alt="SWEKSHA Collection 07 luxury jewellery campaign showcase" loading="eager" decoding="async"></button>
+ </div>
+
+ <div class="collection07-seed-feature" aria-label="Diamond seed plate showcase">
+  <div class="collection07-seed-copy"><span class="eyebrow">SWEKSHA CVD · DIAMOND MATERIAL</span><h3>Diamond Seed Plate Showcase</h3><p>A reference photograph of precision square diamond seed plates. Open the image for a closer view or visit the Seed Marketplace for sourcing enquiries.</p><a href="diamond-trading.html#sweksha-seed-intro">Explore the CVD Seed Marketplace →</a></div>
+  <button type="button" id="collection07SeedPhotoOpen" aria-label="Open full-size diamond seed plate photograph"><img src="/assets/seed-photos/seed-photo-6.webp?v=20261220" alt="Square diamond seed plates arranged on a white surface with precision tweezers" loading="lazy" decoding="async"></button>
  </div>
  <div class="collection07-tools">
   <input id="collection07Search" type="search" placeholder="Search Collection 07 designs…" aria-label="Search Collection 07">
@@ -660,6 +672,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   root.querySelectorAll('[data-c07]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c07),num=String(n).padStart(3,'0'),title='Collection 07 — Design '+num;openPreview('/assets/jewellery/collection-07/design-'+num+'.jpeg',title,'Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.')}));
  }
  document.getElementById('collection07ModelOpen').addEventListener('click',()=>openPreview(model,'SWEKSHA Collection 07 — Campaign Photograph','Hello SWEKSHA, I am enquiring about the campaign photograph in Collection 07. Please share the details.'));
+ document.getElementById('collection07SeedPhotoOpen').addEventListener('click',()=>openPreview('/assets/seed-photos/seed-photo-6.webp','SWEKSHA — Diamond Seed Plate Reference','Hello SWEKSHA, I am interested in the diamond seed plate reference photograph. Please share the details and availability.'));
  [search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));
  draw();status.textContent='All 99 Collection 07 designs are ready. Search, design-range filter, sorting, full-size image preview and WhatsApp enquiries are enabled.';
 })();
