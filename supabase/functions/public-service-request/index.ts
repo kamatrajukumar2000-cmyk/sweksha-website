@@ -39,8 +39,8 @@ Deno.serve(async (req: Request) => {
     const priority = String(body.priority ?? "normal").trim().slice(0, 30);
     const problemCategory = String(body.problem_category ?? "").trim().slice(0, 100);
     const machineStatus = String(body.machine_status ?? "").trim().slice(0, 80);
-    const sourcePage = trackingValue(body.source_page) || "service-operations.html";
     const trackingValue = (value: unknown) => String(value ?? "").replace(/[^a-zA-Z0-9._~:/?&=%+\-]/g, "").slice(0, 240);
+    const sourcePage = trackingValue(body.source_page) || "service-operations.html";
     const tracking = {
       gclid: trackingValue(body.gclid),
       gbraid: trackingValue(body.gbraid),
