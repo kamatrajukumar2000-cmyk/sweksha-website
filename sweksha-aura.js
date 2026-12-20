@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll("img").forEach(img=>{
   // Raju Kamat profile/award photographs are fixed display thumbnails, never zoomable.
   if(isRajuPhoto(img,img.closest("a"))){img.style.cursor="default";img.removeAttribute("title");return;}
-  if(img.closest("a, .core-team-avatar, .portrait, .about-photo-figure")||!isImageURL(img.currentSrc||img.src))return;
+  if(img.closest("a, [data-seed-zoom], .seed-collection-card, .seed-collection-lightbox, .core-team-avatar, .portrait, .about-photo-figure")||!isImageURL(img.currentSrc||img.src))return;
   img.style.cursor="default";
   img.setAttribute("title","Click to view full image");
   img.addEventListener("click",()=>window.open(viewerURL(img.currentSrc||img.src),"_blank","noopener"));
