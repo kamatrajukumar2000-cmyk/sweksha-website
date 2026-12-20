@@ -78,9 +78,18 @@ Deno.serve(async (req: Request) => {
       global: { headers: { Authorization: "Bearer " + token } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+    const [
+      { data: { user }, error: authError },
+      { data: claimsData, error: claimsError },
+    ] = await Promise.all([
+      supabase.auth.getUser(token),
+      supabase.auth.getClaims(token),
+    ]);
     if (authError || user?.email?.toLowerCase() !== "kamatrajukumar2000@gmail.com") {
       return respond({ error: "Administrator access required." }, 403);
+    }
+    if (claimsError || claimsData?.claims?.aal !== "aal2") {
+      return respond({ error: "Administrator two-factor verification required. Return to the Admin Dashboard and complete authenticator verification." }, 403);
     }
 
     const raw = Deno.env.get("GA4_SERVICE_ACCOUNT_JSON");
