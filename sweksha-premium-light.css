@@ -430,3 +430,58 @@ html body main .sweksha-parts-motion .motion-tag:before {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ABOUT / PARTS & DIAMOND TRADE — restore readable contrast on the light theme.
+   The profile card and expert panel were retaining white inline text on pale surfaces. */
+html body main #about .about-profile-card {
+  color:#243b4d !important;
+  background:linear-gradient(145deg,#ffffff 0%,#f5f9fc 100%) !important;
+  border:1px solid #cbd9e4 !important;
+}
+html body main #about .about-profile-card h2,
+html body main #about .about-profile-card h3,
+html body main #about .about-profile-card strong {
+  color:#123b5d !important;
+}
+html body main #about .about-profile-card p,
+html body main #about .about-profile-card span,
+html body main #about .about-profile-card li {
+  color:#40596d !important;
+}
+html body main #about .about-profile-card .about-profile-lead strong {
+  color:#173f5c !important;
+}
+html body main #about .about-profile-card .sweksha-process-expert {
+  background:linear-gradient(135deg,#fffdf7 0%,#f5ead2 100%) !important;
+  border:1px solid #d7bd83 !important;
+  box-shadow:0 8px 22px rgba(74,56,24,.08) !important;
+}
+html body main #about .about-profile-card .sweksha-process-expert strong {
+  color:#173d5b !important;
+}
+html body main #about .about-profile-card .sweksha-process-expert span {
+  color:#42596a !important;
+}
+html body main #about .about-profile-card .sweksha-process-expert span[style*="background:rgba(213,174,94"] {
+  color:#79551c !important;
+  background:#f3e4bf !important;
+}
+html body main #about .about-profile-card .sweksha-process-expert span[style*="border:1px solid rgba(229,199,127"] {
+  color:#654817 !important;
+  background:#fffaf0 !important;
+  border-color:#d8bd82 !important;
+}
+html body main #about .about-profile-card .about-profile-promise {
+  color:#29465c !important;
+  background:#edf4f8 !important;
+  border:1px solid #c8d9e4 !important;
+  border-radius:12px;
+  padding:16px 18px;
+}
+html body main #about .about-profile-card .about-profile-promise strong {
+  color:#123b5d !important;
+}
+html body main #about .about-profile-card .about-profile-promise span {
+  color:#40596d !important;
+}
