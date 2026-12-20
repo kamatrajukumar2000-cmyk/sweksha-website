@@ -147,9 +147,9 @@ footer{background:var(--navy);color:#c7d4e1;padding:28px 0;margin-top:45px}
     .seed-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.seed-collection-card{min-width:0;overflow:hidden;border:1px solid #dce7ec;border-radius:15px;background:#fff;box-shadow:0 7px 22px #123b5d0b;transition:transform .2s ease,box-shadow .2s ease}.seed-collection-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #123b5d16}
     .seed-collection-photo{position:relative;display:block;width:100%;height:230px;padding:10px;border:0;background:linear-gradient(145deg,#fff,#edf5f8);cursor:zoom-in}.seed-collection-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;background:#fff}.seed-zoom-hint{position:absolute;right:16px;bottom:16px;padding:5px 9px;border-radius:20px;background:#102b43d9;color:#fff;font-size:10px;font-weight:800}
     .seed-collection-info{padding:13px 15px 15px}.seed-collection-number{color:#087f78;font-size:10px;font-weight:900;letter-spacing:1.3px}.seed-collection-info h4{margin:4px 0;color:#123b5d;font-size:17px}.seed-collection-info p{margin:0 0 12px;color:#607487;font-size:12px}.seed-collection-actions{display:flex;gap:8px;flex-wrap:wrap}.seed-collection-actions a,.seed-lightbox-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border-radius:7px;font-size:11px;font-weight:850}.seed-wa-link,.seed-lightbox-actions a:first-child{background:#087f78;color:#fff}.seed-form-link,.seed-lightbox-actions a:last-child{border:1px solid #b9cbd4;background:#fff;color:#123b5d}
-    .seed-collection-lightbox[aria-hidden="true"]{display:none}.seed-collection-lightbox{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:16px;background:#081522e8}.seed-lightbox-content{width:min(950px,100%);max-height:92vh;overflow:auto;padding:18px;border-radius:15px;background:#fff;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto;column-gap:22px;row-gap:8px;text-align:left;align-items:center}.seed-lightbox-content img{grid-column:1;grid-row:1/3;display:block;width:100%;height:min(68vh,520px);min-height:300px;object-fit:contain;background:#fbfaf8;border-radius:9px}.seed-lightbox-caption{grid-column:2;grid-row:1;align-self:center;padding:8px;color:#123b5d;font-size:22px;line-height:1.3;font-weight:700}.seed-lightbox-actions{grid-column:2;grid-row:2;display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;padding:8px}.seed-lightbox-close{position:fixed;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#123b5d;font-size:28px;cursor:pointer}
+    .seed-collection-lightbox[aria-hidden="true"]{display:none}.seed-collection-lightbox{position:fixed;inset:0;z-index:1500;background:#081522e8;display:grid;place-items:center;padding:16px}.seed-lightbox-content{width:min(950px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:15px;padding:18px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.seed-lightbox-photo{min-height:300px;background:#fbfaf8;border-radius:10px;display:grid;place-items:center}.seed-lightbox-photo img{width:100%;max-height:68vh;object-fit:contain}.seed-lightbox-details{align-self:center;padding:8px}.seed-lightbox-caption{font-family:Georgia,serif;font-size:32px;font-weight:500;line-height:1.15;color:#123b5d;margin:8px 0}.seed-lightbox-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.seed-lightbox-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border-radius:7px;font-size:11px;font-weight:850}.seed-lightbox-actions a:first-child{background:#b58b45;color:#fff}.seed-lightbox-actions a:last-child{border:1px solid #b9cbd4;background:#fff;color:#123b5d}.seed-lightbox-close{position:fixed;right:16px;top:12px;width:42px;height:42px;border:0;border-radius:50%;font-size:25px;background:#fff;color:#123b5d;cursor:pointer}
     @media(max-width:850px){.seed-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seed-collection-photo{height:210px}}
-    @media(max-width:560px){.seed-collection-heading{display:block}.seed-collection-count{display:inline-block;margin-top:10px}.seed-collection-grid{grid-template-columns:1fr 1fr;gap:9px}.seed-collection-photo{height:155px;padding:6px}.seed-collection-info{padding:10px}.seed-collection-info h4{font-size:14px}.seed-collection-info p{font-size:10px}.seed-collection-actions{display:grid;grid-template-columns:1fr}.seed-collection-actions a{font-size:10px;padding:7px}.seed-collection-section{padding:12px}.seed-lightbox-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:12px;gap:8px}.seed-lightbox-content img{grid-column:1;grid-row:1;height:38vh;min-height:190px;max-height:38vh}.seed-lightbox-caption{grid-column:1;grid-row:2;padding:4px;font-size:18px}.seed-lightbox-actions{grid-column:1;grid-row:3;padding:4px}}
+    @media(max-width:680px){.seed-lightbox-content{grid-template-columns:1fr;padding:12px;gap:10px}.seed-lightbox-photo{min-height:210px}.seed-lightbox-photo img{max-height:38vh}.seed-lightbox-details{padding:4px}.seed-lightbox-caption{font-size:26px}}\n    @media(max-width:560px){.seed-collection-heading{display:block}.seed-collection-count{display:inline-block;margin-top:10px}.seed-collection-grid{grid-template-columns:1fr 1fr;gap:9px}.seed-collection-photo{height:155px;padding:6px}.seed-collection-info{padding:10px}.seed-collection-info h4{font-size:14px}.seed-collection-info p{font-size:10px}.seed-collection-actions{display:grid;grid-template-columns:1fr}.seed-collection-actions a{font-size:10px;padding:7px}.seed-collection-section{padding:12px}}
     @media(prefers-reduced-motion:reduce){.seed-collection-card{transition:none}}
   </style>
 <style id="seed-collection-premium">
@@ -192,7 +192,27 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
 .seed-collection-photo{display:block!important;position:relative;overflow:hidden}
 .seed-collection-photo img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important;width:100%!important;height:100%!important}
 @media(max-width:650px){.seed-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.seed-collection-photo{height:160px!important}.seed-collection-actions a{width:100%;text-align:center}.seed-collection-info{min-width:0}}
-</style></head>
+</style>
+<style id="seed-collection-jewellery-match">
+  /* Match the Jewellery gallery card design shown in the owner's reference screenshot. */
+  .seed-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+  .seed-collection-card{min-width:0;background:#fff;border:1px solid #e9e5dd;border-radius:12px;overflow:hidden;box-shadow:0 7px 22px #102b4309;transition:transform .2s ease,box-shadow .2s ease}
+  .seed-collection-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #102b4316}
+  .seed-collection-photo{display:block;width:100%;height:255px;padding:10px;border:0;background:#fbfaf8;cursor:zoom-in}
+  .seed-collection-photo img{display:block;width:100%;height:100%;object-fit:contain;background:transparent;border-radius:0}
+  .seed-zoom-hint{right:16px;bottom:16px;background:#102b43d9}
+  .seed-collection-info{padding:12px 14px 15px}
+  .seed-collection-number{display:none}
+  .seed-collection-info h4{font-family:Georgia,serif;font-size:17px;font-weight:500;line-height:1.25;margin:0;color:#123b5d}
+  .seed-collection-info p{font-size:12px;color:#607487;margin:3px 0 8px}
+  .seed-collection-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .seed-collection-actions a{display:inline-flex;align-items:center;min-height:0;padding:0;border:0!important;background:transparent!important;border-radius:0;font-size:12px;font-weight:750;color:#8b6b3c!important;text-decoration:none}
+  .seed-collection-actions a:hover{text-decoration:underline}
+  .seed-collection-actions .seed-form-link{font-size:10px;font-weight:600;color:#8b6b3c!important;opacity:.85}
+  @media(max-width:950px){.seed-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:680px){.seed-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.seed-collection-photo{height:180px;padding:7px}.seed-collection-info{padding:10px}.seed-collection-info h4{font-size:14px}.seed-collection-info p{font-size:10px}.seed-collection-actions{gap:8px}.seed-collection-actions a{font-size:10px}}
+</style>
+</head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Sweksha <span>Diamond Trading</span></a><nav class="site-nav-links" aria-label="Related SWEKSHA pages"><a href="index.html">Home</a><a href="machine-service-details.html">Machine Parts &amp; Components</a><a href="marketplace.html">Parts Marketplace</a><a href="machine-listing.html">Machine Buy / Sell</a><a href="supply-and-diamond-trade.html">All Supply &amp; Trade</a></nav></div></header>
 <section class="hero"><div class="wrap"><span class="eyebrow">Natural &amp; Lab-Grown Diamond Enquiries</span><h1>SWEKSHA Natural &amp; Lab-Grown Diamond Trade</h1><p>Connect with buyers and sellers of Natural Polished Diamonds, CVD and other Lab-Grown Diamonds, Diamond Seeds, and Rough Diamonds. Submit your buying requirement or prepare a seller listing for review. Sweksha helps introduce business enquiries; transactions remain subject to verification and mutually agreed terms.</p></div></section>
@@ -217,7 +237,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-1.webp" alt="Original SWEKSHA CVD Diamond Seed Collection 01" loading="lazy" decoding="async">
           
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 01</span><h4>Seed 01</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 01</span><h4>01 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2001.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 01">Form Enquiry</a>
@@ -229,7 +249,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-2.webp" alt="Original SWEKSHA CVD Diamond Seed Collection 02" loading="lazy" decoding="async">
           
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 02</span><h4>Seed 02</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 02</span><h4>02 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2002.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 02">Form Enquiry</a>
@@ -241,7 +261,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-3.webp" alt="Original SWEKSHA CVD Diamond Seed Collection 03" loading="lazy" decoding="async">
           
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 03</span><h4>Seed 03</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 03</span><h4>03 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2003.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 03">Form Enquiry</a>
@@ -253,7 +273,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-4.webp" alt="Original SWEKSHA CVD Diamond Seed Collection 04" loading="lazy" decoding="async">
           
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 04</span><h4>Seed 04</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 04</span><h4>04 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2004.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 04">Form Enquiry</a>
@@ -265,7 +285,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-5.webp" alt="Original SWEKSHA CVD Diamond Seed Collection 05" loading="lazy" decoding="async">
           
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 05</span><h4>Seed 05</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 05</span><h4>05 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2005.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 05">Form Enquiry</a>
@@ -277,7 +297,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-6.webp" alt="Original SWEKSHA CVD diamond seed plates arranged with precision tweezers — Seed Collection 06" loading="lazy" decoding="async">
           <span class="seed-zoom-hint">Tap to zoom</span>
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 06</span><h4>Seed 06</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 06</span><h4>06 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2006.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 06">Form Enquiry</a>
@@ -288,7 +308,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
         <button class="seed-collection-photo" type="button" data-seed-zoom data-image="assets/seed-photos/seed-photo-7.jpg" data-title="SWEKSHA CVD Seed Collection 07" aria-label="Zoom Collection 07 photo">
           <img src="assets/seed-photos/seed-photo-7.jpg" alt="Original SWEKSHA CVD diamond seed plate photograph — Seed Collection 07" loading="lazy" decoding="async">
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 07</span><h4>Seed 07</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 07</span><h4>07 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2007.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 07">Form Enquiry</a>
@@ -300,7 +320,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
           <img src="assets/seed-photos/seed-photo-8.jpg" alt="Seven CVD diamond seed plates arranged in a glass dish — Seed Collection 08" loading="lazy" decoding="async">
           <span class="seed-zoom-hint">Tap to zoom</span>
         </button>
-        <div class="seed-collection-info"><span class="seed-collection-number">SEED 08</span><h4>Seed 08</h4><p>Original seed photograph · Details on enquiry</p>
+        <div class="seed-collection-info"><span class="seed-collection-number">SEED 08</span><h4>08 · CVD Seed Collection</h4><p>Original seed photograph · Details on enquiry</p>
           <div class="seed-collection-actions">
             <a class="seed-wa-link" href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20CVD%20Seed%20Collection%2008.%20Please%20share%20the%20details%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
             <a class="seed-form-link" href="#buyer" data-seed-enquiry="CVD Seed Collection 08">Form Enquiry</a>
@@ -311,9 +331,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
   </section>
   <div class="seed-collection-lightbox" id="seedCollectionLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Zoomed CVD seed collection photo">
     <button type="button" class="seed-lightbox-close" aria-label="Close zoom view">&times;</button>
-    <div class="seed-lightbox-content"><img id="seedLightboxImage" alt="Zoomed SWEKSHA CVD seed collection"><div class="seed-lightbox-caption" id="seedLightboxCaption"></div>
-      <div class="seed-lightbox-actions"><a id="seedLightboxWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><a id="seedLightboxForm" href="#buyer">Form Enquiry</a></div>
-    </div>
+    <div class="seed-lightbox-content"><div class="seed-lightbox-photo"><img id="seedLightboxImage" alt="Selected SWEKSHA CVD seed collection"></div><div class="seed-lightbox-details"><span class="eyebrow">SWEKSHA CVD DIAMOND SEEDS</span><h2 class="seed-lightbox-caption" id="seedLightboxCaption"></h2><p>Contact SWEKSHA to request seed details and availability.</p><div class="seed-lightbox-actions"><a id="seedLightboxWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><a id="seedLightboxForm" href="#buyer">Form Enquiry</a></div></div></div>
   </div>
   <div class="seed-market-cards" aria-label="CVD seed marketplace enquiry categories">
     <a href="#buyer" data-seed-enquiry="Size requirement"><span class="seed-market-icon">▦</span><strong>Seed Size Enquiry</strong><small>Share your required dimensions</small></a>
