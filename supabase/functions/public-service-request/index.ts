@@ -37,6 +37,9 @@ Deno.serve(async (req: Request) => {
     const location = String(body.location ?? "").trim().slice(0, 180);
     const issue = String(body.issue ?? "").trim().slice(0, 3000);
     const priority = String(body.priority ?? "normal").trim().slice(0, 30);
+    const problemCategory = String(body.problem_category ?? "").trim().slice(0, 100);
+    const machineStatus = String(body.machine_status ?? "").trim().slice(0, 80);
+    const sourcePage = trackingValue(body.source_page) || "service-operations.html";
     const trackingValue = (value: unknown) => String(value ?? "").replace(/[^a-zA-Z0-9._~:/?&=%+\-]/g, "").slice(0, 240);
     const tracking = {
       gclid: trackingValue(body.gclid),
@@ -63,6 +66,8 @@ Deno.serve(async (req: Request) => {
       `Model: ${model || "Not provided"}`,
       `Serial number: ${serial || "Not provided"}`,
       `Plant location: ${location || "Not provided"}`,
+      `Problem category: ${problemCategory || "Not selected"}`,
+      `Machine status: ${machineStatus || "Not provided"}`,
       `Priority: ${priority}`,
       `Problem: ${issue}`,
       `Email: ${email || "Not provided"}`,
@@ -73,7 +78,7 @@ Deno.serve(async (req: Request) => {
       enquiry_type: "service",
       department: "CVD/MPCVD Machine Service",
       service_category: "Machine Service",
-      source_page: "service-operations.html",
+      source_page: sourcePage,
       name,
       company: company || null,
       email: email || null,
