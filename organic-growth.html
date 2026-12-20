@@ -100,7 +100,7 @@ function render(){
 }
 $('load').addEventListener('click',load);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('logout').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});$('app').classList.add('hidden');$('login').classList.remove('hidden');$('status').textContent='Signed out.'});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});report=null;$('app').classList.add('hidden');$('accessGate').classList.remove('hidden');$('accessStatus').textContent='You are signed out. Open the Admin Dashboard to sign in again.';});
 db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){report=null;$('app').classList.add('hidden');$('accessGate').classList.remove('hidden');$('accessStatus').textContent='You are signed out. Open the Admin Dashboard to sign in again.';}});
 setDefaultDates();showSession();
 })();
