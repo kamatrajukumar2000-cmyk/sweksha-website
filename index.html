@@ -70,6 +70,10 @@
     .header-quick-actions>a{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid rgba(35,199,183,.45);border-radius:8px;color:#e7f2fa;font-size:13px;font-weight:750;line-height:1.25;white-space:nowrap;background:rgba(255,255,255,.045)}
     .header-quick-actions>a:hover{border-color:var(--accent);color:var(--accent);background:rgba(35,199,183,.09)}
     .header-quick-actions .nav-action-menu>summary{display:inline-flex;align-items:center}
+    /* Keep Jobs & Careers and Request & Support together at the right edge on desktop and phones. */
+    .header-career-support-pair{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;white-space:nowrap}
+    .header-career-support-pair>a{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid rgba(35,199,183,.45);border-radius:8px;color:#e7f2fa;font-size:13px;font-weight:750;line-height:1.25;white-space:nowrap;background:rgba(255,255,255,.045)}
+    .header-career-support-pair>a:hover{border-color:var(--accent);color:var(--accent);background:rgba(35,199,183,.09)}
     @media(max-width:1100px){
       .header-intro{min-height:0}
       .header-info{max-width:100%}
@@ -79,6 +83,8 @@
       .header-quick-actions{gap:6px}
       .header-quick-actions>a{padding:7px 9px;font-size:11px}
       .header-quick-actions .nav-action-menu>summary{padding:7px 9px;font-size:11px}
+      .header-career-support-pair{gap:6px}
+      .header-career-support-pair>a{padding:7px 9px;font-size:11px}
     }
     .header-support-info{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;column-gap:18px;row-gap:0;width:auto;flex:0 1 auto;text-align:right;white-space:nowrap}
     .header-support{color:#b9cbd9;font-size:clamp(10px,1vw,12px);font-weight:700;line-height:1.3}
@@ -718,10 +724,10 @@ header .header-support-info{gap:3px 10px!important}
           <a href="#home">Home</a>
           <a href="#machine-market">Machine Buy &amp; Sell</a>
           <a href="supply-and-diamond-trade.html" aria-label="All-in-One Supply and Diamond Trade">Supply &amp; Trade</a>
-          <a href="jobs.html" aria-label="Diamond Industry Jobs and Careers">Jobs &amp; Careers</a>
-          
-          <details class="nav-action-menu">
-            <summary aria-label="Open Request and Support menu">Request &amp; Support</summary>
+          <div class="header-career-support-pair" aria-label="Jobs and support shortcuts">
+            <a href="jobs.html" aria-label="Diamond Industry Jobs and Careers">Jobs &amp; Careers</a>
+            <details class="nav-action-menu">
+              <summary aria-label="Open Request and Support menu">Request &amp; Support</summary>
             <div class="nav-action-dropdown">
               <a href="#business-categories">Solutions</a>
               <a href="#industry-network">Industry Network</a>
@@ -743,7 +749,8 @@ header .header-support-info{gap:3px 10px!important}
               <a href="#contact">Contact</a>
               <a href="ai-business-manager.html" aria-label="Open the private SWEKSHA Admin Dashboard and staff login">Admin Dashboard · Staff Login</a>
             </div>
-          </details>
+            </details>
+          </div>
         </div>
       </div>
     </div>
