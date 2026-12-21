@@ -97,3 +97,48 @@ paint(lastX,lastY);
   if(card)card.classList.add("sx-card-hover");
  });
 })();
+
+
+/* SWEKSHA floating WhatsApp contact button — shared public-page component. */
+(()=>{"use strict";
+ if(document.getElementById("sweksha-floating-whatsapp"))return;
+ const style=document.createElement("style");
+ style.id="sweksha-floating-whatsapp-style";
+ style.textContent=`
+ #sweksha-floating-whatsapp{
+  position:fixed;right:22px;bottom:24px;z-index:10040;
+  width:60px;height:60px;display:grid;place-items:center;
+  border-radius:50%;background:#25D366;color:#fff;
+  border:2px solid rgba(255,255,255,.96);
+  box-shadow:0 7px 24px rgba(0,0,0,.25),0 0 0 1px rgba(37,211,102,.18);
+  text-decoration:none;transition:transform .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+ }
+ #sweksha-floating-whatsapp:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+ #sweksha-floating-whatsapp:focus-visible{outline:3px solid #07111f;outline-offset:4px}
+ #sweksha-floating-whatsapp svg{width:32px;height:32px;display:block;fill:currentColor}
+ #sweksha-floating-whatsapp .sweksha-wa-label{
+  position:absolute;right:70px;white-space:nowrap;padding:7px 11px;
+  border-radius:8px;background:#07111f;color:#fff;font:700 12px/1.2 Arial,sans-serif;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;
+  transform:translateX(5px);transition:opacity .18s ease,transform .18s ease;
+ }
+ #sweksha-floating-whatsapp:hover .sweksha-wa-label,
+ #sweksha-floating-whatsapp:focus-visible .sweksha-wa-label{opacity:1;transform:translateX(0)}
+ @media(max-width:600px){
+  #sweksha-floating-whatsapp{right:16px;bottom:18px;width:56px;height:56px}
+  #sweksha-floating-whatsapp svg{width:30px;height:30px}
+  #sweksha-floating-whatsapp .sweksha-wa-label{display:none}
+ }
+ @media(prefers-reduced-motion:reduce){#sweksha-floating-whatsapp,#sweksha-floating-whatsapp .sweksha-wa-label{transition:none}}
+ `;
+ document.head.appendChild(style);
+ const link=document.createElement("a");
+ link.id="sweksha-floating-whatsapp";
+ link.href="https://wa.me/917827474249?text="+encodeURIComponent("Hello SWEKSHA, I need assistance with CVD / MPCVD machine service or a business enquiry.");
+ link.target="_blank";link.rel="noopener noreferrer";
+ link.setAttribute("aria-label","Chat with SWEKSHA on WhatsApp");
+ link.setAttribute("title","Chat with SWEKSHA on WhatsApp");
+ link.innerHTML='<span class="sweksha-wa-label" aria-hidden="true">Chat on WhatsApp</span><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3C8.86 3 3.04 8.78 3.04 15.9c0 2.27.6 4.49 1.75 6.45L3 29l6.86-1.79a13.1 13.1 0 0 0 6.16 1.55h.01c7.15 0 12.97-5.79 12.97-12.9A12.8 12.8 0 0 0 25.2 6.7 12.9 12.9 0 0 0 16.02 3Zm0 23.56h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.07 1.06 1.09-3.94-.25-.4a10.65 10.65 0 0 1-1.64-5.67c0-5.9 4.82-10.7 10.68-10.7 2.84 0 5.52 1.11 7.53 3.12a10.58 10.58 0 0 1 3.12 7.55c0 5.9-4.81 10.69-10.66 10.69Zm5.86-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.28 3.46 5.52 4.85.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/></svg>';
+ document.body.appendChild(link);
+})();
