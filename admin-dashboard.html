@@ -42,7 +42,15 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="organic-growth.html">Organic Growth · Search Console</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a><a href="sales-operations.html">Sales Operations · CVD/MPCVD Leads</a><a href="service-desk.html">Service Desk · Inspections & Quotations</a><a href="service-job-cards.html">Service Job Cards · Technician &amp; Repair Tracking</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="organic-growth.html">Organic Growth · Search Console</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a><a href="sales-operations.html">Sales Operations · CVD/MPCVD Leads</a><a href="service-desk.html">Service Desk · Inspections & Quotations</a><a href="service-job-cards.html">Service Job Cards · Technician &amp; Repair Tracking</a><a href="#jobsHiringAdmin">Jobs &amp; Careers · Admin</a></div>
+
+<section class="card" id="jobsHiringAdmin" aria-labelledby="jobsHiringAdminTitle">
+ <div class="row" style="justify-content:space-between"><div><h2 id="jobsHiringAdminTitle">Jobs &amp; Careers · Hiring Dashboard</h2><p class="muted">Manage employer vacancy submissions and candidate applications here using the same secure administrator session. Existing job records and the public Jobs &amp; Careers page remain unchanged.</p></div><button id="refreshJobsHiring" type="button">Refresh Jobs Records</button></div>
+ <div class="stats"><div class="stat"><span class="muted">Employer Vacancies</span><strong id="jobsVacancyCount">—</strong></div><div class="stat"><span class="muted">Candidate Applications</span><strong id="jobsApplicationCount">—</strong></div></div>
+ <div class="tabs" id="jobsHiringTabs"><button class="active" data-jobs-kind="vacancies" type="button">Employer Vacancies</button><button data-jobs-kind="applications" type="button">Job Seeker Profiles</button></div>
+ <p id="jobsHiringStatus" class="muted" role="status" aria-live="polite">Sign in to load job vacancies and candidate applications.</p>
+ <div id="jobsHiringRecords" aria-live="polite"></div>
+</section>
 
 <section class="card" id="operationsOverview" aria-labelledby="operationsOverviewTitle">
 <h2 id="operationsOverviewTitle">SWEKSHA · All Reports & Customer Overview</h2>
@@ -380,7 +388,7 @@ async function openAdminDashboard(user){
  $('mfaGate').classList.add('hidden');$('login').classList.add('hidden');$('app').classList.remove('hidden');
  $('who').textContent='Signed in as '+user.email;
  if(!googleSheetConfigured){configureGoogleSheet();googleSheetConfigured=true;}
- await load();await loadCoreProfiles();await loadOutreach();await loadRnd();
+ await load();await loadJobsHiring();await loadCoreProfiles();await loadOutreach();await loadRnd();
  await loadContactButtonAnalytics();await loadDailyAnalyticsHistory();await loadOperationsOverview();await loadDailyGrowthTargets();
  startLiveActivityPolling();startServerSecurityPolling();loadGa4Realtime();
  if(ga4RealtimeTimer)clearInterval(ga4RealtimeTimer);
@@ -444,6 +452,56 @@ async function signIn(){
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
+let jobsHiringKind='vacancies',jobsHiringRows=[];
+async function loadJobsHiring(){
+ if(!db)return;
+ const status=$('jobsHiringStatus'),list=$('jobsHiringRecords');
+ status.textContent='Loading Jobs & Careers records…';
+ try{
+  const [vacancies,applications]=await Promise.all([
+   db.from('job_vacancies').select('id',{count:'exact',head:true}),
+   db.from('job_applications').select('id',{count:'exact',head:true})
+  ]);
+  if(vacancies.error)throw new Error('job_vacancies: '+vacancies.error.message);
+  if(applications.error)throw new Error('job_applications: '+applications.error.message);
+  $('jobsVacancyCount').textContent=Number(vacancies.count||0).toLocaleString('en-IN');
+  $('jobsApplicationCount').textContent=Number(applications.count||0).toLocaleString('en-IN');
+  const table=jobsHiringKind==='vacancies'?'job_vacancies':'job_applications';
+  const {data,error}=await db.from(table).select('*').order('created_at',{ascending:false}).limit(500);
+  if(error)throw new Error(table+': '+error.message);
+  jobsHiringRows=data||[];
+  status.textContent=jobsHiringRows.length+' '+(jobsHiringKind==='vacancies'?'vacancy submission(s)':'candidate application(s)')+' loaded · latest 500 records.';
+  renderJobsHiring();
+ }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
+  status.textContent='Jobs & Careers records could not load: '+(e.message||'Check administrator table permissions and jobs_hiring_compatibility.sql.');
+  list.innerHTML='<p class="muted">No records are changed. Please check the jobs table access policy.</p>';
+ }
+}
+function renderJobsHiring(){
+ const list=$('jobsHiringRecords');
+ if(!jobsHiringRows.length){list.innerHTML='<p class="muted">No '+(jobsHiringKind==='vacancies'?'vacancy submissions':'candidate applications')+' found yet.</p>';return}
+ list.innerHTML=jobsHiringRows.map(r=>{
+  const vacancy=jobsHiringKind==='vacancies';
+  const statuses=vacancy?['pending','approved','rejected','filled','archived']:['pending','reviewed','shortlisted','closed','rejected'];
+  const heading=vacancy?(r.job_title||'Untitled vacancy'):(r.full_name||'Candidate application');
+  const details=vacancy
+   ?'<p><strong>Company:</strong> '+esc(r.company_name||'—')+' · <strong>Location:</strong> '+esc(r.location||r.work_location||'—')+'</p><p><strong>Details:</strong> '+esc(r.description||r.responsibilities_skills||'—')+'</p><p><strong>Employment:</strong> '+esc(r.employment_type||'Not specified')+' · <strong>Pay:</strong> '+esc(r.salary_range||r.pay_range||'Not specified')+'</p><p><strong>Contact:</strong> '+esc(r.contact_name||'—')+' · '+esc(r.contact_details||'—')+'</p>'
+   :'<p><strong>Skills / role:</strong> '+esc(r.role_skills||'—')+'</p><p><strong>Experience:</strong> '+esc(r.experience_qualifications||'Not provided')+'</p><p><strong>Preferred location:</strong> '+esc(r.preferred_location||'—')+' · <strong>Phone:</strong> '+esc(r.phone||'—')+'</p>';
+  const created=r.created_at?new Date(r.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'—';
+  return '<article class="entry"><h3>'+esc(heading)+'</h3>'+details+'<div class="row"><span class="meta">Submitted: '+esc(created)+'</span><select data-jobs-status-id="'+esc(r.id)+'" aria-label="Update hiring record status">'+statuses.map(v=>'<option value="'+v+'" '+((r.status||'pending')===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" data-jobs-save="'+esc(r.id)+'">Save Status</button></div></article>';
+ }).join('');
+}
+async function saveJobsHiringStatus(id){
+ const select=$('jobsHiringRecords').querySelector('select[data-jobs-status-id="'+CSS.escape(String(id))+'"]');
+ if(!select)return;
+ const table=jobsHiringKind==='vacancies'?'job_vacancies':'job_applications';
+ const {error}=await db.from(table).update({status:select.value}).eq('id',id);
+ if(error){$('jobsHiringStatus').textContent='Status update failed: '+error.message;return}
+ $('jobsHiringStatus').textContent='Status updated successfully.';
+ await loadJobsHiring();
+}
+
 async function loadCoreProfiles(){
  const status=$('coreProfilesMsg'),list=$('coreProfilesList');
  status.textContent='Loading confidential profiles…';list.innerHTML='';
@@ -1162,7 +1220,10 @@ $('signin').addEventListener('click',signIn);
 $('mfaVerify').addEventListener('click',verifyAdminMfa);
 $('mfaCode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyAdminMfa()});
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory();loadOperationsOverview()});
+$('refresh').addEventListener('click',()=>{load();loadJobsHiring();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory();loadOperationsOverview()});
+$('refreshJobsHiring').addEventListener('click',loadJobsHiring);
+$('jobsHiringTabs').addEventListener('click',e=>{const b=e.target.closest('[data-jobs-kind]');if(!b)return;jobsHiringKind=b.dataset.jobsKind;$('jobsHiringTabs').querySelectorAll('[data-jobs-kind]').forEach(x=>x.classList.toggle('active',x===b));loadJobsHiring()});
+$('jobsHiringRecords').addEventListener('click',e=>{const b=e.target.closest('[data-jobs-save]');if(b)saveJobsHiringStatus(b.dataset.jobsSave)});
 $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
