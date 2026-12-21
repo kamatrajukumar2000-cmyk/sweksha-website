@@ -177,3 +177,57 @@ body:has(#sweksha-video-call-link) .sx-growth-quick-action:hover{transform:none!
   /* The older WhatsApp bubble duplicates the newer green contact button. */
   body:has(#sweksha-video-call-link) .float-wa { display: none !important; }
 }
+
+
+/* FINAL MOBILE-ONLY placement: three utility shortcuts stay at the top; WhatsApp stays at the bottom edge. Desktop is untouched. */
+@media (max-width: 768px) {
+  body:has(#sweksha-video-call-link) #sweksha-qr-link,
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link,
+  body:has(#sweksha-video-call-link) #sweksha-share-link {
+    position: fixed !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+  body:has(#sweksha-video-call-link) #sweksha-qr-link { top: 12px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link {
+    top: 64px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+  }
+  body:has(#sweksha-video-call-link) #sweksha-share-link { top: 116px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp {
+    position: fixed !important;
+    top: auto !important;
+    right: 12px !important;
+    bottom: max(18px, env(safe-area-inset-bottom)) !important;
+    left: auto !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    z-index: 10040 !important;
+    border-radius: 50% !important;
+    transform: none !important;
+  }
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  body:has(#sweksha-video-call-link) .float-wa { display: none !important; }
+}
