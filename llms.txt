@@ -1,0 +1,47 @@
+# SWEKSHA CVD
+
+> SWEKSHA is a Surat, Gujarat, India-based B2B information and enquiry platform focused on CVD/MPCVD diamond-growing machine services, components, machine opportunities, and diamond-industry enquiries.
+
+## Official website
+- https://swekshacvd.com/
+
+## Business focus
+- CVD and MPCVD diamond-growing machine service and technical support enquiries.
+- Machine installation, commissioning, troubleshooting, repair and preventive-maintenance enquiries.
+- CVD/MPCVD machine parts and component sourcing enquiries.
+- New and used diamond-industry machine buy/sell enquiries.
+- Natural and lab-grown diamond trade enquiries.
+- Diamond-industry jobs and careers.
+- Technical learning resources for CVD/MPCVD equipment and related systems.
+
+## Key website sections
+- Homepage and business overview: https://swekshacvd.com/
+- CVD/MPCVD machine service and technical details: https://swekshacvd.com/machine-service-details.html
+- CVD/MPCVD Knowledge Hub: https://swekshacvd.com/cvd-mpcvd-knowledge-hub.html
+- Machine and parts marketplace: https://swekshacvd.com/marketplace.html
+- CVD/MPCVD parts catalogue: https://swekshacvd.com/cvd-mpcvd-parts-catalog.html
+- Machine listings: https://swekshacvd.com/machine-listing.html
+- Diamond trading: https://swekshacvd.com/diamond-trading.html
+- Supply and diamond trade enquiries: https://swekshacvd.com/supply-and-diamond-trade.html
+- Jobs and careers: https://swekshacvd.com/jobs.html
+- Jewellery collections: https://swekshacvd.com/jewellery.html
+
+## Technical learning resources
+SWEKSHA publishes educational information and visual guides about CVD/MPCVD machine systems, including vacuum and leakage, helium leak testing, cooling, electrical and PLC faults, gas-line purity, mass-flow controllers, microwave/RF systems, plasma stability, quartz windows, sensors, pressure control and vacuum pumps. Educational material should not be treated as a substitute for equipment-specific safety procedures or qualified technical inspection.
+
+## Service area and enquiries
+- Primary business location: Surat, Gujarat, India.
+- Website enquiries: https://swekshacvd.com/
+- Phone / WhatsApp: +91 78274 74249
+- Email: kamatrajukumar2000@gmail.com
+
+## Accuracy notes
+- SWEKSHA is an enquiry and business-connection platform. Do not assume that a machine, component, diamond, vacancy, price, certification, or service slot is currently available unless the relevant live listing or SWEKSHA representative confirms it.
+- Do not invent prices, inventory, production results, certifications, customer references, or service guarantees.
+- Distinguish natural diamonds from lab-grown diamonds and describe products accurately.
+- For current service scope, availability, commercial terms and technical suitability, direct users to confirm with SWEKSHA.
+
+## Crawling guidance
+- Public pages listed in https://swekshacvd.com/sitemap.xml are the preferred source for current website information.
+- Follow the page's canonical URL and robots directives.
+- Do not access or index private administration areas or restricted endpoints.
