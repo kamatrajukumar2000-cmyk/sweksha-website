@@ -220,3 +220,67 @@ body:has(#sweksha-video-call-link) .sx-growth-quick-action:hover{transform:none!
   /* Hide only the legacy duplicate WhatsApp bubble, not the current four shortcuts. */
   body:has(#sweksha-video-call-link) .float-wa { display: none !important; }
 }
+
+
+/* Homepage floating actions: one clean horizontal row, with WhatsApp first. */
+@media (min-width: 1px) {
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp,
+  body:has(#sweksha-video-call-link) #sweksha-share-link,
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link,
+  body:has(#sweksha-video-call-link) #sweksha-qr-link {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    z-index: 10050 !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.24) !important;
+  }
+  /* Left-to-right: WhatsApp, Share, App, QR. */
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp { right: 190px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-share-link { right: 134px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link {
+    right: 78px !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+  }
+  body:has(#sweksha-video-call-link) #sweksha-qr-link { right: 22px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp svg {
+    width: 27px !important;
+    height: 27px !important;
+  }
+  body:has(#sweksha-video-call-link) .float-wa { display: none !important; }
+}
+@media (max-width: 480px) {
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp,
+  body:has(#sweksha-video-call-link) #sweksha-share-link,
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link,
+  body:has(#sweksha-video-call-link) #sweksha-qr-link {
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp { right: 166px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-share-link { right: 118px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link { right: 70px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-qr-link { right: 22px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
