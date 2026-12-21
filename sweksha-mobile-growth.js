@@ -306,8 +306,7 @@
     return el;
   }
   function addActions() {
-    var homePath = (window.location.pathname || '/').toLowerCase();
-    if (homePath === '/' || homePath === '/index.html') return;
+    // Also render the three quick actions on the homepage; the homepage guard hid them.
     if (!document.body || document.getElementById('sweksha-share-link')) return;
     var install = makeButton('button', 'sweksha-install-quick-link', 'Install SWEKSHA App', 'Install SWEKSHA App', 'S');
     install.classList.add('sx-install-quick-action');
