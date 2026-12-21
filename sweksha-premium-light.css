@@ -485,3 +485,25 @@ html body main #about .about-profile-card .about-profile-promise strong {
 html body main #about .about-profile-card .about-profile-promise span {
   color:#40596d !important;
 }
+
+
+/* DESKTOP TYPOGRAPHY REFINEMENT — December 22, 2026.
+   Slightly reduce heading scale on desktop only. Mobile typography is untouched. */
+@media (min-width: 769px) {
+  html body :where(h1) {
+    font-size: clamp(1.85rem, 2.25vw, 2.35rem) !important;
+    line-height: 1.18 !important;
+  }
+  html body :where(h2) {
+    font-size: clamp(1.45rem, 1.75vw, 1.85rem) !important;
+    line-height: 1.25 !important;
+  }
+  html body :where(h3) {
+    font-size: clamp(1.18rem, 1.35vw, 1.42rem) !important;
+    line-height: 1.3 !important;
+  }
+  html body :where(h4, h5) {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+  }
+}
