@@ -179,11 +179,12 @@ body:has(#sweksha-video-call-link) .sx-growth-quick-action:hover{transform:none!
 }
 
 
-/* FINAL MOBILE-ONLY placement: three utility shortcuts stay at the top; WhatsApp stays at the bottom edge. Desktop is untouched. */
+/* MOBILE ONLY: retain the four existing shortcuts in the requested vertical order. */
 @media (max-width: 768px) {
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp,
+  body:has(#sweksha-video-call-link) #sweksha-share-link,
   body:has(#sweksha-video-call-link) #sweksha-qr-link,
-  body:has(#sweksha-video-call-link) #sweksha-install-quick-link,
-  body:has(#sweksha-video-call-link) #sweksha-share-link {
+  body:has(#sweksha-video-call-link) #sweksha-install-quick-link {
     position: fixed !important;
     right: 12px !important;
     left: auto !important;
@@ -200,34 +201,22 @@ body:has(#sweksha-video-call-link) .sx-growth-quick-action:hover{transform:none!
     place-items: center !important;
     box-sizing: border-box !important;
     transform: none !important;
+    z-index: 10040 !important;
   }
-  body:has(#sweksha-video-call-link) #sweksha-qr-link { top: 12px !important; }
+  /* 1. WhatsApp  2. Scanner  3. QR Code  4. App Install */
+  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp { top: 12px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-share-link { top: 64px !important; }
+  body:has(#sweksha-video-call-link) #sweksha-qr-link { top: 116px !important; }
   body:has(#sweksha-video-call-link) #sweksha-install-quick-link {
-    top: 64px !important;
+    top: 168px !important;
     font-size: 16px !important;
     line-height: 1 !important;
     letter-spacing: 0 !important;
   }
-  body:has(#sweksha-video-call-link) #sweksha-share-link { top: 116px !important; }
-  body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp {
-    position: fixed !important;
-    top: auto !important;
-    right: 12px !important;
-    bottom: max(18px, env(safe-area-inset-bottom)) !important;
-    left: auto !important;
-    width: 52px !important;
-    min-width: 52px !important;
-    max-width: 52px !important;
-    height: 52px !important;
-    min-height: 52px !important;
-    max-height: 52px !important;
-    z-index: 10040 !important;
-    border-radius: 50% !important;
-    transform: none !important;
-  }
   body:has(#sweksha-video-call-link) #sweksha-floating-whatsapp svg {
-    width: 28px !important;
-    height: 28px !important;
+    width: 24px !important;
+    height: 24px !important;
   }
+  /* Hide only the legacy duplicate WhatsApp bubble, not the current four shortcuts. */
   body:has(#sweksha-video-call-link) .float-wa { display: none !important; }
 }
