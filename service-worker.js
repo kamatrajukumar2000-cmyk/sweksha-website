@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'sweksha-shell-v1';
+const CACHE_NAME = 'sweksha-shell-v2';
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/assets/sweksha-app-icon.svg', '/sweksha-mobile-growth.css', '/sweksha-mobile-growth.js'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_URLS)).catch(() => undefined));
