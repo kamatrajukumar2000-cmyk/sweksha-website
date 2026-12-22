@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <label for="price">Expected price and currency</label><input id="price" maxlength="100" placeholder="e.g. INR 25,00,000 or Price on Request">
 <label for="location" id="locationLabel">Machine location *</label><input id="location" required maxlength="120" placeholder="City, state, country">
 <label for="sellerName" id="personLabel">Your name / company *</label><input id="sellerName" required maxlength="120">
-<label for="sellerPhone">WhatsApp / phone *</label><input id="sellerPhone" required type="tel" inputmode="tel" minlength="7" maxlength="40" pattern="[+0-9() .-]{7,40}" title="Use 7–40 characters: digits, +, spaces, parentheses, dots or hyphens." placeholder="Include country code for international numbers">
+<label for="sellerPhone">WhatsApp / phone *</label><input id="sellerPhone" required type="tel" inputmode="tel" maxlength="40" placeholder="Include country code for international numbers" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
 <label for="sellerEmail">Email (optional)</label><input id="sellerEmail" type="email" maxlength="160">
 <label for="machinePhotos">Machine photos (up to 4 images, max 5 MB each)</label><input id="machinePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="machinePhotoPreview" class="photo-preview" aria-live="polite"></div>
 <p class="help">Photos upload to the Sweksha public listing image bucket. Do not upload documents containing private or sensitive information.</p>
