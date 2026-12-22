@@ -1135,8 +1135,8 @@ function renderAiAssistantConversations(){
   }).filter(Boolean).join('\n');
   const summary=r.conversation_summary||r.problem_summary||'No summary supplied.';
   const followup=['new','contacted','in_progress','resolved','closed'].includes(r.followup_status)?r.followup_status:'new';
-  const phone=String(r.phone||'').replace(/[^+\\d]/g,'');
-  const contact=phone?'<a href="https://wa.me/'+phone.replace(/^\\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp customer</a>':'';
+  const phone=String(r.phone||'').replace(/[^+\d]/g,'');
+  const contact=phone?'<a href="https://wa.me/'+phone.replace(/^\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp customer</a>':'';
   return '<article class="entry"><div class="row"><strong>'+esc(r.visitor_name||'Website visitor')+'</strong><span class="meta">'+esc(date)+'</span><span class="meta">'+esc(String(r.channel||'chat').toUpperCase())+' · '+esc(r.language||'Language not supplied')+'</span></div>'+
    '<p><strong>Company:</strong> '+esc(r.company||'—')+' · <strong>Phone:</strong> '+esc(r.phone||'—')+' · <strong>Email:</strong> '+esc(r.email||'—')+'</p>'+
    '<p><strong>Service:</strong> '+esc(r.service_category||'—')+' · <strong>Machine:</strong> '+esc([r.machine_type,r.machine_model].filter(Boolean).join(' / ')||'—')+' · <strong>Machine status:</strong> '+esc(r.machine_status||'—')+'</p>'+
@@ -1188,9 +1188,9 @@ async function loadOperationsOverview(){
   const contacts=data||[];
   $('opsWhatsappContacts').textContent=Number(whatsappCount||0).toLocaleString('en-IN');
   body.innerHTML=contacts.map(r=>{
-   const phone=String(r.whatsapp||'').replace(/[^+\\d]/g,'');
+   const phone=String(r.whatsapp||'').replace(/[^+\d]/g,'');
    const date=r.created_at?new Date(r.created_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'}):'—';
-   const action=phone?'<a href="https://wa.me/'+phone.replace(/^\\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'—';
+   const action=phone?'<a href="https://wa.me/'+phone.replace(/^\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'—';
    return '<tr><td style="padding:9px;border-top:1px solid #e3e9ef;white-space:nowrap">'+esc(date)+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.name||'—')+'<br><span class="muted">'+esc(r.company||'')+'</span></td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.whatsapp||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.email||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+esc(r.service_category||r.subject||'—')+'</td><td style="padding:9px;border-top:1px solid #e3e9ef">'+action+'</td></tr>';
   }).join('')||'<tr><td colspan="6" class="muted" style="padding:12px">No website enquiry contacts are saved yet.</td></tr>';
   status.textContent='Updated from Supabase just now · '+results.reduce((a,n)=>a+n,0).toLocaleString('en-IN')+' records/events across accessible report tables · '+contacts.length+' latest enquiry contact(s) displayed. Legacy candidate and marketplace tables remain restricted by design.';
