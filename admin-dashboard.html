@@ -463,7 +463,7 @@ async function signIn(){
   const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
   if((data.user?.email||'').toLowerCase()!==ADMIN){await db.auth.signOut();throw new Error('Access denied for this account.')}
-  await beginAdminMfa();
+  await openAdminDashboard(data.user);
  }catch(e){$('loginMsg').textContent=e.message||'Sign-in failed.'}
  finally{$('signin').disabled=false}
 }
