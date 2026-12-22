@@ -25,7 +25,7 @@ label{display:block;font-size:14px;font-weight:700;margin:13px 0 5px}input,selec
 <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="section-title">1. Personal &amp; Business Information</div>
 <label for="name">Full name *</label><input id="name" name="name" required maxlength="120" autocomplete="name" placeholder="Your full name">
-<label for="phone">Mobile / WhatsApp number *</label><input id="phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="Include country code, e.g. +91">
+<label for="phone">Mobile / WhatsApp number *</label><input id="phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="Include country code, e.g. +91" inputmode="tel" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
 <label for="company">Company / Business name</label><input id="company" name="company" maxlength="160" autocomplete="organization" placeholder="Company name (if applicable)">
 <label for="location">City, State and Country *</label><input id="location" name="location" required maxlength="160" autocomplete="address-level2" placeholder="e.g. Surat, Gujarat, India">
 <label for="email">Email address (optional)</label><input id="email" name="email" type="email" maxlength="180" autocomplete="email" placeholder="name@company.com">
