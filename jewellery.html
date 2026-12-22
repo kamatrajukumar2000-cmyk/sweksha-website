@@ -642,6 +642,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  const search=document.getElementById('collection06Search'),category=document.getElementById('collection06Category'),sort=document.getElementById('collection06Sort'),count=document.getElementById('collection06Count'),status=document.getElementById('collection06Status');
  const heroButton=document.getElementById('collection06ModelOpen'),heroImage=heroButton?.querySelector('img');
  const wa='917827474249',archivePath='/assets/jewellery/collection-06/SWEKSHA-Collection-06-Designs.zip',objectUrls=[];
+ let images=[];
  const range=n=>n<=25?1:n<=50?2:n<=75?3:4;
  function openPreview(photo,title,message){const modal=document.getElementById('staticJewelModal');if(!modal)return;const image=document.getElementById('staticJewelPhoto');image.src=photo;image.alt=title;document.getElementById('staticJewelName').textContent=title;document.getElementById('staticJewelEnquire').href='https://wa.me/'+wa+'?text='+encodeURIComponent(message);modal.hidden=false;document.getElementById('staticJewelClose').focus()}
  function draw(){
@@ -666,7 +667,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   designs=designs.slice(0,99);
   status.textContent='Preparing original images: 0 of 99…';
   let done=0;
-  const images=await Promise.all(designs.map(async entry=>{const blob=await entry.async('blob');const url=URL.createObjectURL(blob);objectUrls.push(url);done++;if(done%10===0||done===99)status.textContent='Preparing original images: '+done+' of 99…';return url;}));
+  images=await Promise.all(designs.map(async entry=>{const blob=await entry.async('blob');const url=URL.createObjectURL(blob);objectUrls.push(url);done++;if(done%10===0||done===99)status.textContent='Preparing original images: '+done+' of 99…';return url;}));
   let modelUrl=images[0];
   if(modelEntry){const blob=await modelEntry.async('blob');modelUrl=URL.createObjectURL(blob);objectUrls.push(modelUrl);}
   if(heroImage){heroImage.src=modelUrl;heroImage.onerror=()=>{heroImage.src=images[0]};}
@@ -731,6 +732,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  const search=document.getElementById('collection07Search'),category=document.getElementById('collection07Category'),sort=document.getElementById('collection07Sort'),count=document.getElementById('collection07Count'),status=document.getElementById('collection07Status');
  const heroButton=document.getElementById('collection07ModelOpen'),heroImage=heroButton?.querySelector('img');
  const wa='917827474249',archivePath='/assets/jewellery/SWEKSHA-Collection-07-Designs%20(1).zip',objectUrls=[];
+ let images=[];
  const range=n=>n<=25?1:n<=50?2:n<=75?3:4;
  function openPreview(photo,title,message){const modal=document.getElementById('staticJewelModal');if(!modal)return;const image=document.getElementById('staticJewelPhoto');image.src=photo;image.alt=title;document.getElementById('staticJewelName').textContent=title;document.getElementById('staticJewelEnquire').href='https://wa.me/'+wa+'?text='+encodeURIComponent(message);modal.hidden=false;document.getElementById('staticJewelClose').focus()}
  function draw(){
@@ -755,7 +757,7 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
   designs=designs.slice(0,99);
   status.textContent='Preparing original images: 0 of 99…';
   let done=0;
-  const images=await Promise.all(designs.map(async entry=>{const blob=await entry.async('blob');const url=URL.createObjectURL(blob);objectUrls.push(url);done++;if(done%10===0||done===99)status.textContent='Preparing original images: '+done+' of 99…';return url;}));
+  images=await Promise.all(designs.map(async entry=>{const blob=await entry.async('blob');const url=URL.createObjectURL(blob);objectUrls.push(url);done++;if(done%10===0||done===99)status.textContent='Preparing original images: '+done+' of 99…';return url;}));
   let modelUrl=images[0];
   if(modelEntry){const blob=await modelEntry.async('blob');modelUrl=URL.createObjectURL(blob);objectUrls.push(modelUrl);}
   if(heroImage){heroImage.src=modelUrl;heroImage.onerror=()=>{heroImage.src=images[0]};}
