@@ -52,8 +52,13 @@ for path in sorted(ROOT.rglob("*.html")):
     rel = path.relative_to(ROOT).as_posix()
     if ".git" in path.parts or rel in EXCLUDED or "/admin/" in rel:
         continue
-    if rel.startswith("teacher/") or path.parent == ROOT:
-        pages.append((rel, path))
+    if rel.startswith("teacher/"):
+        continue
+    # Scan every public HTML page, including nested public routes, while keeping
+    # private/admin directories out of the public technical inventory.
+    if any(part.lower() in {"admin", "admins", "private"} for part in path.parts):
+        continue
+    pages.append((rel, path))
 
 print("SWEKSHA non-blocking technical inventory")
 print(f"Public candidate HTML pages scanned: {len(pages)}")
