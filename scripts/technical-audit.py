@@ -14,6 +14,9 @@ EXCLUDED = {
     "image-viewer.html", "google4628ca05e1abb52e.html",
     "sweksha-rnd-assistant.html", "ai-business-manager.html",
     "cvd-machine.jpg.html", "sweksha-ai.html",
+    # Internal tools and QR redirect are not public SEO landing pages.
+    "jewellery-admin.html", "organic-growth.html", "sales-operations.html",
+    "service-desk.html", "service-job-cards.html", "qr/index.html",
 }
 PUBLIC_DIRS = ("teacher",)
 TRACKING_IDS = ("G-BS07RECY42",)
@@ -50,7 +53,7 @@ class HeadParser(HTMLParser):
 pages = []
 for path in sorted(ROOT.rglob("*.html")):
     rel = path.relative_to(ROOT).as_posix()
-    if ".git" in path.parts or rel in EXCLUDED or "/admin/" in rel:
+    if any(part.startswith(".") for part in path.parts) or rel in EXCLUDED or "/admin/" in rel:
         continue
     if rel.startswith("teacher/"):
         continue
@@ -123,7 +126,17 @@ for rel, path in pages:
         pass
     title = " ".join(parser.title_text.split()).casefold()
     if title:
-        title_pages[title].append(rel)
+        # A page that canonically points to another URL is an intentional alias,
+        # not a competing indexable page title (e.g. /cvd-problem-clinic/).
+        canonical = parser.canonical[0] if parser.canonical else ""
+        canonical_path = urlparse(canonical).path.rstrip("/") or "/"
+        own_path = "/" + rel
+        if rel == "index.html":
+            own_path = "/"
+        elif rel.endswith("/index.html"):
+            own_path = "/" + rel[:-len("index.html")]
+        if not canonical or canonical_path == own_path.rstrip("/") or (own_path == "/" and canonical_path == "/"):
+            title_pages[title].append(rel)
 
     for measurement_id in re.findall(r"\bG-[A-Z0-9]{6,}\b", raw):
         ga4_pages[rel].add(measurement_id)
