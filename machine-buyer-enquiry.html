@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CVD / MPCVD Machine Buyer Registration | SWEKSHA</title>
+<script defer src="/sweksha-analytics.js?v=20261223"></script>
 <meta name="description" content="Register your confidential CVD or MPCVD machine purchase enquiry with SWEKSHA. Buyer details are reviewed privately before any machine visit or discussion.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://swekshacvd.com/machine-buyer-enquiry.html">
@@ -60,6 +61,15 @@ form.addEventListener('submit',async function(event){
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'Submission could not be completed. Please try again.');
   const reference=result.reference||'Pending reference';
+  // Count a lead only after the server confirms the enquiry was saved.
+  // Never send names, phone numbers, email addresses or form contents to GA4.
+  if(typeof window.gtag==='function'){
+   window.gtag('event','generate_lead',{
+    form_name:'CVD / MPCVD Machine Buyer Enquiry',
+    enquiry_type:'machine_buy_sell',
+    submission_status:'saved'
+   });
+  }
   const whatsappMessage=[
    '💎 SWEKSHA FOUNDATION CLUB',
    'NEW BUSINESS ENQUIRY',
