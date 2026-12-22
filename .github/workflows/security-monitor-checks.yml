@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "admin-dashboard.html"
+      - "organic-growth.html"
       - "supabase/**"
 
 permissions:
@@ -20,4 +21,4 @@ jobs:
         with:
           deno-version: v2.x
       - name: Type-check monitored Edge Functions
-        run: deno check --no-lock supabase/functions/ga4-realtime/index.ts supabase/functions/security-monitor/index.ts
+        run: deno check --no-lock supabase/functions/ga4-realtime/index.ts supabase/functions/security-monitor/index.ts supabase/functions/search-console-organic/index.ts

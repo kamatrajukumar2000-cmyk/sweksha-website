@@ -13,10 +13,10 @@
 <body>
 <header><strong>SWEKSHA · Organic Search Reports</strong> <span class="muted">Private administrator area</span></header>
 <main>
-<section class="card" id="login">
-<h1>Administrator sign in</h1><label>Email <input id="email" type="email" autocomplete="username"></label>
-<label>Password <input id="password" type="password" autocomplete="current-password"></label>
-<button id="signin">Sign in</button><p class="muted" id="loginStatus" role="status"></p>
+<section class="card" id="accessGate" aria-live="polite">
+<h1>Administrator verification required</h1>
+<p id="accessStatus" class="muted">Open this report from the SWEKSHA Admin Dashboard after completing administrator two-factor verification.</p>
+<a href="admin-dashboard.html">← Open Admin Dashboard</a>
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Google Search Console · Organic Performance</h1><p class="muted">Search-result clicks and impressions. These are not GA4 sessions or confirmed enquiries.</p></div><a href="admin-dashboard.html">← Admin Dashboard</a><button id="logout">Sign out</button></div>
@@ -51,10 +51,19 @@ function day(d){return d.toISOString().slice(0,10)}
 function setDefaultDates(){const end=new Date();end.setDate(end.getDate()-3);const start=new Date(end);start.setDate(start.getDate()-27);$('startDate').value=day(start);$('endDate').value=day(end)}
 async function showSession(){
  const {data,error}=await db.auth.getUser();
- if(error||!data.user||(data.user.email||'').toLowerCase()!==ADMIN){$('app').classList.add('hidden');$('login').classList.remove('hidden');return false}
- $('login').classList.add('hidden');$('app').classList.remove('hidden');return true
+ if(error||!data.user||(data.user.email||'').toLowerCase()!==ADMIN){
+  $('app').classList.add('hidden');$('accessGate').classList.remove('hidden');
+  $('accessStatus').textContent='Sign in through the SWEKSHA Admin Dashboard. This report does not accept a separate password login.';
+  return false;
+ }
+ const {data:assurance,error:assuranceError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(assuranceError||assurance?.currentLevel!=='aal2'){
+  $('app').classList.add('hidden');$('accessGate').classList.remove('hidden');
+  $('accessStatus').textContent='Complete the authenticator verification in the Admin Dashboard, then reopen this report.';
+  return false;
+ }
+ $('accessGate').classList.add('hidden');$('app').classList.remove('hidden');return true;
 }
-async function signIn(){ $('loginStatus').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}if((data.user?.email||'').toLowerCase()!==ADMIN){await db.auth.signOut();$('loginStatus').textContent='Administrator access required.';return}await showSession();load()}
 async function load(){
  if(!await showSession())return;
  const startDate=$('startDate').value,endDate=$('endDate').value;
@@ -89,10 +98,10 @@ function render(){
  const selected=map[tab];$('tableTitle').textContent=selected.title;
  $('rows').innerHTML=selected.rows.length?selected.rows.map(r=>'<tr><td>'+String(r.keys[0]||'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td>'+fmt(r.clicks)+'</td><td>'+fmt(r.impressions)+'</td><td>'+(r.ctr*100).toFixed(2)+'%</td><td>'+r.position.toFixed(1)+'</td></tr>').join(''):'<tr><td colspan="5" class="muted">No rows returned for this period.</td></tr>';
 }
-$('signin').addEventListener('click',signIn);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
 $('load').addEventListener('click',load);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('logout').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});$('app').classList.add('hidden');$('login').classList.remove('hidden');$('status').textContent='Signed out.'});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});report=null;$('app').classList.add('hidden');$('accessGate').classList.remove('hidden');$('accessStatus').textContent='You are signed out. Open the Admin Dashboard to sign in again.';});
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){report=null;$('app').classList.add('hidden');$('accessGate').classList.remove('hidden');$('accessStatus').textContent='You are signed out. Open the Admin Dashboard to sign in again.';}});
 setDefaultDates();showSession();
 })();
 </script>
