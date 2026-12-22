@@ -56,12 +56,6 @@ async function showSession(){
   $('accessStatus').textContent='Sign in through the SWEKSHA Admin Dashboard. This report does not accept a separate password login.';
   return false;
  }
- const {data:assurance,error:assuranceError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
- if(assuranceError||assurance?.currentLevel!=='aal2'){
-  $('app').classList.add('hidden');$('accessGate').classList.remove('hidden');
-  $('accessStatus').textContent='Complete the authenticator verification in the Admin Dashboard, then reopen this report.';
-  return false;
- }
  $('accessGate').classList.add('hidden');$('app').classList.remove('hidden');return true;
 }
 async function load(){
