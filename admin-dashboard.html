@@ -42,7 +42,7 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
 </section>
 <section id="app" class="hidden">
 <div class="card row"><div><h1>Customer Operations</h1><p id="who" class="muted"></p></div><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
-<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="organic-growth.html">Organic Growth · Search Console</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a><a href="sales-operations.html">Sales Operations · CVD/MPCVD Leads</a><a href="service-desk.html">Service Desk · Inspections & Quotations</a><a href="service-job-cards.html">Service Job Cards · Technician &amp; Repair Tracking</a><a href="#jobsHiringAdmin">Jobs &amp; Careers · Admin</a></div>
+<div class="card links"><strong>Other admin areas</strong><br><a href="#privateAnalytics">Google Analytics · Daily Reports</a><a href="organic-growth.html">Organic Growth · Search Console</a><a href="#contactButtonAnalytics">All Website Activity &amp; Enquiries</a><a href="#securityWatchPanel">AI Security Center</a><a href="marketplace-admin.html">Marketplace Admin</a><a href="sweksha-ai.html">SWEKSHA AI · Personal Assistant</a><a href="sweksha-rnd-assistant.html">SWEKSHA R&D · Research & WhatsApp Desk</a><a href="sales-operations.html">Sales Operations · CVD/MPCVD Leads</a><a href="service-desk.html">Service Desk · Inspections & Quotations</a><a href="service-job-cards.html">Service Job Cards · Technician &amp; Repair Tracking</a><a href="#jobsHiringAdmin">Jobs &amp; Careers · Admin</a><a href="#aiAssistantDepartment">AI Assistant · Conversations</a></div>
 
 <section class="card" id="jobsHiringAdmin" aria-labelledby="jobsHiringAdminTitle">
  <div class="row" style="justify-content:space-between"><div><h2 id="jobsHiringAdminTitle">Jobs &amp; Careers · Hiring Dashboard</h2><p class="muted">Manage employer vacancy submissions and candidate applications here using the same secure administrator session. Existing job records and the public Jobs &amp; Careers page remain unchanged.</p></div><button id="refreshJobsHiring" type="button">Refresh Jobs Records</button></div>
@@ -50,6 +50,21 @@ body[data-sweksha-static-ui] .sx-card-hover,body[data-sweksha-static-ui] .sx-car
  <div class="tabs" id="jobsHiringTabs"><button class="active" data-jobs-kind="vacancies" type="button">Employer Vacancies</button><button data-jobs-kind="applications" type="button">Job Seeker Profiles</button></div>
  <p id="jobsHiringStatus" class="muted" role="status" aria-live="polite">Sign in to load job vacancies and candidate applications.</p>
  <div id="jobsHiringRecords" aria-live="polite"></div>
+</section>
+
+
+<section class="card" id="aiAssistantDepartment" aria-labelledby="aiAssistantDepartmentTitle">
+ <div class="row" style="justify-content:space-between;align-items:center"><div><h2 id="aiAssistantDepartmentTitle">AI Assistant Department · Customer Conversations</h2><p class="muted">Private guided-assistant conversation records. Visible only to the signed-in authorised administrator.</p></div><button id="refreshAiAssistant" type="button">Refresh AI Conversations</button></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Total conversations</span><strong id="aiConversationTotal">—</strong></div>
+  <div class="stat"><span class="muted">New follow-ups</span><strong id="aiConversationNew">—</strong></div>
+  <div class="stat"><span class="muted">In progress</span><strong id="aiConversationProgress">—</strong></div>
+  <div class="stat"><span class="muted">Resolved / closed</span><strong id="aiConversationResolved">—</strong></div>
+ </div>
+ <div class="toolbar"><input id="aiConversationSearch" type="search" placeholder="Search name, company, phone, service or problem" aria-label="Search AI conversations"><select id="aiConversationFilter" aria-label="Filter AI conversations"><option value="all">All follow-up statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
+ <p id="aiConversationStatus" class="muted" role="status" aria-live="polite">Sign in to load AI Assistant conversations.</p>
+ <div id="aiConversationRecords" aria-live="polite"><p class="muted">Waiting for administrator sign-in…</p></div>
+ <p class="muted">Only records actually submitted to the private ai_assistant_conversations table appear here. The panel does not create or infer chat records, and it does not expose conversations to public visitors.</p>
 </section>
 
 <section class="card" id="operationsOverview" aria-labelledby="operationsOverviewTitle">
@@ -389,7 +404,7 @@ async function openAdminDashboard(user){
  $('who').textContent='Signed in as '+user.email;
  if(!googleSheetConfigured){configureGoogleSheet();googleSheetConfigured=true;}
  await load();await loadJobsHiring();await loadCoreProfiles();await loadOutreach();await loadRnd();
- await loadContactButtonAnalytics();await loadDailyAnalyticsHistory();await loadOperationsOverview();await loadDailyGrowthTargets();
+ await loadContactButtonAnalytics();await loadDailyAnalyticsHistory();await loadOperationsOverview();await loadAiAssistantConversations();await loadDailyGrowthTargets();
  startLiveActivityPolling();startServerSecurityPolling();loadGa4Realtime();
  if(ga4RealtimeTimer)clearInterval(ga4RealtimeTimer);
  ga4RealtimeTimer=setInterval(loadGa4Realtime,60000);
@@ -1074,6 +1089,73 @@ async function loadDailyAnalyticsHistory(){
  }
 }
 
+
+let aiConversationRows=[];
+function aiConversationSay(value){$('aiConversationStatus').textContent=value}
+async function loadAiAssistantConversations(){
+ if(!db)return;
+ aiConversationSay('Loading private assistant conversations…');
+ $('aiConversationRecords').innerHTML='<p class="muted">Loading…</p>';
+ try{
+  const {data,error}=await db.from('ai_assistant_conversations')
+   .select('id,session_id,channel,visitor_name,company,phone,email,service_category,machine_type,machine_model,machine_status,problem_summary,conversation_summary,transcript,consent_to_store,needs_human_followup,followup_status,source_page,language,created_at,updated_at')
+   .order('created_at',{ascending:false}).limit(250);
+  if(error)throw error;
+  aiConversationRows=data||[];
+  $('aiConversationTotal').textContent=aiConversationRows.length.toLocaleString('en-IN');
+  $('aiConversationNew').textContent=aiConversationRows.filter(r=>r.followup_status==='new').length.toLocaleString('en-IN');
+  $('aiConversationProgress').textContent=aiConversationRows.filter(r=>['contacted','in_progress'].includes(r.followup_status)).length.toLocaleString('en-IN');
+  $('aiConversationResolved').textContent=aiConversationRows.filter(r=>['resolved','closed'].includes(r.followup_status)).length.toLocaleString('en-IN');
+  renderAiAssistantConversations();
+  aiConversationSay(aiConversationRows.length+' private conversation record(s) loaded · latest 250 shown · '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST.');
+ }catch(e){
+  if(await recoverAdminSessionAfterReadError(e))return;
+  aiConversationSay('AI Assistant records could not load: '+(e.message||'Check administrator access and table policies.'));
+  $('aiConversationRecords').innerHTML='<p class="muted">Unable to load records. The existing security policies have not been changed.</p>';
+ }
+}
+function renderAiAssistantConversations(){
+ const term=$('aiConversationSearch').value.trim().toLowerCase(),filter=$('aiConversationFilter').value;
+ const filtered=aiConversationRows.filter(r=>{
+  const text=[r.visitor_name,r.company,r.phone,r.email,r.service_category,r.machine_type,r.machine_model,r.problem_summary,r.conversation_summary].join(' ').toLowerCase();
+  return (filter==='all'||r.followup_status===filter)&&(!term||text.includes(term));
+ });
+ if(!filtered.length){
+  $('aiConversationRecords').innerHTML='<p class="muted">'+(aiConversationRows.length?'No conversations match this search/filter.':'No AI Assistant conversation records have been saved yet. The panel is connected and will show records once the assistant submits them with the visitor’s consent.')+'</p>';
+  return;
+ }
+ $('aiConversationRecords').innerHTML=filtered.map(r=>{
+  const date=r.created_at?new Date(r.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'—';
+  const transcript=Array.isArray(r.transcript)?r.transcript:[];
+  const transcriptText=transcript.map(item=>{
+   if(typeof item==='string')return item;
+   if(!item||typeof item!=='object')return '';
+   const who=item.role||item.sender||'Message',body=item.content||item.message||item.text||'';
+   return String(who)+': '+String(body);
+  }).filter(Boolean).join('\n');
+  const summary=r.conversation_summary||r.problem_summary||'No summary supplied.';
+  const followup=['new','contacted','in_progress','resolved','closed'].includes(r.followup_status)?r.followup_status:'new';
+  const phone=String(r.phone||'').replace(/[^+\\d]/g,'');
+  const contact=phone?'<a href="https://wa.me/'+phone.replace(/^\\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp customer</a>':'';
+  return '<article class="entry"><div class="row"><strong>'+esc(r.visitor_name||'Website visitor')+'</strong><span class="meta">'+esc(date)+'</span><span class="meta">'+esc(String(r.channel||'chat').toUpperCase())+' · '+esc(r.language||'Language not supplied')+'</span></div>'+
+   '<p><strong>Company:</strong> '+esc(r.company||'—')+' · <strong>Phone:</strong> '+esc(r.phone||'—')+' · <strong>Email:</strong> '+esc(r.email||'—')+'</p>'+
+   '<p><strong>Service:</strong> '+esc(r.service_category||'—')+' · <strong>Machine:</strong> '+esc([r.machine_type,r.machine_model].filter(Boolean).join(' / ')||'—')+' · <strong>Machine status:</strong> '+esc(r.machine_status||'—')+'</p>'+
+   '<p><strong>Problem / summary:</strong> '+esc(summary)+'</p>'+
+   (r.source_page?'<p class="meta">Source page: '+esc(r.source_page)+'</p>':'')+
+   (transcriptText?'<details><summary>View conversation transcript ('+transcript.length+' item(s))</summary><p>'+esc(transcriptText)+'</p></details>':'<p class="meta">No transcript attached to this record.</p>')+
+   '<div class="row" style="margin-top:10px"><label for="ai-follow-'+esc(r.id)+'">Follow-up status</label><select id="ai-follow-'+esc(r.id)+'" data-ai-follow-id="'+esc(r.id)+'">'+['new','contacted','in_progress','resolved','closed'].map(v=>'<option value="'+v+'" '+(followup===v?'selected':'')+'>'+v.replace('_',' ')+'</option>').join('')+'</select><button type="button" data-ai-follow-save="'+esc(r.id)+'">Save status</button>'+contact+'</div>'+
+   '<p class="meta">Visitor consent to store: '+(r.consent_to_store?'Yes':'No / not recorded')+' · Human follow-up requested: '+(r.needs_human_followup?'Yes':'No')+'</p></article>';
+ }).join('');
+}
+async function saveAiAssistantFollowup(id){
+ const select=$('aiConversationRecords').querySelector('select[data-ai-follow-id="'+CSS.escape(id)+'"]');
+ if(!select)return;
+ const {error}=await db.from('ai_assistant_conversations').update({followup_status:select.value,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){aiConversationSay('Could not update follow-up status: '+error.message);return}
+ aiConversationSay('Follow-up status updated.');
+ await loadAiAssistantConversations();
+}
+
 async function loadOperationsOverview(){
  if(!db)return;
  const status=$('opsOverviewStatus'),body=$('opsContactRows');
@@ -1220,12 +1302,16 @@ $('signin').addEventListener('click',signIn);
 $('mfaVerify').addEventListener('click',verifyAdminMfa);
 $('mfaCode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyAdminMfa()});
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-$('refresh').addEventListener('click',()=>{load();loadJobsHiring();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory();loadOperationsOverview()});
+$('refresh').addEventListener('click',()=>{load();loadJobsHiring();loadCoreProfiles();loadOutreach();loadRnd();loadContactButtonAnalytics();loadDailyAnalyticsHistory();loadOperationsOverview();loadAiAssistantConversations()});
 $('refreshJobsHiring').addEventListener('click',loadJobsHiring);
 $('jobsHiringTabs').addEventListener('click',e=>{const b=e.target.closest('[data-jobs-kind]');if(!b)return;jobsHiringKind=b.dataset.jobsKind;$('jobsHiringTabs').querySelectorAll('[data-jobs-kind]').forEach(x=>x.classList.toggle('active',x===b));loadJobsHiring()});
 $('jobsHiringRecords').addEventListener('click',e=>{const b=e.target.closest('[data-jobs-save]');if(b)saveJobsHiringStatus(b.dataset.jobsSave)});
 $('refreshContactActivity').addEventListener('click',loadContactButtonAnalytics);
 $('refreshOperationsOverview').addEventListener('click',loadOperationsOverview);
+$('refreshAiAssistant').addEventListener('click',loadAiAssistantConversations);
+$('aiConversationSearch').addEventListener('input',renderAiAssistantConversations);
+$('aiConversationFilter').addEventListener('change',renderAiAssistantConversations);
+$('aiConversationRecords').addEventListener('click',e=>{const b=e.target.closest('[data-ai-follow-save]');if(b)saveAiAssistantFollowup(b.dataset.aiFollowSave)});
 $('contactActivityRange').addEventListener('change',loadContactButtonAnalytics);
 $('saveDec11DailyReport').addEventListener('click',saveDec11DailyReport);
 $('refreshDailyAnalytics').addEventListener('click',loadDailyAnalyticsHistory);
