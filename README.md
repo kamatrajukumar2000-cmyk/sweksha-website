@@ -19,3 +19,5 @@ Open `admin-dashboard.html` for authorised administrator sign-in and customer re
 ## Deployment
 
 GitHub Actions deploys the repository to GitHub Pages using `.github/workflows/deploy-pages.yml`. Static validation runs separately through `.github/workflows/website-static-checks.yml`.
+
+About profile spelling corrected: Diamond Trade and Lab Grown Diamonds.
