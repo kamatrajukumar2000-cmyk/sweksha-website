@@ -7,6 +7,7 @@ It intentionally does not fail CI for pre-existing gaps.
 from pathlib import Path
 from html.parser import HTMLParser
 import re
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {
@@ -49,6 +50,25 @@ class HeadParser(HTMLParser):
     def handle_data(self, data):
         if self.title:
             self.title_text += data.strip()
+
+# Some gallery assets are intentionally stored in ZIP archives and extracted
+# only during the GitHub Pages build. Count those paths as deployable assets so
+# the source-tree audit does not report false broken references.
+ARCHIVE_EXTRACTIONS = (
+    ("assets/jewellery/collection-06/SWEKSHA-Collection-06-Designs.zip", "assets/jewellery/collection-06"),
+    ("assets/jewellery/SWEKSHA-Collection-07-Designs (1).zip", "assets/jewellery/collection-07"),
+)
+ARCHIVE_BACKED_PATHS = set()
+for archive_name, destination in ARCHIVE_EXTRACTIONS:
+    archive_path = ROOT / archive_name
+    if archive_path.is_file():
+        try:
+            with zipfile.ZipFile(archive_path) as archive:
+                for member in archive.namelist():
+                    if member and not member.endswith("/"):
+                        ARCHIVE_BACKED_PATHS.add((Path(destination) / member).as_posix())
+        except zipfile.BadZipFile:
+            print(f"WARNING: Could not inspect asset archive: {archive_name}")
 
 pages = []
 for path in sorted(ROOT.rglob("*.html")):
@@ -160,7 +180,12 @@ for rel, path in pages:
         if candidate.is_dir():
             candidate = candidate / "index.html"
         if not candidate.exists():
-            broken_local.append((rel, ref))
+            try:
+                candidate_rel = candidate.resolve(strict=False).relative_to(ROOT.resolve()).as_posix()
+            except ValueError:
+                candidate_rel = ""
+            if candidate_rel not in ARCHIVE_BACKED_PATHS:
+                broken_local.append((rel, ref))
 
 duplicates = {title: files for title, files in title_pages.items() if len(files) > 1}
 mixed_ga4 = {rel: sorted(ids) for rel, ids in ga4_pages.items() if len(ids) > 1}
