@@ -1094,24 +1094,35 @@ let aiConversationRows=[];
 function aiConversationSay(value){$('aiConversationStatus').textContent=value}
 async function loadAiAssistantConversations(){
  if(!db)return;
- aiConversationSay('Loading private assistant conversations…');
+ aiConversationSay('Loading assistant conversations and website enquiries…');
  $('aiConversationRecords').innerHTML='<p class="muted">Loading…</p>';
  try{
-  const {data,error}=await db.from('ai_assistant_conversations')
-   .select('id,session_id,channel,visitor_name,company,phone,email,service_category,machine_type,machine_model,machine_status,problem_summary,conversation_summary,transcript,consent_to_store,needs_human_followup,followup_status,source_page,language,created_at,updated_at')
-   .order('created_at',{ascending:false}).limit(250);
-  if(error)throw error;
-  aiConversationRows=data||[];
+  const [chatResult,enquiryResult]=await Promise.all([
+   db.from('ai_assistant_conversations').select('id,session_id,channel,visitor_name,company,phone,email,service_category,machine_type,machine_model,machine_status,problem_summary,conversation_summary,transcript,consent_to_store,needs_human_followup,followup_status,source_page,language,created_at,updated_at').order('created_at',{ascending:false}).limit(250),
+   db.from('enquiries').select('id,name,email,whatsapp,subject,message,created_at,status,department,service_category,company,country,source_page,enquiry_type,admin_notes').order('created_at',{ascending:false}).limit(250)
+  ]);
+  if(chatResult.error)throw chatResult.error;
+  if(enquiryResult.error)throw enquiryResult.error;
+  const chats=(chatResult.data||[]).map(r=>({...r,record_type:'assistant',record_id:r.id}));
+  const enquiries=(enquiryResult.data||[]).map(r=>({
+   id:'enq-'+r.id,record_id:r.id,record_type:'enquiry',session_id:null,channel:'website enquiry',
+   visitor_name:r.name,company:r.company,phone:r.whatsapp,email:r.email,
+   service_category:r.service_category||r.subject,machine_type:null,machine_model:null,machine_status:null,
+   problem_summary:r.message,conversation_summary:r.message,transcript:[],consent_to_store:null,
+   needs_human_followup:true,followup_status:r.status||'new',source_page:r.source_page,language:null,
+   created_at:r.created_at,updated_at:r.updated_at,department:r.department,enquiry_type:r.enquiry_type
+  }));
+  aiConversationRows=chats.concat(enquiries).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,500);
   $('aiConversationTotal').textContent=aiConversationRows.length.toLocaleString('en-IN');
   $('aiConversationNew').textContent=aiConversationRows.filter(r=>r.followup_status==='new').length.toLocaleString('en-IN');
   $('aiConversationProgress').textContent=aiConversationRows.filter(r=>['contacted','in_progress'].includes(r.followup_status)).length.toLocaleString('en-IN');
   $('aiConversationResolved').textContent=aiConversationRows.filter(r=>['resolved','closed'].includes(r.followup_status)).length.toLocaleString('en-IN');
   renderAiAssistantConversations();
-  aiConversationSay(aiConversationRows.length+' private conversation record(s) loaded · latest 250 shown · '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST.');
+  aiConversationSay(aiConversationRows.length+' records loaded ('+chats.length+' assistant chats + '+enquiries.length+' website enquiries) · latest 500 shown · '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST.');
  }catch(e){
   if(await recoverAdminSessionAfterReadError(e))return;
-  aiConversationSay('AI Assistant records could not load: '+(e.message||'Check administrator access and table policies.'));
-  $('aiConversationRecords').innerHTML='<p class="muted">Unable to load records. The existing security policies have not been changed.</p>';
+  aiConversationSay('Records could not load: '+(e.message||'Check administrator access and table policies.'));
+  $('aiConversationRecords').innerHTML='<p class="muted">Unable to load records. Existing security policies have not been changed.</p>';
  }
 }
 function renderAiAssistantConversations(){
@@ -1135,22 +1146,28 @@ function renderAiAssistantConversations(){
   }).filter(Boolean).join('\n');
   const summary=r.conversation_summary||r.problem_summary||'No summary supplied.';
   const followup=['new','contacted','in_progress','resolved','closed'].includes(r.followup_status)?r.followup_status:'new';
+  const recordLabel=r.record_type==='enquiry'?'WEBSITE ENQUIRY':'ASSISTANT CHAT';
   const phone=String(r.phone||'').replace(/[^+\d]/g,'');
   const contact=phone?'<a href="https://wa.me/'+phone.replace(/^\+/,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp customer</a>':'';
-  return '<article class="entry"><div class="row"><strong>'+esc(r.visitor_name||'Website visitor')+'</strong><span class="meta">'+esc(date)+'</span><span class="meta">'+esc(String(r.channel||'chat').toUpperCase())+' · '+esc(r.language||'Language not supplied')+'</span></div>'+
+  return '<article class="entry"><div class="row"><strong>'+esc(r.visitor_name||'Website visitor')+'</strong><span class="meta">'+esc(date)+'</span><span class="meta">'+esc(recordLabel)+' · '+esc(String(r.channel||'chat').toUpperCase())+' · '+esc(r.language||'Language not supplied')+'</span></div>'+
    '<p><strong>Company:</strong> '+esc(r.company||'—')+' · <strong>Phone:</strong> '+esc(r.phone||'—')+' · <strong>Email:</strong> '+esc(r.email||'—')+'</p>'+
    '<p><strong>Service:</strong> '+esc(r.service_category||'—')+' · <strong>Machine:</strong> '+esc([r.machine_type,r.machine_model].filter(Boolean).join(' / ')||'—')+' · <strong>Machine status:</strong> '+esc(r.machine_status||'—')+'</p>'+
    '<p><strong>Problem / summary:</strong> '+esc(summary)+'</p>'+
    (r.source_page?'<p class="meta">Source page: '+esc(r.source_page)+'</p>':'')+
    (transcriptText?'<details><summary>View conversation transcript ('+transcript.length+' item(s))</summary><p>'+esc(transcriptText)+'</p></details>':'<p class="meta">No transcript attached to this record.</p>')+
    '<div class="row" style="margin-top:10px"><label for="ai-follow-'+esc(r.id)+'">Follow-up status</label><select id="ai-follow-'+esc(r.id)+'" data-ai-follow-id="'+esc(r.id)+'">'+['new','contacted','in_progress','resolved','closed'].map(v=>'<option value="'+v+'" '+(followup===v?'selected':'')+'>'+v.replace('_',' ')+'</option>').join('')+'</select><button type="button" data-ai-follow-save="'+esc(r.id)+'">Save status</button>'+contact+'</div>'+
-   '<p class="meta">Visitor consent to store: '+(r.consent_to_store?'Yes':'No / not recorded')+' · Human follow-up requested: '+(r.needs_human_followup?'Yes':'No')+'</p></article>';
+   '<p class="meta">Visitor consent to store: '+(r.record_type==='enquiry'?'Submitted via website enquiry form':(r.consent_to_store?'Yes':'No / not recorded'))+' · Human follow-up requested: '+(r.needs_human_followup?'Yes':'No')+'</p></article>';
  }).join('');
 }
 async function saveAiAssistantFollowup(id){
  const select=$('aiConversationRecords').querySelector('select[data-ai-follow-id="'+CSS.escape(id)+'"]');
  if(!select)return;
- const {error}=await db.from('ai_assistant_conversations').update({followup_status:select.value,updated_at:new Date().toISOString()}).eq('id',id);
+ const record=aiConversationRows.find(r=>String(r.id)===String(id));
+ if(!record)return;
+ const table=record.record_type==='enquiry'?'enquiries':'ai_assistant_conversations';
+ const key=record.record_type==='enquiry'?'id':'id';
+ const values=record.record_type==='enquiry'?{status:select.value,updated_at:new Date().toISOString()}:{followup_status:select.value,updated_at:new Date().toISOString()};
+ const {error}=await db.from(table).update(values).eq(key,record.record_id);
  if(error){aiConversationSay('Could not update follow-up status: '+error.message);return}
  aiConversationSay('Follow-up status updated.');
  await loadAiAssistantConversations();
