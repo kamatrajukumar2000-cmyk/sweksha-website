@@ -415,7 +415,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
 <label for="qty">Quantity *</label><input id="qty" required maxlength="120" placeholder="e.g. 10 pieces / 2 carats">
 <label for="budget">Budget / currency (optional)</label><input id="budget" maxlength="120" placeholder="e.g. INR or USD">
 <label for="bname">Name / Company *</label><input id="bname" required maxlength="120">
-<label for="bcontact">WhatsApp / Phone *</label><input id="bcontact" required type="tel" inputmode="tel" minlength="7" maxlength="40" pattern="[+0-9() .-]{7,40}" title="Use 7–40 characters: digits, +, spaces, parentheses, dots or hyphens.">
+<label for="bcontact">WhatsApp / Phone *</label><input id="bcontact" required type="tel" inputmode="tel" maxlength="40" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
 <button class="btn" type="submit">Send Buyer Enquiry</button><p class="status" id="buyerStatus" aria-live="polite"></p>
 </form></div>
 <div class="card"><h2>How it works</h2><ol><li>Submit the product type and specifications.</li><li>Sweksha reviews the enquiry.</li><li>Buyer and seller discuss quality documentation, price, delivery and terms.</li></ol><p class="muted">No online payment or transaction guarantee is provided by this preview page.</p></div>
@@ -429,7 +429,7 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
 <label for="sloc">City / Country *</label><input id="sloc" required maxlength="200">
 <label for="sphoto">Product photo *</label><input id="sphoto" type="file" accept="image/jpeg,image/png,image/webp" required><img id="preview" class="preview" alt="Selected product photo preview">
 <label for="sname">Seller / Company *</label><input id="sname" required maxlength="120">
-<label for="scontact">WhatsApp / Phone *</label><input id="scontact" required type="tel" inputmode="tel" minlength="7" maxlength="40" pattern="[+0-9() .-]{7,40}" title="Use 7–40 characters: digits, +, spaces, parentheses, dots or hyphens.">
+<label for="scontact">WhatsApp / Phone *</label><input id="scontact" required type="tel" inputmode="tel" maxlength="40" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
 <button class="btn" type="submit">Send Listing for Review</button><p class="status" id="sellerStatus" aria-live="polite"></p>
 </form></div>
 <div class="card"><h2>Seller review checklist</h2><ul><li>Use clear photos that you own or are authorized to share.</li><li>Provide accurate product details and available documentation.</li><li>Do not claim certification or origin unless supported by documents.</li><li>Wait for Sweksha's review before treating the listing as published.</li></ul><p class="muted">The photo preview stays in your browser. Attach the image manually to WhatsApp after it opens.</p></div>

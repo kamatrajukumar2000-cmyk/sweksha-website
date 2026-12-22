@@ -1002,7 +1002,7 @@ header .header-support-info{gap:3px 10px!important}
    <label style="grid-column:1/-1">Full Name *<input name="name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Your name"></label>
    <label>Company / Organisation<input name="company" maxlength="160" autocomplete="organization" placeholder="Company name"></label>
    <label>Email Address<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
-   <label>WhatsApp Number *<input name="whatsapp" type="tel" required minlength="7" maxlength="40" autocomplete="tel" placeholder="+91 …"></label>
+   <label>WhatsApp Number *<input name="whatsapp" type="tel" required maxlength="40" autocomplete="tel" placeholder="+91 …" inputmode="tel" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens."></label>
    <label>Country<input name="country" maxlength="100" autocomplete="country-name" placeholder="Country"></label>
    <label>Interested Technology *<select name="machine" required><option value="">Select technology</option><option>CVD Diamond Technology</option><option>MPCVD Diamond Technology</option><option>Both CVD & MPCVD</option><option>Lab-Grown Diamond Plant Setup</option></select></label>
    <label>Preferred Demo Date *<input name="demo_date" type="date" required></label>
@@ -1956,7 +1956,7 @@ header .header-support-info{gap:3px 10px!important}
             <label for="recentChanges">Additional Specifications / Notes (optional)</label>
             <textarea id="recentChanges" maxlength="1000" placeholder="Any preferred brand, supplier details, delivery location or additional requirements?"></textarea>
             <label for="serviceContact">Phone / WhatsApp Number *</label>
-            <input id="serviceContact" required minlength="7" maxlength="40" type="tel" autocomplete="tel" placeholder="+91 …">
+            <input id="serviceContact" required maxlength="40" type="tel" autocomplete="tel" placeholder="+91 …" inputmode="tel" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
             <button class="btn btn-primary" type="submit">Submit Enquiry</button>
             <div class="notice">Please do not submit passwords, machine access credentials or confidential process recipes. You can share relevant photos/videos later if our team requests them through an agreed contact channel.</div>
             <p id="serviceRequestStatus" class="notice" role="status" aria-live="polite">Your enquiry will be saved in the SWEKSHA system. A confirmation will appear after successful submission.</p>
