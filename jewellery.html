@@ -637,23 +637,46 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  <p class="hint collection06-status" id="collection06Status" role="status">All 99 product images are loaded from the Collection 06 archive.</p>
 </section>
 <script>
-(function(){
+(async function(){
  const root=document.getElementById('collection06Gallery');if(!root)return;
  const search=document.getElementById('collection06Search'),category=document.getElementById('collection06Category'),sort=document.getElementById('collection06Sort'),count=document.getElementById('collection06Count'),status=document.getElementById('collection06Status');
- const wa='917827474249',all=Array.from({length:99},(_,i)=>i+1),model='/assets/jewellery/collection-06/collection-06-model-hero.png';
- function range(n){return n<=25?1:n<=50?2:n<=75?3:4}
+ const heroButton=document.getElementById('collection06ModelOpen'),heroImage=heroButton?.querySelector('img');
+ const wa='917827474249',archivePath='/assets/jewellery/collection-06/SWEKSHA-Collection-06-Designs.zip',objectUrls=[];
+ const range=n=>n<=25?1:n<=50?2:n<=75?3:4;
  function openPreview(photo,title,message){const modal=document.getElementById('staticJewelModal');if(!modal)return;const image=document.getElementById('staticJewelPhoto');image.src=photo;image.alt=title;document.getElementById('staticJewelName').textContent=title;document.getElementById('staticJewelEnquire').href='https://wa.me/'+wa+'?text='+encodeURIComponent(message);modal.hidden=false;document.getElementById('staticJewelClose').focus()}
  function draw(){
-  const q=search.value.trim().toLowerCase(),r=category.value;
-  let shown=all.filter(n=>(!r||String(range(n))===r)&&(!q||('design '+String(n).padStart(3,'0')+' '+n).includes(q)));
-  if(sort.value==='name-asc')shown.sort((a,b)=>a-b);else if(sort.value==='name-desc')shown.sort((a,b)=>b-a);
-  root.innerHTML=shown.length?shown.map(n=>{const num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num,msg='Hello SWEKSHA, I am interested in Collection 06, Design '+num+'. Please share the details and availability.';return '<article class="collection06-card"><button type="button" data-c06="'+n+'" aria-label="View Collection 06 Design '+num+'"><img src="/assets/jewellery/collection-06/design-'+num+'.jpeg" alt="SWEKSHA Collection 06 jewellery design '+num+'" loading="lazy" decoding="async"></button><div class="collection06-info"><h3>Design '+num+'</h3><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>'}).join(''):'<p class="empty">No designs match your search.</p>';
-  count.textContent=shown.length+' of 99 designs';
-  root.querySelectorAll('[data-c06]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c06),num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num;openPreview('/assets/jewellery/collection-06/design-'+num+'.jpeg',title,'Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.')}));
+  const q=search.value.trim().toLowerCase(),r=category.value,all=images.map((url,i)=>({n:i+1,url}));
+  let shown=all.filter(x=>(!r||String(range(x.n))===r)&&(!q||('design '+String(x.n).padStart(3,'0')+' '+x.n).includes(q)));
+  if(sort.value==='name-asc')shown.sort((a,b)=>a.n-b.n);else if(sort.value==='name-desc')shown.sort((a,b)=>b.n-a.n);
+  root.innerHTML=shown.length?shown.map(x=>{const num=String(x.n).padStart(3,'0'),title='Collection 06 — Design '+num,msg='Hello SWEKSHA, I am interested in Collection 06, Design '+num+'. Please share the details and availability.';return '<article class="collection06-card"><button type="button" data-c06="'+x.n+'" aria-label="View Collection 06 Design '+num+'"><img src="'+x.url+'" alt="SWEKSHA Collection 06 jewellery design '+num+'" loading="lazy" decoding="async"></button><div class="collection06-info"><h3>Design '+num+'</h3><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>'}).join(''):'<p class="empty">No designs match your search.</p>';
+  count.textContent=shown.length+' of '+images.length+' designs';
+  root.querySelectorAll('[data-c06]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c06),photo=images[n-1],num=String(n).padStart(3,'0'),title='Collection 06 — Design '+num;openPreview(photo,title,'Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.')}));
  }
- document.getElementById('collection06ModelOpen').addEventListener('click',()=>openPreview(model,'SWEKSHA Collection 06 — Model Photograph','Hello SWEKSHA, I am enquiring about the model photograph in Collection 06. Please share the details.'));
- [search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));
- draw();status.textContent='All 99 Collection 06 designs are ready. Search, design-range filter, sorting, full-size image preview and WhatsApp enquiries are enabled.';
+ try{
+  if(!window.JSZip)throw new Error('The image archive reader did not load. Please refresh the page.');
+  status.textContent='Downloading the Collection 06 original image archive…';
+  const response=await fetch(archivePath,{cache:'force-cache'});
+  if(!response.ok)throw new Error('The original image archive could not be loaded (HTTP '+response.status+').');
+  const zip=await JSZip.loadAsync(await response.arrayBuffer());
+  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.(jpe?g|png|webp)$/i.test(f.name));
+  const modelEntry=entries.find(f=>/(model|hero|campaign|cover)/i.test(f.name));
+  let designs=entries.filter(f=>!/(model|hero|campaign|cover)/i.test(f.name));
+  designs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+  if(designs.length<99)throw new Error('The archive contains '+designs.length+' design images; 99 are required. Please check the original ZIP contents.');
+  designs=designs.slice(0,99);
+  status.textContent='Preparing original images: 0 of 99…';
+  let done=0;
+  const images=await Promise.all(designs.map(async entry=>{const blob=await entry.async('blob');const url=URL.createObjectURL(blob);objectUrls.push(url);done++;if(done%10===0||done===99)status.textContent='Preparing original images: '+done+' of 99…';return url;}));
+  let modelUrl=images[0];
+  if(modelEntry){const blob=await modelEntry.async('blob');modelUrl=URL.createObjectURL(blob);objectUrls.push(modelUrl);}
+  if(heroImage){heroImage.src=modelUrl;heroImage.onerror=()=>{heroImage.src=images[0]};}
+  draw();[search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));
+  if(heroButton)heroButton.addEventListener('click',()=>openPreview(modelUrl,'SWEKSHA Collection 06 — Collection Showcase','Hello SWEKSHA, I am enquiring about the showcase photograph in Collection 06. Please share the details.'));
+  status.textContent='All 99 original Collection 06 designs are ready. Search, design-range filter, sorting, full-size image preview and WhatsApp enquiries are enabled.';
+ }catch(err){
+  root.innerHTML='<div class="empty"><strong>Collection 06 images could not be loaded.</strong><br>'+String(err.message||'Please try again later.')+'</div>';
+  count.textContent='Images unavailable';status.textContent=String(err.message||'Collection 06 could not be loaded.');
+ }
 })();
 </script>
 
@@ -703,24 +726,46 @@ footer{background:var(--navy);color:#e9eef2;padding:25px 0;font-size:13px}footer
  <p class="hint collection07-status" id="collection07Status" role="status">All 99 Collection 07 product images are loaded from the Collection 07 archive.</p>
 </section>
 <script>
-(function(){
+(async function(){
  const root=document.getElementById('collection07Gallery');if(!root)return;
  const search=document.getElementById('collection07Search'),category=document.getElementById('collection07Category'),sort=document.getElementById('collection07Sort'),count=document.getElementById('collection07Count'),status=document.getElementById('collection07Status');
- const wa='917827474249',all=Array.from({length:99},(_,i)=>i+1),model='/assets/jewellery/collection-07/collection-07-model-hero.webp';
- function range(n){return n<=25?1:n<=50?2:n<=75?3:4}
+ const heroButton=document.getElementById('collection07ModelOpen'),heroImage=heroButton?.querySelector('img');
+ const wa='917827474249',archivePath='/assets/jewellery/SWEKSHA-Collection-07-Designs%20(1).zip',objectUrls=[];
+ const range=n=>n<=25?1:n<=50?2:n<=75?3:4;
  function openPreview(photo,title,message){const modal=document.getElementById('staticJewelModal');if(!modal)return;const image=document.getElementById('staticJewelPhoto');image.src=photo;image.alt=title;document.getElementById('staticJewelName').textContent=title;document.getElementById('staticJewelEnquire').href='https://wa.me/'+wa+'?text='+encodeURIComponent(message);modal.hidden=false;document.getElementById('staticJewelClose').focus()}
  function draw(){
-  const q=search.value.trim().toLowerCase(),r=category.value;
-  let shown=all.filter(n=>(!r||String(range(n))===r)&&(!q||('design '+String(n).padStart(3,'0')+' '+n).includes(q)));
-  if(sort.value==='name-asc')shown.sort((a,b)=>a-b);else if(sort.value==='name-desc')shown.sort((a,b)=>b-a);
-  root.innerHTML=shown.length?shown.map(n=>{const num=String(n).padStart(3,'0'),title='Collection 07 — Design '+num,msg='Hello SWEKSHA, I am interested in Collection 07, Design '+num+'. Please share the details and availability.';return '<article class="collection07-card"><button type="button" data-c07="'+n+'" aria-label="View Collection 07 Design '+num+'"><img src="/assets/jewellery/collection-07/design-'+num+'.jpeg" alt="SWEKSHA Collection 07 jewellery design '+num+'" loading="lazy" decoding="async"></button><div class="collection07-info"><h3>Design '+num+'</h3><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>'}).join(''):'<p class="empty">No designs match your search.</p>';
-  count.textContent=shown.length+' of 99 designs';
-  root.querySelectorAll('[data-c07]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c07),num=String(n).padStart(3,'0'),title='Collection 07 — Design '+num;openPreview('/assets/jewellery/collection-07/design-'+num+'.jpeg',title,'Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.')}));
+  const q=search.value.trim().toLowerCase(),r=category.value,all=images.map((url,i)=>({n:i+1,url}));
+  let shown=all.filter(x=>(!r||String(range(x.n))===r)&&(!q||('design '+String(x.n).padStart(3,'0')+' '+x.n).includes(q)));
+  if(sort.value==='name-asc')shown.sort((a,b)=>a.n-b.n);else if(sort.value==='name-desc')shown.sort((a,b)=>b.n-a.n);
+  root.innerHTML=shown.length?shown.map(x=>{const num=String(x.n).padStart(3,'0'),title='Collection 07 — Design '+num,msg='Hello SWEKSHA, I am interested in Collection 07, Design '+num+'. Please share the details and availability.';return '<article class="collection07-card"><button type="button" data-c07="'+x.n+'" aria-label="View Collection 07 Design '+num+'"><img src="'+x.url+'" alt="SWEKSHA Collection 07 jewellery design '+num+'" loading="lazy" decoding="async"></button><div class="collection07-info"><h3>Design '+num+'</h3><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire about this design →</a></div></article>'}).join(''):'<p class="empty">No designs match your search.</p>';
+  count.textContent=shown.length+' of '+images.length+' designs';
+  root.querySelectorAll('[data-c07]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.c07),photo=images[n-1],num=String(n).padStart(3,'0'),title='Collection 07 — Design '+num;openPreview(photo,title,'Hello SWEKSHA, I am interested in '+title+'. Please share the details and availability.')}));
  }
- document.getElementById('collection07ModelOpen').addEventListener('click',()=>openPreview(model,'SWEKSHA Collection 07 — Campaign Photograph','Hello SWEKSHA, I am enquiring about the campaign photograph in Collection 07. Please share the details.'));
-
- [search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));
- draw();status.textContent='All 99 Collection 07 designs are ready. Search, design-range filter, sorting, full-size image preview and WhatsApp enquiries are enabled.';
+ try{
+  if(!window.JSZip)throw new Error('The image archive reader did not load. Please refresh the page.');
+  status.textContent='Downloading the Collection 07 original image archive…';
+  const response=await fetch(archivePath,{cache:'force-cache'});
+  if(!response.ok)throw new Error('The original image archive could not be loaded (HTTP '+response.status+').');
+  const zip=await JSZip.loadAsync(await response.arrayBuffer());
+  const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.(jpe?g|png|webp)$/i.test(f.name));
+  const modelEntry=entries.find(f=>/(model|hero|campaign|cover)/i.test(f.name));
+  let designs=entries.filter(f=>!/(model|hero|campaign|cover)/i.test(f.name));
+  designs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+  if(designs.length<99)throw new Error('The archive contains '+designs.length+' design images; 99 are required. Please check the original ZIP contents.');
+  designs=designs.slice(0,99);
+  status.textContent='Preparing original images: 0 of 99…';
+  let done=0;
+  const images=await Promise.all(designs.map(async entry=>{const blob=await entry.async('blob');const url=URL.createObjectURL(blob);objectUrls.push(url);done++;if(done%10===0||done===99)status.textContent='Preparing original images: '+done+' of 99…';return url;}));
+  let modelUrl=images[0];
+  if(modelEntry){const blob=await modelEntry.async('blob');modelUrl=URL.createObjectURL(blob);objectUrls.push(modelUrl);}
+  if(heroImage){heroImage.src=modelUrl;heroImage.onerror=()=>{heroImage.src=images[0]};}
+  draw();[search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',draw));
+  if(heroButton)heroButton.addEventListener('click',()=>openPreview(modelUrl,'SWEKSHA Collection 07 — Collection Showcase','Hello SWEKSHA, I am enquiring about the showcase photograph in Collection 07. Please share the details.'));
+  status.textContent='All 99 original Collection 07 designs are ready. Search, design-range filter, sorting, full-size image preview and WhatsApp enquiries are enabled.';
+ }catch(err){
+  root.innerHTML='<div class="empty"><strong>Collection 07 images could not be loaded.</strong><br>'+String(err.message||'Please try again later.')+'</div>';
+  count.textContent='Images unavailable';status.textContent=String(err.message||'Collection 07 could not be loaded.');
+ }
 })();
 </script>
 
