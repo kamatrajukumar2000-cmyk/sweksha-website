@@ -153,7 +153,7 @@
           <label for="needQty">Quantity *</label><input id="needQty" required type="number" min="1" max="100000" value="1">
           <label for="needDetails">Specifications or additional details</label><textarea id="needDetails" maxlength="3000" placeholder="Machine model, part number, required delivery location..."></textarea>
           <label for="buyerName">Your name *</label><input id="buyerName" required maxlength="120">
-          <label for="buyerContact">WhatsApp / phone number *</label><input id="buyerContact" required type="tel" inputmode="tel" minlength="7" maxlength="40" pattern="[+0-9() .-]{7,40}" title="Use 7–40 characters: digits, +, spaces, parentheses, dots or hyphens.">
+          <label for="buyerContact">WhatsApp / phone number *</label><input id="buyerContact" required type="tel" inputmode="tel" maxlength="40" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
           <button class="btn" type="submit" style="margin-top:16px">Send Part Request</button><p class="status" id="requestStatus" aria-live="polite"></p>
         </form>
       </div>
@@ -173,7 +173,7 @@
           <label for="partPhoto">Product photo *</label><input id="partPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><img class="preview" id="photoPreview" alt="Selected product photo preview">
           <label for="partDetails">Description / part number / machine compatibility</label><textarea id="partDetails" maxlength="3000" placeholder="Describe condition, model, serial or part number, and known issues."></textarea>
           <label for="sellerName">Seller name / company *</label><input id="sellerName" required maxlength="120">
-          <label for="sellerContact">WhatsApp / phone number *</label><input id="sellerContact" required type="tel" inputmode="tel" minlength="7" maxlength="40" pattern="[+0-9() .-]{7,40}" title="Use 7–40 characters: digits, +, spaces, parentheses, dots or hyphens.">
+          <label for="sellerContact">WhatsApp / phone number *</label><input id="sellerContact" required type="tel" inputmode="tel" maxlength="40" minlength="7" pattern="(?=(?:\D*\d){7})[+0-9() .-]{7,40}" title="Enter at least 7 digits; you may use +, spaces, parentheses, dots or hyphens.">
           <button class="btn" type="submit" style="margin-top:16px">Prepare Listing for Review</button><p class="status" id="sellStatus" aria-live="polite"></p>
         </form>
       </div>
