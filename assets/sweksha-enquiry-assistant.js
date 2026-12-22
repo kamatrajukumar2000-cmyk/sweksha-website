@@ -21,8 +21,8 @@ root.innerHTML=`<style>
 document.body.appendChild(root);
 var toggle=root.querySelector('.sg-toggle'),panel=root.querySelector('.sg-panel'),content=root.querySelector('.sg-content');
 var items=[
-['CVD/MPCVD Machine Service','Other Business Enquiry','CVD/MPCVD Machine Service, inspection or maintenance'],
-['Complete CVD Plant Setup','Other Business Enquiry','Complete CVD Plant Setup'],
+['CVD/MPCVD Machine Service','CVD / MPCVD Machine Service','CVD/MPCVD Machine Service, inspection or maintenance'],
+['Complete CVD Plant Setup','CVD Plant Setup / Installation','Complete CVD Plant Setup'],
 ['Spare Parts & Components','New CVD / MPCVD Parts & Components','Spare parts enquiry'],
 ['Machine Buy & Sell','CVD / MPCVD Machine Buy / Sell','Machine buy / sell'],
 ['Lab-Grown Diamond Trade','Lab-Grown Diamond Trade','Lab-grown diamond trade'],
