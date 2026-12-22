@@ -3154,6 +3154,9 @@ body.sweksha-enquiry-popup-open{overflow:hidden}
    document.body.classList.remove('sweksha-enquiry-popup-open');
    document.body.style.overflow=previousOverflow;
    if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus({preventScroll:true});
+   if(window.location.hash==='#request'){
+     window.history.replaceState(null,'',window.location.pathname+window.location.search);
+   }
  }
  document.addEventListener('click',function(event){
    if(isEnquiryTrigger(event.target))openModal(event);
@@ -3170,6 +3173,13 @@ body.sweksha-enquiry-popup-open{overflow:hidden}
      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
    }
  });
+ // Also open the enquiry popup when another page links directly to /#request.
+ // The request section is hidden by default, so hash navigation must activate its modal.
+ function openFromRequestHash(){
+   if(window.location.hash==='#request'&&!modal.classList.contains('is-popup-open'))openModal();
+ }
+ openFromRequestHash();
+ window.addEventListener('hashchange',openFromRequestHash);
 })();
 </script>
 
