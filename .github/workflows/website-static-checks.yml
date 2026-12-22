@@ -94,14 +94,3 @@ jobs:
       - name: Report public-page metadata and analytics coverage (non-blocking)
         run: python scripts/technical-audit.py
 
-      - name: Package isolated website preview
-        if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/audit/')
-        uses: actions/upload-artifact@v6
-        with:
-          name: sweksha-website-pr-preview
-          path: |
-            ./
-            !.git/
-            !.github/
-          if-no-files-found: error
-          retention-days: 7
