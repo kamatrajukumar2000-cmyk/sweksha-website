@@ -98,7 +98,9 @@ jobs:
 
       - name: Validate JavaScript in changed pages
         run: |
-          node --check analytics.js
+          node --check sweksha-aura.js
+          node --check sweksha-mobile-growth.js
+          node --check assets/sweksha-enquiry-assistant.js
           python scripts/check-inline-js.py
 
       - name: Report public-page metadata and analytics coverage (non-blocking)
