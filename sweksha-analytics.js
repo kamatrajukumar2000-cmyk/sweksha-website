@@ -49,4 +49,38 @@
     var link = target.closest('a[href]');
     if (link) trackContact(link);
   }, true);
+  // Measure lead intent across public pages without changing forms or counting
+  // an attempted submission as a confirmed lead. Successful forms keep their
+  // existing generate_lead event after the backend confirms the save.
+  function isPublicLeadPage() {
+    return !/(^|\\/)(admin|dashboard|jobs-admin|service-desk|teacher)(\\/|$)/i.test(window.location.pathname);
+  }
+
+  if (isPublicLeadPage()) {
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      var link = target.closest('a[href]');
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      if (!/(#request|#buyer|#enquiry|#contact)(?:$|[?&])/i.test(href)) return;
+      window.gtag('event', 'lead_cta_click', {
+        link_url: link.href || href,
+        link_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 120),
+        page_path: window.location.pathname
+      });
+    }, true);
+
+    document.addEventListener('submit', function (event) {
+      var form = event.target;
+      if (!form || String(form.tagName).toLowerCase() !== 'form') return;
+      window.gtag('event', 'form_submit_attempt', {
+        form_id: form.id || '',
+        form_name: form.getAttribute('name') || form.id || 'unnamed_form',
+        form_action: form.getAttribute('action') || 'javascript_or_ajax',
+        page_path: window.location.pathname
+      });
+    }, true);
+  }
+
 })();
