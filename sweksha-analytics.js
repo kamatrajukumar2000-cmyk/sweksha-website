@@ -53,7 +53,7 @@
   // an attempted submission as a confirmed lead. Successful forms keep their
   // existing generate_lead event after the backend confirms the save.
   function isPublicLeadPage() {
-    return !/(^|\\/)(admin|dashboard|jobs-admin|service-desk|teacher)(\\/|$)/i.test(window.location.pathname);
+    return !/(admin|dashboard|jobs-admin|service-desk|teacher)/i.test(window.location.pathname);
   }
 
   if (isPublicLeadPage()) {
