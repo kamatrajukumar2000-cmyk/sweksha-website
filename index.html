@@ -788,6 +788,28 @@ header .header-support-info{gap:3px 10px!important}
   }
 }
 </script>
+<style id="desktop-career-support-hero-placement">
+/* Desktop/laptop only: move Jobs & Careers and Request & Support into the right-side hero card.
+   Below 1101px the original header position and phone layout remain unchanged. */
+@media(min-width:1101px){
+  .hero-card-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-top:16px;pointer-events:auto}
+  .hero-card-actions .header-career-support-pair{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;width:100%;white-space:normal}
+  .hero-card-actions .header-career-support-pair>a,
+  .hero-card-actions .header-career-support-pair .nav-action-menu>summary{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;
+    padding:9px 12px;border:1px solid #9ccbc7;border-radius:9px;
+    background:#effaf8;color:#125b58;font-size:13px;font-weight:800;line-height:1.25;
+    text-align:center;white-space:normal;cursor:pointer;
+  }
+  .hero-card-actions .header-career-support-pair>a:hover,
+  .hero-card-actions .header-career-support-pair .nav-action-menu>summary:hover{
+    background:#dff5f0;border-color:#23a99d;color:#064c49;
+  }
+  .hero-card-actions .nav-action-menu{width:100%;position:relative}
+  .hero-card-actions .nav-action-dropdown{right:0;left:auto;top:calc(100% + 6px);max-height: min(55vh,420px);overflow-y:auto;min-width:100%;width:100%}
+}
+</style>
+
 </head>
   
 <body>
@@ -809,7 +831,8 @@ header .header-support-info{gap:3px 10px!important}
           <a href="#machine-market">Machine Buy &amp; Sell</a>
           <a href="cvd-diamond-manufacturing-machines.html">Machine Manufacturing</a>
           <a href="supply-and-diamond-trade.html" aria-label="All-in-One Supply and Diamond Trade">Supply &amp; Trade</a>
-          <div class="header-career-support-pair" aria-label="Jobs and support shortcuts">
+          <span id="career-support-home-slot" hidden></span>
+          <div class="header-career-support-pair" id="career-support-shortcuts" aria-label="Jobs and support shortcuts">
             <a href="jobs.html" aria-label="Diamond Industry Jobs and Careers">Jobs &amp; Careers</a>
             <details class="nav-action-menu">
               <summary aria-label="Open Request and Support menu">Request &amp; Support</summary>
@@ -867,8 +890,30 @@ header .header-support-info{gap:3px 10px!important}
             <div class="check"><b>✓</b><span>Technical Services &amp; Diamond Growth Technology</span></div>
             <div class="check"><b>✓</b><span>Spare Parts, Marketplace &amp; Industry Support Network</span></div>
             <p style="margin-top:18px;color:#bfe5f1;font-size:13px">Engineering · Installation · Technology · Production Support</p>
+            <div id="career-support-hero-slot" class="hero-card-actions" aria-label="Jobs and support navigation"></div>
           </aside>
         </div>
+        <script id="desktop-career-support-placement">
+        (function(){
+          'use strict';
+          var shortcuts=document.getElementById('career-support-shortcuts');
+          var homeSlot=document.getElementById('career-support-home-slot');
+          var heroSlot=document.getElementById('career-support-hero-slot');
+          if(!shortcuts||!homeSlot||!heroSlot||!window.matchMedia)return;
+          var desktop=window.matchMedia('(min-width:1101px)');
+          function placeShortcuts(){
+            if(desktop.matches){
+              if(shortcuts.parentNode!==heroSlot)heroSlot.appendChild(shortcuts);
+            }else if(shortcuts.parentNode!==homeSlot.parentNode){
+              homeSlot.parentNode.insertBefore(shortcuts,homeSlot.nextSibling);
+            }
+          }
+          placeShortcuts();
+          if(desktop.addEventListener)desktop.addEventListener('change',placeShortcuts);
+          else if(desktop.addListener)desktop.addListener(placeShortcuts);
+          window.addEventListener('resize',placeShortcuts,{passive:true});
+        })();
+        </script>
       </div>
       <div class="sweksha-home-jewellery" aria-label="Jewellery designs — select an image to open the full collection">
         <style>
