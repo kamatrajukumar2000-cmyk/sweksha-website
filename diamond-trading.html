@@ -269,6 +269,37 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
   ]
 }
 </script>
+
+<style id="diamond-material-collection-02-style">
+.diamond-material-section{margin:26px 0 32px;padding:clamp(16px,2.6vw,28px);border:1px solid #d9e5eb;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f4f8fb 65%,#edf7f5 100%);box-shadow:0 12px 30px #123b5d0b}
+.diamond-material-heading{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.diamond-material-heading h2{margin:6px 0;color:#123b5d;font-size:clamp(24px,3vw,34px)}
+.diamond-material-heading p{margin:0;color:#526a7c;max-width:720px}
+.diamond-material-count{padding:7px 12px;border:1px solid #cfe0e6;border-radius:30px;background:#fff;color:#087f78;font-size:12px;font-weight:850}
+.diamond-material-controls{display:flex;gap:8px;justify-content:flex-end;margin:12px 0}
+.diamond-material-controls button{width:38px;height:36px;border:1px solid #cbdde4;border-radius:9px;background:#fff;color:#123b5d;font-size:20px;cursor:pointer}
+.diamond-material-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,calc((100% - 32px)/3));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px}
+.diamond-material-card{min-width:0;scroll-snap-align:start;border:1px solid #dce7ec;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 7px 22px #123b5d0b}
+.diamond-material-photo{display:block;width:100%;height:220px;padding:10px;border:0;background:#f8fafb;cursor:zoom-in}
+.diamond-material-photo img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:8px}
+.diamond-material-info{padding:13px 14px 15px}
+.diamond-material-info small{color:#087f78;font-size:10px;font-weight:900;letter-spacing:1.1px}
+.diamond-material-info h3{margin:4px 0 7px;color:#123b5d;font-size:17px}
+.diamond-material-info p{margin:0 0 12px;color:#607487;font-size:12px;line-height:1.5}
+.diamond-material-actions{display:flex;gap:7px;flex-wrap:wrap}
+.diamond-material-actions a,.diamond-material-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 10px;border:1px solid #b9cbd4;border-radius:7px;background:#fff;color:#123b5d;font-size:11px;font-weight:850;cursor:pointer}
+.diamond-material-actions a:first-child{border-color:#087f78;background:#087f78;color:#fff}
+.diamond-material-lightbox[aria-hidden="true"]{display:none}
+.diamond-material-lightbox{position:fixed;inset:0;z-index:1600;display:grid;place-items:center;padding:16px;background:#081522e8}
+.diamond-material-lightbox-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;width:min(960px,100%);max-height:92vh;overflow:auto;padding:18px;border-radius:15px;background:#fff}
+.diamond-material-lightbox-inner img{width:100%;max-height:72vh;object-fit:contain;background:#f8fafb;border-radius:10px}
+.diamond-material-lightbox-copy{align-self:center;color:#123b5d}
+.diamond-material-lightbox-copy h3{font-size:26px;margin:8px 0}
+.diamond-material-lightbox-copy p{color:#526a7c;font-size:14px}
+.diamond-material-lightbox-close{position:fixed;top:12px;right:16px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#123b5d;font-size:25px;cursor:pointer}
+@media(max-width:760px){.diamond-material-track{grid-auto-columns:minmax(78%,1fr);gap:10px}.diamond-material-photo{height:190px}.diamond-material-lightbox-inner{grid-template-columns:1fr;padding:12px;gap:10px}.diamond-material-lightbox-inner img{max-height:42vh}.diamond-material-lightbox-copy h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.diamond-material-track{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Sweksha <span>Diamond Trading</span></a><nav class="site-nav-links" aria-label="Related SWEKSHA pages"><a href="index.html">Home</a><a href="machine-service-details.html">Machine Parts &amp; Components</a><a href="marketplace.html">Parts Marketplace</a><a href="machine-listing.html">Machine Buy / Sell</a><a href="supply-and-diamond-trade.html">All Supply &amp; Trade</a></nav></div></header>
@@ -406,6 +437,59 @@ body{font-family:Inter,Arial,sans-serif;color:#182d40;background:#fbfaf7}
 
 <main class="wrap">
 <div class="notice"><strong>Marketplace:</strong> Approved seller listings appear below. New seller submissions are reviewed by Sweksha before publication. Diamond authenticity, ownership and applicable legal requirements must be verified before any transaction.</div>
+
+<section class="diamond-material-section" id="diamond-material-collection-02" aria-labelledby="diamondMaterialCollection02Title">
+ <div class="diamond-material-heading">
+  <div><span class="seed-kicker">SWEKSHA · DIAMOND TRADING</span><h2 id="diamondMaterialCollection02Title">Diamond Material Collection 02</h2><p>Browse all five original photographs. Open any image to zoom, or contact SWEKSHA by WhatsApp, email or the buyer enquiry form. Product specifications and availability are confirmed individually.</p></div>
+  <span class="diamond-material-count">05 Photos</span>
+ </div>
+ <div class="diamond-material-controls" aria-label="Collection carousel controls"><button type="button" id="diamondMaterialPrev" aria-label="Previous photos">‹</button><button type="button" id="diamondMaterialNext" aria-label="Next photos">›</button></div>
+ <div class="diamond-material-track" id="diamondMaterialTrack"><article class="diamond-material-card">
+  <button class="diamond-material-photo" type="button" data-diamond-zoom data-image="assets/diamond-trade-photos/diamond-material-01.webp" data-title="Diamond Material 01" aria-label="Zoom Diamond Material 01">
+   <img src="assets/diamond-trade-photos/diamond-material-01.webp" alt="SWEKSHA Diamond Trading Collection 02, Diamond Material 01 photograph" loading="lazy" decoding="async">
+  </button>
+  <div class="diamond-material-info"><small>COLLECTION 02 · PHOTO 01</small><h3>Diamond Material 01</h3><p>Original customer-supplied photograph. Specifications, grade, dimensions and availability are shared after enquiry.</p>
+   <div class="diamond-material-actions"><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2001.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><button type="button" data-diamond-enquiry="Diamond Material 01">Form Enquiry</button><a href="mailto:kamatrajukumar2000@gmail.com?subject=SWEKSHA%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2001&body=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2001.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing.">Email</a></div>
+  </div>
+ </article>
+<article class="diamond-material-card">
+  <button class="diamond-material-photo" type="button" data-diamond-zoom data-image="assets/diamond-trade-photos/diamond-material-02.webp" data-title="Diamond Material 02" aria-label="Zoom Diamond Material 02">
+   <img src="assets/diamond-trade-photos/diamond-material-02.webp" alt="SWEKSHA Diamond Trading Collection 02, Diamond Material 02 photograph" loading="lazy" decoding="async">
+  </button>
+  <div class="diamond-material-info"><small>COLLECTION 02 · PHOTO 02</small><h3>Diamond Material 02</h3><p>Original customer-supplied photograph. Specifications, grade, dimensions and availability are shared after enquiry.</p>
+   <div class="diamond-material-actions"><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2002.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><button type="button" data-diamond-enquiry="Diamond Material 02">Form Enquiry</button><a href="mailto:kamatrajukumar2000@gmail.com?subject=SWEKSHA%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2002&body=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2002.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing.">Email</a></div>
+  </div>
+ </article>
+<article class="diamond-material-card">
+  <button class="diamond-material-photo" type="button" data-diamond-zoom data-image="assets/diamond-trade-photos/diamond-material-03.webp" data-title="Diamond Material 03" aria-label="Zoom Diamond Material 03">
+   <img src="assets/diamond-trade-photos/diamond-material-03.webp" alt="SWEKSHA Diamond Trading Collection 02, Diamond Material 03 photograph" loading="lazy" decoding="async">
+  </button>
+  <div class="diamond-material-info"><small>COLLECTION 02 · PHOTO 03</small><h3>Diamond Material 03</h3><p>Original customer-supplied photograph. Specifications, grade, dimensions and availability are shared after enquiry.</p>
+   <div class="diamond-material-actions"><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2003.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><button type="button" data-diamond-enquiry="Diamond Material 03">Form Enquiry</button><a href="mailto:kamatrajukumar2000@gmail.com?subject=SWEKSHA%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2003&body=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2003.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing.">Email</a></div>
+  </div>
+ </article>
+<article class="diamond-material-card">
+  <button class="diamond-material-photo" type="button" data-diamond-zoom data-image="assets/diamond-trade-photos/diamond-material-04.webp" data-title="Diamond Material 04" aria-label="Zoom Diamond Material 04">
+   <img src="assets/diamond-trade-photos/diamond-material-04.webp" alt="SWEKSHA Diamond Trading Collection 02, Diamond Material 04 photograph" loading="lazy" decoding="async">
+  </button>
+  <div class="diamond-material-info"><small>COLLECTION 02 · PHOTO 04</small><h3>Diamond Material 04</h3><p>Original customer-supplied photograph. Specifications, grade, dimensions and availability are shared after enquiry.</p>
+   <div class="diamond-material-actions"><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2004.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><button type="button" data-diamond-enquiry="Diamond Material 04">Form Enquiry</button><a href="mailto:kamatrajukumar2000@gmail.com?subject=SWEKSHA%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2004&body=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2004.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing.">Email</a></div>
+  </div>
+ </article>
+<article class="diamond-material-card">
+  <button class="diamond-material-photo" type="button" data-diamond-zoom data-image="assets/diamond-trade-photos/diamond-material-05.webp" data-title="Diamond Material 05" aria-label="Zoom Diamond Material 05">
+   <img src="assets/diamond-trade-photos/diamond-material-05.webp" alt="SWEKSHA Diamond Trading Collection 02, Diamond Material 05 photograph" loading="lazy" decoding="async">
+  </button>
+  <div class="diamond-material-info"><small>COLLECTION 02 · PHOTO 05</small><h3>Diamond Material 05</h3><p>Original customer-supplied photograph. Specifications, grade, dimensions and availability are shared after enquiry.</p>
+   <div class="diamond-material-actions"><a href="https://wa.me/917827474249?text=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2005.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><button type="button" data-diamond-enquiry="Diamond Material 05">Form Enquiry</button><a href="mailto:kamatrajukumar2000@gmail.com?subject=SWEKSHA%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2005&body=Hello%20SWEKSHA%2C%20I%20am%20interested%20in%20Diamond%20Trading%20Collection%2002%20%E2%80%93%20Diamond%20Material%2005.%20Please%20share%20verified%20specifications%2C%20dimensions%2C%20grade%2C%20quantity%2C%20availability%20and%20pricing.">Email</a></div>
+  </div>
+ </article></div>
+</section>
+<div class="diamond-material-lightbox" id="diamondMaterialLightbox" role="dialog" aria-modal="true" aria-label="Diamond material photo viewer" aria-hidden="true">
+ <button class="diamond-material-lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
+ <div class="diamond-material-lightbox-inner"><img id="diamondMaterialLightboxImage" alt=""><div class="diamond-material-lightbox-copy"><span class="seed-kicker">SWEKSHA · COLLECTION 02</span><h3 id="diamondMaterialLightboxTitle"></h3><p>For verified specifications, dimensions, grade, quantity and availability, contact SWEKSHA.</p><div class="diamond-material-actions"><a id="diamondMaterialLightboxWhatsApp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a><button type="button" id="diamondMaterialLightboxForm">Form Enquiry</button></div></div></div>
+</div>
+
 <section class="listing-section" aria-labelledby="approvedTitle"><div class="listing-heading"><div><span class="eyebrow">Verified for marketplace display</span><h2 id="approvedTitle">Approved Diamond Listings</h2><p class="muted">Only seller listings approved by Sweksha are shown here.</p></div><button class="btn refresh-listings" id="refreshListings" type="button">Refresh Listings</button></div><div class="listing-filters" aria-label="Filter approved diamond listings"><div><label for="filterSearch">Search listings</label><input id="filterSearch" type="search" placeholder="Product, size, description…"></div><div><label for="filterCategory">Product category</label><select id="filterCategory"><option value="">All categories</option><option>Natural Polished Diamond</option><option>Lab-Grown Diamond (CVD)</option><option>Diamond Seed</option><option>Rough Diamond</option><option>Other Diamond Material</option></select></div><div><label for="filterType">Listing type</label><select id="filterType"><option value="">All listing types</option><option value="for_sale">For Sale</option><option value="looking_to_buy">Looking to Buy</option></select></div><div><label for="filterLocation">Location</label><select id="filterLocation"><option value="">All locations</option></select></div><div><label for="sortListings">Sort by</label><select id="sortListings"><option value="newest">Latest first</option><option value="oldest">Oldest first</option></select></div></div><p class="filter-result" id="filterResult" aria-live="polite"></p><p class="status" id="listingStatus" role="status" aria-live="polite">Loading approved listings…</p><div class="listing-grid" id="approvedListings"></div></section>
 <div class="tabs"><button class="tab active" data-tab="buyer">Request / Buy</button><button class="tab" data-tab="seller">List / Sell</button></div>
 <section class="panel active" id="buyer"><div class="grid">
@@ -739,6 +823,51 @@ sellerForm.addEventListener('submit', async e => {
       spec.value='Selected: '+selected.title+'\nPhoto: '+selected.src+'\n'+spec.value;
     }
   },true);
+})();
+</script>
+
+<script id="diamond-material-collection-02-script">
+(() => {
+ const root=document.getElementById('diamondMaterialLightbox');
+ if(!root)return;
+ const photo=document.getElementById('diamondMaterialLightboxImage');
+ const title=document.getElementById('diamondMaterialLightboxTitle');
+ const wa=document.getElementById('diamondMaterialLightboxWhatsApp');
+ const track=document.getElementById('diamondMaterialTrack');
+ const buttons=[...document.querySelectorAll('[data-diamond-zoom]')];
+ let currentTitle='';
+ function openPhoto(button){
+  currentTitle=button.dataset.title||'Diamond Material';
+  const src=new URL(button.dataset.image,location.href).href;
+  photo.src=src;photo.alt='SWEKSHA '+currentTitle+' photograph';title.textContent=currentTitle;
+  const message='Hello SWEKSHA, I am interested in Diamond Trading Collection 02 – '+currentTitle+'. Please share verified specifications, dimensions, grade, quantity, availability and pricing.';
+  wa.href='https://wa.me/917827474249?text='+encodeURIComponent(message);
+  root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  root.querySelector('.diamond-material-lightbox-close').focus();
+ }
+ function closePhoto(){
+  root.setAttribute('aria-hidden','true');document.body.style.overflow='';
+  photo.removeAttribute('src');
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>openPhoto(button)));
+ root.querySelector('.diamond-material-lightbox-close').addEventListener('click',closePhoto);
+ root.addEventListener('click',event=>{if(event.target===root)closePhoto()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.getAttribute('aria-hidden')==='false')closePhoto()});
+ function openForm(item){
+  const tab=document.querySelector('[data-tab="buyer"]');
+  if(tab)tab.click();
+  const kind=document.getElementById('kind'),spec=document.getElementById('spec');
+  if(kind){kind.value='Other Diamond Material';kind.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(spec)spec.value='Diamond Trading Collection 02 – '+item+'. Please share verified specifications, dimensions, grade, quantity, availability and pricing.';
+  const buyer=document.getElementById('buyer');
+  if(buyer)buyer.scrollIntoView({behavior:'smooth',block:'start'});
+  const name=document.getElementById('bname');if(name)setTimeout(()=>name.focus({preventScroll:true}),350);
+  closePhoto();
+ }
+ document.querySelectorAll('[data-diamond-enquiry]').forEach(button=>button.addEventListener('click',()=>openForm(button.dataset.diamondEnquiry)));
+ document.getElementById('diamondMaterialLightboxForm').addEventListener('click',()=>openForm(currentTitle));
+ document.getElementById('diamondMaterialPrev').addEventListener('click',()=>track.scrollBy({left:-Math.max(240,track.clientWidth*.8),behavior:'smooth'}));
+ document.getElementById('diamondMaterialNext').addEventListener('click',()=>track.scrollBy({left:Math.max(240,track.clientWidth*.8),behavior:'smooth'}));
 })();
 </script>
 </body></html>
