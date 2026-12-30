@@ -679,6 +679,7 @@ buyerForm.addEventListener('submit', async e => {
     const result = await db.from('diamond_trade_listings').insert(record);
     if (result.error) throw result.error;
     saved = true;
+    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', {method:'website_form', form_name:'diamond_trade_buy', lead_type:'diamond_buy', submission_status:'saved'});
   } catch (error) {
     dbError = error;
   }
@@ -728,6 +729,7 @@ sellerForm.addEventListener('submit', async e => {
       };
       const result = await db.from('diamond_trade_listings').insert(record);
       dbError = result.error;
+      if (!dbError && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', {method:'website_form', form_name:'diamond_trade_sell', lead_type:'diamond_sell', submission_status:'saved'});
     }
   } else {
     uploadError = new Error('Database connection is unavailable');
