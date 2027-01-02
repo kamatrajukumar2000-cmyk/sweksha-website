@@ -1,7 +1,7 @@
 'use strict';
 
 // Bump the shell cache when the service-worker strategy or shell changes.
-const CACHE_NAME = 'sweksha-shell-v5';
+const CACHE_NAME = 'sweksha-shell-v6';
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/assets/sweksha-app-icon.svg', '/sweksha-mobile-growth.css', '/sweksha-mobile-growth.js'];
 
 self.addEventListener('install', event => {
