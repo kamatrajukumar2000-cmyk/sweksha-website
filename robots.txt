@@ -3,4 +3,34 @@ Allow: /
 Disallow: /teacher/admin/
 Disallow: /rest/
 
+# OpenAI search crawler: allows SWEKSHA pages to be considered for ChatGPT Search.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /teacher/admin/
+Disallow: /rest/
+
+# OpenAI model-training crawler. Access remains allowed, as it was under the wildcard rule.
+User-agent: GPTBot
+Allow: /
+Disallow: /teacher/admin/
+Disallow: /rest/
+
+# Anthropic search crawler.
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /teacher/admin/
+Disallow: /rest/
+
+# Anthropic crawler.
+User-agent: ClaudeBot
+Allow: /
+Disallow: /teacher/admin/
+Disallow: /rest/
+
+# Perplexity search crawler.
+User-agent: PerplexityBot
+Allow: /
+Disallow: /teacher/admin/
+Disallow: /rest/
+
 Sitemap: https://swekshacvd.com/sitemap.xml
